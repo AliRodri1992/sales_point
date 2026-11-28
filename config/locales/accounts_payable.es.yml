@@ -56,7 +56,7 @@ es:
       cfdi_preview_select_supplier: "Selecciona un proveedor antes de cargar el XML."
       cfdi_preview_loading: "Analizando CFDI..."
       cfdi_preview_success: "CFDI leído: %{count} conceptos. Revisa los importes y las fechas antes de guardar; el estado SAT se consulta al confirmar."
-      cfdi_preview_error: "El CFDI no se pudo analizar."
+      cfdi_preview_error: "No se pudo leer el CFDI. Comprueba que el archivo esté completo y vuelve a cargarlo."
       download_xml: "Descargar XML"
       line_items: "Conceptos"
       applications: "Aplicaciones"
