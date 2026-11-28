@@ -1,7 +1,7 @@
 en:
   admin:
     supplier_details:
-      geocoding_failed: "Could not locate address"
+      geocoding_failed: "The location could not be found. Check the address and try again."
       geocoding_low_confidence: "Approximate location: accuracy review needed"
       geocoding_requeued: "Location lookup queued again."
       location_zoom_in: "Zoom in"
