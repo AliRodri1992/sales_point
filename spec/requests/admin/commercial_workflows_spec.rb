@@ -52,8 +52,9 @@ RSpec.describe 'Independent commercial catalog workflows', type: :request do
     benefit = record.promotion_benefits.sole
     condition = record.promotion_conditions.sole
     created = FinancialAuditEvent.where(subject_type: 'Promotion', subject_id: record.id).order(:id).last
-    expect(created.details.fetch('associations').fetch('promotion_benefits').fetch('created')).to include(benefit.id)
-    expect(created.details.fetch('associations').fetch('promotion_conditions').fetch('created')).to include(condition.id)
+    associations = created.details.fetch('associations')
+    expect(associations.fetch('promotion_benefits').fetch('created')).to include(benefit.id)
+    expect(associations.fetch('promotion_conditions').fetch('created')).to include(condition.id)
 
     patch admin_promotion_path(record), params: { promotion: {
       promotion_benefits_attributes: { '0' => { id: benefit.id, kind: 'percentage', value: 15 } },
