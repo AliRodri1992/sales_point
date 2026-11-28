@@ -967,7 +967,7 @@ es:
     title: Delta POS - Sistema de Punto de Venta Inteligente
   authentication:
     error_banner:
-      title: Error de Autenticación
+      title: No se pudo iniciar sesión
   clients:
     confirm:
       cancel: Cancelar
@@ -1202,8 +1202,8 @@ es:
         submit: Reenviar instrucciones de confirmación
         title: Reenviar instrucciones de confirmación
     failure:
-      invalid: correo electrónico o contraseña no válidos.
-      not_found_in_database: correo electrónico o contraseña no válidos.
+      invalid: correo electrónico o contraseña no válidos. Revisa ambos datos e inténtalo nuevamente.
+      not_found_in_database: correo electrónico o contraseña no válidos. Revisa ambos datos e inténtalo nuevamente.
     mailer:
       confirmation_instructions:
         action: Confirmar mi cuenta
@@ -1398,7 +1398,7 @@ es:
         email: Correo electrónico corporativo
         email_placeholder: carlos@tuempresa.com
         error_banner:
-          title: Autenticación fallida
+          title: No se pudo iniciar sesión
         forgot: "¿Olvidaste tu contraseña?"
         multichannel_description: Inicia turnos en caja de forma simultánea en tus
           dispositivos móviles o terminales fijas.
