@@ -48,6 +48,7 @@
             <% %w[folio issued_on due_on amount balance status].each do |column| %>
               <th scope="col" class="px-4 py-3"><%= t("admin.supplier_dossier.finance.columns.#{column}") %></th>
             <% end %>
+            <th scope="col" class="px-4 py-3 text-right"><%= t('admin.catalog_design.actions') %></th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
@@ -64,6 +65,8 @@
               <td class="whitespace-nowrap px-4 py-3 tabular-nums text-slate-700"><%= number_to_currency(payable.amount, unit: '') %> <%= invoice.currency&.code || '—' %></td>
               <td class="whitespace-nowrap px-4 py-3 font-semibold tabular-nums text-slate-900"><%= number_to_currency(payable.balance, unit: '') %> <%= invoice.currency&.code || '—' %></td>
               <td class="px-4 py-3"><span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold <%= badge_style %>"><%= t("admin.supplier_dossier.finance.states.#{state}") %></span></td>
+              <td class="px-4 py-3"><%= render 'admin/shared/row_view_action', url: admin_account_payable_path(payable),
+                                                   name: invoice.folio.presence || invoice.id %></td>
             </tr>
           <% end %>
         </tbody>
