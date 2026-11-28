@@ -1,0 +1,6 @@
+es:
+  admin:
+    action_loader:
+      slow: "Está tardando más de lo habitual. Seguimos esperando la respuesta."
+      long: "La operación sigue en curso. Puedes cerrar este aviso y consultar el resultado antes de intentarlo de nuevo."
+      dismiss: "Cerrar aviso"
