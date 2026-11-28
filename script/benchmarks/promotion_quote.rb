@@ -4,7 +4,7 @@
 # Read-only benchmark. Never runs against production automatically.
 require 'benchmark'
 
-abort 'Run the benchmark in development or test only.' unless Rails.env.development? || Rails.env.test?
+abort 'Run the benchmark in development or test only.' unless Rails.env.local?
 
 product = Product.find(Integer(ARGV.fetch(0)))
 iterations = Integer(ARGV.fetch(1, '100'))
@@ -20,7 +20,7 @@ end
 begin
   iterations.times do
     elapsed = Benchmark.realtime { Products::Quote.new(product:).call }
-    durations << elapsed * 1000
+    durations << (elapsed * 1000)
   end
 ensure
   ActiveSupport::Notifications.unsubscribe(subscriber)
@@ -29,4 +29,5 @@ end
 sorted = durations.sort
 p95 = sorted[((iterations * 0.95).ceil - 1).clamp(0, sorted.size - 1)]
 puts "Iterations: #{iterations}"
-puts format('Mean: %.2f ms | p95: %.2f ms | SQL queries: %d', durations.sum / iterations, p95, sql_queries)
+puts format('Mean: %<mean>.2f ms | p95: %<p95>.2f ms | SQL queries: %<queries>d',
+            mean: durations.sum / iterations, p95:, queries: sql_queries)
