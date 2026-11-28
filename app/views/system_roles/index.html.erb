@@ -61,6 +61,7 @@
           ], @role_type), id: 'role_type', data: { action: 'change->system-role-directory#submitFilters' } %>
         </div>
       </div>
+      <% if @system_roles.any? %>
       <div class="role-directory-field">
         <%= label_tag :role_sort, t("#{d}.filters.sort") %>
         <div class="relative" data-controller="delta-select">
@@ -71,6 +72,7 @@
           ], @role_sort), id: 'role_sort', data: { action: 'change->system-role-directory#submitFilters' } %>
         </div>
       </div>
+      <% end %>
       <%= button_tag type: :submit, class: 'catalog-button catalog-button-primary role-directory-search-button' do %>
         <%= delta_icon('magnifying-glass', class: 'size-4') %><%= t("#{d}.filters.apply") %>
       <% end %>
@@ -161,13 +163,13 @@
 
     <% else %>
       <div class="role-directory-empty" role="status">
-        <span class="role-directory-empty-icon"><%= delta_icon('magnifying-glass', class: 'size-6') %></span>
+        <span class="role-directory-empty-icon"><%= sidebar_empty_state_icon(:roles_permissions, class_name: 'size-6') %></span>
         <h3 class="font-jakarta text-base font-bold text-slate-900"><%= t(@archived ? 'admin.system_roles.lifecycle.empty_archived_title' : "#{d}.roles.empty_title") %></h3>
         <p class="text-sm text-slate-500"><%= t(@archived ? 'admin.system_roles.lifecycle.empty_archived_hint' : "#{d}.roles.empty_hint") %></p>
         <%= link_to t("#{d}.filters.clear"), system_roles_path(filter: @archived ? 'archived' : nil), class: 'catalog-button' %>
       </div>
     <% end %>
-    <%= render 'system_roles/directory_pagination' %>
+    <%= render 'system_roles/directory_pagination' if @system_roles.any? %>
   </section>
 
   <%= render 'system_roles/create_modal', role: @new_system_role, open: false if @new_system_role %>

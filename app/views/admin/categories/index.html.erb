@@ -60,7 +60,8 @@
                 data: { action: 'change->categories-search#submitNow' } %>
         </div>
       </div>
-      <div class="categories-filter-field catalog-list-filter-field categories-mobile-sort-field">
+      <div class="categories-filter-field catalog-list-filter-field categories-mobile-sort-field<%= ' hidden' if @categories.empty? %>"
+           data-categories-sort-control <%= 'hidden' if @categories.empty? %>>
         <%= label_tag :category_mobile_sort, t('admin.categories.index.filters.sort_by') %>
         <div class="relative" data-controller="delta-select">
           <select id="category_mobile_sort" data-action="change->categories-search#changeSort">
