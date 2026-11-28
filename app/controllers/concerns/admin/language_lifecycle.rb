@@ -26,7 +26,7 @@ module Admin
       lifecycle_response(:deactivated)
     end
 
-  private
+    private
 
     def lifecycle_response(action)
       notify_language(current_user, @language, 'updated')
