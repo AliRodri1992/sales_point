@@ -262,13 +262,13 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
     directory = Rails.root.join('tmp/product-visual-evidence')
     FileUtils.mkdir_p(directory)
     page.execute_script('window.scrollTo(0, 0)')
-    height = page.evaluate_script('document.documentElement.scrollHeight')
     viewport = page.evaluate_script('window.innerWidth')
     screenshot = page.driver.browser.execute_cdp(
       'Page.captureScreenshot',
       format: 'png',
       captureBeyondViewport: true,
-      clip: { x: 0, y: 0, width: viewport, height: height, scale: 1 }
+      clip: { x: 0, y: 0, width: viewport,
+              height: page.evaluate_script('document.documentElement.scrollHeight'), scale: 1 }
     )
     File.binwrite(directory.join("#{name}.png"), Base64.decode64(screenshot.fetch('data')))
   end
