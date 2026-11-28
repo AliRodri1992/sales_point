@@ -7,6 +7,6 @@ es:
           transition_not_permitted: "El cambio de estado ya no está permitido. Actualiza la página y vuelve a intentarlo."
           reason_required: "Debes indicar un motivo para continuar."
           resolution_required: "Debes indicar cómo se resolvió el incidente."
-          incident_not_found: "No se encontró un incidente de seguridad pendiente para esta cuenta."
+          incident_not_found: "No hay una incidencia de seguridad pendiente para esta cuenta. Revisa su estado actual antes de continuar."
           review_date_future: "La fecha de revisión debe ser futura."
           unexpected: "No fue posible cambiar el estado. Actualiza la página e inténtalo nuevamente."
