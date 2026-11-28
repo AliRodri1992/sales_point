@@ -229,7 +229,7 @@ en:
       preview_updated: "Preview updated"
       preview_failed: "Check declared variables and the message fields."
       compare_preview_hint: "Compare how each version will look, alongside its source."
-      compare_preview_error: "This version could not be previewed."
+      compare_preview_error: "This version could not be previewed. Check its variables and try again."
       compare_source_title: "HTML source"
       compare_plain_title: "Plain text"
       compare_sample_hint: "Sample preview; no message will be sent."
