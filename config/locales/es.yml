@@ -619,7 +619,7 @@ es:
         update: Actualizar producto
       index:
         card_title: Productos registrados
-        not_found: No se encontró el producto.
+        not_found: No se encontró el producto. Regresa al catálogo y comprueba que siga disponible.
         columns:
           actions: Acciones
           category: Categoría
@@ -700,7 +700,7 @@ es:
           destroyed: Idioma %{name} eliminado
           updated: Idioma %{name} actualizado
         mark_all_read: Marcar todas como leídas
-        message_unavailable: Mensaje no disponible
+        message_unavailable: No se pudo mostrar el mensaje. Vuelve a abrir la conversación.
         new_message: Nuevo mensaje
         performed_by: Realizado por %{user}
         product:
