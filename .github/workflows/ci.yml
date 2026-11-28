@@ -143,7 +143,7 @@ jobs:
         run: yarn install --frozen-lockfile
 
       - name: Test full-screen loading behavior
-        run: node --test test/javascript/admin_action_loader.test.cjs
+        run: node --test test/javascript/*.test.cjs
 
       - name: Build assets
         run: |
