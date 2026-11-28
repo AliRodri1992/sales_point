@@ -18,10 +18,10 @@ en:
           one: must contain at least one upper-case letter
           other: must contain at least %{count} upper-case letters
   devise:
-    invalid_captcha: 'The captcha input was invalid.'
-    invalid_security_question: 'The security question answer was invalid.'
+    invalid_captcha: 'The security check was not completed. Repeat the check to continue.'
+    invalid_security_question: 'The security answer does not match. Review it and try again.'
     paranoid_verify:
-      code_required: 'Please enter the code our support team provided'
+      code_required: 'Enter the code provided by the support team to continue.'
     paranoid_verification_code:
       updated: Verification code accepted
       show:
@@ -30,7 +30,7 @@ en:
         submit: Submit
     password_expired:
       updated: 'Your new password is saved.'
-      change_required: 'Your password is expired. Please renew your password.'
+      change_required: 'The password has expired. Choose a new one to continue.'
       show:
         renew_your_password: Renew your password
         current_password: Current password
@@ -38,5 +38,5 @@ en:
         new_password_confirmation: Confirm new password
         change_my_password: Change my password
     failure:
-      session_limited: 'Your login credentials were used in another browser. Please sign in again to continue in this browser.'
-      expired: 'Your account has expired due to inactivity. Please contact the site administrator.'
+      session_limited: 'A session was opened in another browser. Sign in again to continue here.'
+      expired: 'The account has been inactive for a long time. Contact an administrator to restore access.'
