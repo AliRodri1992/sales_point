@@ -15,9 +15,13 @@ RSpec.describe 'Promotions-style actions across directories', type: :request do
     get path
     expect(response).to have_http_status(:ok)
 
-    document = Nokogiri::HTML(response.body)
-    actions = document.at_css('table tbody tr .delta-table-actions')
+    actions = Nokogiri::HTML(response.body).at_css('table tbody tr .delta-table-actions')
     expect(actions).to be_present, "Missing shared actions in #{path}"
+    expect_accessible_actions(actions)
+    actions
+  end
+
+  def expect_accessible_actions(actions)
     expect(actions['role']).to eq('group')
     controls = actions.css('a.delta-table-action, button.delta-table-action')
     expect(controls).not_to be_empty
@@ -25,7 +29,6 @@ RSpec.describe 'Promotions-style actions across directories', type: :request do
       expect(control['aria-label']).to be_present
       expect(control.at_css('svg')).to be_present
     end
-    actions
   end
 
   it 'reuses the same icon action component across catalog tables' do
@@ -51,8 +54,8 @@ RSpec.describe 'Promotions-style actions across directories', type: :request do
     mobile = document.at_css("article[data-supplier-mobile-card='#{supplier.id}'] .delta-table-actions")
     expect(desktop).to be_present
     expect(mobile).to be_present
-    expect(desktop.css('.delta-table-action').map { |item| item['aria-label'] })
-      .to eq(mobile.css('.delta-table-action').map { |item| item['aria-label'] })
+    expect(desktop.css('.delta-table-action').pluck('aria-label'))
+      .to eq(mobile.css('.delta-table-action').pluck('aria-label'))
   end
 
   it 'offers accessible view, edit and archive controls for draft price lists' do
