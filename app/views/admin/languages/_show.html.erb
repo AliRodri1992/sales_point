@@ -58,5 +58,37 @@
     <% if @language.code == I18n.default_locale.to_s %>
       <p class="languages-default-label"><%= t('admin.languages.ui.default_language') %></p>
     <% end %>
+    <% if policy(Language).update? && @language.code != I18n.default_locale.to_s %>
+      <div class="languages-lifecycle">
+        <% if @language.inactive? %>
+          <% blockers = @language.activation_blockers %>
+          <% if blockers.any? %>
+            <p class="languages-lifecycle-warning" role="status">
+              <%= blockers.map { |key| t("admin.languages.ui.lifecycle.#{key}") }.to_sentence %>
+            </p>
+          <% else %>
+            <%= button_to activate_admin_language_path(@language), method: :patch,
+                          class: 'catalog-button catalog-button-primary',
+                          data: { controller: 'swal-confirm',
+                                  turbo_confirm: t('admin.languages.ui.lifecycle.confirm_activate'),
+                                  confirm_record: @language.name,
+                                  swal_cancel_text: t('admin.languages.confirm.cancel') } do %>
+              <%= promotion_icon('check', class: 'size-4') %>
+              <%= t('admin.languages.ui.lifecycle.activate') %>
+            <% end %>
+          <% end %>
+        <% else %>
+          <%= button_to deactivate_admin_language_path(@language), method: :patch,
+                        class: 'catalog-button',
+                        data: { controller: 'swal-confirm',
+                                turbo_confirm: t('admin.languages.ui.lifecycle.confirm_deactivate'),
+                                confirm_record: @language.name,
+                                swal_cancel_text: t('admin.languages.confirm.cancel') } do %>
+            <%= promotion_icon('pause', class: 'size-4') %>
+            <%= t('admin.languages.ui.lifecycle.deactivate') %>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
   </aside>
 </div>

@@ -36,20 +36,17 @@
       <% end %>
 
       <div class="catalog-field">
-        <%= form.label :status, t('admin.languages.form.status') %>
-        <div class="relative" data-controller="delta-select">
-          <%= form.select :status,
-                          Language.statuses.keys.map { |value| [t("admin.languages.statuses.#{value}"), value] },
-                          {},
-                          disabled: language.persisted? && language.code == I18n.default_locale.to_s,
-                          aria: { invalid: language.errors[:status].any?,
-                                  describedby: validation_describedby(language, :status, 'language_status_hint') } %>
+        <span class="languages-status-label"><%= t('admin.languages.form.status') %></span>
+        <div class="languages-status-readonly" role="status" id="language_status">
+          <%= catalog_status(language.active?, scope: 'admin.languages.statuses') %>
         </div>
-        <p id="language_status_hint" class="catalog-hint">
-          <%= language.persisted? && language.code == I18n.default_locale.to_s ?
-                t('admin.languages.ui.default_status_hint') : t('admin.catalog_design.language_status_hint') %>
+        <p class="catalog-hint">
+          <%= if language.persisted?
+                t('admin.languages.ui.lifecycle.edit_status_hint')
+              else
+                t('admin.languages.ui.lifecycle.new_status_hint')
+              end %>
         </p>
-        <%= error_message_for(language, :status) %>
       </div>
     </div>
   </section>

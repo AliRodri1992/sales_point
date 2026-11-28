@@ -105,6 +105,7 @@ RSpec.describe 'Admin::Languages', type: :request do
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include('name="language[name]"')
+      expect(response.body).not_to include('name="language[status]"')
     end
   end
 
@@ -140,13 +141,13 @@ RSpec.describe 'Admin::Languages', type: :request do
            params: { language: { name: 'Test Language', code: 'tl', flag_iso: 'tl', status: 'inactive' } }
     end
 
-    it 'defaults the status to active when not provided' do
+    it 'registers a supported language as inactive when status is omitted' do
       expect do
         post admin_languages_path(format: :turbo_stream),
-             params: { language: { name: 'Español', code: 'es', flag_iso: 'mx' } }
+             params: { language: { name: 'English', code: 'en', flag_iso: 'us' } }
       end.to change(Language, :count).by(1)
 
-      expect(Language.find_by(code: 'es').status).to eq('active')
+      expect(Language.find_by(code: 'en').status).to eq('inactive')
     end
 
     it 're-renders the form when the language is invalid' do
@@ -195,12 +196,52 @@ RSpec.describe 'Admin::Languages', type: :request do
   end
 
   describe 'unsupported and protected language changes' do
-    it 'rejects activation of a language absent from the configured locales' do
+    it 'does not allow creating an active language through forged parameters' do
       post admin_languages_path,
            params: { language: { name: 'Français', code: 'fr', flag_iso: 'fr', status: 'active' } }
 
-      expect(response).to have_http_status(:unprocessable_content)
-      expect(Language.find_by(code: 'fr')).to be_nil
+      expect(response).to have_http_status(:redirect)
+      expect(Language.find_by!(code: 'fr')).to be_inactive
+    end
+
+    it 'does not allow activating a language through the ordinary edit endpoint' do
+      language = create(:language, :english, status: 'inactive')
+      patch admin_language_path(language), params: { language: { name: 'English', status: 'active' } }
+      expect(response).to have_http_status(:redirect)
+      expect(language.reload).to be_inactive
+    end
+
+    it 'rejects activation of a language absent from the configured locales' do
+      language = create(:language, code: 'fr', flag_iso: 'fr', status: 'inactive')
+      patch activate_admin_language_path(language)
+      expect(response).to have_http_status(:see_other)
+      expect(language.reload).to be_inactive
+      expect(flash[:alert]).to be_present
+    end
+
+    it 'activates a ready language from its dedicated endpoint' do
+      language = create(:language, :english, status: 'inactive')
+      patch activate_admin_language_path(language)
+      expect(response).to have_http_status(:see_other)
+      expect(language.reload).to be_active
+      expect(flash[:notice]).to be_present
+    end
+
+    it 'reassigns user preferences when deactivating a locale' do
+      default = create(:language, code: 'es', name: 'Español', flag_iso: 'mx')
+      language = create(:language, :english, status: 'active')
+      another = create(:user, language:)
+      patch deactivate_admin_language_path(language)
+      expect(response).to have_http_status(:see_other)
+      expect(language.reload).to be_inactive
+      expect(another.reload.language).to eq(default)
+    end
+
+    it 'protects the default language against deactivation' do
+      language = create(:language, code: 'es', name: 'Español', flag_iso: 'mx')
+      patch deactivate_admin_language_path(language)
+      expect(response).to have_http_status(:see_other)
+      expect(language.reload).to be_active
     end
 
     it 'rejects a code change from a forged request' do
@@ -503,8 +544,8 @@ RSpec.describe 'Admin::Languages', type: :request do
       expect(document.css('.languages-metric').size).to eq(4)
       expect(document.at_css('form.languages-directory-sort label[for="languages_sort"]')).to be_present
       expect(document.at_css('select#languages_sort')['data-action']).to include('submitNow')
-      expect(document.css('.languages-help').size).to eq(2)
-      expect(document.css('.languages-help img[src*="deltin/waving"]').size).to eq(2)
+      expect(document.css('.languages-help').size).to eq(3)
+      expect(document.css('.languages-help img[src*="deltin/waving"]').size).to eq(3)
     end
 
     it 'filters by exact code and default language without losing sort or page size' do

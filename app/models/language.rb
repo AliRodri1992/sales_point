@@ -36,7 +36,9 @@ class Language < ApplicationRecord
        },
        validate: true
 
-  # New languages are active by default; only configured locales can be active.
+  # Catalog languages start inactive until they pass the activation readiness check.
+  ACTIVATION_KEYS = %w[admin.languages.index.title admin.languages.form.name admin.languages.statuses.active].freeze
+
   after_initialize :set_default_status, if: :new_record?
   after_commit :invalidate_translation_cache
 
@@ -66,6 +68,36 @@ class Language < ApplicationRecord
         false
       end
     end
+  end
+
+  # A configured locale must contain the minimum UI translations before it can be enabled.
+  # This is a technical readiness check, not a full translation-coverage audit.
+  def activation_blockers
+    return [:unsupported_locale] unless I18n.available_locales.include?(code.to_s.to_sym)
+
+    missing = ACTIVATION_KEYS.any? { |key| !I18n.exists?(key, code.to_sym, fallback: false) }
+    missing ? [:missing_translations] : []
+  end
+
+  def activate_if_ready
+    activation_blockers.each do |problem|
+      errors.add(:base, I18n.t("admin.languages.ui.lifecycle.#{problem}"))
+    end
+    return false if errors.any?
+
+    update(status: :active)
+  end
+
+  # Keep user language preferences from pointing to a locale that is no longer selectable.
+  def deactivate_and_reassign_users
+    self.class.transaction do
+      update!(status: :inactive)
+      default = self.class.selectable.find_by(code: I18n.default_locale.to_s)
+      users.update_all(language_id: default&.id)
+    end
+    true
+  rescue ActiveRecord::RecordInvalid
+    false
   end
 
   def flag_url(_size = '64x48')
@@ -103,6 +135,6 @@ class Language < ApplicationRecord
   end
 
   def set_default_status
-    self.status ||= 'active'
+    self.status ||= code == I18n.default_locale.to_s ? 'active' : 'inactive'
   end
 end

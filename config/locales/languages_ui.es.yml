@@ -71,7 +71,7 @@
             },
             "identity": {
               "purpose": "Cada idioma tiene un código y una bandera con funciones diferentes.",
-              "usage": "El código ISO identifica las traducciones y no puede modificarse después del alta. La bandera representa un país. Solo los idiomas con traducciones configuradas pueden activarse.",
+              "usage": "El código ISO identifica traducciones y no se puede editar después del alta. El idioma se registra inactivo; actívalo desde su detalle cuando esté listo.",
               "example": "Por ejemplo: el idioma inglés usa «en» aunque su bandera pueda ser «us» o «gb»."
             },
             "metrics": {
@@ -86,9 +86,21 @@
             },
             "detail_status": {
               "purpose": "Comprende la disponibilidad y las restricciones del idioma.",
-              "usage": "Un idioma solo puede activarse si tiene traducciones configuradas. El predeterminado debe permanecer activo y no puede eliminarse.",
+              "usage": "Activa un idioma desde su ficha solo si el locale y sus traducciones básicas están listos. Al desactivarlo, sus usuarios pasan al predeterminado.",
               "example": "Por ejemplo: revisa las traducciones antes de activar un idioma nuevo."
             }
+          },
+          "lifecycle": {
+            "activate": "Activar idioma",
+            "deactivate": "Desactivar idioma",
+            "activated": "Idioma activado correctamente",
+            "deactivated": "Idioma desactivado correctamente",
+            "confirm_activate": "¿Activar este idioma para todos los usuarios?",
+            "confirm_deactivate": "¿Desactivar este idioma? Los usuarios que lo tengan seleccionado pasarán al idioma predeterminado.",
+            "new_status_hint": "Los nuevos idiomas se registran inactivos. Actívalos después de comprobar sus traducciones.",
+            "edit_status_hint": "El estado se modifica desde la pantalla Ver idioma, con verificación y confirmación.",
+            "unsupported_locale": "Este idioma no está habilitado en la configuración de locales del sistema.",
+            "missing_translations": "Faltan traducciones básicas para activar este idioma."
           }
         }
       }

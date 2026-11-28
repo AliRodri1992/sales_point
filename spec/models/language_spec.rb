@@ -51,8 +51,13 @@ RSpec.describe Language, type: :model do
   end
 
   describe 'defaults' do
-    it 'defaults new records to active status' do
+    it 'defaults new non-default records to inactive status' do
       language = Language.new(name: 'Test', code: 'tt', flag_iso: 'tt')
+      expect(language.status).to eq('inactive')
+    end
+
+    it 'defaults the configured default locale to active' do
+      language = Language.new(name: 'Español', code: I18n.default_locale.to_s, flag_iso: 'mx')
       expect(language.status).to eq('active')
     end
 
@@ -90,6 +95,44 @@ RSpec.describe Language, type: :model do
       language.status = 'active'
       language.deleted_at = Time.current
       expect(language).not_to be_valid
+    end
+  end
+
+  describe 'activation lifecycle' do
+    it 'reports an unsupported locale as not ready' do
+      language = build(:language, code: 'fr', status: 'inactive')
+      expect(language.activation_blockers).to include(:unsupported_locale)
+      expect(language.activate_if_ready).to be(false)
+      expect(language).to be_inactive
+    end
+
+    it 'rejects activation when essential translations are missing' do
+      language = build(:language, :english, status: 'inactive')
+      allow(I18n).to receive(:exists?).and_return(false)
+      expect(language.activation_blockers).to eq([:missing_translations])
+      expect(language.activate_if_ready).to be(false)
+    end
+
+    it 'activates a configured language with essential translations' do
+      language = create(:language, :english, status: 'inactive')
+      expect(language.activate_if_ready).to be(true)
+      expect(language.reload).to be_active
+    end
+
+    it 'reassigns users to the default language on deactivation' do
+      default = create(:language, code: I18n.default_locale.to_s, name: 'Español', flag_iso: 'mx')
+      english = create(:language, :english, status: 'active')
+      user = create(:user, language: english)
+
+      expect(english.deactivate_and_reassign_users).to be(true)
+      expect(english.reload).to be_inactive
+      expect(user.reload.language).to eq(default)
+    end
+
+    it 'never deactivates the configured default language' do
+      language = create(:language, code: I18n.default_locale.to_s, name: 'Español', flag_iso: 'mx')
+      expect(language.deactivate_and_reassign_users).to be(false)
+      expect(language.reload).to be_active
     end
   end
 

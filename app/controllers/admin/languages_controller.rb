@@ -9,7 +9,7 @@ module Admin
     include CatalogAuthorization
     include CatalogNavigation
 
-    before_action :set_language, only: %i[show edit update destroy]
+    before_action :set_language, only: %i[show edit update destroy activate deactivate]
 
     PER_PAGE = 10
     PER_PAGE_OPTIONS = TablePagePreference::OPTIONS
@@ -30,6 +30,8 @@ module Admin
 
     def create
       @language = Language.new(language_params)
+      # A default locale created during initial setup must remain active.
+      @language.status = @language.code == I18n.default_locale.to_s ? :active : :inactive
 
       if persist_new_language
         load_languages
@@ -62,6 +64,28 @@ module Admin
       else
         render :edit, formats: :html, status: :unprocessable_content
       end
+    end
+
+    def activate
+      return lifecycle_response(:activated) if @language.active?
+
+      unless @language.activate_if_ready
+        return redirect_to admin_language_path(@language),
+                           alert: @language.errors.full_messages.to_sentence, status: :see_other
+      end
+
+      lifecycle_response(:activated)
+    end
+
+    def deactivate
+      return lifecycle_response(:deactivated) if @language.inactive?
+
+      unless @language.deactivate_and_reassign_users
+        return redirect_to admin_language_path(@language),
+                           alert: @language.errors.full_messages.to_sentence, status: :see_other
+      end
+
+      lifecycle_response(:deactivated)
     end
 
     def destroy
@@ -97,7 +121,14 @@ module Admin
     end
 
     def language_params
-      params.expect(language: %i[name code flag_iso status])
+      # Status is intentionally not mass assignable through ordinary create/edit forms.
+      params.expect(language: %i[name code flag_iso])
+    end
+
+    def lifecycle_response(action)
+      notify_language(current_user, @language, 'updated')
+      redirect_to admin_language_path(@language),
+                  notice: t("admin.languages.ui.lifecycle.#{action}"), status: :see_other
     end
 
     def persist_new_language

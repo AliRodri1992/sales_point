@@ -71,7 +71,7 @@
             },
             "identity": {
               "purpose": "Each language has a code and a flag for different purposes.",
-              "usage": "The ISO code identifies translations and cannot be edited after creation. The flag represents a country. Only languages with configured translations can be activated.",
+              "usage": "The ISO code identifies translations and cannot be changed later. A new language starts inactive; activate it from its details once ready.",
               "example": "For example, English uses “en” while its flag can be “us” or “gb”."
             },
             "metrics": {
@@ -86,9 +86,21 @@
             },
             "detail_status": {
               "purpose": "Understand language availability and restrictions.",
-              "usage": "A language can be activated only when translations are configured. The default language must stay active and cannot be deleted.",
+              "usage": "Activate a language from its details only when its locale and essential translations are ready. Deactivation moves its users to the default language.",
               "example": "For example, check translations before activating a new language."
             }
+          },
+          "lifecycle": {
+            "activate": "Activate language",
+            "deactivate": "Deactivate language",
+            "activated": "Language activated successfully",
+            "deactivated": "Language deactivated successfully",
+            "confirm_activate": "Activate this language for all users?",
+            "confirm_deactivate": "Deactivate this language? Users who selected it will switch to the default language.",
+            "new_status_hint": "New languages are registered as inactive. Activate them once translations are ready.",
+            "edit_status_hint": "Change status from the language details page, with checks and confirmation.",
+            "unsupported_locale": "This language is not enabled in the application's locale configuration.",
+            "missing_translations": "Required interface translations are missing for this language."
           }
         }
       }

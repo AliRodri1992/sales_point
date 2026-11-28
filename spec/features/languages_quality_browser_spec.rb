@@ -16,7 +16,7 @@ RSpec.describe 'Languages administration quality', type: :feature, js: true do
 
   after { Warden.test_reset! }
 
-  scenario 'shows a field-level error when an unsupported language is activated' do
+  scenario 'registers an unsupported language inactive without a status dropdown' do
     visit admin_languages_path
     click_link 'New language'
 
@@ -25,10 +25,8 @@ RSpec.describe 'Languages administration quality', type: :feature, js: true do
     fill_in 'language_flag_iso', with: 'fr'
     click_button 'Create language'
 
-    expect(page).to have_css('#language_code_error', wait: 10)
-    expect(page).to have_css('#language_code[aria-invalid="true"]')
-    expect(page).to have_field('language_name', with: 'Français')
-    expect(Language.find_by(code: 'fr')).to be_nil
+    expect(page).to have_no_css('#language_modal[aria-hidden="false"]', wait: 10)
+    expect(Language.find_by!(code: 'fr')).to be_inactive
   end
 
   scenario 'updates search and status automatically and clears filters' do
@@ -103,7 +101,7 @@ RSpec.describe 'Languages administration quality', type: :feature, js: true do
     page.driver.browser.manage.window.resize_to(1280, 900)
   end
 
-  scenario 'creates and validates an inactive language in a centered dialog' do
+  scenario 'creates an inactive language in a centered dialog without an activation dropdown' do
     visit admin_languages_path
     click_link 'New language'
 
@@ -117,14 +115,8 @@ RSpec.describe 'Languages administration quality', type: :feature, js: true do
       click_button 'Create language'
     end
 
-    expect(page).to have_css('#language_modal #language_code_error', wait: 10)
-    expect(page).to have_css('#language_modal[aria-hidden="false"]')
-
-    within('#language_modal') do
-      find('.catalog-field [data-controller="delta-select"] button[aria-haspopup="listbox"]').click
-      find('[role="option"]', text: 'Inactive').click
-      click_button 'Create language'
-    end
+    expect(page).to have_no_css('#language_modal[aria-hidden="false"]', wait: 10)
+    expect(Language.find_by!(code: 'fr')).to be_inactive
 
     expect(page).to have_no_css('#language_modal[aria-hidden="false"]', wait: 10)
     expect(page).to have_css('.languages-name', text: 'French draft', wait: 10)
@@ -311,11 +303,12 @@ RSpec.describe 'Languages administration quality', type: :feature, js: true do
     page.driver.browser.manage.window.resize_to(1280, 900)
   end
 
-  scenario 'protects persisted identifiers and uses the Delta status dropdown' do
+  scenario 'protects persisted identifiers and displays a read-only status' do
     visit edit_admin_language_path(administrator.language)
 
     expect(page).to have_css('#language_code[readonly]')
     expect(page).to have_css('[data-controller="delta-select"]')
-    expect(page).to have_css('#language_status', visible: :all)
+    expect(page).to have_css('#language_status[role="status"]')
+    expect(page).to have_no_css('select#language_status')
   end
 end

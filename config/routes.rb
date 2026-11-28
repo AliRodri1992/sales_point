@@ -51,7 +51,12 @@ Rails.application.routes.draw do
     patch '/onboarding/reset', to: 'onboarding#reset', as: :onboarding_reset
     patch 'sidebar', to: 'sidebar#update'
     get 'languages/content', to: 'languages#content'
-    resources :languages
+    resources :languages do
+      member do
+        patch :activate
+        patch :deactivate
+      end
+    end
     resources :categories do
       member do
         get :references
