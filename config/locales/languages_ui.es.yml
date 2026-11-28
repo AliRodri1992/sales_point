@@ -103,7 +103,7 @@
             "missing_translations": "Faltan traducciones básicas para activar este idioma."
           },
           "actions": {
-            "delete_unavailable": "No se puede eliminar el idioma predeterminado."
+            "delete_unavailable": "El idioma predeterminado no se puede eliminar. Asigna otro idioma como predeterminado antes de intentarlo."
           }
         }
       }
