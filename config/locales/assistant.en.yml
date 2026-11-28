@@ -35,7 +35,7 @@ en:
       notice: "Answers are based on the Delta POS guide. I don't change your data."
       question_product: "Dar de alta un producto"
       question_supplier: "Dar de alta un proveedor"
-      question_error: "Corregir un error de validación"
+      question_error: "Fix a validation error"
       question_steps: "Cómo utilizar este módulo"
       empty: "Select an action or type your question."
       processing: "Searching the guide..."
