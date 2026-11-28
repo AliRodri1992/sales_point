@@ -19,9 +19,9 @@ class Promotion < ApplicationRecord
   has_many :promotion_benefits, inverse_of: :promotion, dependent: :restrict_with_error
   has_many :promotion_redemptions, dependent: :restrict_with_error
   accepts_nested_attributes_for :promotion_conditions, allow_destroy: true, reject_if: :all_blank,
-                               limit: MAX_SUBMITTED_CONDITIONS
+                                                       limit: MAX_SUBMITTED_CONDITIONS
   accepts_nested_attributes_for :promotion_benefits, allow_destroy: true,
-                               reject_if: :empty_default_benefit?, limit: MAX_SUBMITTED_BENEFITS
+                                                     reject_if: :empty_default_benefit?, limit: MAX_SUBMITTED_BENEFITS
   validates :name, presence: true, length: { maximum: 100 }
   validates :usage_limit, :customer_limit, numericality: { only_integer: true, in: 1..2_147_483_647 }, allow_nil: true
   validates :maximum_discount, numericality: { greater_than: 0, less_than: 10_000_000_000 }, allow_nil: true
@@ -57,12 +57,20 @@ class Promotion < ApplicationRecord
     errors.add(:promotion_benefits, :too_many, count: MAX_BENEFITS) if live_benefits.size > MAX_BENEFITS
   end
 
+  SINGLETON_RULE_KINDS = %w[min_quantity min_subtotal customer_segment].freeze
+  EXCLUSIVE_TARGET_KINDS = { 'product' => 'excluded_product', 'category' => 'excluded_category' }.freeze
+
   def validate_condition_combinations
     conditions = live_conditions
-    conditions.group_by(&:kind).each do |kind, rows|
-      next if kind.nil?
+    validate_duplicate_conditions(conditions)
+    validate_conflicting_targets(conditions)
+  end
 
-      if %w[min_quantity min_subtotal customer_segment].include?(kind)
+  def validate_duplicate_conditions(conditions)
+    conditions.group_by(&:kind).each do |kind, rows|
+      next unless kind
+
+      if SINGLETON_RULE_KINDS.include?(kind)
         errors.add(:promotion_conditions, :repeated_rule) if rows.size > 1
         next
       end
@@ -71,15 +79,19 @@ class Promotion < ApplicationRecord
       ids = rows.filter_map { |row| row.public_send(field) }
       errors.add(:promotion_conditions, :duplicate_target) if ids.uniq.size != ids.size
     end
+  end
 
-    [%w[product excluded_product], %w[category excluded_category]].each do |included, excluded|
+  def validate_conflicting_targets(conditions)
+    EXCLUSIVE_TARGET_KINDS.each do |included, excluded|
       field = included == 'product' ? :product_id : :category_id
-      selected = conditions.select { |condition| condition.kind == included }
-                           .filter_map { |condition| condition.public_send(field) }
-      rejected = conditions.select { |condition| condition.kind == excluded }
-                           .filter_map { |condition| condition.public_send(field) }
-      errors.add(:promotion_conditions, :contradictory_target) if (selected & rejected).any?
+      selected = targets_for_kind(conditions, included, field)
+      rejected = targets_for_kind(conditions, excluded, field)
+      errors.add(:promotion_conditions, :contradictory_target) if selected.intersect?(rejected)
     end
+  end
+
+  def targets_for_kind(conditions, kind, field)
+    conditions.filter_map { |condition| condition.public_send(field) if condition.kind == kind }
   end
 
   def quota_exhausted?
@@ -91,19 +103,26 @@ class Promotion < ApplicationRecord
   end
 
   def activation_targets_available?
-    live_conditions.all? do |condition|
-      target = case condition.kind
-               when 'product', 'excluded_product' then condition.product
-               when 'category', 'excluded_category' then condition.category
-               end
-      next true if %w[min_quantity min_subtotal customer_segment].include?(condition.kind)
+    live_conditions.all? { |condition| activation_condition_available?(condition) } &&
+      (price_list_id.nil? || usable_activation_price_list?)
+  end
 
-      target && target.active? && target.deleted_at.nil? && target.organization_id == organization_id
-    end && (price_list_id.nil? || usable_activation_price_list?)
+  def activation_condition_available?(condition)
+    return true if SINGLETON_RULE_KINDS.include?(condition.kind)
+
+    target = activation_target(condition)
+    target&.active? && target.deleted_at.nil? && target.organization_id == organization_id
+  end
+
+  def activation_target(condition)
+    case condition.kind
+    when 'product', 'excluded_product' then condition.product
+    when 'category', 'excluded_category' then condition.category
+    end
   end
 
   def usable_activation_price_list?
-    price_list && price_list.active? && price_list.deleted_at.nil? &&
+    price_list&.active? && price_list.deleted_at.nil? &&
       price_list.organization_id == organization_id && price_list.currency == currency
   end
 
