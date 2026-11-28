@@ -6,13 +6,16 @@ export default class extends Controller {
   static targets = ["content", "placeholder", "status", "error", "indicator"]
   static values = {
     region: String,
-    delay: { type: Number, default: 140 }
+    delay: { type: Number, default: 140 },
+    // Structural placeholders are a short-lived preview, not a long-running loader.
+    maxSkeletonDuration: { type: Number, default: 4000 }
   }
 
   connect() {
     this.activeRequestId = null
     this.loading = false
     this.lastURL = null
+    if (this.hasPlaceholderTarget) this.placeholderTarget.setAttribute("aria-hidden", "true")
   }
 
   disconnect() {
@@ -41,6 +44,14 @@ export default class extends Controller {
       }
       this.contentTarget.hidden = true
       this.placeholderTarget.hidden = false
+      // Once the short skeleton phase expires, retain an unobtrusive status
+      // instead of keeping an animated placeholder visible indefinitely.
+      this.expireTimer = window.setTimeout(() => {
+        if (!this.loading) return
+        this.placeholderTarget.hidden = true
+        this.contentTarget.hidden = false
+        if (this.hasIndicatorTarget) this.indicatorTarget.hidden = false
+      }, this.maxSkeletonDurationValue)
     }, this.delayValue)
   }
 
@@ -64,6 +75,7 @@ export default class extends Controller {
 
   cancelPending() {
     window.clearTimeout(this.showTimer)
+    window.clearTimeout(this.expireTimer)
   }
 
   related(target) {
