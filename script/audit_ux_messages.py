@@ -86,13 +86,13 @@ ERROR_KEY = re.compile(
     r"invalid|invalid_email|destroy_failed|save_failed|cannot_delete_self)$"
 )
 FORBIDDEN_TONE = re.compile(
-    r"\\b(?:oops|whoops|sorry|perd[oó]n|lo sentimos|lo siento|"
-    r"disculpa(?:mos)?|por favor|please)\\b", re.IGNORECASE
+    r"\b(?:oops|whoops|sorry|perd[oó]n|lo sentimos|lo siento|"
+    r"disculpa(?:mos)?|por favor|please)\b", re.IGNORECASE
 )
 TECHNICAL_WORDING = re.compile(
-    r"\\b(?:api|backend|frontend|stack trace|http [45]\\d\\d|"
+    r"\b(?:api|backend|frontend|stack trace|http [45]\d\d|"
     r"internal server error|exception|endpoint|servidor|"
-    r"base de datos|database)\\b", re.IGNORECASE
+    r"base de datos|database)\b", re.IGNORECASE
 )
 RECOVERY_CLUES = {
     "es": re.compile(r"revisa|verifica|comprueba|int[eé]ntalo|vuelve|"
