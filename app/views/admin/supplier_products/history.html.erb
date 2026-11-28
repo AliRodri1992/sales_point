@@ -35,7 +35,7 @@
     <% else %>
       <div class="flex flex-col items-center justify-center px-5 py-12 text-center">
         <span class="flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
-          <%= delta_icon('clock', class: 'size-7') %>
+          <%= sidebar_empty_state_icon(:suppliers) %>
         </span>
         <h2 class="mt-4 font-jakarta text-lg font-bold text-slate-900"><%= t('admin.procurement.history') %></h2>
         <p class="mt-2 text-sm text-slate-500"><%= t('admin.procurement.empty') %></p>

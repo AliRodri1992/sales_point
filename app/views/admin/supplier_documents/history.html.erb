@@ -31,7 +31,7 @@
     <% else %>
       <div class="flex flex-col items-center justify-center px-5 py-10 text-center">
         <span class="flex size-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
-          <%= delta_icon('document-text', class: 'size-7') %>
+          <%= sidebar_empty_state_icon(:suppliers) %>
         </span>
         <h2 class="mt-4 font-jakarta text-lg font-bold text-slate-900"><%= t('admin.supplier_document_history.versions') %></h2>
         <p class="mt-2 max-w-lg text-sm leading-6 text-slate-600"><%= t('admin.supplier_dossier.document_empty.subtitle') %></p>

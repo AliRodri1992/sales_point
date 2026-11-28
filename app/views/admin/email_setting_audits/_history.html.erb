@@ -21,6 +21,7 @@
       <% end %>
     </ol>
   <% else %>
-    <p class="px-5 py-6 text-sm text-slate-500"><%= t('email_setting_audits.empty') %></p>
+    <%= render 'admin/shared/table_empty_state', icon: :email_templates,
+               message: t('email_setting_audits.empty') %>
   <% end %>
 </section>
