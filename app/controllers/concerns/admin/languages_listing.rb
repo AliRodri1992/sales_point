@@ -26,17 +26,23 @@ module Admin
     end
 
     def filter_scope(scope)
-      term = params[:search].to_s.strip[0, 100]
-      if term.present?
-        scope = scope.where('name ILIKE :q OR code ILIKE :q',
-                            q: "%#{Language.sanitize_sql_like(term)}%")
-      end
-
+      scope = search_scope(scope)
       scope = scope.where(status: params[:status]) if Language.statuses.key?(params[:status])
 
       code = params[:code].to_s.strip.downcase
       scope = scope.where(code:) if code.present?
 
+      default_locale_scope(scope)
+    end
+
+    def search_scope(scope)
+      term = params[:search].to_s.strip[0, 100]
+      return scope if term.blank?
+
+      scope.where('name ILIKE :q OR code ILIKE :q', q: "%#{Language.sanitize_sql_like(term)}%")
+    end
+
+    def default_locale_scope(scope)
       case params[:default_only]
       when 'yes' then scope.where(code: I18n.default_locale.to_s)
       when 'no' then scope.where.not(code: I18n.default_locale.to_s)
