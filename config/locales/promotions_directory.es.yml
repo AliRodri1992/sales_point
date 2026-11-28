@@ -30,7 +30,7 @@
           "all": { "currency": "Todas las monedas", "benefit_kind": "Todos los beneficios", "validity": "Cualquier vigencia", "usage": "Todos", "product": "Todos los productos", "category": "Todas las categorías" },
           "chips": { "search": "Búsqueda", "status": "Estado", "currency": "Moneda", "benefit_kind": "Beneficio", "validity": "Vigencia", "usage": "Uso", "customer_segment": "Segmento", "product_id": "Producto", "category_id": "Categoría" },
           "dates": { "starts_at": "Desde", "ends_at": "Hasta" },
-          "edit_unavailable": "No se puede editar en este estado",
+          "edit_unavailable": "La promoción no se puede editar en su estado actual. Revisa las acciones disponibles para ese estado.",
           "archive_unavailable": "Promoción archivada"
         }
       }
