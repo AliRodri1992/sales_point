@@ -32,7 +32,7 @@ en:
       delivery_contacts_required: "Configure real email contact settings before publishing: %{variables}."
       unsaved_warning: "You have unsaved changes. Leave this page and discard them?"
       restore_existing_draft: "An editable draft already exists. Publish it before restoring another version."
-      test_enqueue_failed: "The test email could not be queued. Please try again."
+      test_enqueue_failed: "The test email could not be sent. Try again."
       section: "Communication"
       compare_changed: "Changed"
       more_actions: "More actions"
