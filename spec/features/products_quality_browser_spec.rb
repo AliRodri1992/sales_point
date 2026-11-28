@@ -149,7 +149,7 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
   end
 
   def drop_product_file(mime, size)
-    page.execute_async_script(<<~JS, mime, size)
+    page.driver.browser.execute_async_script(<<~JS, mime, size)
       const [mime, size, done] = arguments;
       const canvas = document.createElement('canvas');
       canvas.toBlob(png => {
@@ -176,6 +176,7 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
           expect(baseline.values_at('viewport', 'viewportHeight')).to eq([width, height])
           expect(baseline.fetch('photo')).to be_within(1).of(gallery_height_for(width))
           expect(baseline.fetch('help')).to be(true)
+          expect(baseline.fetch('pricing_group_width')).to be_within(1).of(baseline.fetch('cards').first[1])
           expect(baseline.fetch('pricing')).to eq(baseline.fetch('classification')) if width > 1000
           check_product_editor_state(mode, width, 'initial', baseline)
           3.times do |index|
@@ -225,6 +226,7 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
         const rect = selector => editor.querySelector(selector).getBoundingClientRect();
         const cards = [#{additional_card_geometry}];
         return { viewport: innerWidth, viewportHeight: innerHeight, photo: rect('.products-e-photo-stage').height,
+          pricing_group_width: rect('.products-e-twins').width,
           pricing: Math.round(rect('#product-pricing').height),
           classification: Math.round(rect('#product-classification').height),
           cards,

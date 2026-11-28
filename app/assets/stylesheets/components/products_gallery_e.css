@@ -5,7 +5,7 @@
 .products-e-workspace .products-v9-heading-icon{width:48px;height:48px;background:#d1fae5;color:#047857}
 .products-e-workspace .catalog-eyebrow{font-size:10px;letter-spacing:.15em}
 .products-e-workspace .products-e-page-header h1{font-size:29px;line-height:1.2;letter-spacing:-.045em;font-weight:800}
-.products-e-editor.catalog-layout{display:flex;flex-direction:column;gap:18px;min-width:0;max-width:none}
+.products-e-editor.catalog-layout{display:flex;flex-direction:column;align-items:stretch;gap:18px;min-width:0;max-width:none}
 .products-e-editor .catalog-card{position:relative;min-width:0;width:100%;border:1px solid #e2e8f0;border-radius:12px;background:white;box-shadow:0 2px 3px #0f172a03;overflow:visible}
 .products-e-editor .catalog-card-heading{min-height:62px;padding:14px 64px 14px 20px;align-items:flex-start;gap:11px;border-bottom:0}
 .products-e-editor .catalog-card-heading .catalog-icon{width:36px;height:36px;border-radius:9px;background:#ecfdf5;color:#047857}
@@ -72,7 +72,7 @@
 .products-e-editor .products-e-gallery .catalog-card-body{padding:11px 20px 15px}
 .products-e-editor .products-e-upload-area{display:flex;align-items:center;flex-direction:column;gap:9px;width:100%;padding:12px 16px 14px;border:1px dashed #a7f3d0;border-radius:14px;background:#f8fffb}
 .products-e-editor .products-e-upload-area:hover,.products-e-editor .products-e-upload-area:focus-within{border-color:#059669;background:#f8fffb}
-.products-e-editor .products-e-photo-stage{display:grid;place-items:center;width:100%;min-width:0;min-height:270px;height:270px;max-height:270px;border:1px solid #d1fae5;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#fff 0%,#f8fffb 65%,#edfaf1 100%)}
+.products-e-editor .products-e-photo-stage{display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;width:100%;min-width:0;min-height:270px;height:270px;max-height:270px;border:1px solid #d1fae5;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#fff 0%,#f8fffb 65%,#edfaf1 100%)}
 .products-e-editor .products-e-photo-stage img{display:block;width:100%;height:100%;max-width:100%;max-height:min(250px,100%);object-fit:contain}
 .products-e-editor .products-e-photo-stage img.products-e-photo-placeholder{width:min(29%,225px);height:auto;max-height:220px;object-fit:contain}
 .products-e-editor .products-e-upload-actions{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
