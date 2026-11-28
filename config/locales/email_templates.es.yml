@@ -229,7 +229,7 @@ es:
       preview_updated: "Vista previa actualizada"
       preview_failed: "Revisa las variables declaradas y los campos del mensaje."
       compare_preview_hint: "Compara cómo se verá cada versión, además de su contenido de origen."
-      compare_preview_error: "No es posible generar la vista previa de esta versión."
+      compare_preview_error: "No se pudo generar la vista previa de esta versión. Revisa sus variables y vuelve a intentarlo."
       compare_source_title: "Código HTML"
       compare_plain_title: "Texto plano"
       compare_sample_hint: "Vista de ejemplo; no se enviará ningún mensaje."
