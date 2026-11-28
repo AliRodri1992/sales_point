@@ -183,9 +183,12 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
     page.execute_script('window.scrollTo(0, 0)')
     height = page.evaluate_script('document.documentElement.scrollHeight')
     viewport = page.evaluate_script('window.innerWidth')
-    screenshot = page.driver.browser.execute_cdp('Page.captureScreenshot', format: 'png',
-                                                 captureBeyondViewport: true,
-                                                 clip: { x: 0, y: 0, width: viewport, height: height, scale: 1 })
+    screenshot = page.driver.browser.execute_cdp(
+      'Page.captureScreenshot',
+      format: 'png',
+      captureBeyondViewport: true,
+      clip: { x: 0, y: 0, width: viewport, height: height, scale: 1 }
+    )
     File.binwrite(directory.join("new-product-#{width}-#{state}.png"), Base64.decode64(screenshot.fetch('data')))
   end
 end
