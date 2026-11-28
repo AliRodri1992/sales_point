@@ -82,8 +82,8 @@ def hardcoded_feedback():
 # Error-copy checks are advisory: short per-field validations can obtain their
 # recovery instructions from nearby help text. Review the complete rendered UI.
 ERROR_KEY = re.compile(
-    r"(?:^|_)(?:error|error_message|error_summary|error_title|failed|failure|"
-    r"invalid|invalid_email|destroy_failed|save_failed|cannot_delete_self)$"
+    r"(?:^|_)(?:error|error_message|error_summary|error_title|error_banner_title|failed|failure|"
+    r"invalid|invalid_email|destroy_failed|save_failed|cannot_delete_self|not_found|unavailable)$"
 )
 FORBIDDEN_TONE = re.compile(
     r"\b(?:oops|whoops|sorry|perd[oó]n|lo sentimos|lo siento|"
