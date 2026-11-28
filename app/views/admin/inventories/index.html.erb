@@ -128,7 +128,9 @@
   <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="branch-inventory-results">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-4">
       <h2 id="branch-inventory-results" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.inventory.results', count: @total_count) %></h2>
-      <span class="text-xs text-slate-500"><%= t('admin.inventory.page', current: @current_page, total: @total_pages) %></span>
+      <% if @inventories.any? %>
+        <span class="text-xs text-slate-500"><%= t('admin.inventory.page', current: @current_page, total: @total_pages) %></span>
+      <% end %>
     </div>
     <% if @inventories.any? %>
       <div class="overflow-x-auto">
