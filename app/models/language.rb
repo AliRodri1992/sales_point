@@ -97,7 +97,7 @@ class Language < ApplicationRecord
       update!(status: :inactive)
       default = self.class.selectable.find_by(code: I18n.default_locale.to_s)
       # A bulk preference reassignment avoids triggering unrelated user lifecycle callbacks.
-      # rubocop:disable-next-line Rails/SkipsModelValidations
+      # rubocop:disable-next Rails/SkipsModelValidations
       users.update_all(language_id: default&.id)
     end
     true
