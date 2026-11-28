@@ -33,7 +33,7 @@ ko:
         no_deleted_accounts: "비활성화된 계정이 없습니다."
         notification_active: "계정이 재활성화되었습니다."
         notification_suspended: "계정이 일시 중지되었습니다."
-        notification_blocked: "보안상의 이유로 계정이 차단되었습니다."
+        notification_blocked: "보안상의 이유로 계정이 잠겨 있습니다. 잠금 해제 안내를 확인하거나 관리자에게 문의하세요."
         notification_pending: "계정 재활성화가 필요합니다."
         notification_deleted: "계정이 비활성화되었습니다."
         resend_cooldown: 초대를 다시 보내기 전에 최소 1분을 기다려 주세요.
