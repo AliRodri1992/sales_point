@@ -2,7 +2,8 @@
 
 module Admin
   module OnboardingHelper
-    STEP_SECTIONS = { 1 => %i[company fiscal], 2 => [:branches], 3 => [:terminals], 4 => [:payments] }.freeze
+    STEP_SECTIONS = { 1 => %i[company fiscal], 2 => [:branches], 3 => [:terminals],
+                      4 => [:payments] }.freeze
     SECTION_STEPS = { company: 1, fiscal: 1, branches: 2, terminals: 3, payments: 4, migration: 5, team: 5 }.freeze
 
     def onboarding_required_note
