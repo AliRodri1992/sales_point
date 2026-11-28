@@ -31,7 +31,8 @@
     <% end %>
   </div>
   <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-    <table class="min-w-full text-left text-sm">
+    <% if @payables.any? %>
+  <table class="min-w-full text-left text-sm">
       <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
         <tr>
           <% %w[supplier invoice due_on original_amount paid credit balance status].each do |key| %>
@@ -58,7 +59,10 @@
         <% end %>
       </tbody>
     </table>
-    <% if @payables.empty? %><p class="p-8 text-center text-sm text-slate-500"><%= t('admin.accounts_payable.empty') %></p><% end %>
+  <% else %>
+    <%= render 'admin/shared/table_empty_state', icon: :account_payables, message: t('admin.accounts_payable.empty') %>
+  <% end %>
+    
   </div>
   <% if @total_payables.positive? %>
   <nav data-account-payables-pagination class="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600" aria-label="Payables pages">

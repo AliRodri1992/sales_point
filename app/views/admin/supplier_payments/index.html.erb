@@ -7,7 +7,8 @@
     <% end %>
   </div>
   <%= render 'admin/financials/filters', path: admin_supplier_payments_path, statuses: SupplierPayment.statuses.keys %>
-  <div class="overflow-x-auto rounded-xl border border-slate-200"><table data-financial-table="payments" class="w-full min-w-[760px] text-left text-sm">
+  <div class="overflow-x-auto rounded-xl border border-slate-200"><% if @payments.any? %>
+  <table data-financial-table="payments" class="w-full min-w-[760px] text-left text-sm">
     <thead class="bg-slate-50"><tr><% %w[reference supplier paid_on amount status].each do |key| %><th class="p-3"><%= t("admin.accounts_payable.#{key}") %></th><% end %></tr></thead>
     <tbody><% @payments.each do |payment| %>
       <tr class="border-t border-slate-100"><td class="p-3"><%= link_to payment.reference.presence || "##{payment.id}", admin_supplier_payment_path(payment), class: 'font-semibold text-emerald-800 hover:underline' %></td>
@@ -15,8 +16,12 @@
       <td class="p-3"><%= number_to_currency(payment.amount, unit: '') %> <%= payment.currency.code %></td>
       <td class="p-3"><%= render 'admin/financials/status_badge', status: payment.status %></td></tr>
     <% end %></tbody>
-  </table></div>
-  <% if @payments.empty? %><p role="status" class="py-10 text-center text-sm text-slate-500"><%= t('admin.accounts_payable.empty') %></p><% end %>
+  </table>
+  <% else %>
+    <%= render 'admin/shared/table_empty_state', icon: :account_payables, message: t('admin.accounts_payable.empty') %>
+  <% end %>
+</div>
+  
   <%= render 'admin/financials/pagination' %>
 </section>
 

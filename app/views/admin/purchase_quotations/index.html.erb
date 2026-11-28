@@ -6,6 +6,7 @@
   <% end %>
 </div>
 <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+  <% if @quotations.any? %>
   <table class="min-w-full divide-y divide-slate-100 text-sm">
     <thead><tr><% %w[code supplier status valid_until].each do |key| %>
       <th class="p-4 text-left"><%= t("admin.purchases.#{key}") %></th><% end %></tr></thead>
@@ -18,6 +19,9 @@
       </tr>
     <% end %></tbody>
   </table>
-  <% if @quotations.empty? %><p class="p-6 text-sm text-slate-500"><%= t('admin.purchases.empty') %></p><% end %>
+  <% else %>
+    <%= render 'admin/shared/table_empty_state', icon: :purchase_orders, message: t('admin.purchases.empty') %>
+  <% end %>
+  
 </div>
 <%= render 'admin/shared/table_pagination', table_key: 'purchase_quotations' %>

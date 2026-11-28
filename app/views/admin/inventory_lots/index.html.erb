@@ -7,7 +7,8 @@
     <p class="mt-1 text-xs text-slate-500"><%= t('admin.purchases.fefo_description') %></p>
   </section>
   <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-    <table class="min-w-full divide-y divide-slate-100 text-left text-sm">
+    <% if @lots.any? %>
+  <table class="min-w-full divide-y divide-slate-100 text-left text-sm">
       <thead><tr>
         <% %w[lot_code expires_on status quantity serial_numbers].each do |key| %>
           <th class="p-4 font-semibold"><%= t("admin.purchases.#{key}") %></th>
@@ -27,6 +28,9 @@
         <% end %>
       </tbody>
     </table>
-    <% if @lots.empty? %><p class="p-5 text-sm text-slate-500"><%= t('admin.purchases.empty') %></p><% end %>
+  <% else %>
+    <%= render 'admin/shared/table_empty_state', icon: :inventory_overview, message: t('admin.purchases.empty') %>
+  <% end %>
+    
   </div>
 </div>
