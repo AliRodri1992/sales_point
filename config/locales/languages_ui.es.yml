@@ -101,6 +101,9 @@
             "edit_status_hint": "El estado se modifica desde la pantalla Ver idioma, con verificación y confirmación.",
             "unsupported_locale": "Este idioma no está habilitado en la configuración de locales del sistema.",
             "missing_translations": "Faltan traducciones básicas para activar este idioma."
+          },
+          "actions": {
+            "delete_unavailable": "No se puede eliminar el idioma predeterminado."
           }
         }
       }

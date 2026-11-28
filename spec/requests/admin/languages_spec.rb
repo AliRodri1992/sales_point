@@ -542,6 +542,36 @@ RSpec.describe 'Admin::Languages', type: :request do
       expect(form.at_css('select#status')['data-action']).to include('submitNow')
     end
 
+    it 'uses the Promotions action icons and table presentation' do
+      language = create(:language, name: 'French draft', code: 'fr', flag_iso: 'fr', status: 'inactive')
+      get admin_languages_path
+
+      document = Nokogiri::HTML(response.body)
+      table = document.at_css('table.languages-directory-table')
+      expect(table.at_css('caption.sr-only')).to be_present
+      row = table.at_css('tbody tr', text: language.name)
+      expect(row).to be_present
+      expect(row.at_css('.languages-name-link')['href']).to eq(admin_language_path(language))
+      expect(row.at_css('.languages-status-dot')).to be_present
+      expect(row.css('.languages-row-actions .catalog-list-icon-button').size).to eq(3)
+      expect(row.css('.languages-row-actions svg').size).to eq(3)
+      expect(row.at_css('form[data-turbo-confirm]')).to be_present
+      expect(row.at_css('.languages-row-actions a[data-turbo-frame="language_modal"]')).to be_present
+    end
+
+    it 'shows a disabled remove action for the protected default language' do
+      default_language = create(:language, code: I18n.default_locale.to_s, name: 'Español', flag_iso: 'mx')
+      get admin_languages_path
+
+      document = Nokogiri::HTML(response.body)
+      row = document.css('.languages-desktop-table tbody tr').find do |item|
+        item.at_css('.languages-code')&.text == default_language.code
+      end
+      expect(row).to be_present
+      expect(row.at_css('.languages-icon-button--danger[disabled]')).to be_present
+      expect(row.at_css('.languages-row-actions form')).to be_nil
+    end
+
     it 'renders promotion-style metrics, sorting and contextual Deltin help' do
       get admin_languages_path
 

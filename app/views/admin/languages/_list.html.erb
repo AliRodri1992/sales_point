@@ -69,10 +69,11 @@
 
   <% if languages.any? %>
     <div class="languages-desktop-table catalog-list-desktop-table">
-      <table class="catalog-list-table">
+      <table class="catalog-list-table languages-directory-table">
+        <caption class="sr-only"><%= t('admin.languages.index.card_title') %></caption>
         <thead>
           <tr>
-            <th scope="col"><%= sort_link('name', t('admin.languages.index.columns.language'), url_options: { action: 'index', id: nil, format: nil }, frame: '_top') %></th>
+            <th scope="col" <%= 'aria-sort="' + (params[:direction] == 'desc' ? 'descending' : 'ascending') + '"' if params[:sort].blank? || params[:sort] == 'name' %>><%= sort_link('name', t('admin.languages.index.columns.language'), url_options: { action: 'index', id: nil, format: nil }, frame: '_top') %></th>
             <th scope="col"><%= sort_link('code', t('admin.languages.index.columns.code'), url_options: { action: 'index', id: nil, format: nil }, frame: '_top') %></th>
             <th scope="col"><%= sort_link('status', t('admin.languages.index.columns.status'), url_options: { action: 'index', id: nil, format: nil }, frame: '_top') %></th>
             <th scope="col" class="languages-actions-heading catalog-list-actions-heading"><%= t('admin.languages.index.columns.actions') %></th>
@@ -80,22 +81,28 @@
         </thead>
         <tbody>
           <% languages.each do |language| %>
-            <tr>
-              <td>
+            <tr class="languages-directory-row">
+              <td class="languages-directory-identity-cell">
                 <div class="languages-identity catalog-list-identity">
                   <%= image_tag language.flag_url('64x48'), srcset: language.flag_srcset, alt: '',
                                 loading: 'lazy', class: 'languages-flag' %>
                   <div>
-                    <span class="languages-name catalog-list-name"><%= language.name %></span>
+                    <% if policy(language).show? %>
+                      <%= link_to language.name, admin_language_path(language),
+                                  class: 'languages-name catalog-list-name languages-name-link',
+                                  data: { turbo_frame: '_top' } %>
+                    <% else %>
+                      <span class="languages-name catalog-list-name"><%= language.name %></span>
+                    <% end %>
                     <% if language.code == I18n.default_locale.to_s %>
                       <span class="languages-default-label"><%= t('admin.languages.ui.default_language') %></span>
                     <% end %>
                   </div>
                 </div>
               </td>
-              <td><code class="languages-code catalog-list-code"><%= language.code %></code></td>
-              <td><span class="catalog-list-status <%= 'catalog-list-status--inactive' unless language.active? %>"><%= t("admin.languages.statuses.#{language.status}") %></span></td>
-              <td><%= render 'row_actions', language: language %></td>
+              <td class="languages-directory-code-cell"><code class="languages-code catalog-list-code"><%= language.code %></code></td>
+              <td class="languages-directory-status-cell"><span class="catalog-list-status languages-status-badge <%= 'catalog-list-status--inactive' unless language.active? %>"><span class="languages-status-dot" aria-hidden="true"></span><%= t("admin.languages.statuses.#{language.status}") %></span></td>
+              <td class="languages-directory-actions-cell"><%= render 'row_actions', language: language %></td>
             </tr>
           <% end %>
         </tbody>
@@ -114,7 +121,7 @@
                 <code class="languages-code catalog-list-code"><%= language.code %></code>
               </div>
             </div>
-            <span class="catalog-list-status <%= 'catalog-list-status--inactive' unless language.active? %>"><%= t("admin.languages.statuses.#{language.status}") %></span>
+            <span class="catalog-list-status languages-status-badge <%= 'catalog-list-status--inactive' unless language.active? %>"><span class="languages-status-dot" aria-hidden="true"></span><%= t("admin.languages.statuses.#{language.status}") %></span>
           </div>
           <div class="languages-mobile-card-footer catalog-list-mobile-card-footer">
             <% if language.code == I18n.default_locale.to_s %>

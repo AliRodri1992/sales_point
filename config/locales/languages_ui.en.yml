@@ -101,6 +101,9 @@
             "edit_status_hint": "Change status from the language details page, with checks and confirmation.",
             "unsupported_locale": "This language is not enabled in the application's locale configuration.",
             "missing_translations": "Required interface translations are missing for this language."
+          },
+          "actions": {
+            "delete_unavailable": "The default language cannot be deleted."
           }
         }
       }

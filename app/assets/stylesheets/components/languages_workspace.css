@@ -187,3 +187,156 @@
 .languages-lifecycle .button_to { display: flex; }
 .languages-lifecycle-warning { padding: .75rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: .5rem; color: #92400e !important; }
 .languages-metrics > .languages-metrics-heading { grid-column: 1 / -1; margin-bottom: -.25rem; }
+
+/* Languages directory: actions and table follow the approved Promotions directory. */
+.languages-directory-workspace .languages-directory-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  text-align: left;
+  font-size: .75rem;
+}
+.languages-directory-workspace .languages-directory-table thead {
+  border-block: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+.languages-directory-workspace .languages-directory-table th {
+  padding: .75rem;
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-color: #e2e8f0;
+}
+.languages-directory-workspace .languages-directory-table th a {
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+}
+.languages-directory-workspace .languages-directory-table th a:hover {
+  color: var(--brand-on-white, #047857);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.languages-directory-workspace .languages-directory-table td {
+  min-width: 0;
+  padding: .875rem .75rem;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.languages-directory-workspace .languages-directory-table :is(th, td):first-child { padding-left: 1.25rem; }
+.languages-directory-workspace .languages-directory-table :is(th, td):last-child { padding-right: 1.25rem; text-align: center; }
+.languages-directory-workspace .languages-directory-row { transition: background-color .15s; }
+.languages-directory-workspace .languages-directory-row:hover { background: #f8fafc; }
+.languages-directory-workspace .languages-directory-table .languages-identity { min-width: 145px; gap: .625rem; }
+.languages-directory-workspace .languages-directory-table .languages-name {
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.languages-directory-workspace .languages-name-link {
+  color: #0f172a;
+  text-decoration: none;
+}
+.languages-directory-workspace .languages-name-link:hover {
+  color: var(--brand-on-white, #047857);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.languages-directory-workspace .languages-status-badge { gap: .375rem; white-space: nowrap; }
+.languages-directory-workspace .languages-status-dot {
+  display: inline-block;
+  width: .4rem;
+  height: .4rem;
+  flex: 0 0 .4rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.languages-directory-workspace .languages-directory-table .languages-directory-actions-cell { min-width: 132px; }
+.languages-directory-workspace .languages-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: .375rem;
+}
+.languages-directory-workspace .languages-row-actions .catalog-list-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  flex: 0 0 32px;
+  border: 1px solid #e2e8f0;
+  border-radius: .5rem;
+  background: #fff;
+  color: #475569;
+}
+.languages-directory-workspace .languages-row-actions .catalog-list-icon-button:hover {
+  border-color: var(--brand, #059669);
+  background: var(--brand-light, #ecfdf5);
+  color: var(--brand-on-white, #047857);
+}
+.languages-directory-workspace .languages-row-actions .catalog-list-icon-button--danger {
+  color: #be123c;
+}
+.languages-directory-workspace .languages-row-actions .catalog-list-icon-button--danger:hover {
+  border-color: #fecdd3;
+  background: #fff1f2;
+  color: #be123c;
+}
+.languages-directory-workspace .languages-row-actions .catalog-list-icon-button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  border-color: #e2e8f0;
+  background: #fff;
+}
+.languages-directory-workspace .languages-row-actions form { margin: 0; }
+.languages-directory-workspace .languages-mobile-card-footer .languages-row-actions { margin-left: auto; }
+
+@media (max-width: 1099px) {
+  .languages-directory-workspace .languages-mobile-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    padding: 0 1rem 1rem;
+  }
+  .languages-directory-workspace .languages-mobile-list .catalog-list-mobile-card {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: .75rem;
+    background: #fff;
+  }
+  .languages-directory-workspace .languages-mobile-card-footer {
+    border-top: 1px solid #f1f5f9;
+    padding-top: .625rem;
+  }
+  .languages-directory-workspace .languages-mobile-list .languages-row-actions {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .languages-directory-workspace .languages-row-actions .catalog-list-icon-button {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    flex-basis: 40px;
+  }
+}
+@media (max-width: 740px) {
+  .languages-directory-workspace .languages-mobile-list {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: .75rem;
+  }
+}
+@media (max-width: 390px) {
+  .languages-directory-workspace .languages-row-actions { flex-wrap: wrap; }
+}

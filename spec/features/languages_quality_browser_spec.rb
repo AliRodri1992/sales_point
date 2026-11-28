@@ -89,6 +89,28 @@ RSpec.describe 'Languages administration quality', type: :feature, js: true do
     page.driver.browser.manage.window.resize_to(1280, 900)
   end
 
+  scenario 'keeps Promotions-style action buttons within responsive language cards' do
+    create(:language, name: 'French draft', code: 'fr', flag_iso: 'fr', status: 'inactive')
+    page.driver.browser.manage.window.resize_to(900, 844)
+    visit admin_languages_path
+
+    expect(page).to have_css('.languages-mobile-list .catalog-list-mobile-card', visible: true)
+    expect(page).to have_css('.languages-mobile-list .languages-row-actions .catalog-list-icon-button', visible: true)
+    columns = page.evaluate_script(<<~JS)
+      getComputedStyle(document.querySelector('.languages-mobile-list')).gridTemplateColumns.trim().split(/\\s+/).length
+    JS
+    expect(columns).to eq(2)
+
+    page.driver.browser.manage.window.resize_to(390, 844)
+    columns = page.evaluate_script(<<~JS)
+      getComputedStyle(document.querySelector('.languages-mobile-list')).gridTemplateColumns.trim().split(/\\s+/).length
+    JS
+    expect(columns).to eq(1)
+    expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
+  ensure
+    page.driver.browser.manage.window.resize_to(1280, 900)
+  end
+
   scenario 'uses readable language cards on narrow screens' do
     create(:language, name: 'French draft', code: 'fr', flag_iso: 'fr', status: 'inactive')
     page.driver.browser.manage.window.resize_to(390, 844)
