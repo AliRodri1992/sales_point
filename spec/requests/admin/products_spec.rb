@@ -841,4 +841,30 @@ RSpec.describe 'Admin::Products', type: :request do
       expect(response.parsed_body.fetch('error')).to be_present
     end
   end
+  describe 'directory sorting like Promociones' do
+    it 'renders a searchable Delta dropdown and direction control that preserve filters' do
+      get admin_products_path(search: 'foo', status: 'active', per_page: 5,
+                              sort: 'products.price', direction: 'desc', page: 2)
+
+      document = Nokogiri::HTML(response.body)
+      form = document.at_css('form.products-directory-sort')
+      expect(form).to be_present
+      expect(form['data-controller']).to include('promotion-directory')
+      expect(form.at_css('select#product_sort').parent['data-controller']).to eq('delta-select')
+      selected = form.at_css('select#product_sort option[selected]')
+      expect(selected['value']).to eq('products.price')
+      expect(form.at_css('input[name="search"]')['value']).to eq('foo')
+      expect(form.at_css('input[name="status"]')['value']).to eq('active')
+      expect(form.at_css('input[name="per_page"]')['value']).to eq('5')
+      expect(form.at_css('input[name="direction"]')['value']).to eq('desc')
+      expect(form.at_css('input[name="page"]')).to be_nil
+
+      direction = form.at_css('a.promotion-sort-direction')
+      expect(direction).to be_present
+      query = Rack::Utils.parse_query(URI.parse(direction['href']).query)
+      expect(query).to include('sort' => 'products.price', 'direction' => 'asc',
+                               'search' => 'foo', 'status' => 'active', 'per_page' => '5')
+      expect(query).not_to have_key('page')
+    end
+  end
 end

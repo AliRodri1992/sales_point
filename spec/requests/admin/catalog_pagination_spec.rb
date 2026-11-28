@@ -44,11 +44,25 @@ RSpec.describe 'Catalog pagination links', type: :request do
     expect_pagination_labels(response.body, 'categories_list')
   end
 
-  it 'labels every products page link' do
-    get admin_products_path(per_page: 5)
+  it 'uses the same arrow pagination as promotions and preserves search and sorting' do
+    get admin_products_path(per_page: 5, sort: 'products.price', direction: 'desc', status: 'active')
 
-    # Products paginate with full-page navigation so the visible URL keeps all filters.
-    expect_pagination_labels(response.body, '_top')
+    document = Nokogiri::HTML(response.body)
+    navigation = document.at_css('nav.catalog-list-pagination-links')
+    expect(navigation).to be_present
+    expect(navigation.css('a[data-turbo-frame="_top"]').map(&:text).map(&:strip)).to include('2', '3')
+    expect(navigation.at_css('span.promotion-pagination-arrow[aria-label="Previous"]')).to be_present
+
+    next_link = navigation.at_css('a.promotion-pagination-arrow[aria-label="Next"]')
+    expect(next_link).to be_present
+    query = Rack::Utils.parse_query(URI.parse(next_link['href']).query)
+    expect(query).to include('page' => '2', 'per_page' => '5',
+                             'sort' => 'products.price', 'direction' => 'desc', 'status' => 'active')
+
+    get admin_products_path(per_page: 5, page: 2)
+    middle = Nokogiri::HTML(response.body).at_css('nav.catalog-list-pagination-links')
+    expect(middle.at_css('a.promotion-pagination-arrow[aria-label="Previous"]')).to be_present
+    expect(middle.at_css('a.promotion-pagination-arrow[aria-label="Next"]')).to be_present
   end
 
   it 'marks the current categories page' do

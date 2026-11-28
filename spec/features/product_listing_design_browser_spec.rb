@@ -71,4 +71,34 @@ RSpec.describe 'Product listing information design', type: :feature, js: true do
     expect(page).to have_css('th:first-child[aria-sort="ascending"]')
     expect(page).to have_css('th:nth-child(2)[aria-sort="none"]')
   end
+  scenario 'uses the Promociones sorting and pagination controls at desktop and mobile sizes' do
+    create_list(:product, 10, organization:, name: 'Compact coffee', price: 20)
+    create(:product, organization:, name: 'Compact inexpensive', price: 5)
+    visit admin_products_path(search: 'Compact', status: 'active', per_page: 5, page: 2)
+
+    expect(page).to have_css('.products-directory-sort select#product_sort', visible: :all)
+    expect(page).to have_no_css('.products-directory .catalog-list-mobile-sort')
+    within('.products-directory-sort') do
+      dropdown = find('#product_sort', visible: :all).find(:xpath, '..')
+      dropdown.find('button[aria-haspopup="listbox"]').click
+      dropdown.find('[role="option"]', text: 'Price', exact_text: true).click
+    end
+
+    expect(page).to have_current_path(/sort=products.price/)
+    expect(page.current_url).to include('search=Compact', 'status=active', 'per_page=5', 'direction=asc')
+    expect(page).to have_no_current_path(/page=2/)
+
+    within('.products-directory-sort') { find('a.promotion-sort-direction').click }
+    expect(page).to have_current_path(/direction=desc/)
+    expect(page).to have_css('.products-directory select#product_sort option[value="products.price"][selected]',
+                             visible: :all)
+
+    within('nav.catalog-list-pagination-links') { click_link '2', exact: true }
+    expect(page.current_url).to include('page=2', 'sort=products.price', 'direction=desc',
+                                        'search=Compact', 'status=active', 'per_page=5')
+    page.current_window.resize_to(390, 900)
+    expect(page).to have_css('.products-directory-sort')
+    expect(page.evaluate_script('document.documentElement.scrollWidth <= innerWidth')).to be(true)
+  end
+
 end

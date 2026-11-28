@@ -1,0 +1,33 @@
+<%# Reuse Promociones' compact sorting control and the shared Delta dropdown. %>
+<% filters = params.permit(:search, :status, :category_id, :featured, :tracking_mode,
+                           :stock_status, :min_price, :max_price, :per_page).to_h.compact_blank %>
+<% column = Admin::ProductsListing::SORTABLE_COLUMNS.include?(params[:sort]) ? params[:sort] : 'products.name' %>
+<% direction = params[:direction] == 'desc' ? 'desc' : 'asc' %>
+<% sort_options = {
+     'products.name' => t('admin.products.index.columns.name'),
+     'products.code' => t('admin.products.index.columns.code'),
+     'products.price' => t('admin.products.index.columns.price'),
+     'products.stock' => t('admin.products.index.columns.stock'),
+     'products.status' => t('admin.products.index.columns.status')
+   } %>
+<%= form_with url: admin_products_path, method: :get,
+              class: 'promotion-directory-sort products-directory-sort',
+              data: { controller: 'promotion-directory', turbo_frame: '_top' } do %>
+  <% filters.each do |field, value| %>
+    <%= hidden_field_tag field, value, id: nil %>
+  <% end %>
+  <%= hidden_field_tag :direction, direction, id: nil %>
+  <%= label_tag :product_sort, t('admin.catalog_directory.sort_by') %>
+  <div class="min-w-0" data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(sort_options.invert.to_a, column),
+                   id: 'product_sort', data: { action: 'change->promotion-directory#sort' } %>
+  </div>
+  <%= link_to admin_products_path(filters.merge(sort: column, direction: direction == 'asc' ? 'desc' : 'asc')),
+              class: 'promotion-sort-direction',
+              title: t('admin.promotion_campaigns.directory.change_order'),
+              aria: { label: t("admin.catalog_directory.#{direction == 'asc' ? 'desc' : 'asc'}") },
+              data: { turbo_frame: '_top' } do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag t('admin.catalog_directory.sort_by'), name: nil, class: 'catalog-button' %></noscript>
+<% end %>

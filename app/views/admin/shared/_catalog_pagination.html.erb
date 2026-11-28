@@ -13,7 +13,7 @@
     </div>
     <span aria-live="polite"><%= t('admin.catalog_directory.page', page: current_page, total: total_pages) %></span>
   </div>
-  <% if key == 'promotions' %>
+  <% if %w[promotions products].include?(key) %>
     <%= render 'admin/promotions/pagination_links', total_pages: total_pages, current_page: current_page, frame: frame %>
   <% elsif total_pages > 1 %>
     <nav class="catalog-list-pagination-links <%= local_assigns[:links_class] %>" aria-label="<%= t('admin.catalog_directory.pagination') %>">

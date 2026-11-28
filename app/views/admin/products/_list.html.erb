@@ -14,11 +14,7 @@
     <% if product_rows.any? %>
       <span class="catalog-list-page-count"><%= t('admin.catalog_directory.showing', count: product_rows.size) %></span>
     <% end %>
-    <%= render 'admin/shared/catalog_mobile_sort', frame: '_top', columns: {
-          'products.name' => t('admin.products.index.columns.name'), 'products.code' => t('admin.products.index.columns.code'),
-          'products.price' => t('admin.products.index.columns.price'),
-          'products.stock' => t('admin.products.index.columns.stock'),
-          'products.status' => t('admin.products.index.columns.status') } %>
+    <%= render 'directory_sort' %>
   </header>
 
   <% if product_rows.any? %>
@@ -64,7 +60,7 @@
       <% end %>
     </ul>
     <%= render 'admin/shared/catalog_pagination', key: 'products', total_pages: total_pages,
-               per_page_label: t('admin.products.index.pagination.per_page_label'), frame: '_top' %>
+               per_page_label: t('admin.promotion_campaigns.directory.rows_per_page'), frame: '_top' %>
   <% else %>
     <div class="catalog-list-empty-state">
       <div class="catalog-list-empty-icon" aria-hidden="true"><%= delta_icon('cube', class: 'size-7') %></div>
