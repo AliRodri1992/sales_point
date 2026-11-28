@@ -94,6 +94,7 @@ RSpec.describe 'Product listing information design', type: :feature, js: true do
                              visible: :all)
 
     within('nav.catalog-list-pagination-links') { click_link '2', exact: true }
+    expect(page).to have_current_path(/page=2/)
     expect(page.current_url).to include('page=2', 'sort=products.price', 'direction=desc',
                                         'search=Compact', 'status=active', 'per_page=5')
     page.current_window.resize_to(390, 900)
