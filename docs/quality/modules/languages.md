@@ -406,3 +406,11 @@ catálogo. La instancia local contenía además una traducción española legada
 con el texto exacto anterior y yaml_value nulo; se actualiza únicamente esa
 entrada mediante Translate para aplicar el rótulo e invalidar su caché,
 conservando otros textos personalizados. CI del SHA publicado pendiente.
+
+## Paridad del directorio de Idiomas con Promociones — 2026-11-28
+
+- **IDI-020 · IMPLEMENTADO; VERIFICACIÓN EN CI PENDIENTE:** el índice de Idiomas conserva sus acciones, modal y selector propio, y adopta los patrones del directorio de Promociones: cuatro métricas reales (total, activos, inactivos, predeterminado), tarjeta de filtros con búsqueda y estado, panel Avanzados (código ISO exacto y predeterminado), filtros removibles, **Ordenar por** con Delta Select y botón de inversión de dirección, ayudas contextuales a la derecha de cada sección con Deltin y paginación con flechas anteriores/siguientes del mismo estilo de Promociones.
+- **Fuentes de datos y autorización:** métricas basadas en `Language.not_deleted`, filtrado SQL parametrizado (código exacto), orden limitado a la whitelist existente; no se alteran políticas, persistencia de idiomas, protección del locale predeterminado ni aislamiento de solicitudes.
+- **Actualización Turbo:** los chips y resultados se actualizan dentro del frame; los contadores globales se refrescan explícitamente después de alta, edición o retiro, sin mostrar controles de paginación cuando la búsqueda queda vacía.
+- **Responsive:** ordenación disponible también en móvil (sustituye el antiguo menú móvil redundante); estilo de ayuda y controles conserva foco, ARIA y accesibilidad por teclado. Se mantienen las tarjetas móviles, el comportamiento de búsqueda con debounce y composición IME.
+- **Pruebas:** cobertura añadida para filtros avanzados, menú de ordenación, Deltin, ausencia de paginación sin resultados, flechas con una página, Turbo y breakpoints. **No marcar VERIFICADO hasta comprobar RSpec, RuboCop, I18n y revisión visual real del SHA definitivo.**

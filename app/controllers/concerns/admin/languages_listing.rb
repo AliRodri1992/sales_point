@@ -6,12 +6,23 @@ module Admin
 
     def load_languages
       scope = Language.not_deleted
-      @unfiltered_count = scope.count
+      @language_metrics = language_metrics(scope)
+      @unfiltered_count = @language_metrics.fetch(:total)
       @languages = filter_scope(scope)
       @total_count = @languages.count
       @languages = apply_sorting(@languages)
       @languages = paginate(@languages)
       @page_clamped = params[:page].present? && params[:page].to_i != @current_page
+    end
+
+    def language_metrics(scope)
+      counts = scope.group(:status).count
+      {
+        total: counts.values.sum,
+        active: counts.fetch('active', 0),
+        inactive: counts.fetch('inactive', 0),
+        default: scope.where(code: I18n.default_locale.to_s).count
+      }
     end
 
     def filter_scope(scope)
@@ -21,9 +32,16 @@ module Admin
                             q: "%#{Language.sanitize_sql_like(term)}%")
       end
 
-      return scope unless Language.statuses.key?(params[:status])
+      scope = scope.where(status: params[:status]) if Language.statuses.key?(params[:status])
 
-      scope.where(status: params[:status])
+      code = params[:code].to_s.strip.downcase
+      scope = scope.where(code:) if code.present?
+
+      case params[:default_only]
+      when 'yes' then scope.where(code: I18n.default_locale.to_s)
+      when 'no' then scope.where.not(code: I18n.default_locale.to_s)
+      else scope
+      end
     end
 
     def apply_sorting(scope)

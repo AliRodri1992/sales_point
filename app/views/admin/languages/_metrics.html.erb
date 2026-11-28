@@ -1,0 +1,22 @@
+<% d = 'admin.languages.ui' %>
+<div id="languages-metrics" class="languages-metrics" aria-label="<%= t("#{d}.metrics.title") %>">
+  <% [
+    ['total', 'language'], ['active', 'check-circle'],
+    ['inactive', 'pause-circle'], ['default', 'globe-europe-africa']
+  ].each do |metric, icon| %>
+    <% query = request.query_parameters.except('page', 'status', 'default_only', 'code') %>
+    <% query['status'] = metric if %w[active inactive].include?(metric) %>
+    <% query['default_only'] = 'yes' if metric == 'default' %>
+    <% selected = (metric == params[:status] && %w[active inactive].include?(metric)) ||
+                  (metric == 'default' && params[:default_only] == 'yes') %>
+    <%= link_to admin_languages_path(query),
+                class: "languages-metric languages-metric--#{metric}",
+                aria: { current: selected ? 'true' : nil } do %>
+      <span class="min-w-0">
+        <span class="languages-metric-label"><%= t("#{d}.metrics.#{metric}") %></span>
+        <strong><%= number_with_delimiter(@language_metrics.fetch(metric.to_sym)) %></strong>
+      </span>
+      <span class="languages-metric-icon"><%= delta_icon(icon, class: 'size-5', aria: { hidden: true }) %></span>
+    <% end %>
+  <% end %>
+</div>

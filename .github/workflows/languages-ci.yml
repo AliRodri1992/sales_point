@@ -16,6 +16,7 @@ on:
       - 'app/models/translate.rb'
       - 'app/policies/language_policy.rb'
       - 'app/views/admin/languages/**'
+      - 'app/views/admin/shared/_catalog_pagination.html.erb'
       - 'app/views/admin/shared/_language_selector*'
       - 'app/components/authentication/language_selector_component.*'
       - 'app/javascript/controllers/language_selector_controller.js'
@@ -38,6 +39,7 @@ on:
       - 'spec/requests/application_locale_spec.rb'
       - 'spec/requests/test_language_content_spec.rb'
       - 'spec/features/languages_quality_browser_spec.rb'
+      - 'spec/features/catalog_presentation_browser_spec.rb'
 
 permissions:
   contents: read
@@ -79,7 +81,8 @@ jobs:
             spec/requests/language_switch_spec.rb \
             spec/requests/application_locale_spec.rb \
             spec/requests/test_language_content_spec.rb \
-            spec/features/languages_quality_browser_spec.rb
+            spec/features/languages_quality_browser_spec.rb \
+            spec/features/catalog_presentation_browser_spec.rb
 
   languages_locales:
     name: Languages locale integrity

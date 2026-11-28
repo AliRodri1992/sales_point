@@ -4,7 +4,9 @@
 <% unfiltered_count = local_assigns.fetch(:unfiltered_count, @unfiltered_count || 0) %>
 <% search_filter = params[:search].to_s.strip.presence %>
 <% status_filter = params[:status] if Language.statuses.key?(params[:status]) %>
-<% filtered = search_filter.present? || status_filter.present? %>
+<% code_filter = params[:code].to_s.strip.downcase.presence %>
+<% default_filter = params[:default_only] if %w[yes no].include?(params[:default_only]) %>
+<% filtered = search_filter.present? || status_filter.present? || code_filter.present? || default_filter.present? %>
 
 <% if filtered %>
   <nav class="languages-active-filters catalog-list-filter-chips" aria-label="<%= t('admin.languages.ui.active_filters') %>">
@@ -25,7 +27,25 @@
         <%= delta_icon('x-mark', class: 'size-3.5', aria: { hidden: true }) %>
       <% end %>
     <% end %>
-    <%= link_to t('admin.languages.ui.clear_filters'), admin_languages_path,
+    <% if code_filter.present? %>
+      <%= link_to admin_languages_path(request.query_parameters.except('code', 'page')),
+                  class: 'languages-filter-chip catalog-list-filter-chip', data: { turbo_frame: '_top' },
+                  aria: { label: t('admin.languages.ui.remove_code') } do %>
+        <span><%= t('admin.languages.ui.code_filter', value: code_filter) %></span>
+        <%= delta_icon('x-mark', class: 'size-3.5', aria: { hidden: true }) %>
+      <% end %>
+    <% end %>
+    <% if default_filter.present? %>
+      <%= link_to admin_languages_path(request.query_parameters.except('default_only', 'page')),
+                  class: 'languages-filter-chip catalog-list-filter-chip', data: { turbo_frame: '_top' },
+                  aria: { label: t('admin.languages.ui.remove_default') } do %>
+        <span><%= t('admin.languages.ui.default_filter',
+                       value: t("admin.languages.ui.filters.default_#{default_filter}")) %></span>
+        <%= delta_icon('x-mark', class: 'size-3.5', aria: { hidden: true }) %>
+      <% end %>
+    <% end %>
+    <%= link_to t('admin.languages.ui.clear_filters'),
+                admin_languages_path(request.query_parameters.except('search', 'status', 'code', 'default_only', 'page')),
                 class: 'languages-filter-clear catalog-list-clear-filters', data: { turbo_frame: '_top' } %>
   </nav>
 <% end %>
@@ -36,14 +56,15 @@
            data-languages-page-state-url-value="<%= admin_languages_path(request.query_parameters.except('page').merge(@current_page > 1 ? { page: @current_page } : {})) %>"
          <% end %>>
   <header class="languages-results__header catalog-list-directory-heading">
-    <div>
-      <h2><%= t('admin.languages.index.card_title') %></h2>
-      <p aria-live="polite"><%= t('admin.languages.index.total_count', count: total_count) %></p>
+    <div class="min-w-0">
+      <div class="languages-results-heading-title">
+        <h2><%= t('admin.languages.index.card_title') %></h2>
+        <span class="languages-results-count" aria-label="<%= t('admin.languages.index.total_count', count: total_count) %>"><%= number_with_delimiter(total_count) %></span>
+        <%= render 'section_help', section: 'directory', title: t('admin.languages.index.card_title') %>
+      </div>
+      <p aria-live="polite"><%= t('admin.languages.ui.showing', shown: languages.size, total: total_count) %></p>
     </div>
-    <span class="catalog-list-page-count"><%= t('admin.catalog_directory.showing', count: languages.size) %></span>
-    <%= render 'admin/shared/catalog_mobile_sort', frame: '_top', columns: {
-          'name' => t('admin.languages.index.columns.language'), 'code' => t('admin.languages.index.columns.code'),
-          'status' => t('admin.languages.index.columns.status') } %>
+    <%= render 'directory_sort' %>
   </header>
 
   <% if languages.any? %>

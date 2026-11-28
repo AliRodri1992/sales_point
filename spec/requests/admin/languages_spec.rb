@@ -94,6 +94,7 @@ RSpec.describe 'Admin::Languages', type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include('target="language_modal"')
       expect(response.body).to include('target="languages_list"')
+      expect(response.body).to include('target="languages-metrics"')
       expect(Language.find_by(code: 'fr')).to be_present
     end
   end
@@ -409,7 +410,7 @@ RSpec.describe 'Admin::Languages', type: :request do
 
       page = Nokogiri::HTML(response.body)
       expect(page.at_css('.languages-page-size')).to be_present
-      expect(page.at_css('.languages-pagination-links')).to be_nil
+      expect(page.css('.languages-pagination-arrow[aria-disabled="true"]').size).to eq(2)
     end
 
     it 'uses stable identifier order for tied statuses across pagination' do
@@ -472,7 +473,7 @@ RSpec.describe 'Admin::Languages', type: :request do
       document = Nokogiri::HTML(response.body)
       row = document.at_css('.languages-page-header')
       action = row.at_css('.languages-new-button')
-      filters = document.at_css('section.languages-filters')
+      filters = document.at_css('form.languages-filters')
 
       expect(row.at_css('.catalog-list-subtitle').text.strip).to eq(I18n.t('admin.languages.index.subtitle'))
       expect(action['data-turbo-frame']).to eq('language_modal')
@@ -480,7 +481,8 @@ RSpec.describe 'Admin::Languages', type: :request do
       expect(document.at_css('.languages-actions-bar')).to be_nil
       expect(document.at_css('.languages-filters .languages-new-button')).to be_nil
       expect(document.css('.languages-new-button').size).to eq(1)
-      expect(document.at_css('header.languages-page-header + section.languages-filters')).to eq(filters)
+      expect(document.at_css('header.languages-page-header + .languages-metrics')).to be_present
+      expect(document.at_css('.languages-metrics + form.languages-filters')).to eq(filters)
     end
 
     it 'renders compact automatic filters without a wide submit input' do
@@ -492,6 +494,52 @@ RSpec.describe 'Admin::Languages', type: :request do
       expect(form.at_css('input[type="submit"]')).to be_nil
       expect(form.at_css('input#search')['data-action']).to include('debouncedSubmit')
       expect(form.at_css('select#status')['data-action']).to include('submitNow')
+    end
+
+    it 'renders promotion-style metrics, sorting and contextual Deltin help' do
+      get admin_languages_path
+
+      document = Nokogiri::HTML(response.body)
+      expect(document.css('.languages-metric').size).to eq(4)
+      expect(document.at_css('form.languages-directory-sort label[for="languages_sort"]')).to be_present
+      expect(document.at_css('select#languages_sort')['data-action']).to include('submitNow')
+      expect(document.css('.languages-help').size).to eq(2)
+      expect(document.css('.languages-help img[src*="deltin/waving"]').size).to eq(2)
+    end
+
+    it 'filters by exact code and default language without losing sort or page size' do
+      french = create(:language, name: 'Français draft', code: 'fr', flag_iso: 'fr', status: 'inactive')
+      get admin_languages_path(code: 'FR', default_only: 'no', sort: 'updated_at', direction: 'desc', per_page: 5)
+
+      document = Nokogiri::HTML(response.body)
+      expect(document.css('.languages-desktop-table tbody tr').size).to eq(1)
+      expect(document.at_css('.languages-code').text).to eq(french.code)
+      expect(document.css('.languages-filter-chip').size).to eq(2)
+      expect(document.at_css('#languages_sort option[selected]')['value']).to eq('updated_at')
+      expect(document.at_css('.languages-sort-direction')['href']).to include('per_page=5', 'sort=updated_at')
+      expect(document.at_css('#languages-advanced-fields')).to be_present
+
+      get admin_languages_path(default_only: 'yes')
+      document = Nokogiri::HTML(response.body)
+      expect(document.css('.languages-desktop-table tbody tr').map { |row| row.at_css('.languages-code').text })
+        .to all(eq(I18n.default_locale.to_s))
+    end
+
+    it 'keeps its empty state while hiding pagination and rows-per-page controls' do
+      get admin_languages_path(search: 'no-such-language-match-91828')
+
+      document = Nokogiri::HTML(response.body)
+      expect(document.at_css('.languages-empty')).to be_present
+      expect(document.at_css('footer.languages-pagination')).to be_nil
+      expect(document.at_css('#languages_per_page')).to be_nil
+    end
+
+    it 'opens contextual help within the new language form' do
+      get new_admin_language_path
+
+      document = Nokogiri::HTML(response.body)
+      expect(document.at_css('.languages-editor-help-strip .languages-help')).to be_present
+      expect(document.at_css('.languages-editor-help-strip img[src*="deltin/waving"]')).to be_present
     end
 
     it 'differentiates filtered empty results from an empty catalog' do

@@ -67,8 +67,14 @@ RSpec.describe 'Unified catalog presentation', type: :feature, js: true do
 
     { 'products' => 'products.name', 'languages' => 'name', 'units_of_measure' => 'name' }.each do |key, sort|
       visit "/admin/#{key}?per_page=5&direction=desc"
-      find('.catalog-list-mobile-sort summary').send_keys(:enter)
-      within('.catalog-list-mobile-sort') { find("a[href*='direction=asc'][href*='sort=#{sort}']").click }
+      if key == 'languages'
+        within('.languages-directory-sort') do
+          find("a.languages-sort-direction[href*='direction=asc'][href*='sort=#{sort}']").click
+        end
+      else
+        find('.catalog-list-mobile-sort summary').send_keys(:enter)
+        within('.catalog-list-mobile-sort') { find("a[href*='direction=asc'][href*='sort=#{sort}']").click }
+      end
       expect(page).to have_current_path(/sort=#{Regexp.escape(sort)}/)
       expect(page.current_url).to include('per_page=5', 'direction=asc')
       within('.catalog-list-pagination-links') { click_link '2', exact: true }

@@ -52,6 +52,45 @@ RSpec.describe 'Languages administration quality', type: :feature, js: true do
     expect(page).to have_no_css('.languages-active-filters', wait: 10)
   end
 
+  scenario 'shows helpful Deltin guidance and preserves advanced code filters' do
+    create(:language, name: 'French draft', code: 'fr', flag_iso: 'fr', status: 'inactive')
+    visit admin_languages_path
+
+    within '.languages-filter-heading' do
+      find('.languages-help button[data-section-help-trigger]').click
+    end
+    expect(page).to have_css('#languages-help-filters:not([hidden]) img[src*="deltin/waving"]')
+    within '#languages-help-filters' do
+      find('.promotion-help-close').click
+    end
+    expect(page).to have_css('#languages-help-filters[hidden]', visible: :all)
+
+    find('.languages-advanced-summary').click
+    fill_in 'code', with: 'fr'
+    within('.languages-filter-form') { find('.languages-filter-submit').click }
+    expect(page).to have_css('.languages-filter-chip', text: 'Code: fr', wait: 10)
+    expect(page).to have_css('.languages-name', text: 'French draft')
+    expect(page).to have_css('.languages-pagination')
+  end
+
+  scenario 'sorts languages and reverses their order on mobile without horizontal overflow' do
+    create(:language, name: 'French draft', code: 'fr', flag_iso: 'fr', status: 'inactive')
+    page.driver.browser.manage.window.resize_to(390, 844)
+    visit admin_languages_path
+
+    within '.languages-directory-sort' do
+      find('button[aria-haspopup="listbox"]').click
+      find('[role="option"]', text: 'Code', exact_text: true).click
+    end
+    expect(page).to have_current_path(/sort=code/, wait: 10)
+
+    find('.languages-sort-direction').click
+    expect(page).to have_current_path(/direction=desc/, wait: 10)
+    expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
+  ensure
+    page.driver.browser.manage.window.resize_to(1280, 900)
+  end
+
   scenario 'uses readable language cards on narrow screens' do
     create(:language, name: 'French draft', code: 'fr', flag_iso: 'fr', status: 'inactive')
     page.driver.browser.manage.window.resize_to(390, 844)
@@ -105,16 +144,19 @@ RSpec.describe 'Languages administration quality', type: :feature, js: true do
         const row = document.querySelector('.languages-page-header')
         const description = row.getBoundingClientRect()
         const button = row.querySelector('.languages-new-button').getBoundingClientRect()
+        const metrics = document.querySelector('.languages-metrics').getBoundingClientRect()
         const filters = document.querySelector('.languages-filters').getBoundingClientRect()
         return {
           centerDifference: Math.abs((description.top + description.bottom) / 2 - (button.top + button.bottom) / 2),
-          gap: filters.top - description.bottom,
+          gap: metrics.top - description.bottom,
+          filterGap: filters.top - metrics.bottom,
           rightGap: Math.abs(button.right - filters.right)
         }
       })()
     JS
     expect(positioning.fetch('centerDifference')).to be <= 4
     expect(positioning.fetch('gap')).to be_between(16, 32)
+    expect(positioning.fetch('filterGap')).to be_between(16, 32)
     expect(positioning.fetch('rightGap')).to be <= 2
     within('.languages-page-header') { click_link 'New language' }
 

@@ -1,0 +1,67 @@
+<% d = 'admin.languages.ui' %>
+<% extra_count = params[:code].present? ? 1 : 0 %>
+<% extra_count += 1 if %w[yes no].include?(params[:default_only]) %>
+<%= form_with url: admin_languages_path, method: :get,
+              class: 'catalog-card languages-filters languages-filter-form', role: :search,
+              aria: { label: t("#{d}.filters_title") },
+              data: { controller: 'languages-search', turbo_frame: 'languages_list', turbo_action: 'advance' } do %>
+  <div class="languages-filter-heading">
+    <h2><%= t("#{d}.filters_title") %></h2>
+    <%= render 'section_help', section: 'filters', title: t("#{d}.filters_title") %>
+  </div>
+  <% %i[sort direction per_page].each do |field| %>
+    <%= hidden_field_tag field, params[field], id: "languages_filter_#{field}" if params[field].present? %>
+  <% end %>
+  <div class="languages-filter-grid">
+    <div class="catalog-field languages-filter-search">
+      <%= label_tag :search, t('admin.catalog_design.search') %>
+      <div class="languages-search-wrap">
+        <%= delta_icon('magnifying-glass', class: 'size-4', aria: { hidden: true }) %>
+        <%= search_field_tag :search, params[:search], maxlength: 100, autocomplete: 'off',
+                             placeholder: t('admin.languages.index.search_placeholder'),
+                             data: { action: 'input->languages-search#debouncedSubmit compositionstart->languages-search#beginComposition compositionend->languages-search#endComposition' } %>
+      </div>
+    </div>
+    <div class="catalog-field languages-filter-status">
+      <%= label_tag :status, t('admin.catalog_design.status') %>
+      <div data-controller="delta-select">
+        <%= select_tag :status,
+                       options_for_select([[t('admin.catalog_design.all_statuses'), 'all'],
+                                            *Language.statuses.keys.map { |key| [t("admin.languages.statuses.#{key}"), key] }],
+                                           params[:status].presence || 'all'),
+                       data: { action: 'change->languages-search#submitNow' } %>
+      </div>
+    </div>
+    <details class="languages-filter-advanced" <%= 'open' if extra_count.positive? %>>
+      <summary class="catalog-button languages-advanced-summary" aria-controls="languages-advanced-fields">
+        <%= delta_icon('funnel', class: 'size-4', aria: { hidden: true }) %>
+        <%= t('admin.catalog_design.advanced_filters') %>
+        <% if extra_count.positive? %><span class="languages-advanced-count"><%= extra_count %></span><% end %>
+      </summary>
+    </details>
+    <%= button_tag type: :submit, name: nil, class: 'catalog-button catalog-button-primary languages-filter-submit' do %>
+      <%= delta_icon('magnifying-glass', class: 'size-4', aria: { hidden: true }) %>
+      <%= t('admin.catalog_design.search') %>
+    <% end %>
+    <div id="languages-advanced-fields" class="languages-advanced-fields">
+      <div class="catalog-field">
+        <%= label_tag :code, t("#{d}.filters.code") %>
+        <%= text_field_tag :code, params[:code], maxlength: 2, autocomplete: 'off',
+                           placeholder: t("#{d}.filters.code_placeholder"),
+                           data: { action: 'change->languages-search#submitNow' } %>
+      </div>
+      <div class="catalog-field">
+        <%= label_tag :default_only, t("#{d}.filters.default_label") %>
+        <div data-controller="delta-select">
+          <%= select_tag :default_only,
+                         options_for_select([[t("#{d}.filters.default_all"), ''],
+                                             [t("#{d}.filters.default_yes"), 'yes'],
+                                             [t("#{d}.filters.default_no"), 'no']],
+                                            params[:default_only]),
+                         data: { action: 'change->languages-search#submitNow' } %>
+        </div>
+      </div>
+      <p class="languages-advanced-note"><%= t("#{d}.filters.advanced_note") %></p>
+    </div>
+  </div>
+<% end %>

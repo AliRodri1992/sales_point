@@ -1,6 +1,6 @@
 <% content_for :title, t('admin.languages.index.title') %>
 
-<div class="catalog-list-workspace languages-workspace">
+<div class="catalog-list-workspace languages-workspace languages-directory-workspace">
   <header class="catalog-list-page-header catalog-list-header languages-page-header">
     <div class="catalog-list-heading-copy">
       <%= render 'admin/shared/catalog_module_heading', title: t('admin.languages.index.title') %>
@@ -16,41 +16,8 @@
     <% end %>
   </header>
 
-  <section class="languages-filters catalog-list-filter-panel" aria-label="<%= t('admin.languages.ui.filters_title') %>">
-    <div class="languages-filters__toolbar catalog-list-filter-heading">
-      <h2><%= t('admin.catalog_directory.filters_title') %></h2>
-      <p><%= t('admin.languages.ui.automatic_filters') %></p>
-    </div>
-    <%= form_with url: admin_languages_path, method: :get,
-                  class: 'languages-filter-form catalog-list-filter-form',
-                  role: :search,
-                  data: { controller: 'languages-search', turbo_frame: 'languages_list',
-                          turbo_action: 'advance' } do %>
-      <div class="languages-filter-search catalog-list-filter-field catalog-list-search-field">
-        <%= label_tag :search, t('admin.catalog_design.search') %>
-        <%= search_field_tag :search, params[:search], maxlength: 100, autocomplete: 'off',
-                               placeholder: t('admin.languages.index.search_placeholder'),
-                               data: { action: 'input->languages-search#debouncedSubmit compositionstart->languages-search#beginComposition compositionend->languages-search#endComposition' } %>
-      </div>
-      <div class="languages-filter-status catalog-list-filter-field">
-        <%= label_tag :status, t('admin.catalog_design.status') %>
-        <div class="relative" data-controller="delta-select">
-          <%= select_tag :status,
-                         options_for_select([[t('admin.catalog_design.all_statuses'), 'all'],
-                                              *Language.statuses.keys.map { |key| [t("admin.languages.statuses.#{key}"), key] }],
-                                             params[:status].presence || 'all'),
-                         data: { action: 'change->languages-search#submitNow' } %>
-        </div>
-      </div>
-      <%= hidden_field_tag :sort, params[:sort] if params[:sort].present? %>
-      <%= hidden_field_tag :direction, params[:direction] if params[:direction].present? %>
-      <%= hidden_field_tag :per_page, params[:per_page], id: 'languages_filter_per_page' if params[:per_page].present? %>
-        <button type="submit" class="catalog-list-apply-button">
-          <%= t('admin.catalog_design.filter') %>
-        </button>
-    <% end %>
-
-  </section>
+  <%= render 'metrics' %>
+  <%= render 'filters' %>
 
   <%= turbo_stream_from 'languages_catalog' %>
   <div class="delta-skeleton-region" data-controller="skeleton-loading"

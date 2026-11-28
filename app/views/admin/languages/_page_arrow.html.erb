@@ -1,0 +1,11 @@
+<% if disabled %>
+  <span class="promotion-pagination-arrow languages-pagination-arrow" aria-disabled="true" aria-label="<%= label %>">
+    <%= delta_icon(icon, class: 'size-4', aria: { hidden: true }) %>
+  </span>
+<% else %>
+  <%= link_to pagination_url(page, url_options: { controller: controller_path, action: 'index', id: nil, format: nil }),
+              class: 'promotion-pagination-arrow languages-pagination-arrow',
+              aria: { label: label }, data: { turbo_frame: frame } do %>
+    <%= delta_icon(icon, class: 'size-4', aria: { hidden: true }) %>
+  <% end %>
+<% end %>

@@ -19,7 +19,62 @@
           "actions_for": "%{name} 작업",
           "no_results_title": "검색 결과가 없습니다",
           "no_results_hint": "다른 검색어를 사용하거나 필터를 지워 등록된 언어를 확인하세요.",
-          "close_modal": "대화 상자 닫기"
+          "close_modal": "대화 상자 닫기",
+          "showing": "전체 %{total}개 중 %{shown}개 언어 표시",
+          "code_filter": "코드: %{value}",
+          "default_filter": "기본 언어: %{value}",
+          "remove_code": "코드 필터 제거",
+          "remove_default": "기본 언어 필터 제거",
+          "form_help_title": "언어 식별 도움말",
+          "metrics": {
+            "title": "언어 목록 요약",
+            "total": "등록된 언어",
+            "active": "활성",
+            "inactive": "비활성",
+            "default": "기본 언어"
+          },
+          "filters": {
+            "code": "정확한 코드",
+            "code_placeholder": "예: ko",
+            "default_label": "기본 언어",
+            "default_all": "전체",
+            "default_yes": "예",
+            "default_no": "아니요",
+            "advanced_note": "두 글자 ISO 코드나 기본 언어 여부로 필터링하세요."
+          },
+          "sort": {
+            "label": "정렬 기준",
+            "name": "이름",
+            "code": "코드",
+            "status": "상태",
+            "created_at": "생성일",
+            "updated_at": "최근 수정일",
+            "change_order": "정렬 순서 반전",
+            "order_asc": "오름차순. 내림차순으로 변경",
+            "order_desc": "내림차순. 오름차순으로 변경",
+            "apply": "정렬"
+          },
+          "help": {
+            "label": "도움말: %{title}",
+            "close": "도움말 닫기",
+            "how_to": "사용 방법",
+            "deltin_alt": "Delta POS 도우미 델틴",
+            "filters": {
+              "purpose": "모든 행을 살펴보지 않고 언어를 찾으세요.",
+              "usage": "이름이나 코드로 검색하세요. 상태를 필터링하고 고급 필터에서 정확한 코드 또는 기본 언어 여부를 선택할 수 있습니다.",
+              "example": "예: «English»를 검색하고 «활성»을 선택해 사용 가능한 번역을 확인하세요."
+            },
+            "directory": {
+              "purpose": "언어와 사용할 수 있는 작업을 확인하세요.",
+              "usage": "이름, 코드, 상태 또는 날짜로 정렬합니다. 보기, 수정, 삭제는 권한에 따라 표시되며 기본 언어는 삭제할 수 없습니다.",
+              "example": "예: 코드순으로 정렬해 «es», «en», «ko»를 확인하세요."
+            },
+            "identity": {
+              "purpose": "언어 코드와 국기는 서로 다른 역할을 합니다.",
+              "usage": "ISO 코드는 번역을 식별하므로 생성 후 변경할 수 없습니다. 국기는 국가를 나타냅니다. 설정된 번역이 있는 언어만 활성화할 수 있습니다.",
+              "example": "예: 영어 코드는 «en»이지만 국기는 «us» 또는 «gb»일 수 있습니다."
+            }
+          }
         }
       }
     }

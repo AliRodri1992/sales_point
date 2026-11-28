@@ -1,0 +1,21 @@
+<% d = 'admin.languages.ui.sort' %>
+<% direction = params[:direction] == 'desc' ? 'desc' : 'asc' %>
+<% sort = Admin::LanguagesController::SORTABLE_COLUMNS.include?(params[:sort]) ? params[:sort] : 'name' %>
+<%= form_with url: admin_languages_path, method: :get, class: 'languages-directory-sort',
+              data: { controller: 'languages-search', turbo_frame: '_top' } do %>
+  <% request.query_parameters.slice('search', 'status', 'code', 'default_only', 'per_page').each do |field, value| %>
+    <%= hidden_field_tag field, value, id: nil %>
+  <% end %>
+  <%= hidden_field_tag :direction, direction, id: nil %>
+  <%= label_tag :languages_sort, t("#{d}.label") %>
+  <div class="min-w-0" data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(%w[name code status created_at updated_at].map { |key| [t("#{d}.#{key}"), key] }, sort),
+                   id: 'languages_sort', data: { action: 'change->languages-search#submitNow' } %>
+  </div>
+  <%= link_to admin_languages_path(request.query_parameters.except('page').merge('sort' => sort, 'direction' => direction == 'asc' ? 'desc' : 'asc')),
+              class: 'languages-sort-direction', title: t("#{d}.change_order"),
+              aria: { label: t("#{d}.order_#{direction}") }, data: { turbo_frame: '_top' } do %>
+    <%= delta_icon(direction == 'asc' ? 'chevron-down' : 'chevron-up', class: 'size-4', aria: { hidden: true }) %>
+  <% end %>
+  <noscript><%= button_tag t("#{d}.apply"), type: :submit, name: nil, class: 'catalog-button' %></noscript>
+<% end %>

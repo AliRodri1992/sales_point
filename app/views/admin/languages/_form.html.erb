@@ -5,6 +5,11 @@
               data: { turbo: modal, turbo_frame: modal ? 'language_modal' : '_top' },
               html: { novalidate: true }, class: 'languages-editor' do |form| %>
   <%= catalog_errors(language) %>
+  <div class="languages-editor-help-strip">
+    <strong><%= t('admin.languages.ui.form_help_title') %></strong>
+    <%= render 'admin/languages/section_help', section: 'identity',
+               title: t('admin.languages.ui.form_help_title') %>
+  </div>
   <section class="catalog-card">
     <% unless modal %>
       <%= catalog_heading(t('admin.catalog_design.language_identity'),

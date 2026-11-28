@@ -19,7 +19,62 @@
           "actions_for": "Actions for %{name}",
           "no_results_title": "No languages found",
           "no_results_hint": "Try another search or clear the filters to view registered languages.",
-          "close_modal": "Close dialog"
+          "close_modal": "Close dialog",
+          "showing": "Showing %{shown} of %{total} languages",
+          "code_filter": "Code: %{value}",
+          "default_filter": "Default: %{value}",
+          "remove_code": "Remove code filter",
+          "remove_default": "Remove default-language filter",
+          "form_help_title": "Language identity guide",
+          "metrics": {
+            "title": "Language catalog summary",
+            "total": "Registered languages",
+            "active": "Active",
+            "inactive": "Inactive",
+            "default": "Default"
+          },
+          "filters": {
+            "code": "Exact code",
+            "code_placeholder": "e.g. en",
+            "default_label": "Default language",
+            "default_all": "All",
+            "default_yes": "Yes",
+            "default_no": "No",
+            "advanced_note": "Filter by a two-letter ISO code or whether this is the default language."
+          },
+          "sort": {
+            "label": "Sort by",
+            "name": "Name",
+            "code": "Code",
+            "status": "Status",
+            "created_at": "Created on",
+            "updated_at": "Last updated",
+            "change_order": "Reverse order",
+            "order_asc": "Ascending order. Switch to descending",
+            "order_desc": "Descending order. Switch to ascending",
+            "apply": "Sort"
+          },
+          "help": {
+            "label": "Help: %{title}",
+            "close": "Close help",
+            "how_to": "How to use",
+            "deltin_alt": "Deltin, the Delta POS assistant",
+            "filters": {
+              "purpose": "Find a language without browsing every row.",
+              "usage": "Search by name or code. Filter by status; under Advanced filters, enter an exact code or select whether it is the default language.",
+              "example": "For example, search for “English” and choose “Active” to find the available translation."
+            },
+            "directory": {
+              "purpose": "Review languages and permitted actions.",
+              "usage": "Sort by name, code, status or date. View, Edit and Delete obey your permissions; the default language cannot be deleted.",
+              "example": "For example, sort by Code to inspect “es”, “en” and “ko”."
+            },
+            "identity": {
+              "purpose": "Each language has a code and a flag for different purposes.",
+              "usage": "The ISO code identifies translations and cannot be edited after creation. The flag represents a country. Only languages with configured translations can be activated.",
+              "example": "For example, English uses “en” while its flag can be “us” or “gb”."
+            }
+          }
         }
       }
     }

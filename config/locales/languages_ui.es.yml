@@ -19,7 +19,62 @@
           "actions_for": "Acciones de %{name}",
           "no_results_title": "No se encontraron idiomas",
           "no_results_hint": "Prueba otra búsqueda o elimina los filtros para ver los idiomas registrados.",
-          "close_modal": "Cerrar formulario"
+          "close_modal": "Cerrar formulario",
+          "showing": "Mostrando %{shown} de %{total} idiomas",
+          "code_filter": "Código: %{value}",
+          "default_filter": "Predeterminado: %{value}",
+          "remove_code": "Quitar filtro de código",
+          "remove_default": "Quitar filtro de idioma predeterminado",
+          "form_help_title": "Guía de identificación del idioma",
+          "metrics": {
+            "title": "Resumen del catálogo de idiomas",
+            "total": "Idiomas registrados",
+            "active": "Activos",
+            "inactive": "Inactivos",
+            "default": "Predeterminado"
+          },
+          "filters": {
+            "code": "Código exacto",
+            "code_placeholder": "Ej. es",
+            "default_label": "Idioma predeterminado",
+            "default_all": "Todos",
+            "default_yes": "Sí",
+            "default_no": "No",
+            "advanced_note": "Filtra por código ISO de dos letras o por la condición de idioma predeterminado."
+          },
+          "sort": {
+            "label": "Ordenar por",
+            "name": "Nombre",
+            "code": "Código",
+            "status": "Estado",
+            "created_at": "Fecha de creación",
+            "updated_at": "Última actualización",
+            "change_order": "Invertir orden",
+            "order_asc": "Orden ascendente. Cambiar a descendente",
+            "order_desc": "Orden descendente. Cambiar a ascendente",
+            "apply": "Ordenar"
+          },
+          "help": {
+            "label": "Ayuda: %{title}",
+            "close": "Cerrar ayuda",
+            "how_to": "Cómo utilizarlo",
+            "deltin_alt": "Deltin, asistente de Delta POS",
+            "filters": {
+              "purpose": "Encuentra idiomas sin recorrer toda la tabla.",
+              "usage": "Busca por nombre o código. Filtra por estado y, en Avanzados, introduce un código exacto o distingue el idioma predeterminado.",
+              "example": "Por ejemplo: escribe «inglés» y selecciona «Activos» para localizar la traducción disponible."
+            },
+            "directory": {
+              "purpose": "Consulta los idiomas y sus acciones disponibles.",
+              "usage": "Ordena por nombre, código, estado o fecha. Las acciones Ver, Editar y Eliminar respetan tus permisos; el idioma predeterminado no se puede eliminar.",
+              "example": "Por ejemplo: ordena por Código para comprobar «es», «en» y «ko»."
+            },
+            "identity": {
+              "purpose": "Cada idioma tiene un código y una bandera con funciones diferentes.",
+              "usage": "El código ISO identifica las traducciones y no puede modificarse después del alta. La bandera representa un país. Solo los idiomas con traducciones configuradas pueden activarse.",
+              "example": "Por ejemplo: el idioma inglés usa «en» aunque su bandera pueda ser «us» o «gb»."
+            }
+          }
         }
       }
     }
