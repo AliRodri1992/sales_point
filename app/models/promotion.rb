@@ -13,7 +13,7 @@ class Promotion < ApplicationRecord
   MAX_SUBMITTED_CONDITIONS = MAX_CONDITIONS * 2
   MAX_SUBMITTED_BENEFITS = MAX_BENEFITS * 2
   SINGLETON_RULE_KINDS = %w[min_quantity min_subtotal customer_segment].freeze
-    EXCLUSIVE_TARGET_KINDS = { 'product' => 'excluded_product', 'category' => 'excluded_category' }.freeze
+  EXCLUSIVE_TARGET_KINDS = { 'product' => 'excluded_product', 'category' => 'excluded_category' }.freeze
 
   belongs_to :price_list, -> { with_deleted }, optional: true, inverse_of: false
 
