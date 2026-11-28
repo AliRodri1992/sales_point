@@ -149,7 +149,7 @@ RSpec.describe Commercial::Lifecycle do
     expect(promotion.reload).to be_draft
     promotion.status = 'active'
     expect(promotion).not_to be_valid
-    expect(promotion.errors.details[:promotion_conditions].map { |error| error[:error] })
+    expect(promotion.errors.details[:promotion_conditions].pluck(:error))
       .to include(:unavailable_target)
   end
 
