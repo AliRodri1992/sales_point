@@ -7,7 +7,7 @@ ko:
           attributes:
             rfc:
               person_type_mismatch: "선택한 사업자 유형과 일치하지 않습니다"
-              invalid_date: "유효하지 않은 날짜가 포함되어 있습니다"
+              invalid_date: "존재하지 않는 날짜가 포함되어 있습니다. 일, 월, 연도를 확인하세요."
         contact:
           attributes:
             primary:
@@ -740,7 +740,7 @@ ko:
         cancel: 취소
         details_subtitle: 역할 이름, 유형, 상태 및 설명을 정의합니다.
         details_title: 역할 정보
-        error_title: 역할을 저장할 수 없습니다
+        error_title: 역할을 저장하지 못했습니다. 표시된 항목을 확인하세요.
         fields:
           description: 설명
           description_placeholder: 이 역할의 책임을 설명하세요.
@@ -846,7 +846,7 @@ ko:
         delete: "삭제"
         edit: "편집"
         view: "보기"
-      cannot_delete_self: "자신의 계정은 삭제할 수 없습니다."
+      cannot_delete_self: "현재 사용 중인 계정은 여기에서 삭제할 수 없습니다. 권한이 있는 다른 계정을 사용하세요."
       confirm:
         cancel: 취소
       confirm_delete: "%{name} 사용자를 삭제하시겠습니까?"
@@ -1137,7 +1137,7 @@ ko:
       contact_title: 연락처 정보
       continue: 계속
       validation_title: 필수 입력 항목을 작성해 주세요.
-      invalid_email: 이메일 주소가 올바르지 않습니다.
+      invalid_email: "이메일 형식이 올바르지 않습니다. name@company.com과 같은 형식으로 입력하세요."
       copyright: "© %{year} Delta POS Inc. 모든 권리 보유."
       email: 회사 이메일
       error_summary: 요청을 전송하지 못했습니다. 입력 내용을 확인하고 다시 시도해 주세요.
@@ -1181,7 +1181,7 @@ ko:
         back_home: 홈으로 돌아가기
       return_prompt: 직접 플랫폼을 살펴보시겠어요?
       submit: 데모 예약
-      invalid_message: 메시지는 2,000자를 초과할 수 없습니다.
+      invalid_message: "메시지가 2,000자를 초과했습니다. 내용을 줄여 다시 시도하세요."
       theme: 테마
       theme_option: 테마 색상 %{number}
 
@@ -1247,9 +1247,9 @@ ko:
         benefit_two_title: 범용 POS 호환성
         brand_alt: Delta POS 로고
         brand_tagline: 판매 시점 관리
-        error_banner_title: "계정 등록을 완료할 수 없습니다"
+        error_banner_title: "계정 등록을 완료하지 못했습니다. 표시된 항목을 확인하세요."
         client_validation_branches: 지점 수는 최소 1개여야 합니다.
-        client_validation_password_match: 비밀번호가 일치하지 않습니다.
+        client_validation_password_match: "비밀번호가 일치하지 않습니다. 두 입력란에 동일한 비밀번호를 입력하세요."
         client_validation_required: "%{field} 필수 항목입니다."
         client_validation_tax_id: 세금 식별 번호는 12~13자여야 합니다.
         client_validation_terms: "서비스 약관 및 개인정보 보호정책 계정을 만들려면 동의해야 합니다."
@@ -1438,7 +1438,7 @@ ko:
       in_future: 미래 날짜와 시간이어야 합니다
       invalid: 이(가) 올바르지 않습니다
       invalid_format: 이(가) 올바르지 않습니다
-      invalid_url: 유효한 URL이 아닙니다
+      invalid_url: https://example.com과 같은 전체 주소를 입력해야 합니다
       less_than: "%{count}보다 작아야 합니다"
       less_than_or_equal_to: "%{count}보다 작거나 같아야 합니다"
       none: nil이어야 합니다
