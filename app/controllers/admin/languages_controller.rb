@@ -10,7 +10,7 @@ module Admin
     include CatalogAuthorization
     include CatalogNavigation
 
-    before_action :set_language, only: %i[show edit update destroy activate deactivate]
+    before_action :set_language, except: %i[index new create content]
 
     PER_PAGE = 10
     PER_PAGE_OPTIONS = TablePagePreference::OPTIONS
