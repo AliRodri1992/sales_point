@@ -1,0 +1,6 @@
+en:
+  admin:
+    action_loader:
+      slow: "This is taking longer than usual. Still waiting for a response."
+      long: "The operation is still in progress. You may dismiss this message and check the result before trying again."
+      dismiss: "Dismiss"
