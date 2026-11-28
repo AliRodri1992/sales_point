@@ -135,7 +135,7 @@ es:
         location_map_alt: "Mapa de la ubicación del domicilio"
         location_adjust: "Haz clic para ajustar el marcador de ubicación"
         location_map_help: "Haz clic en el mapa para ajustar el punto y después confirma la ubicación. Mapas:"
-        location_unavailable: "No se pudo consultar Mapbox. Puedes guardar el domicilio sin confirmar su ubicación."
+        location_unavailable: "No se pudo comprobar la ubicación. Puedes guardar el domicilio sin confirmarla."
         location_ready: "Ubicación sugerida. Ajusta el marcador si es necesario y confirma."
         location_confirmed: "Ubicación confirmada para este domicilio."
         postal_loading: "Consultando colonias del código postal…"
