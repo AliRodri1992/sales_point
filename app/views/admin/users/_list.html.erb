@@ -109,7 +109,7 @@
     <% filtered = params[:q].present? || params[:user_type].present? || params[:status].present? || params[:role].present? || params[:branch].present? %>
     <div class="flex flex-col items-center gap-3 px-5 py-14 text-center sm:px-10">
       <span class="flex size-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
-        <%= delta_icon('users', class: 'size-8') %>
+        <%= sidebar_empty_state_icon(:users, class_name: 'size-8') %>
       </span>
       <h3 class="font-jakarta text-lg font-bold text-slate-900"><%= t(filtered ? 'admin.users.ui.no_results' : 'admin.users.index.empty.title') %></h3>
       <p class="max-w-md text-sm leading-6 text-slate-500"><%= t(filtered ? 'admin.users.ui.no_results_hint' : 'admin.users.index.empty.subtitle') %></p>

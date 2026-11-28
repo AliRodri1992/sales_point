@@ -83,7 +83,7 @@
                  current_page: @current_page, per_page_label: t('admin.products.index.pagination.per_page_label'), frame: '_top' %>
     <% else %>
       <div class="catalog-list-empty-state">
-        <%= delta_icon('tag', class: 'size-7 text-[var(--brand-on-white)]') %>
+        <span class="catalog-list-empty-icon" aria-hidden="true"><%= sidebar_empty_state_icon(:price_lists) %></span>
         <h3><%= t(filters.any? ? 'admin.catalog_design.no_results' : 'admin.price_lists_ui.empty_directory') %></h3>
         <% if filters.any? %>
           <%= link_to t('admin.catalog_design.product_clear_all'), admin_price_lists_path, class: 'catalog-button' %>

@@ -14,7 +14,7 @@
     <% if product_rows.any? %>
       <span class="catalog-list-page-count"><%= t('admin.catalog_directory.showing', count: product_rows.size) %></span>
     <% end %>
-    <%= render 'directory_sort' %>
+    <%= render 'directory_sort' if product_rows.any? %>
   </header>
 
   <% if product_rows.any? %>
@@ -63,7 +63,7 @@
                per_page_label: t('admin.promotion_campaigns.directory.rows_per_page'), frame: '_top' %>
   <% else %>
     <div class="catalog-list-empty-state">
-      <div class="catalog-list-empty-icon" aria-hidden="true"><%= delta_icon('cube', class: 'size-7') %></div>
+      <div class="catalog-list-empty-icon" aria-hidden="true"><%= sidebar_empty_state_icon(:products) %></div>
       <h3><%= t(filtered ? 'admin.catalog_design.no_results' : 'admin.products.index.empty_title') %></h3>
       <p><%= t('admin.products.index.empty_subtitle') %></p>
       <% if filtered %>

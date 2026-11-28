@@ -98,7 +98,7 @@
                frame: 'units_of_measure_list' %>
   <% else %>
     <div class="catalog-list-empty-state">
-      <div class="catalog-list-empty-icon"><%= delta_icon('cog', class: 'size-7') %></div>
+      <div class="catalog-list-empty-icon"><%= sidebar_empty_state_icon(:units_of_measure) %></div>
       <h3 ><%= t(@unfiltered_count.positive? ? 'admin.units_of_measure.index.no_results' : 'admin.units_of_measure.index.empty_title') %></h3>
       <p ><%= t(@unfiltered_count.positive? ? 'admin.units_of_measure.index.try_filters' : 'admin.units_of_measure.index.empty_subtitle') %></p>
       <% if @unfiltered_count.positive? %>

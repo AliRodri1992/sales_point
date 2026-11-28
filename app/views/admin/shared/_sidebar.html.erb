@@ -211,7 +211,7 @@
                           aria: { label: t('admin.units_of_measure.index.title'),
                                   current: sidebar_item_active?('units_of_measure') ? 'page' : 'false' },
                           class: sidebar_link_classes('units_of_measure', variant: :submenu) do %>
-                <%= delta_icon('cog', class: 'size-4') %>
+                <%= sidebar_navigation_icon(:units_of_measure, class_name: 'size-4') %>
                 <span class="sidebar-label"><%= t('admin.units_of_measure.index.title') %></span>
               <% end %>
             <% end %>

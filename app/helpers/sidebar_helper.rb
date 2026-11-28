@@ -18,6 +18,7 @@ module SidebarHelper
     promotions: 'promotion-percent',
     languages: 'language',
     products: 'cube',
+    units_of_measure: 'cog',
     categories: 'tag',
     reports: 'chart-bar',
     settings: 'cog-6-tooth',
@@ -36,6 +37,11 @@ module SidebarHelper
                stroke_width: name.to_sym == :promotions ? 1.7 : 1.8,
                aria: { hidden: true },
                data: { sidebar_icon: identifier || name.to_s.dasherize })
+  end
+
+  # Empty directories use the same vector artwork as their sidebar entry.
+  def sidebar_empty_state_icon(name, class_name: 'size-7')
+    sidebar_navigation_icon(name, class_name:)
   end
 
   DELTA_SIDEBAR_ICONS = {

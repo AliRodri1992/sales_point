@@ -45,7 +45,8 @@
 <section class="categories-directory catalog-list-directory" aria-labelledby="categories-directory-title"
          data-categories-current-sort="<%= sort_filter || 'name' %>"
          data-categories-current-direction="<%= sort_direction %>"
-         data-categories-current-page="<%= @current_page || 1 %>">
+         data-categories-current-page="<%= @current_page || 1 %>"
+         data-categories-has-records="<%= categories.any? %>">
   <header class="categories-directory-heading catalog-list-directory-heading">
     <div>
       <h2 id="categories-directory-title"><%= t('admin.categories.index.card_title') %></h2>
@@ -134,7 +135,7 @@
     <% end %>
   <% else %>
     <div class="categories-empty-state catalog-list-empty-state">
-      <div class="categories-empty-icon catalog-list-empty-icon" aria-hidden="true"><%= delta_icon('funnel', class: 'size-7') %></div>
+      <div class="categories-empty-icon catalog-list-empty-icon" aria-hidden="true"><%= sidebar_empty_state_icon(:categories) %></div>
       <% if unfiltered_count.positive? %>
         <h3><%= t('admin.categories.index.no_results') %></h3>
         <p><%= t('admin.categories.index.no_results_hint') %></p>

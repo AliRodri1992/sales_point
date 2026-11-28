@@ -21,7 +21,7 @@
         </div>
         <p><%= @total_count.zero? ? campaign_text('directory.no_results') : campaign_text('directory.showing', shown: @records.size, total: @total_count) %></p>
       </div>
-      <%= render 'directory_sort' %>
+      <%= render 'directory_sort' if @records.any? %>
     </header>
     <% if @records.any? %>
       <table class="promotion-directory-table" role="table">
@@ -40,13 +40,15 @@
       </table>
     <% else %>
       <div class="promotion-directory-empty">
-        <span class="promotion-directory-empty-icon"><%= promotion_icon('search', class: 'size-7') %></span>
+        <span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:promotions) %></span>
         <h3><%= campaign_text('directory.empty_title') %></h3>
         <p><%= campaign_text('directory.empty_hint') %></p>
         <%= link_to campaign_text('directory.clear_filters'), admin_promotions_path(campaign_filters.slice(:sort, :direction, :per_page)), class: 'catalog-button' %>
       </div>
     <% end %>
-    <%= render 'admin/shared/catalog_pagination', key: 'promotions', total_pages: @total_pages,
+    <% if @records.any? %>
+      <%= render 'admin/shared/catalog_pagination', key: 'promotions', total_pages: @total_pages,
                current_page: @current_page, per_page_label: campaign_text('directory.rows_per_page'), frame: '_top' %>
+    <% end %>
   </section>
 </div>

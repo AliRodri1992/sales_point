@@ -103,7 +103,7 @@
     </footer>
   <% else %>
     <div class="flex flex-col items-center px-6 py-14 text-center">
-      <div class="mb-4 flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700" aria-hidden="true"><%= delta_icon('users', class: 'size-7') %></div>
+      <div class="mb-4 flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700" aria-hidden="true"><%= sidebar_empty_state_icon(:clients) %></div>
       <h3 class="font-jakarta text-base font-bold text-slate-900">
         <%= t(@unfiltered_count.positive? ? 'admin.clients.workspace.no_results' : 'admin.clients.index.empty_title') %>
       </h3>
