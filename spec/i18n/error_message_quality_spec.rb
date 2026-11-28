@@ -15,14 +15,15 @@ RSpec.describe 'Actionable error messages' do
   end
 
   it 'explains account recovery without exposing internal implementation details' do
+    keys = %w[
+      devise.failure.inactive
+      devise.failure.locked
+      devise.failure.unconfirmed
+      devise.passwords.no_token
+      devise.omniauth_callbacks.failure
+    ]
     locales.each do |locale|
-      texts = %w[
-        devise.failure.inactive
-        devise.failure.locked
-        devise.failure.unconfirmed
-        devise.passwords.no_token
-        devise.omniauth_callbacks.failure
-      ].map { |key| I18n.t(key, locale: locale, kind: 'test') }
+      texts = keys.map { |key| I18n.t(key, locale: locale, kind: 'test') }
 
       texts.each do |message|
         expect(message).not_to match(/\b(?:backend|server|database|endpoint|api|mapbox|uppy)\b/i)
