@@ -4,7 +4,8 @@ require 'json'
 require 'vips'
 
 directory = File.expand_path('../../tmp/product-visual-evidence', __dir__)
-Dir[File.join(directory, '*-reference.json')].sort.each do |reference_path|
+states = %w[reference initial].freeze
+Dir[File.join(directory, '*-reference.json')].each do |reference_path|
   base = reference_path.delete_suffix('-reference.json')
   reference = JSON.parse(File.read(reference_path))
   rails = JSON.parse(File.read("#{base}-initial.json"))
@@ -15,10 +16,12 @@ Dir[File.join(directory, '*-reference.json')].sort.each do |reference_path|
     actual = rails.fetch('elements')[key]
     next unless actual
 
-    changes = expected.keys.reject { |field| expected[field] == actual[field] }
-    puts "E5 #{label} #{key} #{changes.to_h { |field| [field, [expected[field], actual[field]]] }.to_json}"
+    changes = expected.each_with_object({}) do |(field, value), differences|
+      differences[field] = [value, actual[field]] unless value == actual[field]
+    end
+    puts "E5 #{label} #{key} #{changes.to_json}"
   end
-  images = %w[reference initial].map { |state| Vips::Image.new_from_file("#{base}-#{state}.png").colourspace(:srgb) }
+  images = states.map { |state| Vips::Image.new_from_file("#{base}-#{state}.png").colourspace(:srgb) }
   height = images.map(&:height).max
   left, right = images.map { |image| image.embed(0, 0, image.width, height, extend: :white) }
   left.join(right, :horizontal).pngsave("#{base}-comparison.png")

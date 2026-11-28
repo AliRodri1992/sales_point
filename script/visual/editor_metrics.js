@@ -1,4 +1,3 @@
-// Measure rendered elements in CSS pixels. Both pages use the same browser session.
 (() => {
   const reference = Boolean(document.querySelector('#product-form'));
   const selectors = {
