@@ -20,6 +20,11 @@ on:
       - 'app/assets/stylesheets/components/catalog_workspace.css'
       - 'app/assets/stylesheets/components/products_filters.css'
       - 'app/assets/stylesheets/components/products_listing.css'
+      - 'app/assets/stylesheets/components/products_gallery_e.css'
+      - 'app/views/admin/shared/_catalog_pagination.html.erb'
+      - 'app/views/admin/promotions/_pagination_links.html.erb'
+      - 'app/views/admin/promotions/_page_arrow.html.erb'
+      - 'config/locales/products_gallery_e.*.yml'
       - 'config/locales/product_filters.*.yml'
       - 'spec/features/product_filters_design_browser_spec.rb'
       - 'spec/features/product_listing_design_browser_spec.rb'
@@ -136,9 +141,18 @@ jobs:
         run: bin/rails db:drop db:create db:migrate
       - name: Verify real Products browser flows
         env:
+          PRODUCT_VISUAL_EVIDENCE: '1'
           CHROME_BINARY: ${{ steps.browser.outputs.chrome-path }}
           CHROMEDRIVER_PATH: ${{ steps.browser.outputs.chromedriver-path }}
         run: bundle exec rspec spec/features/products_quality_browser_spec.rb spec/features/product_filters_design_browser_spec.rb spec/features/product_listing_design_browser_spec.rb
+      - name: Upload real product editor screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: product-editor-visual-evidence
+          path: tmp/product-visual-evidence/*.png
+          if-no-files-found: warn
+          retention-days: 14
       - name: Verify models, isolation, requests and commercial transactions
         env:
           CHROME_BINARY: ${{ steps.browser.outputs.chrome-path }}

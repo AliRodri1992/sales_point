@@ -97,6 +97,7 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
     expect(page).to have_css('#products_min_price[aria-invalid="true"]')
     expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
   end
+
   scenario 'keeps gallery heights and configuration widths stable at responsive breakpoints' do
     [1440, 1280, 1024, 768, 390].each do |width|
       page.current_window.resize_to(width, 900)
@@ -108,9 +109,8 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
       expect(geometry.fetch('photo')).to be_within(1).of(expected_height)
       expect(geometry.fetch('overflow')).to be(false)
       expect(geometry.fetch('help')).to be(true)
-      if geometry.fetch('viewport') > 1000
-        expect(geometry.fetch('pricing')).to eq(geometry.fetch('classification'))
-      end
+      expect(geometry.fetch('pricing')).to eq(geometry.fetch('classification')) if geometry.fetch('viewport') > 1000
+      capture_product_editor(width, 'empty')
 
       click_button 'Add variant'
       click_button 'Add presentation'
@@ -118,11 +118,13 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
       expect(page).to have_css('.products-e-inline-row', count: 3)
       expect(product_editor_geometry.fetch('cards')).to eq(geometry.fetch('cards'))
       expect(product_editor_geometry.fetch('overflow')).to be(false)
+      capture_product_editor(width, 'populated')
 
       all('.products-e-inline-remove').reverse_each(&:click)
       expect(page).to have_no_css('.products-e-inline-row')
       expect(product_editor_geometry.fetch('cards')).to eq(geometry.fetch('cards'))
       expect(product_editor_geometry.fetch('overflow')).to be(false)
+      capture_product_editor(width, 'removed')
     end
   end
 
@@ -140,29 +142,50 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
       (() => {
         const editor = document.querySelector('.products-e-editor');
         const rect = selector => editor.querySelector(selector).getBoundingClientRect();
-        const width = rect('#product-identity').width;
-        const cards = [...editor.querySelectorAll('.products-e-additional')].map(card => {
-          const bounds = card.getBoundingClientRect();
-          return [Math.round(bounds.x), Math.round(bounds.width)];
-        });
-        const help = [...editor.querySelectorAll('.products-e-section')].every(card => {
-          const bounds = card.getBoundingClientRect();
-          const trigger = card.querySelector('[data-section-help-trigger]').getBoundingClientRect();
-          return trigger.right <= bounds.right && bounds.right - trigger.right < 25 &&
-            trigger.top >= bounds.top && trigger.top - bounds.top < 25;
-        });
-        return {
-          viewport: window.innerWidth,
-          photo: rect('.products-e-photo-stage').height,
+        const cards = [#{additional_card_geometry}];
+        return { viewport: innerWidth, photo: rect('.products-e-photo-stage').height,
           pricing: Math.round(rect('#product-pricing').height),
           classification: Math.round(rect('#product-classification').height),
           cards,
-          help,
-          overflow: document.documentElement.scrollWidth > window.innerWidth ||
-            cards.some(card => Math.abs(card[1] - width) > 1)
+          help: #{section_help_geometry},
+          overflow: document.documentElement.scrollWidth > innerWidth ||
+            cards.some(card => Math.abs(card[1] - rect('#product-identity').width) > 1)
         };
       })()
     JS
   end
 
+  def additional_card_geometry
+    <<~JS.strip
+      ...[...editor.querySelectorAll('.products-e-additional')].map(card => {
+        const bounds = card.getBoundingClientRect();
+        return [Math.round(bounds.x), Math.round(bounds.width)];
+      })
+    JS
+  end
+
+  def section_help_geometry
+    <<~JS.strip
+      [...editor.querySelectorAll('.products-e-section')].every(card => {
+        const bounds = card.getBoundingClientRect();
+        const trigger = card.querySelector('[data-section-help-trigger]').getBoundingClientRect();
+        return trigger.right <= bounds.right && bounds.right - trigger.right < 25 &&
+          trigger.top >= bounds.top && trigger.top - bounds.top < 25;
+      })
+    JS
+  end
+
+  def capture_product_editor(width, state)
+    return unless ENV['PRODUCT_VISUAL_EVIDENCE'] == '1'
+
+    directory = Rails.root.join('tmp/product-visual-evidence')
+    FileUtils.mkdir_p(directory)
+    page.execute_script('window.scrollTo(0, 0)')
+    height = page.evaluate_script('document.documentElement.scrollHeight')
+    viewport = page.evaluate_script('window.innerWidth')
+    screenshot = page.driver.browser.execute_cdp('Page.captureScreenshot', format: 'png',
+                                                 captureBeyondViewport: true,
+                                                 clip: { x: 0, y: 0, width: viewport, height: height, scale: 1 })
+    File.binwrite(directory.join("new-product-#{width}-#{state}.png"), Base64.decode64(screenshot.fetch('data')))
+  end
 end
