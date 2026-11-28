@@ -7,8 +7,8 @@ en:
       consent: Consent
       message_hint: Optional. Up to 2,000 characters.
       sending: Sending…
-      email_invalid: does not have a valid format.
-      phone_invalid: does not have a valid format for the selected country.
+      email_invalid: has an unexpected format. Use an address like name@company.com.
+      phone_invalid: does not match the selected country's format. Check the dialing code and digits.
       phone_pending: cannot be validated yet. Please wait a moment.
       phone_unavailable: could not be validated. Reload the page and try again.
       network_error: We could not confirm the submission. Check your connection and try again. Your details remain
