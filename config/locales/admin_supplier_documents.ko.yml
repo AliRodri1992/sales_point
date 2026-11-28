@@ -54,7 +54,7 @@ ko:
       no_description: "설명 없음"
       no_results: "조건에 맞는 문서가 없습니다."
       upload_hint: "'문서 업로드'에서 첫 파일을 추가하세요."
-      invalid_file: "파일이 유효하지 않거나 10MB 제한을 초과했습니다."
+      invalid_file: "파일을 첨부하지 못했습니다. 지원되는 형식의 10MB 이하 파일을 선택하세요."
       messages:
         uploaded: "문서가 등록되었습니다."
         updated: "문서 정보가 공급업체 상세 정보에 저장되었습니다. 문서를 열어 변경 사항을 확인하세요."
