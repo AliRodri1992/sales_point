@@ -54,7 +54,7 @@ es:
       no_description: "Sin descripción"
       no_results: "No se encontraron documentos con estos filtros."
       upload_hint: "Usa «Subir documento» para adjuntar tu primer archivo."
-      invalid_file: "El archivo no es válido o supera el límite de 10 MB."
+      invalid_file: "No se pudo aceptar el archivo. Selecciona un formato permitido de máximo 10 MB."
       messages:
         uploaded: "Documento agregado correctamente."
         updated: "Los datos del documento se actualizaron en el expediente del proveedor. Abre su ficha para revisar los cambios."
