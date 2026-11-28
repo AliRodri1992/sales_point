@@ -104,7 +104,7 @@ en:
         pending_orders: "Resolve open purchase orders first."
         pending_returns: "Resolve pending returns first."
         not_authorized: "You are not authorized to manage this branch."
-        invalid_transition: "This status transition is not allowed."
+        invalid_transition: "This status change is unavailable. Check the current status and the available options."
         reason_required: "Provide a reason for this change."
         reason_too_long: "The reason must not exceed 2000 characters."
         organization_inactive: "The organization must be active."
