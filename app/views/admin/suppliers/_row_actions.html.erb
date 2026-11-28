@@ -1,0 +1,40 @@
+<div class="catalog-list-row-actions delta-table-actions" role="group"
+     aria-label="<%= t('admin.suppliers.index.columns.actions') %>">
+  <% if supplier.deleted_at.nil? && policy(supplier).show? %>
+    <%= link_to admin_supplier_path(supplier),
+                class: 'catalog-list-icon-button delta-table-action',
+                data: { tooltip: t('admin.suppliers.index.show'), turbo_frame: '_top',
+                        loading_message: t('admin.action_loader.opening') },
+                aria: { label: "#{t('admin.suppliers.index.show')}: #{supplier.name}" } do %>
+      <%= promotion_icon('eye', class: 'size-4') %>
+    <% end %>
+  <% end %>
+  <% if supplier.deleted_at.nil? && policy(supplier).edit? %>
+    <%= link_to edit_admin_supplier_path(supplier),
+                class: 'catalog-list-icon-button delta-table-action',
+                data: { tooltip: t('admin.suppliers.index.edit'), turbo_frame: '_top',
+                        loading_message: t('admin.action_loader.editing') },
+                aria: { label: "#{t('admin.suppliers.index.edit')}: #{supplier.name}" } do %>
+      <%= promotion_icon('edit', class: 'size-4') %>
+    <% end %>
+  <% end %>
+  <% if supplier.deleted_at.nil? && policy(supplier).destroy? %>
+    <%= button_to admin_supplier_path(supplier), method: :delete,
+                  form: { data: { loading_message: t('admin.action_loader.archiving') } },
+                  data: { controller: 'swal-confirm', tooltip: t('admin.suppliers.index.delete'),
+                          turbo_frame: '_top', turbo_confirm: t('admin.suppliers.index.confirm_delete'),
+                          confirm_record: supplier.name, swal_cancel_text: t('admin.suppliers.confirm.cancel') },
+                  class: 'catalog-list-icon-button delta-table-action delta-table-action--danger',
+                  aria: { label: "#{t('admin.suppliers.index.delete')}: #{supplier.name}" } do %>
+      <%= promotion_icon('archive', class: 'size-4') %>
+    <% end %>
+  <% elsif supplier.deleted_at.present? && policy(supplier).restore? %>
+    <%= button_to restore_admin_supplier_path(supplier), method: :patch,
+                  form: { data: { loading_message: t('admin.action_loader.archiving') } },
+                  data: { tooltip: t('admin.suppliers.lifecycle.restore') },
+                  class: 'catalog-list-icon-button delta-table-action',
+                  aria: { label: "#{t('admin.suppliers.lifecycle.restore')}: #{supplier.name}" } do %>
+      <%= delta_icon('arrow-path', class: 'size-4') %>
+    <% end %>
+  <% end %>
+</div>
