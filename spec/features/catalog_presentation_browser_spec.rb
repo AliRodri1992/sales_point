@@ -71,6 +71,10 @@ RSpec.describe 'Unified catalog presentation', type: :feature, js: true do
         within('.languages-directory-sort') do
           find("a.languages-sort-direction[href*='direction=asc'][href*='sort=#{sort}']").click
         end
+      elsif key == 'products'
+        within('.products-directory-sort') do
+          find("a.promotion-sort-direction[href*='direction=asc'][href*='sort=#{sort}']").click
+        end
       else
         find('.catalog-list-mobile-sort summary').send_keys(:enter)
         within('.catalog-list-mobile-sort') { find("a[href*='direction=asc'][href*='sort=#{sort}']").click }
