@@ -56,7 +56,7 @@ en:
       cfdi_preview_select_supplier: "Select a supplier before uploading XML."
       cfdi_preview_loading: "Reading CFDI..."
       cfdi_preview_success: "CFDI read: %{count} concepts. Review totals and dates before saving; SAT status is checked on posting."
-      cfdi_preview_error: "The CFDI could not be parsed."
+      cfdi_preview_error: "The CFDI could not be read. Check that the file is complete and upload it again."
       download_xml: "Download XML"
       line_items: "Line items"
       applications: "Allocations"
