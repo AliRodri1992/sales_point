@@ -1,7 +1,7 @@
 es:
   admin:
     supplier_details:
-      geocoding_failed: "No se pudo geolocalizar"
+      geocoding_failed: "No se encontró la ubicación. Revisa la dirección e inténtalo de nuevo."
       geocoding_low_confidence: "Ubicación aproximada: revisar precisión"
       geocoding_requeued: "Se solicitó nuevamente la ubicación."
       location_zoom_in: "Acercar mapa"
