@@ -7,7 +7,7 @@ en:
           attributes:
             rfc:
               person_type_mismatch: "does not match the selected person type"
-              invalid_date: "contains an invalid date"
+              invalid_date: "contains a date that does not exist. Check the day, month and year."
         contact:
           attributes:
             primary:
@@ -744,7 +744,7 @@ en:
         cancel: Cancel
         details_subtitle: Define the role name, type, status, and description.
         details_title: Role details
-        error_title: The role could not be saved
+        error_title: The role could not be saved. Check the highlighted fields.
         fields:
           description: Description
           description_placeholder: Describe this role's responsibilities.
@@ -850,7 +850,7 @@ en:
         delete: "Delete"
         edit: "Edit"
         view: "View"
-      cannot_delete_self: "You cannot delete your own account."
+      cannot_delete_self: "The account in use cannot be deleted here. Use another authorized account."
       confirm:
         cancel: Cancel
       confirm_delete: "Are you sure you want to delete the user %{name}?"
@@ -1142,7 +1142,7 @@ en:
       contact_title: Contact Details
       continue: Continue
       validation_title: Complete the required fields.
-      invalid_email: Email is invalid.
+      invalid_email: "The email format is not recognized. Use an address like name@company.com."
       copyright: "© %{year} Delta POS Inc. All rights reserved."
       email: Corporate email
       error_summary: We could not send your request. Check the fields and try again.
@@ -1186,7 +1186,7 @@ en:
         back_home: Back to home
       return_prompt: Prefer to explore the platform yourself?
       submit: Schedule Demo
-      invalid_message: The message cannot exceed 2,000 characters.
+      invalid_message: "The message exceeds 2,000 characters. Shorten it to continue."
       theme: Theme
       theme_option: Theme color %{number}
 
@@ -1257,9 +1257,9 @@ en:
         benefit_two_title: Universal POS Compatibility
         brand_alt: Delta POS logo symbol
         brand_tagline: Point of Sale
-        error_banner_title: "We couldn't complete your registration"
+        error_banner_title: "Registration could not be completed. Check the highlighted fields."
         client_validation_branches: The number of branches must be at least 1.
-        client_validation_password_match: The passwords do not match.
+        client_validation_password_match: "The passwords do not match. Enter the same password in both fields."
         client_validation_required: "%{field} is required."
         client_validation_tax_id: The tax ID must contain 12 or 13 characters.
         client_validation_terms: "Terms and Privacy Policy must be accepted before creating your account."
@@ -1456,7 +1456,7 @@ en:
       in_future: must be a future date and time
       invalid: is invalid
       invalid_format: is invalid
-      invalid_url: must be a valid URL
+      invalid_url: must include a complete address, such as https://example.com
       less_than: must be less than %{count}
       less_than_or_equal_to: must be less than or equal to %{count}
       none: must be nil
