@@ -7,7 +7,7 @@
   flex-wrap: nowrap;
   gap: .375rem;
 }
-.delta-table-actions form { display: inline-flex; margin: 0; flex: 0 0 auto; }
+.delta-table-actions > form { display: inline-flex; margin: 0; flex: 0 0 auto; }
 .delta-table-actions .delta-table-action {
   display: inline-flex;
   align-items: center;
@@ -51,4 +51,12 @@
 }
 @media (max-width: 640px) {
   .delta-table-actions { gap: .375rem; }
+}
+
+.promotion-directory-workspace .promotion-row-actions .delta-table-action,
+.languages-directory-workspace .languages-row-actions .delta-table-action {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
 }
