@@ -19,6 +19,22 @@ RSpec.describe Language, type: :model do
       expect(language.errors[:code]).to include("can't be blank")
     end
 
+    it 'shows only the required error for an empty code' do
+      ['', '  ', nil].each do |value|
+        language = build(:language, code: value)
+        expect(language).not_to be_valid
+        expect(language.errors.details[:code].pluck(:error)).to eq([:blank])
+      end
+    end
+
+    it 'shows only the required error for an empty flag code' do
+      ['', '  ', nil].each do |value|
+        language = build(:language, flag_iso: value)
+        expect(language).not_to be_valid
+        expect(language.errors.details[:flag_iso].pluck(:error)).to eq([:blank])
+      end
+    end
+
     it 'requires a unique code' do
       create(:language, code: 'en')
       language = build(:language, code: 'en')

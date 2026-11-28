@@ -13,7 +13,7 @@ class Language < ApplicationRecord
   validates :code,
             presence: true,
             uniqueness: { case_sensitive: false, conditions: -> { where(deleted_at: nil) } },
-            format: { with: /\A[a-z]{2}\z/ },
+            format: { with: /\A[a-z]{2}\z/, allow_blank: true },
             length: { maximum: 2 }
 
   validates :name,
@@ -26,8 +26,8 @@ class Language < ApplicationRecord
 
   validates :flag_iso,
             presence: true,
-            length: { is: 2 },
-            format: { with: /\A[a-z]{2}\z/ }
+            length: { is: 2, allow_blank: true },
+            format: { with: /\A[a-z]{2}\z/, allow_blank: true }
 
   enum :status,
        {
