@@ -23,7 +23,7 @@ export default class extends Controller {
 
     const results = document.getElementById("categories_list")
     if (results) {
-      this.syncResults(results)
+      this.syncSortVisibility(results)
       this.resultsObserver = new MutationObserver(() => this.syncResults(results))
       this.resultsObserver.observe(results, { childList: true, subtree: true })
     }
@@ -79,17 +79,21 @@ export default class extends Controller {
     node[attribute] = url.toString()
   }
 
+  syncSortVisibility(frame) {
+    const directory = frame.querySelector(".categories-directory")
+    const sortControl = this.element.querySelector("[data-categories-sort-control]")
+    if (!directory || !sortControl) return
+
+    const hasRecords = directory.dataset.categoriesHasRecords === "true"
+    sortControl.hidden = !hasRecords
+    sortControl.classList.toggle("hidden", !hasRecords)
+  }
+
   syncResults(frame) {
     const directory = frame.querySelector(".categories-directory")
     if (!directory) return
 
-    const sortControl = this.element.querySelector("[data-categories-sort-control]")
-    if (sortControl) {
-      const hasRecords = directory.dataset.categoriesHasRecords === "true"
-      sortControl.hidden = !hasRecords
-      sortControl.classList.toggle("hidden", !hasRecords)
-    }
-
+    this.syncSortVisibility(frame)
     const state = {
       category_sort: directory.dataset.categoriesCurrentSort,
       category_direction: directory.dataset.categoriesCurrentDirection
