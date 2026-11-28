@@ -229,7 +229,7 @@ ko:
       preview_updated: "미리보기 업데이트 완료"
       preview_failed: "선언된 변수와 메시지 내용을 확인하세요."
       compare_preview_hint: "각 버전의 실제 표시 모습과 소스 코드를 비교하세요."
-      compare_preview_error: "이 버전의 미리보기를 생성할 수 없습니다."
+      compare_preview_error: "이 버전의 미리보기를 생성하지 못했습니다. 변수를 확인한 후 다시 시도하세요."
       compare_source_title: "HTML 소스"
       compare_plain_title: "일반 텍스트"
       compare_sample_hint: "예시 미리보기이며 이메일은 발송되지 않습니다."
