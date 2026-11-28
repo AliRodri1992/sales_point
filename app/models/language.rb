@@ -85,7 +85,10 @@ class Language < ApplicationRecord
     end
     return false if errors.any?
 
-    update(status: :active)
+    update!(status: :active)
+    true
+  rescue ActiveRecord::RecordInvalid
+    false
   end
 
   # Keep user language preferences from pointing to a locale that is no longer selectable.
@@ -93,7 +96,10 @@ class Language < ApplicationRecord
     self.class.transaction do
       update!(status: :inactive)
       default = self.class.selectable.find_by(code: I18n.default_locale.to_s)
+      # A bulk preference reassignment avoids triggering unrelated user lifecycle callbacks.
+      # rubocop:disable Rails/SkipsModelValidations
       users.update_all(language_id: default&.id)
+      # rubocop:enable Rails/SkipsModelValidations
     end
     true
   rescue ActiveRecord::RecordInvalid

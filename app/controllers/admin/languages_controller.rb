@@ -3,6 +3,7 @@
 module Admin
   class LanguagesController < ApplicationController
     include Admin::LanguagesListing
+    include Admin::LanguageLifecycle
 
     layout 'admin_dashboard'
     before_action :authenticate_user!
@@ -30,8 +31,7 @@ module Admin
 
     def create
       @language = Language.new(language_params)
-      # A default locale created during initial setup must remain active.
-      @language.status = @language.code == I18n.default_locale.to_s ? :active : :inactive
+      assign_initial_status
 
       if persist_new_language
         load_languages
@@ -64,28 +64,6 @@ module Admin
       else
         render :edit, formats: :html, status: :unprocessable_content
       end
-    end
-
-    def activate
-      return lifecycle_response(:activated) if @language.active?
-
-      unless @language.activate_if_ready
-        return redirect_to admin_language_path(@language),
-                           alert: @language.errors.full_messages.to_sentence, status: :see_other
-      end
-
-      lifecycle_response(:activated)
-    end
-
-    def deactivate
-      return lifecycle_response(:deactivated) if @language.inactive?
-
-      unless @language.deactivate_and_reassign_users
-        return redirect_to admin_language_path(@language),
-                           alert: @language.errors.full_messages.to_sentence, status: :see_other
-      end
-
-      lifecycle_response(:deactivated)
     end
 
     def destroy
@@ -125,10 +103,8 @@ module Admin
       params.expect(language: %i[name code flag_iso])
     end
 
-    def lifecycle_response(action)
-      notify_language(current_user, @language, 'updated')
-      redirect_to admin_language_path(@language),
-                  notice: t("admin.languages.ui.lifecycle.#{action}"), status: :see_other
+    def assign_initial_status
+      @language.status = @language.code == I18n.default_locale.to_s ? :active : :inactive
     end
 
     def persist_new_language
