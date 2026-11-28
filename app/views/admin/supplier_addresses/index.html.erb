@@ -86,7 +86,7 @@
     <div data-supplier-addresses-target="empty" data-address-empty="<%= @address_page.status %>"
          class="<%= 'hidden' if @address_page.total_count.positive? %> flex min-h-[340px] items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-9 text-center sm:px-8">
       <div class="mx-auto max-w-xl">
-        <%= image_tag 'saddresses.png', alt: '', loading: 'lazy', class: 'mx-auto h-auto w-full max-w-[240px] sm:max-w-[260px]' %>
+        <span class="mx-auto flex size-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700" aria-hidden="true"><%= sidebar_empty_state_icon(:suppliers, class_name: 'size-8') %></span>
         <h2 class="mt-3 font-jakarta text-xl font-bold text-slate-900">
           <%= @address_page.status == 'deleted' ? t('admin.supplier_details.empty_deleted_addresses_title') : t('admin.supplier_dossier.address_cards.empty_title') %>
         </h2>

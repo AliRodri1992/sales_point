@@ -42,7 +42,7 @@
     <% end %>
     <%= render 'admin/shared/catalog_mobile_sort', frame: 'units_of_measure_list', columns: {
           'name' => t('admin.units_of_measure.form.name'), 'code' => t('admin.units_of_measure.form.code'),
-          'decimal_precision' => t('admin.units_of_measure.form.precision') } %>
+          'decimal_precision' => t('admin.units_of_measure.form.precision') } if @units.any? %>
   </header>
   <% if @units.any? %>
     <div class="catalog-list-desktop-table">

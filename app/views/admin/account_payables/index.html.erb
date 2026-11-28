@@ -64,7 +64,7 @@
   <% end %>
     
   </div>
-  <% if @total_payables.positive? %>
+  <% if @payables.any? %>
   <nav data-account-payables-pagination class="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600" aria-label="Payables pages">
     <div class="flex flex-wrap items-center gap-3">
       <% if @total_payables.positive? %>

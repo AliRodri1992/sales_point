@@ -25,6 +25,7 @@
   </section>
   <% if @deleted_users.empty? %>
     <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-500">
+      <span class="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700" aria-hidden="true"><%= sidebar_empty_state_icon(:users) %></span>
       <%= t('admin.users.status_management.no_deleted_accounts') %>
     </div>
   <% else %>

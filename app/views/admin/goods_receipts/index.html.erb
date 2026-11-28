@@ -7,5 +7,5 @@
       <span class="ml-3 text-sm text-slate-500"><%= l(receipt.received_at, format: :short) %></span>
     <% end %>
   <% end %>
-  <% if @receipts.empty? %><p><%= t('admin.purchases.empty') %></p><% end %>
+  <%= render 'admin/shared/table_empty_state', icon: :purchase_orders, message: t('admin.purchases.empty') if @receipts.empty? %>
 </div>

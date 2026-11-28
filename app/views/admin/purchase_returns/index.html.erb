@@ -6,4 +6,4 @@
     <%= t("admin.purchases.statuses.#{record.status}") %>
   <% end %>
 <% end %>
-<% if @returns.empty? %><p><%= t('admin.purchases.empty') %></p><% end %></div>
+<%= render 'admin/shared/table_empty_state', icon: :purchase_orders, message: t('admin.purchases.empty') if @returns.empty? %></div>
