@@ -615,7 +615,7 @@ en:
         update: Update product
       index:
         card_title: Registered products
-        not_found: Product not found.
+        not_found: The product was not found. Return to the catalog and check if it is still available.
         columns:
           actions: Actions
           category: Category
@@ -696,7 +696,7 @@ en:
           destroyed: Language %{name} deleted
           updated: Language %{name} updated
         mark_all_read: Mark all as read
-        message_unavailable: Message unavailable
+        message_unavailable: The message could not be displayed. Reopen the conversation.
         new_message: New message
         performed_by: Performed by %{user}
         product:
