@@ -611,7 +611,7 @@ ko:
         update: 상품 업데이트
       index:
         card_title: 등록된 상품
-        not_found: 상품을 찾을 수 없습니다.
+        not_found: 상품을 찾을 수 없습니다. 목록으로 돌아가 상품이 아직 있는지 확인하세요.
         columns:
           actions: 작업
           category: 카테고리
@@ -692,7 +692,7 @@ ko:
           destroyed: 언어 %{name}이(가) 삭제되었습니다
           updated: 언어 %{name}이(가) 업데이트되었습니다
         mark_all_read: 모두 읽음으로 표시
-        message_unavailable: 메시지를 사용할 수 없습니다
+        message_unavailable: 메시지를 표시하지 못했습니다. 대화를 다시 열어 보세요.
         new_message: 새 메시지
         performed_by: '수행자: %{user}'
         product:
