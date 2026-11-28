@@ -82,15 +82,9 @@ RSpec.describe 'Promotion campaigns', type: :feature, js: true do
     visit new_admin_promotion_path
     page.current_window.resize_to(390, 900)
 
-    expect(page.evaluate_script(
-        "getComputedStyle(document.querySelector('.promotion-benefit-row')).borderTopWidth"
-    )).to eq('0px')
-    expect(page.evaluate_script(
-        "getComputedStyle(document.querySelector('.promotion-benefit-row')).paddingTop"
-    )).to eq('0px')
-    expect(page.evaluate_script(
-        "getComputedStyle(document.querySelector('.promotion-benefit-row .promotion-editor-remove')).borderTopWidth"
-    )).to eq('0px')
+    expect(computed_style('.promotion-benefit-row', 'borderTopWidth')).to eq('0px')
+    expect(computed_style('.promotion-benefit-row', 'paddingTop')).to eq('0px')
+    expect(computed_style('.promotion-benefit-row .promotion-editor-remove', 'borderTopWidth')).to eq('0px')
 
     click_button 'Add condition'
     condition = find('.promotion-condition-row')
@@ -247,32 +241,20 @@ RSpec.describe 'Promotion campaigns', type: :feature, js: true do
     visit admin_promotions_path
 
     expect(page).to have_css('.promotion-metric--active .promotion-metric-icon svg')
-    expect(page.evaluate_script(
-        "getComputedStyle(document.querySelector('.promotion-metric--active .promotion-metric-icon')).backgroundColor"
-    )).to eq('rgb(236, 253, 245)')
-    expect(page.evaluate_script(
-        "getComputedStyle(document.querySelector('.promotion-module-icon')).backgroundColor"
-    )).to eq('rgb(209, 250, 229)')
+    expect(computed_style('.promotion-metric--active .promotion-metric-icon', 'backgroundColor')).to eq('rgb(236, 253, 245)')
+    expect(computed_style('.promotion-module-icon', 'backgroundColor')).to eq('rgb(209, 250, 229)')
 
     visit admin_promotion_path(campaign)
     page.current_window.resize_to(390, 900)
     expect(page).to have_css('.promotion-heading-actions .catalog-button', count: 2)
-    expect(page.evaluate_script(
-        "getComputedStyle(document.querySelector('.promotion-heading-actions')).justifyContent"
-    )).to be_in(%w[flex-start flow-start])
-    expect(page.evaluate_script(
-        "Math.round(document.querySelector('.promotion-module-icon').getBoundingClientRect().width)"
-    )).to eq(43)
+    expect(computed_style('.promotion-heading-actions', 'justifyContent')).to be_in(%w[flex-start flow-start])
+    expect(promotion_module_icon_width).to eq(43)
 
     visit edit_admin_promotion_path(campaign)
     click_button 'Add condition'
     expect(page).to have_css('.promotion-condition-row')
-    expect(page.evaluate_script(
-        "getComputedStyle(document.querySelector('.promotion-condition-row')).borderTopWidth"
-    )).to eq('0px')
-    expect(page.evaluate_script(
-        "getComputedStyle(document.querySelector('.promotion-heading-actions')).justifyContent"
-    )).to be_in(%w[flex-start flow-start])
+    expect(computed_style('.promotion-condition-row', 'borderTopWidth')).to eq('0px')
+    expect(computed_style('.promotion-heading-actions', 'justifyContent')).to be_in(%w[flex-start flow-start])
   end
 
   scenario 'uses the catalog pagination controls for both commercial directories' do
@@ -298,5 +280,12 @@ RSpec.describe 'Promotion campaigns', type: :feature, js: true do
       expect(page).to have_css('.catalog-list-pagination [aria-current="page"]', exact_text: '1')
       expect(page.evaluate_script('document.documentElement.scrollWidth <= innerWidth')).to be(true)
     end
+  end
+  def computed_style(selector, property)
+    page.evaluate_script("getComputedStyle(document.querySelector(#{selector.to_json})).#{property}")
+  end
+
+  def promotion_module_icon_width
+    page.evaluate_script("Math.round(document.querySelector('.promotion-module-icon').getBoundingClientRect().width)")
   end
 end
