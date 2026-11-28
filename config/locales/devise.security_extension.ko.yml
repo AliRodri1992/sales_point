@@ -18,8 +18,8 @@ ko:
           one: 대문자를 하나 이상 포함해야 합니다
           other: 대문자를 %{count}개 이상 포함해야 합니다
   devise:
-    invalid_captcha: "입력한 CAPTCHA가 올바르지 않습니다."
-    invalid_security_question: "보안 질문에 대한 답변이 올바르지 않습니다."
+    invalid_captcha: "보안 확인이 완료되지 않았습니다. 다시 확인한 후 계속하세요."
+    invalid_security_question: "보안 질문의 답이 일치하지 않습니다. 답변을 확인한 후 다시 시도하세요."
     paranoid_verify:
       code_required: "지원팀에서 제공한 코드를 입력하세요."
     paranoid_verification_code:
@@ -38,4 +38,4 @@ ko:
         new_password_confirmation: "새 비밀번호 확인"
         change_my_password: "비밀번호 변경"
     failure:
-      expired: "계정이 비활성 상태로 만료되었습니다. 애플리케이션 관리자에게 문의하세요."
+      expired: "오랫동안 계정을 사용하지 않아 접근할 수 없습니다. 관리자에게 접근 복구를 요청하세요."
