@@ -35,7 +35,7 @@ ko:
       notice: "답변은 Delta POS 안내서를 기반으로 하며 데이터를 변경하지 않습니다."
       question_product: "Dar de alta un producto"
       question_supplier: "Dar de alta un proveedor"
-      question_error: "Corregir un error de validación"
+      question_error: "유효성 검사 오류 수정"
       question_steps: "Cómo utilizar este módulo"
       empty: "항목을 선택하거나 질문을 입력하세요."
       processing: "안내서 검색 중..."
