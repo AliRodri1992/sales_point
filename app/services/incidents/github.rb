@@ -56,19 +56,30 @@ module Incidents
 
     def request(method, path, token, payload = nil)
       uri = URI("https://api.github.com#{path}")
+      response = send_request(uri, build_request(method, uri, token, payload))
+      validate_response!(response)
+      JSON.parse(response.body)
+    end
+
+    def build_request(method, uri, token, payload)
       message = (method == :post ? Net::HTTP::Post : Net::HTTP::Get).new(uri)
       message['Authorization'] = "Bearer #{token}"
       message['Accept'] = 'application/vnd.github+json'
       message['User-Agent'] = 'DeltaPOS-Incidents'
       message['Content-Type'] = 'application/json'
       message.body = payload.to_json if payload
-      response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 5, read_timeout: 12) do |http|
+      message
+    end
+
+    def send_request(uri, message)
+      Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 5, read_timeout: 12) do |http|
         http.request(message)
       end
+    end
+
+    def validate_response!(response)
       raise Rejected, "GitHub HTTP #{response.code}" if response.is_a?(Net::HTTPClientError)
       raise IOError, "GitHub HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess)
-
-      JSON.parse(response.body)
     end
   end
 end
