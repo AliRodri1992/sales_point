@@ -45,7 +45,7 @@ es:
         scheduled: "Programado"
         completed: "Completado"
         cancelled: "Cancelado"
-      supplier_unavailable: "Proveedor no disponible para programar nuevas actividades."
+      supplier_unavailable: "No se pueden programar actividades para este proveedor. Revisa su estado antes de continuar."
       specific_schedule: "Horario específico"
       all_schedules: "Todos los horarios"
       edit_exception: "Editar excepción"
