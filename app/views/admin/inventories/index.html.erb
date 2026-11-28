@@ -246,6 +246,7 @@
       </div>
     <% else %>
       <div class="px-6 py-12 text-center">
+        <span class="mx-auto mb-4 inline-flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700" aria-hidden="true"><%= sidebar_empty_state_icon(:inventory_overview) %></span>
         <h3 class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.inventory.empty.title') %></h3>
         <p class="mt-2 text-sm text-slate-600"><%= t('admin.branch_lifecycle.inventory_empty') %></p>
         <%= link_to t('admin.inventory.actions.clear'), admin_branch_inventories_path(@branch), class: 'mt-4 inline-flex font-semibold text-emerald-700 hover:underline' %>

@@ -196,7 +196,7 @@ end %>
                         created_at_from created_at_to updated_at_from updated_at_to] %>
     <% has_filters = filter_keys.any? { |key| params[key].present? && params[key] != 'all' } %>
     <div class="flex flex-col items-center gap-3 px-6 py-12 text-center sm:px-12">
-      <%= image_tag 'deltin/waving.svg', alt: '', loading: 'lazy', class: 'mb-1 h-28 w-28 object-contain' %>
+      <span class="mb-1 inline-flex size-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700" aria-hidden="true"><%= sidebar_empty_state_icon(:suppliers, class_name: 'size-8') %></span>
       <h3 class="font-jakarta text-base font-bold text-slate-800">
         <%= t("admin.suppliers.index.#{has_filters ? 'no_results_title' : params[:archived] == '1' ? 'no_archived_title' : 'empty_title'}") %>
       </h3>

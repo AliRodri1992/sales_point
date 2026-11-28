@@ -165,7 +165,7 @@
     <% end %>
   </section>
   <% if @schedules.empty? %>
-    <div class="flex flex-col items-center rounded-2xl border border-dashed border-slate-200 bg-white px-6 py-12 text-center"><span class="flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"><%= delta_icon('calendar-days', class: 'size-7') %></span><p class="mt-4 font-jakarta text-base font-bold text-slate-900"><%= t('admin.supplier_ui.empty_schedules_title') %></p><p class="mt-2 max-w-md text-sm leading-6 text-slate-500"><%= t('admin.supplier_ui.empty_schedules_description') %></p></div>
+    <div class="flex flex-col items-center rounded-2xl border border-dashed border-slate-200 bg-white px-6 py-12 text-center"><span class="flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"><%= sidebar_empty_state_icon(:suppliers) %></span><p class="mt-4 font-jakarta text-base font-bold text-slate-900"><%= t('admin.supplier_ui.empty_schedules_title') %></p><p class="mt-2 max-w-md text-sm leading-6 text-slate-500"><%= t('admin.supplier_ui.empty_schedules_description') %></p></div>
   <% end %>
   <% deleted_schedules = @supplier.supplier_schedules.with_deleted.where.not(deleted_at: nil).includes(:branch) %>
   <% if deleted_schedules.any? %>

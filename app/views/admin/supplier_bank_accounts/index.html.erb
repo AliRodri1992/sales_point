@@ -93,7 +93,7 @@
       <% bank_filters_active = params[:q].present? || params[:bank].present? || @status != 'all' %>
       <div data-bank-accounts-empty class="mt-5 flex flex-col items-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 px-6 py-10 text-center sm:py-12">
         <span class="flex size-16 items-center justify-center rounded-2xl border border-emerald-100 bg-white text-emerald-700 shadow-sm">
-          <%= delta_icon(bank_filters_active ? 'magnifying-glass' : 'building-library', class: 'size-8') %>
+          <%= sidebar_empty_state_icon(:suppliers, class_name: 'size-8') %>
         </span>
         <h2 class="mt-4 font-jakarta text-base font-bold text-slate-900 sm:text-lg"><%= t(bank_filters_active ? 'admin.bank_cards.empty_filtered_title' : 'admin.accounts_payable.bank_list.empty_title') %></h2>
         <p class="mt-2 max-w-md text-sm leading-6 text-slate-500"><%= t(bank_filters_active ? 'admin.bank_cards.empty_filtered_description' : 'admin.accounts_payable.bank_list.empty_description') %></p>
