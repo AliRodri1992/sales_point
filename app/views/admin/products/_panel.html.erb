@@ -6,13 +6,13 @@
       <div>
         <p class="catalog-eyebrow"><%= t('admin.catalog_design.product_workspace') %></p>
         <h1><%= @product.persisted? ? t('admin.products.edit.label') : t('admin.products.new.title') %></h1>
-        <p><%= t('admin.catalog_design.product_intro') %></p>
+        <p><%= @product.persisted? ? t('admin.products.gallery_e.edit_intro', code: @product.code) : t('admin.products.gallery_e.new_intro') %></p>
       </div>
     </div>
     <%= link_to catalog_back_path(Product), class: 'catalog-button products-v9-back',
                 data: { turbo_frame: '_top' } do %>
       <%= delta_icon('arrow-left', class: 'size-4', aria: { hidden: true }) %>
-      <%= t('admin.catalog_design.back') %>
+      <%= t('admin.products.gallery_e.back') %>
     <% end %>
   </header>
   <%= render 'form', product: @product %>

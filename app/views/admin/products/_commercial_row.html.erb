@@ -49,7 +49,7 @@
               data-action="nested-catalog#remove"
               aria-label="<%= t('admin.catalog_design.remove') %>">
         <%= delta_icon('trash', class: 'size-4', aria: { hidden: true }) %>
-        <%= t('admin.catalog_design.remove') %>
+        <span class="sr-only"><%= t('admin.catalog_design.remove') %></span>
       </button>
     <% else %>
       <span class="catalog-hint"><%= t('admin.products.gallery_e.retire_inactive') %></span>

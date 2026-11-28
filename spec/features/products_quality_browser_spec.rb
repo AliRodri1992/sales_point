@@ -97,4 +97,72 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
     expect(page).to have_css('#products_min_price[aria-invalid="true"]')
     expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
   end
+  scenario 'keeps gallery heights and configuration widths stable at responsive breakpoints' do
+    [1440, 1280, 1024, 768, 390].each do |width|
+      page.current_window.resize_to(width, 900)
+      visit new_admin_product_path
+      expect(page).to have_css('.products-e-photo-stage')
+
+      geometry = product_editor_geometry
+      expected_height = gallery_height_for(geometry.fetch('viewport'))
+      expect(geometry.fetch('photo')).to be_within(1).of(expected_height)
+      expect(geometry.fetch('overflow')).to be(false)
+      expect(geometry.fetch('help')).to be(true)
+      if geometry.fetch('viewport') > 1000
+        expect(geometry.fetch('pricing')).to eq(geometry.fetch('classification'))
+      end
+
+      click_button 'Add variant'
+      click_button 'Add presentation'
+      click_button 'Add another barcode'
+      expect(page).to have_css('.products-e-inline-row', count: 3)
+      expect(product_editor_geometry.fetch('cards')).to eq(geometry.fetch('cards'))
+      expect(product_editor_geometry.fetch('overflow')).to be(false)
+
+      all('.products-e-inline-remove').reverse_each(&:click)
+      expect(page).to have_no_css('.products-e-inline-row')
+      expect(product_editor_geometry.fetch('cards')).to eq(geometry.fetch('cards'))
+      expect(product_editor_geometry.fetch('overflow')).to be(false)
+    end
+  end
+
+  def gallery_height_for(viewport)
+    case viewport
+    when 0..420 then 195
+    when 421..650 then 215
+    when 651..1000 then 245
+    else 270
+    end
+  end
+
+  def product_editor_geometry
+    page.evaluate_script(<<~JS)
+      (() => {
+        const editor = document.querySelector('.products-e-editor');
+        const rect = selector => editor.querySelector(selector).getBoundingClientRect();
+        const width = rect('#product-identity').width;
+        const cards = [...editor.querySelectorAll('.products-e-additional')].map(card => {
+          const bounds = card.getBoundingClientRect();
+          return [Math.round(bounds.x), Math.round(bounds.width)];
+        });
+        const help = [...editor.querySelectorAll('.products-e-section')].every(card => {
+          const bounds = card.getBoundingClientRect();
+          const trigger = card.querySelector('[data-section-help-trigger]').getBoundingClientRect();
+          return trigger.right <= bounds.right && bounds.right - trigger.right < 25 &&
+            trigger.top >= bounds.top && trigger.top - bounds.top < 25;
+        });
+        return {
+          viewport: window.innerWidth,
+          photo: rect('.products-e-photo-stage').height,
+          pricing: Math.round(rect('#product-pricing').height),
+          classification: Math.round(rect('#product-classification').height),
+          cards,
+          help,
+          overflow: document.documentElement.scrollWidth > window.innerWidth ||
+            cards.some(card => Math.abs(card[1] - width) > 1)
+        };
+      })()
+    JS
+  end
+
 end
