@@ -45,7 +45,7 @@ ko:
         scheduled: "예정"
         completed: "완료"
         cancelled: "취소"
-      supplier_unavailable: "이 공급업체에는 새로운 일정을 등록할 수 없습니다."
+      supplier_unavailable: "이 공급업체에는 새 일정을 등록할 수 없습니다. 계속하기 전에 공급업체 상태를 확인하세요."
       specific_schedule: "특정 일정"
       all_schedules: "모든 일정"
       edit_exception: "예외 수정"
