@@ -2,4 +2,4 @@ en:
   admin:
     suppliers:
       onboarding:
-        address_validation_unavailable: "The fiscal address could not be validated. Please try again."
+        address_validation_unavailable: "The fiscal address could not be validated. Try again."
