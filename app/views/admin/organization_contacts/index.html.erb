@@ -5,9 +5,17 @@
     <% @contacts.each do |contact| %>
       <li class="flex items-center justify-between gap-3 py-3">
         <div><strong><%= contact.name %></strong><p class="text-sm text-slate-500"><%= [contact.position, contact.email, contact.phones.to_a.find { |phone| phone.deleted_at.nil? && phone.kind == 'mobile' && phone.primary? }&.number].reject(&:blank?).join(' · ') %></p></div>
-        <div class="flex gap-3">
-          <%= link_to t('admin.supplier_details.edit'), edit_admin_organization_contact_path(contact) %>
-          <%= button_to t('admin.supplier_details.delete'), admin_organization_contact_path(contact), method: :delete, data: { turbo_confirm: t('admin.supplier_details.confirm') }, class: 'text-rose-600' %>
+        <div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.supplier_details.contacts') %>">
+          <%= link_to edit_admin_organization_contact_path(contact), class: 'catalog-list-icon-button delta-table-action',
+                      data: { tooltip: t('admin.supplier_details.edit') }, aria: { label: t('admin.supplier_details.edit') } do %>
+            <%= promotion_icon('edit', class: 'size-4') %>
+          <% end %>
+          <%= button_to admin_organization_contact_path(contact), method: :delete,
+                        data: { turbo_confirm: t('admin.supplier_details.confirm'), tooltip: t('admin.supplier_details.delete') },
+                        class: 'catalog-list-icon-button delta-table-action delta-table-action--danger',
+                        aria: { label: t('admin.supplier_details.delete') } do %>
+            <%= promotion_icon('trash', class: 'size-4') %>
+          <% end %>
         </div>
       </li>
     <% end %>
@@ -17,7 +25,13 @@
     <% @organization.contacts.where.not(deleted_at: nil).order(updated_at: :desc).each do |contact| %>
       <li class="flex items-center justify-between gap-3 py-3">
         <span><%= contact.name %></span>
-        <%= button_to t('admin.supplier_details.restore'), restore_admin_organization_contact_path(contact), method: :patch, class: 'text-emerald-700' %>
+        <div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.supplier_details.contacts') %>">
+          <%= button_to restore_admin_organization_contact_path(contact), method: :patch,
+                        class: 'catalog-list-icon-button delta-table-action',
+                        data: { tooltip: t('admin.supplier_details.restore') }, aria: { label: t('admin.supplier_details.restore') } do %>
+            <%= delta_icon('arrow-path', class: 'size-4') %>
+          <% end %>
+        </div>
       </li>
     <% end %>
   </ul>

@@ -48,19 +48,19 @@
                 </span>
               </td>
               <td class="px-5 py-4 sm:px-6">
-                <div class="flex items-center justify-end gap-1">
+                <div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.clients.index.columns.actions') %>">
                   <% if policy(Client).show? %>
                     <%= link_to admin_client_path(client), data: { turbo_frame: '_top', tooltip: t('admin.clients.index.show') },
                                 aria: { label: t('admin.clients.index.show') },
-                                class: 'inline-flex size-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-emerald-600' do %>
-                      <%= delta_icon('eye', class: 'size-4') %>
+                                class: 'catalog-list-icon-button delta-table-action' do %>
+                      <%= promotion_icon('eye', class: 'size-4') %>
                     <% end %>
                   <% end %>
                   <% if policy(Client).update? %>
                     <%= link_to edit_admin_client_path(client), data: { turbo_frame: '_top', tooltip: t('admin.clients.index.edit') },
                                 aria: { label: t('admin.clients.index.edit') },
-                                class: 'inline-flex size-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-emerald-600' do %>
-                      <%= delta_icon('pencil-square', class: 'size-4') %>
+                                class: 'catalog-list-icon-button delta-table-action' do %>
+                      <%= promotion_icon('edit', class: 'size-4') %>
                     <% end %>
                   <% end %>
                   <% if policy(Client).destroy? %>
@@ -70,8 +70,8 @@
                                           swal_cancel_text: t('admin.clients.confirm.cancel'),
                                           confirm_record: client.name },
                                   aria: { label: t('admin.clients.index.delete') },
-                                  class: 'inline-flex size-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-2 focus-visible:outline-rose-600' do %>
-                      <%= delta_icon('trash', class: 'size-4') %>
+                                  class: 'catalog-list-icon-button delta-table-action delta-table-action--danger' do %>
+                      <%= promotion_icon('trash', class: 'size-4') %>
                     <% end %>
                   <% end %>
                 </div>

@@ -152,8 +152,13 @@
                   <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold <%= { 'out' => 'bg-rose-50 text-rose-700', 'low' => 'bg-amber-50 text-amber-800', 'available' => 'bg-emerald-50 text-emerald-800' }.fetch(stock_status) %>"><%= t("admin.inventory.stock_statuses.#{stock_status}") %></span>
                 </td>
                 <td class="px-5 py-4">
-                  <%= link_to t('admin.inventory.actions.manage'), admin_branch_inventories_path(inventory.branch),
-                              class: 'font-semibold text-emerald-700 hover:underline' %>
+                  <div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.inventory.columns.actions') %>">
+                    <%= link_to admin_branch_inventories_path(inventory.branch), class: 'catalog-list-icon-button delta-table-action',
+                                data: { tooltip: t('admin.inventory.actions.manage'), turbo_frame: '_top' },
+                                aria: { label: t('admin.inventory.actions.manage') } do %>
+                      <%= promotion_icon('edit', class: 'size-4') %>
+                    <% end %>
+                  </div>
                 </td>
               </tr>
             <% end %>

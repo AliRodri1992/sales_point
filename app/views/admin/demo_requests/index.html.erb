@@ -106,11 +106,14 @@
                 <%= l(demo_request.created_at, format: :short) %>
               </td>
               <td class="px-6 py-4 text-right">
-                <%= link_to admin_demo_request_path(demo_request),
-                            class: 'inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50' do %>
-                  <%= delta_icon('eye', class: 'size-4') %>
-                  <%= t('admin.demo_requests.index.view') %>
-                <% end %>
+                <div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.demo_requests.index.columns.actions') %>">
+                  <%= link_to admin_demo_request_path(demo_request),
+                              class: 'catalog-list-icon-button delta-table-action',
+                              data: { tooltip: t('admin.demo_requests.index.view'), turbo_frame: '_top' },
+                              aria: { label: t('admin.demo_requests.index.view') } do %>
+                    <%= promotion_icon('eye', class: 'size-4') %>
+                  <% end %>
+                </div>
               </td>
             </tr>
           <% end %>
