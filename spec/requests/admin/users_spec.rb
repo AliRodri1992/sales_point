@@ -502,7 +502,6 @@ RSpec.describe 'Admin::Users', type: :request do
     end
   end
 
-
   describe 'promotion-style directory controls' do
     it 'uses the shared sorting, page-size and numbered pagination components' do
       12.times do |index|
