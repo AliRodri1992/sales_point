@@ -79,9 +79,8 @@ module Admin
     end
 
     def registration_response(record)
-      flash[:notice] = t('incidents.created')
       respond_to do |format|
-        format.html { redirect_to admin_incident_path(record) }
+        format.html { redirect_to admin_incident_path(record), notice: t('incidents.created') }
         format.json { render json: { url: admin_incident_path(record) }, status: :created }
       end
     end
