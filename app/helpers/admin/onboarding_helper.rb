@@ -8,7 +8,8 @@ module Admin
                       payments: 4, migration: 5, team: 5 }.freeze
 
     def onboarding_required_note
-      safe_join(t('admin.onboarding_ui.required_help').split('*', -1), tag.span('*', class: 'text-rose-600 font-semibold'))
+      marker = tag.span('*', class: 'text-rose-600 font-semibold')
+      safe_join(t('admin.onboarding_ui.required_help').split('*', -1), marker)
     end
 
     def onboarding_step_complete?(step, progress)
