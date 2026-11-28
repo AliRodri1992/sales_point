@@ -207,6 +207,18 @@ RSpec.describe 'Languages administration quality', type: :feature, js: true do
     expect(page).to have_current_path(admin_languages_path)
   end
 
+  scenario 'confirms activation of a ready language from its details page' do
+    language = create(:language, code: 'ko', name: 'Korean', flag_iso: 'kr', status: 'inactive')
+    visit admin_language_path(language)
+
+    expect(page).to have_button('Activate language')
+    click_button 'Activate language'
+    find('.delta-confirm-accept', wait: 10).click
+
+    expect(page).to have_button('Deactivate language', wait: 10)
+    expect(language.reload).to be_active
+  end
+
   scenario 'closes the form using Escape without leaving the listing' do
     visit admin_languages_path
     click_link 'New language'

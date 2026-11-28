@@ -315,6 +315,11 @@ RSpec.describe 'Admin::Languages', type: :request do
            params: { language: { name: 'Unauthorized', code: 'zz', flag_iso: 'zz', status: 'inactive' } }
       expect(response).to have_http_status(:forbidden)
       expect(Language.find_by(code: 'zz')).to be_nil
+
+      language = create(:language, code: 'fr', status: 'inactive')
+      patch activate_admin_language_path(language)
+      expect(response).to have_http_status(:forbidden)
+      expect(language.reload).to be_inactive
     end
   end
 
