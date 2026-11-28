@@ -4,20 +4,20 @@ es:
     confirmations:
       confirmed: "Tu dirección de correo electrónico ha sido confirmada exitosamente."
       send_instructions: "Recibirás un correo electrónico con instrucciones sobre cómo confirmar tu dirección de correo electrónico en unos minutos."
-      send_paranoid_instructions: "Si tu dirección de correo electrónico existe en nuestra base de datos, recibirás un correo electrónico con instrucciones sobre cómo confirmar tu dirección de correo electrónico en unos minutos."
+      send_paranoid_instructions: "Si el correo está registrado, recibirás instrucciones para confirmarlo en unos minutos. Revisa también la carpeta de correo no deseado."
     failure:
       already_authenticated: "Ya has iniciado sesión."
-      inactive: "Tu cuenta aún no ha sido activada."
-      invalid: "correo electrónico o contraseña no válidos."
-      locked: "Tu cuenta está bloqueada."
+      inactive: "La cuenta todavía no está activa. Consulta las instrucciones de activación enviadas por correo."
+      invalid: "correo electrónico o contraseña no válidos. Revisa ambos datos e inténtalo nuevamente."
+      locked: "La cuenta está bloqueada. Utiliza las instrucciones de desbloqueo enviadas por correo."
       last_attempt: "Tienes un intento más antes de que tu cuenta sea bloqueada."
-      not_found_in_database: "correo electrónico o contraseña no válidos."
-      timeout: "Tu sesión ha expirado. Por favor inicia sesión nuevamente para continuar."
+      not_found_in_database: "correo electrónico o contraseña no válidos. Revisa ambos datos e inténtalo nuevamente."
+      timeout: "La sesión terminó por inactividad. Inicia sesión de nuevo para continuar."
       unauthenticated: "Necesitas iniciar sesión o registrarte antes de continuar."
-      unconfirmed: "Debes confirmar tu dirección de correo electrónico antes de continuar."
+      unconfirmed: "El correo todavía no está confirmado. Abre el enlace de confirmación para continuar."
       user:
-        invalid: "Correo electrónico o contraseña inválidos."
-        not_found_in_database: "Correo electrónico o contraseña inválidos."
+        invalid: "Correo electrónico o contraseña no válidos. Revisa ambos datos e inténtalo nuevamente."
+        not_found_in_database: "Correo electrónico o contraseña no válidos. Revisa ambos datos e inténtalo nuevamente."
     mailer:
       confirmation_instructions:
         subject: "Instrucciones de confirmación"
@@ -37,10 +37,10 @@ es:
         greeting: "¡Hola %{email}!"
         notification: "Te avisamos que tu contraseña ha sido cambiada."
     omniauth_callbacks:
-      failure: "No pudimos autenticarte desde %{kind} porque \"%{reason}\"."
+      failure: "No se pudo iniciar sesión con %{kind}. Inténtalo de nuevo o utiliza otro método de acceso."
       success: "Autenticado exitosamente desde la cuenta %{kind}."
     passwords:
-      no_token: "No puedes acceder a esta página sin venir desde un correo de restablecimiento de contraseña. Si viniste desde un correo de restablecimiento de contraseña, asegúrate de haber usado la URL completa proporcionada."
+      no_token: "El enlace para cambiar la contraseña no está disponible. Solicita uno nuevo desde la pantalla de acceso."
       send_instructions: "Recibirás un correo electrónico con instrucciones sobre cómo restablecer tu contraseña en unos minutos."
       send_paranoid_instructions: "Si tu dirección de correo electrónico existe en nuestra base de datos, recibirás un enlace de recuperación de contraseña en tu dirección de correo electrónico en unos minutos."
       updated: "Tu contraseña ha sido cambiada exitosamente. Has iniciado sesión."
@@ -48,8 +48,8 @@ es:
     registrations:
       destroyed: "¡Adiós! Tu cuenta ha sido cancelada exitosamente. Esperamos verte pronto."
       signed_up: "¡Bienvenido! Te has registrado exitosamente."
-      signed_up_but_inactive: "Te has registrado exitosamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta aún no está activada."
-      signed_up_but_locked: "Te has registrado exitosamente. Sin embargo, no pudimos iniciar sesión porque tu cuenta está bloqueada."
+      signed_up_but_inactive: "El registro se completó, pero la cuenta aún no está activa. Sigue las instrucciones de activación enviadas por correo."
+      signed_up_but_locked: "El registro se completó, pero la cuenta está bloqueada. Sigue las instrucciones de desbloqueo enviadas por correo."
       signed_up_but_unconfirmed: "Se ha enviado un mensaje con un enlace de confirmación a tu dirección de correo electrónico. Por favor sigue el enlace para activar tu cuenta."
       update_needs_confirmation: "Has actualizado tu cuenta exitosamente, pero necesitamos verificar tu nueva dirección de correo electrónico. Por favor revisa tu correo y sigue el enlace de confirmación para confirmar tu nueva dirección de correo electrónico."
       updated: "Tu cuenta ha sido actualizada exitosamente."
