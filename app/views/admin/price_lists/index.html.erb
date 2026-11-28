@@ -45,6 +45,7 @@
             <th scope="col"><%= t('admin.catalog_design.customer_segment') %></th>
             <th scope="col"><%= sort_link('starts_at', columns.fetch('starts_at')) %> / <%= sort_link('ends_at', columns.fetch('ends_at')) %></th>
             <th scope="col"><%= t('admin.catalog_design.status') %></th>
+            <th scope="col" class="catalog-list-actions-heading"><%= t('admin.catalog_design.actions') %></th>
           </tr></thead>
           <tbody>
             <% @records.each do |record| %>
@@ -56,6 +57,7 @@
                 <td><%= record.customer_segment.presence || t('admin.price_lists_ui.all_segments') %></td>
                 <td><%= price_list_period(record) %></td>
                 <td><%= price_list_status(record) %></td>
+                <td><%= render 'row_actions', record: record %></td>
               </tr>
             <% end %>
           </tbody>
@@ -76,6 +78,9 @@
               <div><dt><%= t('admin.catalog_design.customer_segment') %></dt><dd><%= record.customer_segment.presence || t('admin.price_lists_ui.all_segments') %></dd></div>
               <div><dt><%= t('admin.price_lists_ui.period') %></dt><dd><%= price_list_period(record) %></dd></div>
             </dl>
+            <div class="mt-3 border-t border-slate-100 pt-3">
+              <%= render 'row_actions', record: record %>
+            </div>
           </li>
         <% end %>
       </ul>

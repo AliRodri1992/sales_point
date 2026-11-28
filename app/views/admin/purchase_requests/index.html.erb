@@ -9,7 +9,7 @@
   <% if @requests.any? %>
   <table class="min-w-full divide-y divide-slate-100 text-sm">
     <thead><tr><% %w[code branch status needed_on].each do |key| %>
-      <th class="p-4 text-left"><%= t("admin.purchases.#{key}") %></th><% end %></tr></thead>
+      <th class="p-4 text-left"><%= t("admin.purchases.#{key}") %></th><% end %><th scope="col" class="p-3 text-right"><%= t('admin.catalog_design.actions') %></th></tr></thead>
     <tbody>
       <% @requests.each do |request| %>
         <tr class="border-t border-slate-100">
@@ -17,6 +17,8 @@
           <td class="p-4"><%= request.branch.name %></td>
           <td class="p-4"><%= t("admin.purchases.statuses.#{request.status}") %></td>
           <td class="p-4"><%= request.needed_on %></td>
+        
+          <td class="p-3"><%= render 'admin/shared/row_view_action', url: admin_purchase_request_path(request), name: request.code %></td>
         </tr>
       <% end %>
     </tbody>

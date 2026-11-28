@@ -7,14 +7,16 @@
   <%= render 'admin/financials/filters', path: admin_supplier_credit_notes_path, statuses: SupplierCreditNote.statuses.keys %>
   <div class="overflow-x-auto rounded-xl border border-slate-200"><% if @credits.any? %>
   <table data-financial-table="credits" class="w-full min-w-[760px] text-left text-sm">
-    <thead class="bg-slate-50"><tr><% %w[folio supplier issued_on amount balance status].each do |key| %><th class="p-3"><%= t("admin.accounts_payable.#{key}") %></th><% end %></tr></thead>
+    <thead class="bg-slate-50"><tr><% %w[folio supplier issued_on amount balance status].each do |key| %><th class="p-3"><%= t("admin.accounts_payable.#{key}") %></th><% end %><th scope="col" class="p-3 text-right"><%= t('admin.catalog_design.actions') %></th></tr></thead>
     <tbody><% @credits.each do |credit| %><tr class="border-t border-slate-100">
       <td class="p-3"><%= link_to credit.folio.presence || "##{credit.id}", admin_supplier_credit_note_path(credit), class: 'font-semibold text-emerald-800 hover:underline' %></td>
       <td class="p-3"><%= credit.supplier.name %></td><td class="p-3"><%= l(credit.issued_on) %></td>
       <td class="p-3"><%= number_to_currency(credit.total, unit: '') %> <%= credit.currency.code %></td>
       <td class="p-3"><%= number_to_currency(credit.total - @allocated_amounts.fetch(credit.id, 0), unit: '') %> <%= credit.currency.code %></td>
       <td class="p-3"><%= render 'admin/financials/status_badge', status: credit.status %></td>
-    </tr><% end %></tbody>
+    
+          <td class="p-3"><%= render 'admin/shared/row_view_action', url: admin_supplier_credit_note_path(credit), name: credit.folio.presence || credit.id %></td>
+        </tr><% end %></tbody>
   </table>
   <% else %>
     <%= render 'admin/shared/table_empty_state', icon: :account_payables, message: t('admin.accounts_payable.empty') %>
