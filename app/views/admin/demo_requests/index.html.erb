@@ -140,11 +140,14 @@
           <p class="mt-1 text-xs text-slate-500">
             <%= t('admin.demo_requests.index.assigned') %>: <%= demo_request.assigned_to&.display_name || t('admin.demo_requests.index.unassigned') %>
           </p>
-          <%= link_to admin_demo_request_path(demo_request),
-                      class: 'mt-4 inline-flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700' do %>
-            <%= delta_icon('eye', class: 'size-4') %>
-            <%= t('admin.demo_requests.index.view') %>
-          <% end %>
+          <div class="catalog-list-row-actions delta-table-actions mt-4 border-t border-slate-100 pt-3" role="group"
+               aria-label="<%= t('admin.demo_requests.index.columns.actions') %>">
+            <%= link_to admin_demo_request_path(demo_request), class: 'catalog-list-icon-button delta-table-action',
+                        data: { tooltip: t('admin.demo_requests.index.view'), turbo_frame: '_top' },
+                        aria: { label: t('admin.demo_requests.index.view') } do %>
+              <%= promotion_icon('eye', class: 'size-4') %>
+            <% end %>
+          </div>
         </article>
       <% end %>
     </div>
