@@ -104,7 +104,7 @@ ko:
         pending_orders: "미완료 구매 주문을 먼저 처리하세요."
         pending_returns: "대기 중인 반품을 먼저 처리하세요."
         not_authorized: "지점 상태를 변경할 권한이 없습니다."
-        invalid_transition: "허용되지 않는 상태 변경입니다."
+        invalid_transition: "현재 상태에서는 변경할 수 없습니다. 현재 상태와 사용 가능한 옵션을 확인하세요."
         reason_required: "변경 사유를 입력하세요."
         reason_too_long: "변경 사유는 2000자를 초과할 수 없습니다."
         organization_inactive: "조직이 활성 상태여야 합니다."
