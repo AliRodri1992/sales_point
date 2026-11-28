@@ -153,6 +153,9 @@ jobs:
       - name: Prepare test database
         run: bin/rails db:prepare
 
+      - name: Verify user-facing error message quality
+        run: bundle exec rspec spec/i18n/error_message_quality_spec.rb
+
       - name: Export generated schema for synchronization
         run: |
           echo "__SCHEMA_START__"
