@@ -53,8 +53,8 @@ es:
       created: "El usuario se registró y ya aparece en la lista. Revisa sus roles y permisos antes de que comience a utilizar el sistema."
       updated: "Los datos del usuario se guardaron. Revisa su información y los accesos asignados para confirmar los cambios."
       destroyed: "Usuario eliminado correctamente."
-      cannot_delete_self: "No puedes eliminar tu propia cuenta."
-      shared_account_cannot_delete: "No puedes eliminar esta cuenta porque también pertenece a otras organizaciones."
+      cannot_delete_self: "La cuenta en uso no puede eliminarse desde aquí. Utiliza otra cuenta autorizada."
+      shared_account_cannot_delete: "Esta cuenta también tiene acceso a otras empresas. Solicita una revisión de sus accesos antes de eliminarla."
       confirm_delete: "¿Estás seguro de que deseas eliminar al usuario %{name}?"
       confirm:
         cancel: Cancelar
