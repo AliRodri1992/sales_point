@@ -74,8 +74,8 @@
         <thead>
           <tr>
             <th scope="col" <%= 'aria-sort="' + (params[:direction] == 'desc' ? 'descending' : 'ascending') + '"' if params[:sort].blank? || params[:sort] == 'name' %>><%= sort_link('name', t('admin.languages.index.columns.language'), url_options: { action: 'index', id: nil, format: nil }, frame: '_top') %></th>
-            <th scope="col"><%= sort_link('code', t('admin.languages.index.columns.code'), url_options: { action: 'index', id: nil, format: nil }, frame: '_top') %></th>
-            <th scope="col"><%= sort_link('status', t('admin.languages.index.columns.status'), url_options: { action: 'index', id: nil, format: nil }, frame: '_top') %></th>
+            <th scope="col" <%= 'aria-sort="' + (params[:direction] == 'desc' ? 'descending' : 'ascending') + '"' if params[:sort] == 'code' %>><%= sort_link('code', t('admin.languages.index.columns.code'), url_options: { action: 'index', id: nil, format: nil }, frame: '_top') %></th>
+            <th scope="col" <%= 'aria-sort="' + (params[:direction] == 'desc' ? 'descending' : 'ascending') + '"' if params[:sort] == 'status' %>><%= sort_link('status', t('admin.languages.index.columns.status'), url_options: { action: 'index', id: nil, format: nil }, frame: '_top') %></th>
             <th scope="col" class="languages-actions-heading catalog-list-actions-heading"><%= t('admin.languages.index.columns.actions') %></th>
           </tr>
         </thead>

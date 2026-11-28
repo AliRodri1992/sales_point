@@ -549,7 +549,7 @@ RSpec.describe 'Admin::Languages', type: :request do
       document = Nokogiri::HTML(response.body)
       table = document.at_css('table.languages-directory-table')
       expect(table.at_css('caption.sr-only')).to be_present
-      row = table.at_css('tbody tr', text: language.name)
+      row = table.css('tbody tr').find { |item| item.at_css('.languages-code')&.text == language.code }
       expect(row).to be_present
       expect(row.at_css('.languages-name-link')['href']).to eq(admin_language_path(language))
       expect(row.at_css('.languages-status-dot')).to be_present
