@@ -21,6 +21,16 @@ RSpec.describe SidebarHelper, type: :helper do
     expect(svg['aria-hidden']).to eq('true')
   end
 
+  it 'uses exactly the same SVG artwork for empty states and sidebar navigation' do
+    %i[products categories languages units_of_measure promotions users price_lists].each do |module_name|
+      sidebar = Nokogiri::HTML.fragment(helper.sidebar_navigation_icon(module_name))
+      empty = Nokogiri::HTML.fragment(helper.sidebar_empty_state_icon(module_name))
+
+      expect(empty.at_css('svg')['data-sidebar-icon']).to eq(module_name.to_s.dasherize)
+      expect(empty.at_css('svg').inner_html).to eq(sidebar.at_css('svg').inner_html)
+    end
+  end
+
   it 'rejects unknown icon identifiers rather than silently showing the wrong symbol' do
     expect { helper.sidebar_navigation_icon(:unknown_module) }.to raise_error(KeyError)
   end
