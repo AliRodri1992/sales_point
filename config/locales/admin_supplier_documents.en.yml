@@ -15,7 +15,7 @@ en:
       description_placeholder: "Describe the document briefly"
       categories_label: "Document categories"
       search: "Search documents..."
-      filter_error: "Document filters could not be updated. Please try again."
+      filter_error: "Document filters could not be updated. Try again."
       retry: "Retry"
       format: "File type"
       status: "Status"
