@@ -222,9 +222,8 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
   def product_editor_geometry
     page.evaluate_script(<<~JS)
       (() => {
-        const editor = document.querySelector('.products-e-editor');
+        const editor = document.querySelector('.products-e-editor'), cards = [#{additional_card_geometry}];
         const rect = selector => editor.querySelector(selector).getBoundingClientRect();
-        const cards = [#{additional_card_geometry}];
         return { viewport: innerWidth, viewportHeight: innerHeight, photo: rect('.products-e-photo-stage').height,
           pricing_group_width: rect('.products-e-twins').width,
           pricing: Math.round(rect('#product-pricing').height),
