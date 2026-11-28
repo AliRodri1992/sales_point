@@ -54,7 +54,7 @@ en:
       no_description: "No description"
       no_results: "No documents match these filters."
       upload_hint: "Use “Upload document” to attach your first file."
-      invalid_file: "The file is invalid or exceeds the 10 MB limit."
+      invalid_file: "The file could not be accepted. Choose a supported file type of up to 10 MB."
       messages:
         uploaded: "Document uploaded successfully."
         updated: "The document details were updated in the supplier record. Open the document to review the changes."
