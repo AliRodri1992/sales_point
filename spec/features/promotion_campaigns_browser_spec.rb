@@ -241,7 +241,8 @@ RSpec.describe 'Promotion campaigns', type: :feature, js: true do
     visit admin_promotions_path
 
     expect(page).to have_css('.promotion-metric--active .promotion-metric-icon svg')
-    expect(computed_style('.promotion-metric--active .promotion-metric-icon', 'backgroundColor')).to eq('rgb(236, 253, 245)')
+    active_color = computed_style('.promotion-metric--active .promotion-metric-icon', 'backgroundColor')
+    expect(active_color).to eq('rgb(236, 253, 245)')
     expect(computed_style('.promotion-module-icon', 'backgroundColor')).to eq('rgb(209, 250, 229)')
 
     visit admin_promotion_path(campaign)
