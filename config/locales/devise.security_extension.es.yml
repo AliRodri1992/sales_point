@@ -18,10 +18,10 @@ es:
           one: tiene que contener al menos una mayúscula
           other: tiene que contener al menos %{count} mayúsculas
   devise:
-    invalid_captcha: 'El captcha ingresado es inválido.'
-    invalid_security_question: 'La respuesta a la pregunta de seguridad fue incorrecta.'
+    invalid_captcha: 'La verificación de seguridad no se completó. Repite la comprobación para continuar.'
+    invalid_security_question: 'La respuesta de seguridad no coincide. Revisa la respuesta e inténtalo nuevamente.'
     paranoid_verify:
-      code_required: 'Por favor ingrese el código provisto por nuestro equipo de soporte'
+      code_required: 'Introduce el código proporcionado por el equipo de soporte para continuar.'
     paranoid_verification_code:
       updated: Se acepta el código de verificación
       show:
@@ -30,7 +30,7 @@ es:
         submit: Entregar
     password_expired:
       updated: 'Su nueva contraseña ha sido guardada.'
-      change_required: 'Su contraseña ha expirado. Por favor renueve su contraseña.'
+      change_required: 'La contraseña ha vencido. Elige una nueva para continuar.'
       show:
         renew_your_password: Renueve su contraseña
         current_password: Actual contraseña
@@ -38,5 +38,5 @@ es:
         new_password_confirmation: Confirmar nueva contraseña
         change_my_password: Cambiar mi contraseña
     failure:
-      session_limited: 'Sus credenciales de inicio de sesión fueron usadas en otro navegador. Por favor inicie sesión nuevamente para continuar en este navegador.'
-      expired: 'Su cuenta ha expirado debido a inactividad. Por favor contacte al administrador de la aplicación.'
+      session_limited: 'La sesión se abrió en otro navegador. Inicia sesión de nuevo para continuar aquí.'
+      expired: 'La cuenta está inactiva desde hace tiempo. Contacta al administrador para recuperar el acceso.'
