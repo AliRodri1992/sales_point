@@ -103,7 +103,7 @@
             "missing_translations": "Required interface translations are missing for this language."
           },
           "actions": {
-            "delete_unavailable": "The default language cannot be deleted."
+            "delete_unavailable": "The default language cannot be deleted. Choose another default language before trying again."
           }
         }
       }
