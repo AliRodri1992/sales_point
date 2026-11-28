@@ -32,8 +32,9 @@ RSpec.describe 'Empty catalog directories', type: :request do
       document = Nokogiri::HTML(response.body)
       empty = document.at_css(empty_selector)
       expect(empty).to be_present, "Missing empty state at #{url}"
-      empty_svg = empty.at_css("svg[data-sidebar-icon='#{icon}']")
-      sidebar_svg = document.at_css("#adminSidebar svg[data-sidebar-icon='#{icon}']")
+      icon_id = icon.to_s.dasherize
+      empty_svg = empty.at_css("svg[data-sidebar-icon='#{icon_id}']")
+      sidebar_svg = document.at_css("#adminSidebar svg[data-sidebar-icon='#{icon_id}']")
       expect(empty_svg).to be_present, "Missing matching empty SVG for #{icon}"
       expect(sidebar_svg).to be_present, "Missing sidebar SVG for #{icon}"
       expect(empty_svg.inner_html).to eq(sidebar_svg.inner_html)
