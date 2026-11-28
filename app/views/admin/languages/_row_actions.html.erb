@@ -1,8 +1,8 @@
 <% permissions = policy(language) %>
-<div class="catalog-list-row-actions promotion-row-actions languages-row-actions" role="group"
+<div class="catalog-list-row-actions promotion-row-actions languages-row-actions delta-table-actions" role="group"
      aria-label="<%= t('admin.languages.ui.actions_for', name: language.name) %>">
   <% if permissions.show? %>
-    <%= link_to admin_language_path(language), class: 'catalog-list-icon-button languages-icon-button',
+    <%= link_to admin_language_path(language), class: 'catalog-list-icon-button languages-icon-button delta-table-action',
                 data: { turbo_frame: '_top', tooltip: t('admin.languages.show.title') },
                 aria: { label: "#{t('admin.languages.show.title')}: #{language.name}" } do %>
       <%= promotion_icon('eye', class: 'size-4') %>
@@ -10,7 +10,7 @@
   <% end %>
   <% if permissions.update? %>
     <%= link_to edit_admin_language_path(language, request.query_parameters),
-                class: 'catalog-list-icon-button languages-icon-button',
+                class: 'catalog-list-icon-button languages-icon-button delta-table-action',
                 data: { turbo_frame: 'language_modal', tooltip: t('admin.languages.index.edit') },
                 aria: { label: "#{t('admin.languages.index.edit')}: #{language.name}" } do %>
       <%= promotion_icon('edit', class: 'size-4') %>
@@ -19,14 +19,14 @@
   <% if permissions.destroy? %>
     <% if language.code == I18n.default_locale.to_s %>
       <%= button_tag type: :button, disabled: true,
-                     class: 'catalog-list-icon-button catalog-list-icon-button--danger languages-icon-button languages-icon-button--danger',
+                     class: 'catalog-list-icon-button catalog-list-icon-button--danger languages-icon-button languages-icon-button--danger delta-table-action delta-table-action--danger',
                      title: t('admin.languages.ui.actions.delete_unavailable'),
                      aria: { label: t('admin.languages.ui.actions.delete_unavailable') } do %>
         <%= promotion_icon('trash', class: 'size-4') %>
       <% end %>
     <% else %>
       <%= button_to admin_language_path(language, request.query_parameters), method: :delete,
-                    class: 'catalog-list-icon-button catalog-list-icon-button--danger languages-icon-button languages-icon-button--danger',
+                    class: 'catalog-list-icon-button catalog-list-icon-button--danger languages-icon-button languages-icon-button--danger delta-table-action delta-table-action--danger',
                     form: { data: { turbo_frame: 'languages_list',
                                     turbo_confirm: t('admin.languages.index.confirm_delete'),
                                     confirm_record: language.name } },

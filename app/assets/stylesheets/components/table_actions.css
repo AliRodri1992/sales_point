@@ -1,0 +1,54 @@
+/* Table actions follow the Promotions directory's neutral icon-button language.
+   Keep the component independent of the module so permission and Turbo logic stay in each view. */
+.delta-table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: .375rem;
+}
+.delta-table-actions form { display: inline-flex; margin: 0; flex: 0 0 auto; }
+.delta-table-actions .delta-table-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: .5rem;
+  background: #fff;
+  color: #475569;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.delta-table-actions .delta-table-action svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+.delta-table-actions .delta-table-action:not(:disabled):not([aria-disabled="true"]):hover {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+.delta-table-actions .delta-table-action--danger:not(:disabled):not([aria-disabled="true"]):hover {
+  border-color: #fecdd3;
+  background: #fff1f2;
+  color: #be123c;
+}
+.delta-table-actions .delta-table-action:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 2px;
+}
+.delta-table-actions .delta-table-action:disabled,
+.delta-table-actions .delta-table-action[aria-disabled="true"] {
+  border-color: #e2e8f0;
+  background: #fff;
+  color: #94a3b8;
+  opacity: .55;
+  cursor: not-allowed;
+}
+@media (max-width: 640px) {
+  .delta-table-actions { gap: .375rem; }
+}

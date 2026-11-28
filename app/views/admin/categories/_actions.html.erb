@@ -1,27 +1,27 @@
-<div class="categories-row-actions catalog-list-row-actions" role="group" aria-label="<%= t('admin.categories.index.columns.actions') %>">
+<div class="categories-row-actions catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.categories.index.columns.actions') %>">
   <% if policy(Category).show? %>
     <%= link_to admin_category_path(category, request.query_parameters),
                 data: { turbo_frame: 'category_modal', categories_filter_navigation: true,
                         tooltip: t('admin.categories.show.title') },
-                class: 'categories-icon-button catalog-list-icon-button',
+                class: 'categories-icon-button catalog-list-icon-button delta-table-action',
                 aria: { label: "#{t('admin.categories.show.title')}: #{category.name}" } do %>
-      <%= delta_icon('eye', class: 'size-4', aria: { hidden: true }) %>
+      <%= promotion_icon('eye', class: 'size-4') %>
     <% end %>
   <% end %>
   <% if policy(Category).update? %>
     <%= link_to edit_admin_category_path(category, request.query_parameters),
                 data: { turbo_frame: 'category_modal', categories_filter_navigation: true,
                         tooltip: t('admin.categories.index.edit') },
-                class: 'categories-icon-button catalog-list-icon-button',
+                class: 'categories-icon-button catalog-list-icon-button delta-table-action',
                 aria: { label: "#{t('admin.categories.index.edit')}: #{category.name}" } do %>
-      <%= delta_icon('pencil-square', class: 'size-4', aria: { hidden: true }) %>
+      <%= promotion_icon('edit', class: 'size-4') %>
     <% end %>
   <% end %>
   <% if policy(Category).destroy? %>
     <%= button_to admin_category_path(category, request.query_parameters),
                   method: :delete,
                   form: { data: { categories_filter_mutation: true } },
-                  class: 'categories-icon-button catalog-list-icon-button categories-icon-button--danger catalog-list-icon-button--danger',
+                  class: 'categories-icon-button catalog-list-icon-button categories-icon-button--danger catalog-list-icon-button--danger delta-table-action delta-table-action--danger',
                   data: {
                     controller: 'swal-confirm',
                     turbo_frame: 'categories_list',
@@ -29,14 +29,14 @@
                     swal_cancel_text: t('admin.categories.confirm.cancel')
                   },
                   aria: { label: "#{t('admin.categories.index.delete')}: #{category.name}" } do %>
-      <%= delta_icon('trash', class: 'size-4', aria: { hidden: true }) %>
+      <%= promotion_icon('trash', class: 'size-4') %>
     <% end %>
   <% end %>
   <% if policy(Category).references? %>
     <%= link_to references_admin_category_path(category, request.query_parameters),
                 data: { turbo_frame: 'category_modal', categories_filter_navigation: true,
                         tooltip: t('admin.categories.references.action') },
-                class: 'categories-icon-button catalog-list-icon-button',
+                class: 'categories-icon-button catalog-list-icon-button delta-table-action',
                 aria: { label: "#{t('admin.categories.references.action')}: #{category.name}" } do %>
       <%= delta_icon('arrow-path', class: 'size-4', aria: { hidden: true }) %>
     <% end %>

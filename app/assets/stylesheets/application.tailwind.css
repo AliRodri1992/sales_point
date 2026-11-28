@@ -31,6 +31,7 @@
 @import "./components/promotions_editor.css";
 @import "./components/role_permissions_workspace.css";
 @import "./components/role_directory_workspace.css";
+@import "./components/table_actions.css";
 
 @theme {
     --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;

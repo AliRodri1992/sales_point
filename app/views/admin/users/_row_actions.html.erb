@@ -1,16 +1,16 @@
-<div class="flex flex-wrap items-center justify-end gap-1.5">
+<div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.users.index.columns.actions') %>">
   <% if policy(User).show? %>
   <%= link_to admin_user_path(user), data: { turbo_frame: '_top', tooltip: t('admin.users.actions.view') },
               aria: { label: t('admin.users.actions.view') },
-              class: 'inline-flex size-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600' do %>
-    <%= delta_icon('eye', class: 'size-5') %>
+              class: 'catalog-list-icon-button delta-table-action' do %>
+    <%= promotion_icon('eye', class: 'size-4') %>
   <% end %>
   <% end %>
   <% if policy(User).update?(user) %>
     <%= link_to edit_admin_user_path(user), data: { turbo_frame: '_top', tooltip: t('admin.users.actions.edit') },
                 aria: { label: t('admin.users.actions.edit') },
-                class: 'inline-flex size-10 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 transition hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600' do %>
-      <%= delta_icon('pencil-square', class: 'size-5') %>
+                class: 'catalog-list-icon-button delta-table-action' do %>
+      <%= promotion_icon('edit', class: 'size-4') %>
     <% end %>
   <% end %>
     <% if policy(User).destroy?(user) %>
@@ -20,8 +20,8 @@
                              deactivation_account: user.email,
                              tooltip: t('admin.users.actions.delete') },
                      aria: { label: t('admin.users.actions.delete') },
-                  class: 'inline-flex size-10 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-700 transition hover:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600' do %>
-        <%= delta_icon('trash', class: 'size-5') %>
+                  class: 'catalog-list-icon-button delta-table-action delta-table-action--danger' do %>
+        <%= promotion_icon('trash', class: 'size-4') %>
       <% end %>
     <% end %>
 </div>
