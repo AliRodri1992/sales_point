@@ -53,7 +53,6 @@ RSpec.describe 'Promotion model validation messages', type: :request do
     expect(organization.promotions).to be_empty
   end
 
-
   context 'with the user language set to Spanish' do
     let(:user) { create(:user, :spanish, system_roles: [create(:system_role, :system, code: 'administrator')]) }
 
@@ -64,9 +63,17 @@ RSpec.describe 'Promotion model validation messages', type: :request do
     def expect_period_error
       expect(response).to have_http_status(:unprocessable_content)
       page = Nokogiri::HTML(response.body)
+      expect_period_field(page)
+      expect_period_form(page)
+    end
+
+    def expect_period_field(page)
       error = page.at_css('[data-server-field-error][data-validation-attribute="ends_at"]')
       expect(error).to be_present
       expect(error.text.strip).to eq('Fecha y hora de fin debe ser posterior a la de inicio.')
+    end
+
+    def expect_period_form(page)
       expect(page.at_css('#promotion_ends_at')['aria-invalid']).to eq('true')
       expect(page.at_css('form.promotion-form').has_attribute?('novalidate')).to be(true)
     end
@@ -104,8 +111,8 @@ RSpec.describe 'Promotion model validation messages', type: :request do
                                                 starts_at: '2026-11-13T12:56', ends_at: 'not-a-date')
 
       expect(promotion).not_to be_valid
-      expect(promotion.errors.details[:ends_at].map { |detail| detail[:error] }).to include(:invalid)
-      expect(promotion.errors.details[:ends_at].map { |detail| detail[:error] }).not_to include(:after_start)
+      expect(promotion.errors.details[:ends_at].pluck(:error)).to include(:invalid)
+      expect(promotion.errors.details[:ends_at].pluck(:error)).not_to include(:after_start)
     end
   end
 
