@@ -56,7 +56,7 @@ ko:
       cfdi_preview_select_supplier: "XML 업로드 전에 공급업체를 선택하세요."
       cfdi_preview_loading: "CFDI 분석 중..."
       cfdi_preview_success: "CFDI에서 %{count}개 항목을 읽었습니다. 저장 전 금액과 날짜를 확인하세요. 확정 시 SAT 상태를 조회합니다."
-      cfdi_preview_error: "CFDI를 분석할 수 없습니다."
+      cfdi_preview_error: "CFDI 파일을 읽지 못했습니다. 파일이 완전한지 확인한 후 다시 업로드하세요."
       download_xml: "XML 다운로드"
       line_items: "항목"
       applications: "배분"
