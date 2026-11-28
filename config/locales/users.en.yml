@@ -33,7 +33,7 @@ en:
         no_deleted_accounts: "No deactivated accounts found."
         notification_active: "Your account has been reactivated."
         notification_suspended: "Your account has been suspended."
-        notification_blocked: "Your account has been blocked for security."
+        notification_blocked: "The account is locked for security. Follow the unlock instructions or contact an administrator."
         notification_pending: "Your account needs a new activation."
         notification_deleted: "Your account was deactivated."
         resend_cooldown: Wait at least one minute before resending this invitation.
