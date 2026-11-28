@@ -73,6 +73,21 @@
               "purpose": "Each language has a code and a flag for different purposes.",
               "usage": "The ISO code identifies translations and cannot be edited after creation. The flag represents a country. Only languages with configured translations can be activated.",
               "example": "For example, English uses “en” while its flag can be “us” or “gb”."
+            },
+            "metrics": {
+              "purpose": "Understand the overall status of the language catalog.",
+              "usage": "The cards show registered, active, inactive and default languages. Select a card to filter the directory.",
+              "example": "For example, select “Inactive” to review languages awaiting activation."
+            },
+            "detail_identity": {
+              "purpose": "Review the selected language's identification details.",
+              "usage": "Check the name, ISO code, flag and status. The code identifies translations; the flag represents a country.",
+              "example": "For example, “en” identifies English regardless of the selected flag."
+            },
+            "detail_status": {
+              "purpose": "Understand language availability and restrictions.",
+              "usage": "A language can be activated only when translations are configured. The default language must stay active and cannot be deleted.",
+              "example": "For example, check translations before activating a new language."
             }
           }
         }

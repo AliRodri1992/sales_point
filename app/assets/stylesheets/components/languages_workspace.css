@@ -169,3 +169,13 @@
   .languages-metric { align-items: flex-start; flex-direction: column-reverse; }
   .languages-directory-sort { flex-wrap: wrap; }
 }
+
+/* Contextual Deltin help across the languages directory and detail screens. */
+.languages-metrics-heading, .languages-detail-note-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.languages-metrics-heading { margin: 0 0 .5rem; }
+.languages-metrics-heading h2 { font: 700 .875rem var(--font-jakarta); color: #0f172a; }
+.languages-detail-heading { position: relative; }
+.languages-detail-heading > .languages-help { position: absolute; right: 1rem; top: 1rem; z-index: 2; }
+.languages-detail-heading .catalog-card-heading { padding-right: 3.5rem; }
+.languages-detail-note-heading { margin-bottom: .5rem; }
+.languages-metrics-heading .languages-help, .languages-detail-note-heading .languages-help { flex: none; }

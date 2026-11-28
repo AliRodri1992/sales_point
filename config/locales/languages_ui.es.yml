@@ -73,6 +73,21 @@
               "purpose": "Cada idioma tiene un código y una bandera con funciones diferentes.",
               "usage": "El código ISO identifica las traducciones y no puede modificarse después del alta. La bandera representa un país. Solo los idiomas con traducciones configuradas pueden activarse.",
               "example": "Por ejemplo: el idioma inglés usa «en» aunque su bandera pueda ser «us» o «gb»."
+            },
+            "metrics": {
+              "purpose": "Comprende el estado general del catálogo de idiomas.",
+              "usage": "Los indicadores muestran idiomas registrados, activos, inactivos y el predeterminado. Selecciona una tarjeta para filtrar el listado.",
+              "example": "Por ejemplo: selecciona «Inactivos» para revisar los idiomas pendientes de activación."
+            },
+            "detail_identity": {
+              "purpose": "Consulta los datos de identificación del idioma seleccionado.",
+              "usage": "Revisa nombre, código ISO, bandera y estado. El código identifica las traducciones; la bandera corresponde a un país.",
+              "example": "Por ejemplo: «en» identifica el inglés, independientemente de la bandera seleccionada."
+            },
+            "detail_status": {
+              "purpose": "Comprende la disponibilidad y las restricciones del idioma.",
+              "usage": "Un idioma solo puede activarse si tiene traducciones configuradas. El predeterminado debe permanecer activo y no puede eliminarse.",
+              "example": "Por ejemplo: revisa las traducciones antes de activar un idioma nuevo."
             }
           }
         }

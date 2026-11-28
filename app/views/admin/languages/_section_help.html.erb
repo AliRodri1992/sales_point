@@ -5,17 +5,17 @@
           data-promotion-help-target="trigger" data-action="promotion-help#toggle"
           aria-label="<%= t("#{d}.label", title: title) %>" aria-expanded="false"
           aria-controls="languages-help-<%= section %>" aria-haspopup="dialog">
-    <%= delta_icon('question-circle', class: 'size-5', aria: { hidden: true }) %>
+    <%= promotion_icon('help', class: 'size-5') %>
   </button>
   <div id="languages-help-<%= section %>" class="promotion-help-panel" data-section-help-panel
        data-promotion-help-target="panel" role="dialog" aria-modal="false"
        aria-labelledby="languages-help-title-<%= section %>" hidden>
     <div class="promotion-help-header">
-      <%= delta_icon('question-circle', class: 'size-5 shrink-0', aria: { hidden: true }) %>
+      <%= promotion_icon('help', class: 'size-5 shrink-0') %>
       <strong id="languages-help-title-<%= section %>"><%= title %></strong>
       <button type="button" class="promotion-help-close" data-action="promotion-help#closeAndFocus"
               aria-label="<%= t("#{d}.close") %>">
-        <%= delta_icon('x-mark', class: 'size-4', aria: { hidden: true }) %>
+        <%= promotion_icon('x', class: 'size-4') %>
       </button>
     </div>
     <div class="promotion-help-body">

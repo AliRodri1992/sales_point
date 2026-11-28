@@ -23,8 +23,11 @@
 
 <div class="languages-detail">
   <section class="catalog-card languages-detail__summary">
-    <%= catalog_heading(t('admin.catalog_design.language_identity'),
-                        t('admin.catalog_design.language_identity_hint'), icon: 'language') %>
+    <div class="languages-detail-heading">
+      <%= catalog_heading(t('admin.catalog_design.language_identity'),
+                          t('admin.catalog_design.language_identity_hint'), icon: 'language') %>
+      <%= render 'section_help', section: 'detail_identity', title: t('admin.catalog_design.language_identity') %>
+    </div>
     <dl class="catalog-card-body catalog-definition">
       <div>
         <dt><%= t('admin.languages.form.name') %></dt>
@@ -46,7 +49,10 @@
   </section>
 
   <aside class="languages-detail__note">
-    <h2><%= t('admin.catalog_design.language_help_title') %></h2>
+    <div class="languages-detail-note-heading">
+      <h2><%= t('admin.catalog_design.language_help_title') %></h2>
+      <%= render 'section_help', section: 'detail_status', title: t('admin.catalog_design.language_help_title') %>
+    </div>
     <p><%= t('admin.catalog_design.language_help') %></p>
     <p><%= t('admin.catalog_design.language_status_hint') %></p>
     <% if @language.code == I18n.default_locale.to_s %>

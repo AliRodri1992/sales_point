@@ -1,4 +1,8 @@
 <% d = 'admin.languages.ui' %>
+<div class="languages-metrics-heading">
+  <h2><%= t("#{d}.metrics.title") %></h2>
+  <%= render 'section_help', section: 'metrics', title: t("#{d}.metrics.title") %>
+</div>
 <div id="languages-metrics" class="languages-metrics" aria-label="<%= t("#{d}.metrics.title") %>">
   <% [
     ['total', 'language'], ['active', 'check-circle'],
