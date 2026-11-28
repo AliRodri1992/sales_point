@@ -53,8 +53,8 @@ en:
       created: "The user was registered and is now listed. Review their roles and permissions before they start using the system."
       updated: "The user details were saved. Review the account and assigned access to confirm the changes."
       destroyed: "User deleted successfully."
-      cannot_delete_self: "You cannot delete your own account."
-      shared_account_cannot_delete: "You cannot delete this account because it also belongs to other organizations."
+      cannot_delete_self: "The account in use cannot be deleted here. Use another authorized account."
+      shared_account_cannot_delete: "This account also has access to other organizations. Request an access review before deleting it."
       confirm_delete: "Are you sure you want to delete the user %{name}?"
       confirm:
         cancel: Cancel
