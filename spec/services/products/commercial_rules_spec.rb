@@ -84,7 +84,7 @@ RSpec.describe 'Commercial line pricing rules' do
     excluded.destroy!
     special.promotion_conditions.build(kind: 'excluded_product', product:)
     expect(special).not_to be_valid
-    expect(special.errors.details[:promotion_conditions].map { |error| error[:error] })
+    expect(special.errors.details[:promotion_conditions].pluck(:error))
       .to include(:contradictory_target)
   end
 
