@@ -502,6 +502,63 @@ RSpec.describe 'Admin::Users', type: :request do
     end
   end
 
+
+  describe 'promotion-style directory controls' do
+    it 'uses the shared sorting, page-size and numbered pagination components' do
+      12.times do |index|
+        add_member(create(:user, email: format('directory-%02d@example.com', index),
+                                 username: format('directory_%02d', index)))
+      end
+
+      get admin_users_path, params: {
+        q: 'directory-', sort: 'users.created_at', direction: 'desc', per_page: 5
+      }
+
+      expect(response).to have_http_status(:ok)
+      document = Nokogiri::HTML(response.body)
+      sort_form = document.at_css('form.users-directory-sort')
+      expect(sort_form).to be_present
+      expect(sort_form.at_css('select[name="sort"] option[selected]')['value']).to eq('users.created_at')
+      expect(sort_form.at_css('input[name="direction"]')['value']).to eq('desc')
+      expect(sort_form.at_css('input[name="q"]')['value']).to eq('directory-')
+      expect(sort_form.at_css('input[name="per_page"]')['value']).to eq('5')
+
+      inverse = sort_form.at_css('a.promotion-sort-direction')
+      inverse_params = Rack::Utils.parse_query(URI.parse(inverse['href']).query)
+      expect(inverse_params).to include('q' => 'directory-', 'sort' => 'users.created_at',
+                                        'direction' => 'asc', 'per_page' => '5')
+
+      pagination = document.at_css('footer.catalog-list-pagination')
+      expect(pagination).to be_present
+      expect(pagination.at_css('#users_per_page option[selected]')['value']).to eq('5')
+      expect(pagination.css('.promotion-pagination-arrow').size).to eq(2)
+      next_page = pagination.css('.catalog-list-pagination-links a').find { |link| link.text.strip == '2' }
+      expect(next_page).to be_present
+      page_params = Rack::Utils.parse_query(URI.parse(next_page['href']).query)
+      expect(page_params).to include('page' => '2', 'q' => 'directory-',
+                                     'sort' => 'users.created_at', 'direction' => 'desc', 'per_page' => '5')
+    end
+
+    it 'preserves the selected order when other filters are applied' do
+      get admin_users_path, params: { sort: 'users.username', direction: 'desc', user_type: 'employee' }
+
+      document = Nokogiri::HTML(response.body)
+      filter_form = document.at_css('form[data-controller="users-filters"]')
+      expect(filter_form.at_css('input[name="sort"]')['value']).to eq('users.username')
+      expect(filter_form.at_css('input[name="direction"]')['value']).to eq('desc')
+    end
+
+    it 'hides sorting and pagination for empty results while keeping the sidebar SVG' do
+      get admin_users_path, params: { q: 'NO_SUCH_DIRECTORY_USER_999999' }
+
+      document = Nokogiri::HTML(response.body)
+      expect(response).to have_http_status(:ok)
+      expect(document.at_css('.users-directory-sort')).to be_nil
+      expect(document.at_css('footer.catalog-list-pagination')).to be_nil
+      expect(document.at_css('svg[data-sidebar-icon="users"]')).to be_present
+    end
+  end
+
   describe 'server-side pagination and sorting boundaries' do
     before do
       16.times do |index|

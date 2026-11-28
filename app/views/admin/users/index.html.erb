@@ -105,6 +105,8 @@
                 id: 'users-filter-branch', class: 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm' %>
         </div>
       </div>
+      <%= hidden_field_tag :sort, params[:sort] if Admin::UsersController::SORTABLE_COLUMNS.include?(params[:sort]) %>
+      <%= hidden_field_tag :direction, params[:direction] if Admin::UsersController::SORT_DIRECTIONS.include?(params[:direction]) %>
       <%= hidden_field_tag :per_page, params[:per_page] if params[:per_page].present? %>
       <div class="flex items-end sm:col-span-2 xl:col-span-1">
         <button type="submit" class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 xl:w-auto">
@@ -114,7 +116,7 @@
     <% end %>
   </section>
 
-  <div class="delta-skeleton-region" data-controller="skeleton-loading"
+  <div class="delta-skeleton-region promotion-directory-workspace" data-controller="skeleton-loading"
        data-skeleton-loading-region-value="users_list" aria-busy="false"
        data-action="skeleton:begin@document->skeleton-loading#begin skeleton:end@document->skeleton-loading#finish turbo:before-fetch-request@document->skeleton-loading#turboStart turbo:frame-load@document->skeleton-loading#turboFinish turbo:fetch-request-error@document->skeleton-loading#turboError turbo:frame-missing@document->skeleton-loading#turboMissing turbo:before-cache@document->skeleton-loading#clear">
     <span class="sr-only" role="status" aria-live="polite" hidden data-skeleton-loading-target="status"><%= t('admin.action_loader.processing') %></span>

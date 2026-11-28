@@ -1,0 +1,25 @@
+<% filters = request.query_parameters.slice('q', 'user_type', 'status', 'role', 'branch', 'per_page') %>
+<% sort = Admin::UsersController::SORTABLE_COLUMNS.include?(params[:sort]) ? params[:sort] : 'users.email' %>
+<% direction = Admin::UsersController::SORT_DIRECTIONS.include?(params[:direction]) ? params[:direction] : 'asc' %>
+<% columns = %w[email username user_type status created_at].map do |column|
+     ["users.#{column}", t("admin.users.index.columns.#{column}")]
+   end %>
+<%= form_with url: admin_users_path, method: :get, class: 'promotion-directory-sort users-directory-sort',
+              data: { controller: 'promotion-directory', turbo_frame: '_top' } do %>
+  <% filters.each do |field, value| %>
+    <%= hidden_field_tag field, value, id: nil %>
+  <% end %>
+  <%= hidden_field_tag :direction, direction, id: nil %>
+  <%= label_tag :users_sort, t('admin.catalog_directory.sort_by') %>
+  <div class="min-w-0" data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(columns, sort),
+                   id: 'users_sort', data: { action: 'change->promotion-directory#sort' } %>
+  </div>
+  <%= link_to admin_users_path(filters.merge('sort' => sort, 'direction' => direction == 'asc' ? 'desc' : 'asc')),
+              class: 'promotion-sort-direction', title: t('admin.catalog_directory.sort_by'),
+              aria: { label: t("admin.catalog_directory.#{direction == 'asc' ? 'desc' : 'asc'}") },
+              data: { turbo_frame: '_top' } do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag t('admin.catalog_directory.sort_by'), name: nil, class: 'catalog-button' %></noscript>
+<% end %>

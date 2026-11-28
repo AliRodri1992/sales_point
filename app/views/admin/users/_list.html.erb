@@ -1,12 +1,16 @@
-<section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="users-results-title">
-  <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6">
-    <div>
-      <h2 id="users-results-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.users.ui.results_title') %></h2>
-      <p class="mt-0.5 text-xs text-slate-500"><%= t('admin.users.ui.results_count', count: total_count) %></p>
+<section class="promotion-directory rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="users-results-title">
+  <header class="promotion-directory-titlebar border-b border-slate-100">
+    <div class="min-w-0">
+      <div class="promotion-directory-title">
+        <h2 id="users-results-title"><%= t('admin.users.ui.results_title') %></h2>
+        <span class="promotion-directory-count"><%= number_with_delimiter(total_count) %></span>
+        <% if params[:q].present? || params[:user_type].present? || params[:status].present? || params[:role].present? || params[:branch].present? %>
+          <span class="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800"><%= t('admin.users.ui.filtered') %></span>
+        <% end %>
+      </div>
+      <p><%= t('admin.users.ui.results_count', count: total_count) %></p>
     </div>
-    <% if params[:q].present? || params[:user_type].present? || params[:status].present? || params[:role].present? || params[:branch].present? %>
-      <span class="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800"><%= t('admin.users.ui.filtered') %></span>
-    <% end %>
+    <%= render 'directory_sort' if users.any? %>
   </header>
 
   <%= render 'active_filters' %>
@@ -86,25 +90,9 @@
       <% end %>
     </div>
 
-    <footer class="flex flex-col gap-3 border-t border-slate-100 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-      <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-        <label for="users-per-page" class="font-semibold"><%= t('admin.users.index.pagination.per_page_label') %></label>
-        <div class="relative w-24" data-controller="delta-select">
-          <%= select_tag :per_page, options_for_select(Admin::UsersController::PER_PAGE_OPTIONS, per_page),
-                         id: 'users-per-page',
-                         data: { controller: 'table-page-size', table_page_size_key_value: 'users',
-                                 action: 'change->table-page-size#apply' },
-                         class: 'w-full rounded-xl border border-slate-300 bg-white px-2 py-2 text-sm text-slate-700' %>
-        </div>
-        <span aria-live="polite"><%= t('admin.users.ui.range', first: (current_page - 1) * per_page + 1,
-                                          last: [current_page * per_page, total_count].min, total: total_count) %></span>
-      </div>
-      <% if total_pages > 1 %>
-        <nav class="flex flex-wrap items-center gap-1" aria-label="<%= t('admin.users.index.pagination.navigation') %>">
-          <%= pagination_links(total_pages, frame: '_top', window: 2) %>
-        </nav>
-      <% end %>
-    </footer>
+    <%= render 'admin/shared/catalog_pagination', key: 'users', total_count: total_count,
+               total_pages: total_pages, current_page: current_page,
+               per_page_label: t('admin.users.index.pagination.per_page_label'), frame: '_top' %>
   <% else %>
     <% filtered = params[:q].present? || params[:user_type].present? || params[:status].present? || params[:role].present? || params[:branch].present? %>
     <div class="flex flex-col items-center gap-3 px-5 py-14 text-center sm:px-10">

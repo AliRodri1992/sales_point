@@ -13,7 +13,7 @@
     </div>
     <span aria-live="polite"><%= t('admin.catalog_directory.page', page: current_page, total: total_pages) %></span>
   </div>
-  <% if key == 'promotions' || (key == 'products' && total_pages > 1) %>
+  <% if %w[promotions users].include?(key) || (key == 'products' && total_pages > 1) %>
     <%= render 'admin/promotions/pagination_links', total_pages: total_pages, current_page: current_page, frame: frame %>
   <% elsif key == 'languages' %>
     <%= render 'admin/languages/pagination_links', total_pages: total_pages, current_page: current_page, frame: frame %>
