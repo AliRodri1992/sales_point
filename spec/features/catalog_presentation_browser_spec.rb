@@ -59,7 +59,8 @@ RSpec.describe 'Unified catalog presentation', type: :feature, js: true do
             }
           })()
         JS
-        expect(layout.values).to all(eq(true)), "#{path} at #{width}px: #{layout.inspect}"      end
+        expect(layout.values).to all(eq(true)), "#{path} at #{width}px: #{layout.inspect}"
+      end
     end
   end
 
