@@ -307,7 +307,7 @@ RSpec.describe 'Languages administration quality', type: :feature, js: true do
     visit edit_admin_language_path(administrator.language)
 
     expect(page).to have_css('#language_code[readonly]')
-    expect(page).to have_css('[data-controller="delta-select"]')
+    expect(page).to have_no_css('.languages-editor [data-controller="delta-select"]')
     expect(page).to have_css('#language_status[role="status"]')
     expect(page).to have_no_css('select#language_status')
   end
