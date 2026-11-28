@@ -98,6 +98,70 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
     expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
   end
 
+  scenario 'opens all eight Deltin helpers by keyboard and returns focus on Escape' do
+    visit new_admin_product_path
+    triggers = all('[data-section-help-trigger]', count: 8)
+    triggers.each do |trigger|
+      trigger.send_keys(:enter)
+      panel = find_by_id(trigger['aria-controls'])
+      expect(panel).to have_css('img.products-e-help-avatar')
+      expect(trigger['aria-expanded']).to eq('true')
+      trigger.send_keys(:escape)
+      expect(panel).not_to be_visible
+      expect(page.driver.browser.switch_to.active_element).to eq(trigger.native)
+    end
+  end
+
+  scenario 'previews, removes, replaces and persists a selected product photo' do
+    visit new_admin_product_path
+    image_directory = Rails.root.join('app/assets/images')
+    attach_file('product-photo-picker', image_directory.join('favicon-32x32.png'), make_visible: true)
+    expect(page).to have_text(I18n.t('admin.catalog_design.image_ready', locale: :en))
+    expect(page).to have_css('.products-e-photo-stage img[alt="favicon-32x32.png"]')
+    find('.products-e-upload-remove').click
+    expect(page).to have_css('.products-e-photo-placeholder')
+    attach_file('product-photo-picker', image_directory.join('favicon-32x32.png'), make_visible: true)
+    expect(page).to have_text(I18n.t('admin.catalog_design.image_ready', locale: :en))
+    attach_file('product-photo-picker', image_directory.join('android-chrome-512x512.png'), make_visible: true)
+    expect(page).to have_css('.products-e-photo-stage img[alt="android-chrome-512x512.png"]')
+    expect(page).to have_text(I18n.t('admin.catalog_design.image_ready', locale: :en))
+    fill_in 'product_name', with: 'Photo verification'
+    fill_in 'product_code', with: 'PHOTO-VERIFY'
+    fill_in 'product_price', with: '15'
+    click_button 'Create product'
+    expect(page).to have_current_path(admin_products_path, ignore_query: true)
+    product = organization.products.find_by!(code: 'PHOTO-VERIFY')
+    expect(product.image.filename.to_s).to eq('android-chrome-512x512.png')
+    visit edit_admin_product_path(product)
+    expect(page).to have_css('.products-e-photo-stage img[alt="Photo verification"]')
+  end
+
+  scenario 'validates dropped file type and size before previewing a valid PNG' do
+    visit new_admin_product_path
+    [['text/plain', 10], ['image/png', (5 * 1024 * 1024) + 1]].each do |mime, bytes|
+      drop_product_file(mime, bytes)
+      expect(page).to have_text(I18n.t('admin.catalog_design.image_upload_error', locale: :en))
+      expect(page).to have_css('.products-e-photo-placeholder')
+    end
+    drop_product_file('image/png', 0)
+    expect(page).to have_text(I18n.t('admin.catalog_design.image_ready', locale: :en))
+    expect(page).to have_css('.products-e-photo-stage img[alt="dropped.png"]')
+  end
+
+  def drop_product_file(mime, size)
+    page.execute_async_script(<<~JS, mime, size)
+      const [mime, size, done] = arguments;
+      const canvas = document.createElement('canvas');
+      canvas.toBlob(png => {
+        const file = new File([size ? new Uint8Array(size) : png], 'dropped.png', {type: mime});
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(file);
+        document.querySelector('.products-e-upload-area').dispatchEvent(new DragEvent('drop', {dataTransfer}));
+        done();
+      }, 'image/png');
+    JS
+  end
+
   [[1920, 1080], [1440, 900], [1280, 800], [1024, 768], [768, 1024], [390, 844], [320, 568]].each do |width, height|
     scenario "preserves the product editor geometry at #{width}x#{height}" do
       product = create(:product, organization:)
