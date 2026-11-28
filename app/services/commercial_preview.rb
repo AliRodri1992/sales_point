@@ -9,20 +9,32 @@ class CommercialPreview
 
   def call
     product = @organization.products.available.find(@inputs.fetch(:product_id, nil))
-    options = line_options(product).merge(selected_catalog)
-    quote = Products::Quote.new(product:, **options).preview
-    output = quote.to_h.slice(:unit_price, :subtotal, :discount, :total, :quantity, :currency)
-                  .merge(promotion: quote.promotion&.name, price_list: quote.price_list_item&.price_list&.name)
-    if @record.is_a?(Promotion) && quote.promotion.nil?
-      eligibility = Products::PromotionEligibility.new(@record, product:, quantity: quote.base_units,
-                                                      subtotal: quote.subtotal, segment: @inputs[:customer_segment],
-                                                      customer: @inputs[:customer_reference])
-      output[:explanation] = I18n.t("admin.commercial_preview.reasons.#{eligibility.rejection_reason || :no_discount}")
-    end
-    output
+    quote = Products::Quote.new(product:, **line_options(product).merge(selected_catalog)).preview
+    output = preview_payload(quote)
+    explain_promotion_eligibility(output, quote, product)
   end
 
   private
+
+  def preview_payload(quote)
+    quote.to_h.slice(:unit_price, :subtotal, :discount, :total, :quantity, :currency)
+         .merge(promotion: quote.promotion&.name, price_list: quote.price_list_item&.price_list&.name)
+  end
+
+  def explain_promotion_eligibility(output, quote, product)
+    return output unless @record.is_a?(Promotion) && quote.promotion.nil?
+
+    options = {
+      product:,
+      quantity: quote.base_units,
+      subtotal: quote.subtotal,
+      segment: @inputs[:customer_segment],
+      customer: @inputs[:customer_reference]
+    }
+    eligibility = Products::PromotionEligibility.new(@record, **options)
+    output[:explanation] = I18n.t("admin.commercial_preview.reasons.#{eligibility.rejection_reason || :no_discount}")
+    output
+  end
 
   def selected_catalog
     return { price_list: @record } if @record.is_a?(PriceList)
