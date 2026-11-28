@@ -12,6 +12,8 @@ class Promotion < ApplicationRecord
   # Deleted rows still appear in nested attributes when replacing persisted rows.
   MAX_SUBMITTED_CONDITIONS = MAX_CONDITIONS * 2
   MAX_SUBMITTED_BENEFITS = MAX_BENEFITS * 2
+  SINGLETON_RULE_KINDS = %w[min_quantity min_subtotal customer_segment].freeze
+    EXCLUSIVE_TARGET_KINDS = { 'product' => 'excluded_product', 'category' => 'excluded_category' }.freeze
 
   belongs_to :price_list, -> { with_deleted }, optional: true, inverse_of: false
 
@@ -57,9 +59,6 @@ class Promotion < ApplicationRecord
     errors.add(:promotion_benefits, :too_many, count: MAX_BENEFITS) if live_benefits.size > MAX_BENEFITS
   end
 
-  SINGLETON_RULE_KINDS = %w[min_quantity min_subtotal customer_segment].freeze
-  EXCLUSIVE_TARGET_KINDS = { 'product' => 'excluded_product', 'category' => 'excluded_category' }.freeze
-
   def validate_condition_combinations
     conditions = live_conditions
     validate_duplicate_conditions(conditions)
@@ -72,13 +71,16 @@ class Promotion < ApplicationRecord
 
       if SINGLETON_RULE_KINDS.include?(kind)
         errors.add(:promotion_conditions, :repeated_rule) if rows.size > 1
-        next
+      else
+        validate_duplicate_targets(kind, rows)
       end
-
-      field = kind.include?('product') ? :product_id : :category_id
-      ids = rows.filter_map { |row| row.public_send(field) }
-      errors.add(:promotion_conditions, :duplicate_target) if ids.uniq.size != ids.size
     end
+  end
+
+  def validate_duplicate_targets(kind, rows)
+    field = kind.include?('product') ? :product_id : :category_id
+    ids = rows.filter_map { |row| row.public_send(field) }
+    errors.add(:promotion_conditions, :duplicate_target) if ids.uniq.size != ids.size
   end
 
   def validate_conflicting_targets(conditions)
