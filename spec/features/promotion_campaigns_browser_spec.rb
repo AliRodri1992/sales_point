@@ -175,7 +175,8 @@ RSpec.describe 'Promotion campaigns', type: :feature, js: true do
     fill_in 'Find a promotion', with: 'No matching name'
     click_button 'Search'
     expect(page).to have_text('No promotions found')
-    expect(page).to have_css('footer.catalog-list-pagination')
+    expect(page).to have_no_css('footer.catalog-list-pagination')
+    expect(page).to have_no_css('.promotion-directory-sort')
     click_link 'Clear filters', exact: true
     expect(page).to have_css('.promotion-directory-count', exact_text: '2')
     expect(page).to have_no_css('.promotion-advanced-count')
