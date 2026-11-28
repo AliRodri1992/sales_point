@@ -842,7 +842,15 @@ RSpec.describe 'Admin::Products', type: :request do
     end
   end
   describe 'directory sorting like Promociones' do
+    it 'omits sorting controls when the search has no results' do
+      get admin_products_path(search: 'unmatched')
+
+      expect(response).to have_http_status(:ok)
+      expect(Nokogiri::HTML(response.body).at_css('form.products-directory-sort')).to be_nil
+    end
+
     it 'renders a searchable Delta dropdown and direction control that preserve filters' do
+      create(:product, organization:, name: 'Foo sample', status: 'active')
       get admin_products_path(search: 'foo', status: 'active', per_page: 5,
                               sort: 'products.price', direction: 'desc', page: 2)
 
