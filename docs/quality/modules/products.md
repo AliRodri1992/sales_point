@@ -444,3 +444,10 @@ Precio descendente seleccionado. Archivos `tmp/capybara/product-header-sort-*.pn
 y `product-table-column-sorting.png`; logs `tmp/product-header-sort-*.log`.
 La inspección confirma ausencia del menú de escritorio y pares de flechas junto
 a los cuatro encabezados ordenables. CI del SHA publicado pendiente de consulta.
+
+
+### Reauditoría de los formularios Nuevo y Editar · 28 de noviembre de 2026
+
+**Responsable:** módulo Productos. **Estado:** verificación parcial. La [ejecución sobre cc6813a](https://github.com/AliRodri1992/sales_point/actions/runs/46153065497) ejecutó los formularios Rails en Chrome con viewports de 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844 y 320×568. RSpec mide galería y posición horizontal de las tres tarjetas al inicio, al añadir una y tres filas, al retirar las filas y al mostrar errores de formulario. Los PNG se conservan en el artefacto del workflow. La comparación de tipografía, bordes, espaciado, ayudas y huecos con el original requiere revisión visual. El reconocimiento de la paridad integral sigue pendiente.
+
+El selector fiscal consulta configuraciones internas activas aplicables a productos. El importador admite sat_taxes.csv y las semillas de códigos de impuestos se mantienen separadas. El conteo efectivo de configuraciones del entorno inspeccionado requiere acceso a esa base de datos.
