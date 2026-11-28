@@ -26,6 +26,10 @@ export default class extends Controller {
     if (event.detail?.region !== this.regionValue) return
 
     this.cancelPending()
+    // A new request must not inherit a visible placeholder from an older one.
+    if (this.hasContentTarget) this.contentTarget.hidden = false
+    if (this.hasPlaceholderTarget) this.placeholderTarget.hidden = true
+    if (this.hasIndicatorTarget) this.indicatorTarget.hidden = true
     this.loading = true
     this.activeRequestId = event.detail.requestId ?? null
     this.element.setAttribute("aria-busy", "true")
