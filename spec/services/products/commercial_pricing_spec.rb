@@ -19,7 +19,7 @@ RSpec.describe 'Commercial product pricing' do
   end
 
   it 'instruments quote, preview and redemption without exposing identifiers' do
-    promotion()
+    promotion
     observed = []
     subscriber = ActiveSupport::Notifications.subscribe(/\Apromotions\.(quote|preview|redemption)\z/) do |*args|
       observed << ActiveSupport::Notifications::Event.new(*args)
