@@ -4,6 +4,7 @@ module Admin
   class CommercialCatalogController < ApplicationController
     include CatalogNavigation
     include Admin::CommercialLookups
+    include Admin::CommercialAuditTrail
 
     TRANSITIONS = %w[activate pause resume archive duplicate].freeze
     FILTERS = %i[search status currency product_id category_id customer_segment validity benefit_kind usage
@@ -132,49 +133,6 @@ module Admin
     rescue ActiveRecord::NestedAttributes::TooManyRecords
       @record.errors.add(:base, :invalid)
       render_form(:unprocessable_content)
-    end
-
-    def persist_with_audit?
-      action = @record.new_record? ? 'create' : 'update'
-      old_children = promotion_audit_snapshot if @record.is_a?(Promotion)
-      return false unless persist_record
-
-      fields = @record.saved_changes.keys - %w[id created_at updated_at organization_id]
-      details = { fields: }
-      if old_children
-        details[:associations] = promotion_audit_changes(old_children, promotion_audit_snapshot)
-      end
-      FinancialAuditEvent.record!(organization: current_organization, actor: current_user, details:,
-                                  event: "#{resource_class.model_name.singular}.#{action}", subject: @record)
-      true
-    end
-
-    # Record which children changed without duplicating customer segments or other form values
-    # in the audit log. The immutable audit entry already identifies actor and timestamp.
-    def promotion_audit_snapshot
-      {
-        promotion_benefits: @record.promotion_benefits.reload.index_by(&:id).transform_values do |benefit|
-          benefit.attributes.slice('kind', 'value')
-        end,
-        promotion_conditions: @record.promotion_conditions.reload.index_by(&:id).transform_values do |condition|
-          condition.attributes.slice('kind', 'product_id', 'category_id', 'quantity', 'amount', 'customer_segment')
-        end
-      }
-    end
-
-    def promotion_audit_changes(before, after)
-      before.to_h.each_with_object({}) do |(association, previous), changes|
-        current = after.fetch(association)
-        created = current.keys - previous.keys
-        removed = previous.keys - current.keys
-        updated = (previous.keys & current.keys).filter_map do |id|
-          fields = (previous.fetch(id).keys | current.fetch(id).keys).select do |field|
-            previous.fetch(id)[field] != current.fetch(id)[field]
-          end
-          { id:, fields: } if fields.any?
-        end
-        changes[association] = { created:, removed:, updated: } if created.any? || removed.any? || updated.any?
-      end
     end
 
     def success_path(record)
