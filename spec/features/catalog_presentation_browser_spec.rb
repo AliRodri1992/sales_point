@@ -42,20 +42,24 @@ RSpec.describe 'Unified catalog presentation', type: :feature, js: true do
           expect(page).to have_css('.catalog-list-mobile-list .catalog-list-mobile-card')
           expect(page).to have_no_css('.catalog-list-desktop-table')
         end
-        expect(page.evaluate_script(<<~JS)).to be(true)
+        layout = page.evaluate_script(<<~JS)
           (() => {
             const heading = document.querySelector('.catalog-module-heading')
             const title = heading.querySelector('h1')
             const box = title.getBoundingClientRect()
             const actions = [...document.querySelectorAll('.catalog-list-icon-button, .catalog-list-pagination-links a')]
               .filter(node => node.getClientRects().length).map(node => node.getBoundingClientRect())
-            return heading.querySelector('.catalog-eyebrow').getBoundingClientRect().bottom <= box.top &&
-              box.left >= 0 && box.right <= innerWidth && title.scrollWidth <= title.clientWidth &&
-              actions.every(rect => rect.height >= 44 && rect.width >= 44 && rect.left >= 0 && rect.right <= innerWidth) &&
-              document.documentElement.scrollWidth <= innerWidth
+            return {
+              eyebrow_before_title: heading.querySelector('.catalog-eyebrow').getBoundingClientRect().bottom <= box.top,
+              title_within_viewport: box.left >= 0 && box.right <= innerWidth,
+              title_not_clipped: title.scrollWidth <= title.clientWidth,
+              touch_targets: actions.every(rect => rect.height >= 44 && rect.width >= 44),
+              actions_within_viewport: actions.every(rect => rect.left >= 0 && rect.right <= innerWidth),
+              no_horizontal_overflow: document.documentElement.scrollWidth <= innerWidth
+            }
           })()
         JS
-      end
+        expect(layout.values).to all(eq(true)), "#{path} at #{width}px: #{layout.inspect}"      end
     end
   end
 
