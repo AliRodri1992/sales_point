@@ -98,34 +98,51 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
     expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
   end
 
-  scenario 'keeps gallery heights and configuration widths stable at responsive breakpoints' do
-    [1440, 1280, 1024, 768, 390].each do |width|
-      page.current_window.resize_to(width, 900)
-      visit new_admin_product_path
-      expect(page).to have_css('.products-e-photo-stage')
-
-      geometry = product_editor_geometry
-      expected_height = gallery_height_for(geometry.fetch('viewport'))
-      expect(geometry.fetch('photo')).to be_within(1).of(expected_height)
-      expect(geometry.fetch('overflow')).to be(false)
-      expect(geometry.fetch('help')).to be(true)
-      expect(geometry.fetch('pricing')).to eq(geometry.fetch('classification')) if geometry.fetch('viewport') > 1000
-      capture_product_editor(width, 'empty')
-
-      click_button 'Add variant'
-      click_button 'Add presentation'
-      click_button 'Add another barcode'
-      expect(page).to have_css('.products-e-inline-row', count: 3)
-      expect(product_editor_geometry.fetch('cards')).to eq(geometry.fetch('cards'))
-      expect(product_editor_geometry.fetch('overflow')).to be(false)
-      capture_product_editor(width, 'populated')
-
-      all('.products-e-inline-remove').reverse_each(&:click)
-      expect(page).to have_no_css('.products-e-inline-row')
-      expect(product_editor_geometry.fetch('cards')).to eq(geometry.fetch('cards'))
-      expect(product_editor_geometry.fetch('overflow')).to be(false)
-      capture_product_editor(width, 'removed')
+  [[1920, 1080], [1440, 900], [1280, 800], [1024, 768], [768, 1024], [390, 844], [320, 568]].each do |width, height|
+    scenario "preserves the product editor geometry at #{width}x#{height}" do
+      product = create(:product, organization:)
+      page.driver.browser.execute_cdp(
+        'Emulation.setDeviceMetricsOverride', width: width, height: height, deviceScaleFactor: 1, mobile: false
+      )
+      begin
+        { new: new_admin_product_path, edit: edit_admin_product_path(product) }.each do |mode, path|
+          visit path
+          expect(page).to have_css('.products-e-photo-stage')
+          baseline = product_editor_geometry
+          expect(baseline.values_at('viewport', 'viewportHeight')).to eq([width, height])
+          expect(baseline.fetch('photo')).to be_within(1).of(gallery_height_for(width))
+          expect(baseline.fetch('help')).to be(true)
+          expect(baseline.fetch('pricing')).to eq(baseline.fetch('classification')) if width > 1000
+          check_product_editor_state(mode, width, 'initial', baseline)
+          3.times do |index|
+            click_button 'Add variant'
+            click_button 'Add presentation'
+            click_button 'Add another barcode'
+            expect(page).to have_css('.products-e-inline-row', count: (index + 1) * 3)
+            check_product_editor_state(mode, width, "rows-#{index + 1}", baseline) unless index == 1
+          end
+          all('.products-e-inline-remove').reverse_each(&:click)
+          expect(page).to have_no_css('.products-e-inline-row')
+          check_product_editor_state(mode, width, 'removed', baseline)
+          fill_in 'product_name', with: ''
+          find('.products-e-editor button[type="submit"]').click
+          expect(page).to have_css('#product_name[aria-invalid="true"]')
+          check_product_editor_state(mode, width, 'invalid', baseline)
+        end
+      ensure
+        page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
+      end
     end
+  end
+
+  def check_product_editor_state(mode, width, state, baseline)
+    geometry = product_editor_geometry
+    expect(geometry.fetch('cards')).to eq(baseline.fetch('cards'))
+    expect(geometry.fetch('overflow')).to be(false)
+    return unless ENV['PRODUCT_VISUAL_EVIDENCE'] == '1'
+
+    RSpec.configuration.reporter.message("Editor geometry #{mode}/#{width}/#{state} #{geometry.to_json}")
+    capture_product_editor("#{mode}-product-#{width}-#{state}")
   end
 
   def gallery_height_for(viewport)
@@ -143,7 +160,7 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
         const editor = document.querySelector('.products-e-editor');
         const rect = selector => editor.querySelector(selector).getBoundingClientRect();
         const cards = [#{additional_card_geometry}];
-        return { viewport: innerWidth, photo: rect('.products-e-photo-stage').height,
+        return { viewport: innerWidth, viewportHeight: innerHeight, photo: rect('.products-e-photo-stage').height,
           pricing: Math.round(rect('#product-pricing').height),
           classification: Math.round(rect('#product-classification').height),
           cards,
@@ -175,9 +192,7 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
     JS
   end
 
-  def capture_product_editor(width, state)
-    return unless ENV['PRODUCT_VISUAL_EVIDENCE'] == '1'
-
+  def capture_product_editor(name)
     directory = Rails.root.join('tmp/product-visual-evidence')
     FileUtils.mkdir_p(directory)
     page.execute_script('window.scrollTo(0, 0)')
@@ -189,6 +204,6 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
       captureBeyondViewport: true,
       clip: { x: 0, y: 0, width: viewport, height: height, scale: 1 }
     )
-    File.binwrite(directory.join("new-product-#{width}-#{state}.png"), Base64.decode64(screenshot.fetch('data')))
+    File.binwrite(directory.join("#{name}.png"), Base64.decode64(screenshot.fetch('data')))
   end
 end
