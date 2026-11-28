@@ -251,6 +251,9 @@ jobs:
       - name: Audit clarity of user-facing messages (advisory)
         run: python script/audit_ux_messages.py
 
+      - name: Test UX error-message audit
+        run: python -m unittest discover -s script -p 'test_audit_ux_messages.py'
+
       - name: Validate Rails I18n loading
         run: |
           bin/rails runner 'I18n.available_locales.each { |locale| I18n.backend.send(:init_translations); I18n.backend.send(:translations)[locale] }'
