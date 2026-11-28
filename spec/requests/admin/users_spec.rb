@@ -503,6 +503,29 @@ RSpec.describe 'Admin::Users', type: :request do
   end
 
   describe 'promotion-style directory controls' do
+    it 'pairs translated sort labels with supported database columns' do
+      get admin_users_path
+
+      expect(response).to have_http_status(:ok)
+      document = Nokogiri::HTML(response.body)
+      options = document.css('form.users-directory-sort select[name="sort"] option')
+      expect(options.pluck('value')).to eq(Admin::UsersController::SORTABLE_COLUMNS)
+      expected_labels = Admin::UsersController::SORTABLE_COLUMNS.map do |column|
+        I18n.t("admin.users.index.sort_options.#{column.delete_prefix('users.')}")
+      end
+      expect(options.map(&:text)).to eq(expected_labels)
+    end
+
+    it 'provides every sorting label in Spanish, English and Korean' do
+      %i[es en ko].each do |locale|
+        Admin::UsersController::SORTABLE_COLUMNS.each do |column|
+          key = "admin.users.index.sort_options.#{column.delete_prefix('users.')}"
+          expect(I18n.exists?(key, locale)).to be(true)
+          expect(I18n.t(key, locale:)).not_to match(/Translation missing|users\\./)
+        end
+      end
+    end
+
     it 'uses the shared sorting, page-size and numbered pagination components' do
       12.times do |index|
         add_member(create(:user, email: format('directory-%02d@example.com', index),

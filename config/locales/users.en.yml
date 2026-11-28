@@ -85,6 +85,12 @@ en:
           roles: Roles
           created_at: Created
           actions: Actions
+        sort_options:
+          email: Email address
+          username: Username
+          user_type: User type
+          status: Status
+          created_at: Registration date
         no_data: —
         no_roles: No roles
         empty:

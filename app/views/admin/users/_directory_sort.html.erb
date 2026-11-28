@@ -1,8 +1,8 @@
 <% filters = request.query_parameters.slice('q', 'user_type', 'status', 'role', 'branch', 'per_page') %>
 <% sort = Admin::UsersController::SORTABLE_COLUMNS.include?(params[:sort]) ? params[:sort] : 'users.email' %>
 <% direction = Admin::UsersController::SORT_DIRECTIONS.include?(params[:direction]) ? params[:direction] : 'asc' %>
-<% columns = %w[email username user_type status created_at].map do |column|
-     ["users.#{column}", t("admin.users.index.columns.#{column}")]
+<% columns = Admin::UsersController::SORTABLE_COLUMNS.map do |column|
+     [t("admin.users.index.sort_options.#{column.delete_prefix('users.')}"), column]
    end %>
 <%= form_with url: admin_users_path, method: :get, class: 'promotion-directory-sort users-directory-sort',
               data: { controller: 'promotion-directory', turbo_frame: '_top' } do %>

@@ -85,6 +85,12 @@ ko:
           roles: 역할
           created_at: 생성일
           actions: 작업
+        sort_options:
+          email: 이메일 주소
+          username: 사용자명
+          user_type: 사용자 유형
+          status: 상태
+          created_at: 등록일
         no_data: —
         no_roles: 역할 없음
         empty:
