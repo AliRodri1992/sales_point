@@ -962,7 +962,7 @@ en:
     title: Delta POS - Intelligent Point of Sale System
   authentication:
     error_banner:
-      title: Authentication Failed
+      title: Sign-in was unsuccessful
   clients:
     confirm:
       cancel: Cancel
@@ -1196,8 +1196,8 @@ en:
         submit: Resend confirmation instructions
         title: Resend confirmation instructions
     failure:
-      invalid: invalid email or password.
-      not_found_in_database: invalid email or password.
+      invalid: invalid email or password. Check both details and try again.
+      not_found_in_database: invalid email or password. Check both details and try again.
     mailer:
       confirmation_instructions:
         action: Confirm my account
@@ -1389,7 +1389,7 @@ en:
         email: Corporate email address
         email_placeholder: carlos@yourcompany.com
         error_banner:
-          title: Authentication Failed
+          title: Sign-in was unsuccessful
         forgot: Forgot your password?
         multichannel_description: Start register shifts simultaneously from mobile
           devices or fixed terminals.
