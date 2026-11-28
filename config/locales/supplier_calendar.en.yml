@@ -45,7 +45,7 @@ en:
         scheduled: "Scheduled"
         completed: "Completed"
         cancelled: "Cancelled"
-      supplier_unavailable: "This supplier is unavailable for new scheduling."
+      supplier_unavailable: "Activities cannot be scheduled for this supplier. Check the supplier status before continuing."
       specific_schedule: "Specific schedule"
       all_schedules: "All schedules"
       edit_exception: "Edit exception"
