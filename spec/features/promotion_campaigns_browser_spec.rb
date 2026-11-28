@@ -82,15 +82,14 @@ RSpec.describe 'Promotion campaigns', type: :feature, js: true do
     visit new_admin_promotion_path
     page.current_window.resize_to(390, 900)
 
-    benefit = find('.promotion-benefit-row')
     expect(page.evaluate_script(
-      "getComputedStyle(document.querySelector('.promotion-benefit-row')).borderTopWidth"
+        "getComputedStyle(document.querySelector('.promotion-benefit-row')).borderTopWidth"
     )).to eq('0px')
     expect(page.evaluate_script(
-      "getComputedStyle(document.querySelector('.promotion-benefit-row')).paddingTop"
+        "getComputedStyle(document.querySelector('.promotion-benefit-row')).paddingTop"
     )).to eq('0px')
     expect(page.evaluate_script(
-      "getComputedStyle(document.querySelector('.promotion-benefit-row .promotion-editor-remove')).borderTopWidth"
+        "getComputedStyle(document.querySelector('.promotion-benefit-row .promotion-editor-remove')).borderTopWidth"
     )).to eq('0px')
 
     click_button 'Add condition'
@@ -249,30 +248,30 @@ RSpec.describe 'Promotion campaigns', type: :feature, js: true do
 
     expect(page).to have_css('.promotion-metric--active .promotion-metric-icon svg')
     expect(page.evaluate_script(
-      "getComputedStyle(document.querySelector('.promotion-metric--active .promotion-metric-icon')).backgroundColor"
+        "getComputedStyle(document.querySelector('.promotion-metric--active .promotion-metric-icon')).backgroundColor"
     )).to eq('rgb(236, 253, 245)')
     expect(page.evaluate_script(
-      "getComputedStyle(document.querySelector('.promotion-module-icon')).backgroundColor"
+        "getComputedStyle(document.querySelector('.promotion-module-icon')).backgroundColor"
     )).to eq('rgb(209, 250, 229)')
 
     visit admin_promotion_path(campaign)
     page.current_window.resize_to(390, 900)
     expect(page).to have_css('.promotion-heading-actions .catalog-button', count: 2)
     expect(page.evaluate_script(
-      "getComputedStyle(document.querySelector('.promotion-heading-actions')).justifyContent"
+        "getComputedStyle(document.querySelector('.promotion-heading-actions')).justifyContent"
     )).to be_in(%w[flex-start flow-start])
     expect(page.evaluate_script(
-      "Math.round(document.querySelector('.promotion-module-icon').getBoundingClientRect().width)"
+        "Math.round(document.querySelector('.promotion-module-icon').getBoundingClientRect().width)"
     )).to eq(43)
 
     visit edit_admin_promotion_path(campaign)
     click_button 'Add condition'
     expect(page).to have_css('.promotion-condition-row')
     expect(page.evaluate_script(
-      "getComputedStyle(document.querySelector('.promotion-condition-row')).borderTopWidth"
+        "getComputedStyle(document.querySelector('.promotion-condition-row')).borderTopWidth"
     )).to eq('0px')
     expect(page.evaluate_script(
-      "getComputedStyle(document.querySelector('.promotion-heading-actions')).justifyContent"
+        "getComputedStyle(document.querySelector('.promotion-heading-actions')).justifyContent"
     )).to be_in(%w[flex-start flow-start])
   end
 
