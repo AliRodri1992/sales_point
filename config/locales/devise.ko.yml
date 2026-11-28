@@ -4,21 +4,21 @@ ko:
     confirmations:
       confirmed: "이메일 주소가 성공적으로 확인되었습니다."
       send_instructions: "몇 분 내에 이메일 주소를 확인하는 방법에 대한 지침이 포함된 이메일을 받게 됩니다."
-      send_paranoid_instructions: "이메일 주소가 우리 데이터베이스에 있으면 몇 분 내에 이메일 주소를 확인하는 방법에 대한 지침이 포함된 이메일을 받게 됩니다."
+      send_paranoid_instructions: "등록된 이메일이라면 곧 확인 안내가 전송됩니다. 스팸 메일함도 확인하세요."
     failure:
       already_authenticated: "이미 로그인하셨습니다."
-      inactive: "귀하의 계정은 아직 활성화되지 않았습니다."
-      invalid: "이메일 또는 비밀번호가 올바르지 않습니다."
-      locked: "귀하의 계정이 잠겨있습니다."
+      inactive: "계정이 아직 활성화되지 않았습니다. 이메일로 받은 활성화 안내를 확인하세요."
+      invalid: "이메일 또는 비밀번호가 올바르지 않습니다. 두 항목을 확인한 후 다시 시도하세요."
+      locked: "계정이 잠겨 있습니다. 이메일로 받은 잠금 해제 안내를 확인하세요."
       last_attempt: "계정이 잠기기 전에 한 번 더 시도할 수 있습니다."
-      not_found_in_database: "이메일 또는 비밀번호가 올바르지 않습니다."
-      timeout: "세션이 만료되었습니다. 계속하려면 다시 로그인하십시오."
+      not_found_in_database: "이메일 또는 비밀번호가 올바르지 않습니다. 두 항목을 확인한 후 다시 시도하세요."
+      timeout: "활동이 없어 세션이 종료되었습니다. 다시 로그인하세요."
       unauthenticated: "계속하기 전에 로그인 또는 회원가입을 해야 합니다."
-      unconfirmed: "계속하기 전에 이메일 주소를 확인해야 합니다."
+      unconfirmed: "이메일 주소가 아직 확인되지 않았습니다. 확인 링크를 열어 계속하세요."
       session_limited: "다른 브라우저에서 로그인 정보가 사용되었습니다. 이 브라우저에서 계속하려면 다시 로그인하십시오."
       user:
-        invalid: "이메일 또는 비밀번호가 잘못되었습니다."
-        not_found_in_database: "이메일 또는 비밀번호가 잘못되었습니다."
+        invalid: "이메일 또는 비밀번호가 올바르지 않습니다. 두 항목을 확인한 후 다시 시도하세요."
+        not_found_in_database: "이메일 또는 비밀번호가 올바르지 않습니다. 두 항목을 확인한 후 다시 시도하세요."
     mailer:
       confirmation_instructions:
         subject: "확인 지침"
@@ -38,10 +38,10 @@ ko:
         greeting: "안녕하세요 %{email}님!"
         notification: "비밀번호가 변경되었음을 알려드립니다."
     omniauth_callbacks:
-      failure: "%{kind}에서 인증할 수 없습니다. \"%{reason}\"."
+      failure: "%{kind}(으)로 로그인하지 못했습니다. 다시 시도하거나 다른 로그인 방법을 선택하세요."
       success: "%{kind} 계정에서 성공적으로 인증되었습니다."
     passwords:
-      no_token: "비밀번호 재설정 이메일에서 오지 않으면 이 페이지에 액세스할 수 없습니다. 비밀번호 재설정 이메일에서 온 경우 제공된 전체 URL을 사용했는지 확인하십시오."
+      no_token: "비밀번호 재설정 링크를 사용할 수 없습니다. 로그인 화면에서 새 링크를 요청하세요."
       send_instructions: "몇 분 내에 비밀번호를 재설정하는 방법에 대한 지침이 포함된 이메일을 받게 됩니다."
       send_paranoid_instructions: "이메일 주소가 우리 데이터베이스에 있으면 몇 분 내에 비밀번호 복구 링크를 받게 됩니다."
       updated: "비밀번호가 성공적으로 변경되었습니다. 이제 로그인했습니다."
@@ -49,8 +49,8 @@ ko:
     registrations:
       destroyed: "안녕하세요! 계정이 성공적으로 취소되었습니다. 곧 다시 뵙기를 기대합니다."
       signed_up: "환영합니다! 성공적으로 가입했습니다."
-      signed_up_but_inactive: "성공적으로 가입했습니다. 그러나 계정이 아직 활성화되지 않았기 때문에 로그인할 수 없습니다."
-      signed_up_but_locked: "성공적으로 가입했습니다. 그러나 계정이 잠겨있기 때문에 로그인할 수 없습니다."
+      signed_up_but_inactive: "가입은 완료되었지만 계정이 아직 활성화되지 않았습니다. 이메일 안내에 따라 활성화하세요."
+      signed_up_but_locked: "가입은 완료되었지만 계정이 잠겨 있습니다. 이메일의 잠금 해제 안내를 확인하세요."
       signed_up_but_unconfirmed: "확인 링크가 포함된 메시지가 이메일 주소로 전송되었습니다. 링크를 따라 계정을 활성화하십시오."
       update_needs_confirmation: "계정이 성공적으로 업데이트되었지만 새 이메일 주소를 확인해야 합니다. 이메일을 확인하고 확인 링크를 따라 새 이메일 주소를 확인하십시오."
       updated: "계정이 성공적으로 업데이트되었습니다."
