@@ -50,7 +50,7 @@ RSpec.describe 'Catalog pagination links', type: :request do
     document = Nokogiri::HTML(response.body)
     navigation = document.at_css('nav.catalog-list-pagination-links')
     expect(navigation).to be_present
-    expect(navigation.css('a[data-turbo-frame="_top"]').map(&:text).map(&:strip)).to include('2', '3')
+    expect(navigation.css('a[data-turbo-frame="_top"]').map { |node| node.text.strip }).to include('2', '3')
     expect(navigation.at_css('span.promotion-pagination-arrow[aria-label="Previous"]')).to be_present
 
     next_link = navigation.at_css('a.promotion-pagination-arrow[aria-label="Next"]')

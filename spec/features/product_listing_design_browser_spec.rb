@@ -100,5 +100,4 @@ RSpec.describe 'Product listing information design', type: :feature, js: true do
     expect(page).to have_css('.products-directory-sort')
     expect(page.evaluate_script('document.documentElement.scrollWidth <= innerWidth')).to be(true)
   end
-
 end
