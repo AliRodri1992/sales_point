@@ -28,7 +28,7 @@ en:
     language_selector:
       toggle: "Choose language"
       update_error_title: "Unable to change language"
-      update_error_message: "Please try again."
+      update_error_message: "Try again."
 
   activerecord:
     errors:
