@@ -26,6 +26,6 @@
   <% end %>
 </div>
   
-  <%= render 'admin/financials/pagination' %>
+  <%= render 'admin/financials/pagination' if @invoices.any? %>
 </section>
 

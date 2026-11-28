@@ -253,5 +253,5 @@
       </div>
     <% end %>
   </section>
-  <%= render 'admin/shared/table_pagination', table_key: 'branch_inventories' %>
+  <%= render 'admin/shared/table_pagination', table_key: 'branch_inventories' if @inventories.any? %>
 </div>

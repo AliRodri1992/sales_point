@@ -167,5 +167,5 @@
       </div>
     <% end %>
   </section>
-  <%= render 'admin/shared/table_pagination', table_key: 'inventories' %>
+  <%= render 'admin/shared/table_pagination', table_key: 'inventories' if @inventories.any? %>
 </div>

@@ -104,7 +104,7 @@
       </div>
     <% end %>
 
-    <% if @accounts_total.positive? %>
+    <% if @accounts.any? %>
     <nav data-bank-accounts-pagination class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 text-sm text-slate-500"
          aria-label="<%= t('admin.bank_cards.pagination') %>">
       <span><%= t('admin.bank_cards.range', from: @accounts_total.zero? ? 0 : (@accounts_page - 1) * 8 + 1,

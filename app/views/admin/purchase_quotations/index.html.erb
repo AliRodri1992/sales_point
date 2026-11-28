@@ -24,4 +24,4 @@
   <% end %>
   
 </div>
-<%= render 'admin/shared/table_pagination', table_key: 'purchase_quotations' %>
+<%= render 'admin/shared/table_pagination', table_key: 'purchase_quotations' if @quotations.any? %>
