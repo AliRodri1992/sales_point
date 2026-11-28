@@ -12,11 +12,7 @@ module Admin
       @page = [params[:page].to_i, 1].max
       @can_manage = policy(tenant.new).manage?
       @team = @can_manage && params[:view] == 'team'
-      scope = @team ? tenant : tenant.where(reporter: current_user)
-      @incidents = scope.order(created_at: :desc, id: :desc)
-                        .offset((@page - 1) * 25).limit(26).to_a
-      @more = @incidents.size > 25
-      @incidents.pop if @more
+      load_page
     end
 
     def show
@@ -65,6 +61,14 @@ module Admin
 
     private
 
+    def load_page
+      scope = @team ? tenant : tenant.where(reporter: current_user)
+      @incidents = scope.order(created_at: :desc, id: :desc)
+                        .offset((@page - 1) * 25).limit(26).to_a
+      @more = @incidents.size > 25
+      @incidents.pop if @more
+    end
+
     def persist_registration
       @incident.assign_attributes(params.expect(incident: REPORT_FIELDS))
       attach_uploads
@@ -75,7 +79,7 @@ module Admin
     end
 
     def registration_response(record)
-      flash.update(notice: t('incidents.created'))
+      flash[:notice] = t('incidents.created')
       respond_to do |format|
         format.html { redirect_to admin_incident_path(record) }
         format.json { render json: { url: admin_incident_path(record) }, status: :created }
