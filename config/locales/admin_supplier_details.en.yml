@@ -135,7 +135,7 @@ en:
         location_map_alt: "Map of the address location"
         location_adjust: "Click to adjust the location marker"
         location_map_help: "Click on the map to adjust the point, then confirm. Maps:"
-        location_unavailable: "Mapbox is unavailable. You can still save the address without confirming its location."
+        location_unavailable: "The location could not be checked. You can still save the address without confirming it."
         location_ready: "Suggested location. Adjust the marker if necessary and confirm."
         location_confirmed: "Location confirmed for this address."
         postal_loading: "Looking up postal-code neighborhoods…"
