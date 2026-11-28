@@ -175,7 +175,9 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
           baseline = product_editor_geometry
           expect(baseline.values_at('viewport', 'viewportHeight')).to eq([width, height])
           expect(baseline.fetch('photo')).to be_within(1).of(gallery_height_for(width))
-          expect(baseline.fetch('help')).to be(true)
+          # Measure from the outer border, one pixel beyond the CSS positioning box.
+          expected_help = width <= 650 ? [12, 11, 36, 36] : [15, 18, 36, 36]
+          expect(baseline.fetch('help')).to eq(Array.new(8, expected_help))
           expect(baseline.fetch('pricing_group_width')).to be_within(1).of(baseline.fetch('cards').first[1])
           expect(baseline.fetch('pricing')).to eq(baseline.fetch('classification')) if width > 1000
           check_product_editor_state(mode, width, 'initial', baseline)
@@ -248,11 +250,10 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
 
   def section_help_geometry
     <<~JS.strip
-      [...editor.querySelectorAll('.products-e-section')].every(card => {
+      [...editor.querySelectorAll('.products-e-section')].map(card => {
         const bounds = card.getBoundingClientRect();
         const trigger = card.querySelector('[data-section-help-trigger]').getBoundingClientRect();
-        return trigger.right <= bounds.right && bounds.right - trigger.right < 25 &&
-          trigger.top >= bounds.top && trigger.top - bounds.top < 25;
+        return [trigger.top - bounds.top, bounds.right - trigger.right, trigger.width, trigger.height].map(Math.round);
       })
     JS
   end
