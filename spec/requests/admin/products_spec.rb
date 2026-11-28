@@ -530,17 +530,18 @@ RSpec.describe 'Admin::Products', type: :request do
       expect(query['status']).to eq('active')
     end
 
-    it 'groups advanced filters semantically within the compact product filter grid' do
+    it 'lays out six advanced filters in the same sequence as the Products template' do
       get admin_products_path
 
       document = Nokogiri::HTML(response.body)
       grid = document.at_css('form.products-filters .products-v9-filter-grid')
       expect(grid.at_css('button.products-v9-filter-submit')).to be_present
-      groups = document.css('.products-filters__advanced-panel fieldset.products-filters__group')
-      expect(groups.size).to eq(3)
-      expect(groups.map { |group| group.css('select, input').size }).to eq([2, 2, 2])
-      expect(groups.last.at_css('.products-filters__currency').text).to eq('MXN')
-      expect(groups.map { |group| group.at_css('legend').text }).to all(be_present)
+      fields = document.css('.products-template-advanced-grid > .products-filters__field')
+      expect(fields.size).to eq(6)
+      expect(fields.map { |field| field.css('select, input').size }).to eq([1, 1, 1, 1, 1, 1])
+      expect(fields.map { |field| field.at_css('label').text }).to all(be_present)
+      expect(fields[4].at_css('label').text).to include('MXN')
+      expect(fields[5].at_css('label').text).to include('MXN')
     end
 
     it 'offers branded, searchable category choices and keeps Search compact' do

@@ -12,18 +12,23 @@
    } %>
 <% active_filters = filter_labels.select { |_key, (_label, value)| value.present? } %>
 <% advanced_count = active_filters.keys.count { |key| !%w[search status].include?(key) } %>
-<section class="products-filter-panel products-v9-filter-panel" aria-labelledby="products-filters-heading">
+<section class="products-filter-panel products-v9-filter-panel products-template-filters"
+         aria-labelledby="products-filters-heading">
   <div class="products-filter-panel__heading">
     <div>
-      <div class="products-v9-filter-heading-row"><h2 id="products-filters-heading"><%= t('admin.catalog_design.product_filters_title') %></h2><%= render 'section_help', section: 'filters', title: t('admin.catalog_design.product_filters_title'), hint: t('admin.catalog_design.product_filters_hint') %></div>
+      <h2 id="products-filters-heading"><%= t('admin.catalog_design.product_filters_title') %></h2>
       <p><%= t('admin.catalog_design.product_filters_hint') %></p>
     </div>
+    <%= render 'section_help', section: 'filters', title: t('admin.catalog_design.product_filters_title'),
+               hint: t('admin.catalog_design.product_filters_hint') %>
     <% if active_filters.any? %>
       <span class="products-filters__count"><%= t('admin.catalog_design.product_filters_applied', count: active_filters.size) %></span>
     <% end %>
   </div>
+
   <%= form_with url: admin_products_path, method: :get,
                 class: 'products-filters products-v9-filters',
+                role: 'search', aria: { labelledby: 'products-filters-heading' },
                 data: { turbo_frame: '_top', controller: 'products-search',
                         action: 'submit->products-search#cancelSearch change->products-search#cancelSearch' } do %>
     <% if Admin::ProductsListing::SORTABLE_COLUMNS.include?(params[:sort]) %>
@@ -36,18 +41,19 @@
       <%= hidden_field_tag :per_page, params[:per_page] %>
     <% end %>
 
-    <div class="products-v9-filter-grid">
-<div class="products-filters__field products-filters__search">
+    <div class="products-v9-filter-grid products-template-filter-grid">
+      <div class="products-filters__field products-filters__search">
         <%= label_tag :products_search, t('admin.catalog_design.search') %>
         <div class="products-filters__search-control">
-          <%= delta_icon('magnifying-glass', class: 'size-4') %>
+          <%= delta_icon('magnifying-glass', class: 'size-4', aria: { hidden: true }) %>
           <%= search_field_tag :search, params[:search], id: 'products_search', maxlength: 100,
-                               autocomplete: 'off', placeholder: t('admin.products.index.search_placeholder'),
+                               autocomplete: 'off',
+                               placeholder: t('admin.products.gallery_e.filter_search_placeholder'),
                                data: { action: 'input->products-search#debouncedSubmit compositionstart->products-search#compositionStart compositionend->products-search#compositionEnd' } %>
         </div>
       </div>
-      <div class="products-filters__field">
-        <%= label_tag :products_status, t('admin.catalog_design.status') %>
+      <div class="products-filters__field products-template-status">
+        <%= label_tag :products_status, t('admin.products.gallery_e.filter_status_label') %>
         <div class="relative" data-controller="delta-select">
           <%= select_tag :status, options_for_select([
                 [t('admin.catalog_design.all_statuses'), 'all'],
@@ -56,86 +62,96 @@
               ], params[:status].presence || 'all'), id: 'products_status' %>
         </div>
       </div>
-<details class="products-filters__advanced" <%= 'open' if advanced_count.positive? %>>
-      <summary>
-        <span class="products-filters__advanced-symbol" aria-hidden="true"><%= delta_icon('adjustments-horizontal', class: 'size-5') %></span>
-        <span class="products-filters__advanced-copy">
+      <details class="products-filters__advanced" <%= 'open' if advanced_count.positive? %>>
+        <summary aria-controls="products-template-advanced-fields">
+          <span class="products-filters__advanced-symbol" aria-hidden="true">
+            <%= delta_icon('adjustments-horizontal', class: 'size-5') %>
+          </span>
           <span class="products-filters__advanced-title"><%= t('admin.catalog_design.advanced_filters') %></span>
-          <span class="products-filters__advanced-hint"><%= t('admin.products.filters.advanced_hint') %></span>
-        </span>
-        <% if advanced_count.positive? %><span class="products-filters__advanced-count"><%= advanced_count %></span><% end %>
-        <%= delta_icon('chevron-down', class: 'size-4 products-filters__chevron') %>
-      </summary>
-    </details>
-    <%= button_tag type: :submit, name: nil, class: 'catalog-button catalog-button-primary products-v9-filter-submit' do %>
-      <%= delta_icon('magnifying-glass', class: 'size-4', aria: { hidden: true }) %>
-      <%= t('admin.catalog_design.search') %>
-    <% end %>
-      <div class="products-filters__advanced-panel">
-        <div class="products-filters__groups">
-          <fieldset class="products-filters__group">
-            <legend><%= delta_icon('squares-2x2', class: 'size-4', aria: { hidden: true }) %><%= t('admin.catalog_design.product_group_classification') %></legend>
-            <div class="products-filters__group-fields">
-              <div class="products-filters__field">
-                <%= label_tag :products_category, t('admin.catalog_design.category_id') %>
-                <div class="relative" data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= t('admin.catalog_design.search') %>">
-                  <%= select_tag :category_id, options_for_select([[t('admin.catalog_design.all_categories'), '']] + filter_categories, params[:category_id]), id: 'products_category' %>
-                </div>
-              </div>
-              <div class="products-filters__field">
-                <%= label_tag :products_featured, t('admin.catalog_design.featured_filter') %>
-                <div class="relative" data-controller="delta-select">
-                  <%= select_tag :featured, options_for_select([[t('admin.catalog_design.all_options'), 'all'], [t('admin.catalog_design.yes_option'), 'true'], [t('admin.catalog_design.no_option'), 'false']], params[:featured].presence || 'all'), id: 'products_featured' %>
-                </div>
-              </div>
+          <% if advanced_count.positive? %>
+            <span class="products-filters__advanced-count"><%= advanced_count %></span>
+          <% end %>
+        </summary>
+      </details>
+      <%= button_tag type: :submit, name: nil,
+                     class: 'catalog-button catalog-button-primary products-v9-filter-submit' do %>
+        <%= delta_icon('magnifying-glass', class: 'size-4', aria: { hidden: true }) %>
+        <%= t('admin.catalog_design.search') %>
+      <% end %>
+
+      <div class="products-filters__advanced-panel products-template-advanced-panel"
+           id="products-template-advanced-fields">
+        <div class="products-template-advanced-grid">
+          <div class="products-filters__field">
+            <%= label_tag :products_category, t('admin.catalog_design.category_id') %>
+            <div class="relative" data-controller="delta-select" data-searchable="true"
+                 data-search-placeholder="<%= t('admin.catalog_design.search') %>">
+              <%= select_tag :category_id,
+                             options_for_select([[t('admin.catalog_design.all_categories'), '']] + filter_categories,
+                                                params[:category_id]),
+                             id: 'products_category' %>
             </div>
-          </fieldset>
-          <fieldset class="products-filters__group">
-            <legend><%= delta_icon('cube', class: 'size-4', aria: { hidden: true }) %><%= t('admin.catalog_design.product_group_inventory') %></legend>
-            <div class="products-filters__group-fields">
-              <div class="products-filters__field">
-                <%= label_tag :products_tracking, t('admin.catalog_design.tracking_mode') %>
-                <div class="relative" data-controller="delta-select">
-                  <%= select_tag :tracking_mode, options_for_select([[t('admin.catalog_design.all_options'), 'all']] + Product.tracking_modes.keys.map { |mode| [t("admin.catalog_design.tracking_#{mode}"), mode] }, params[:tracking_mode].presence || 'all'), id: 'products_tracking' %>
-                </div>
-              </div>
-              <div class="products-filters__field">
-                <%= label_tag :products_stock, t('admin.catalog_design.stock_status_filter') %>
-                <div class="relative" data-controller="delta-select">
-                  <%= select_tag :stock_status, options_for_select([[t('admin.catalog_design.all_options'), 'all'], [t('admin.catalog_design.stock_available'), 'available'], [t('admin.catalog_design.stock_out'), 'out'], [t('admin.catalog_design.stock_low'), 'low']], params[:stock_status].presence || 'all'), id: 'products_stock' %>
-                </div>
-              </div>
+          </div>
+          <div class="products-filters__field">
+            <%= label_tag :products_featured, t('admin.catalog_design.featured_filter') %>
+            <div class="relative" data-controller="delta-select">
+              <%= select_tag :featured,
+                             options_for_select([[t('admin.catalog_design.all_options'), 'all'],
+                                                 [t('admin.catalog_design.yes_option'), 'true'],
+                                                 [t('admin.catalog_design.no_option'), 'false']],
+                                                params[:featured].presence || 'all'),
+                             id: 'products_featured' %>
             </div>
-          </fieldset>
+          </div>
+          <div class="products-filters__field">
+            <%= label_tag :products_tracking, t('admin.catalog_design.tracking_mode') %>
+            <div class="relative" data-controller="delta-select">
+              <%= select_tag :tracking_mode,
+                             options_for_select([[t('admin.catalog_design.all_options'), 'all']] +
+                                                Product.tracking_modes.keys.map { |mode| [t("admin.catalog_design.tracking_#{mode}"), mode] },
+                                                params[:tracking_mode].presence || 'all'),
+                             id: 'products_tracking' %>
+            </div>
+          </div>
+          <div class="products-filters__field">
+            <%= label_tag :products_stock, t('admin.products.gallery_e.filter_stock_label') %>
+            <div class="relative" data-controller="delta-select">
+              <%= select_tag :stock_status,
+                             options_for_select([[t('admin.catalog_design.all_options'), 'all'],
+                                                 [t('admin.catalog_design.stock_available'), 'available'],
+                                                 [t('admin.catalog_design.stock_out'), 'out'],
+                                                 [t('admin.catalog_design.stock_low'), 'low']],
+                                                params[:stock_status].presence || 'all'),
+                             id: 'products_stock' %>
+            </div>
+          </div>
           <% invalid_range = Products::PriceFilter.inverted?(params[:min_price], params[:max_price]) %>
           <% range_error_id = invalid_range ? 'products_price_range_error' : nil %>
-          <fieldset class="products-filters__group products-filters__group--price">
-            <legend><%= delta_icon('currency-dollar', class: 'size-4', aria: { hidden: true }) %><%= t('admin.catalog_design.product_group_price') %> <span class="products-filters__currency"><%= product_currency_code %></span></legend>
-            <div class="products-filters__group-fields products-filters__group-fields--price">
-              <div class="products-filters__field">
-                <%= label_tag :products_min_price, t('admin.catalog_design.minimum_price') %>
-                <%= number_field_tag :min_price, params[:min_price], id: 'products_min_price', min: 0, step: '0.01', inputmode: 'decimal', aria: { invalid: invalid_range, describedby: range_error_id } %>
-              </div>
-              <div class="products-filters__field">
-                <%= label_tag :products_max_price, t('admin.catalog_design.maximum_price') %>
-                <%= number_field_tag :max_price, params[:max_price], id: 'products_max_price', min: 0, step: '0.01', inputmode: 'decimal', aria: { invalid: invalid_range, describedby: range_error_id } %>
-              </div>
-            </div>
-            <p class="products-filters__price-hint"><%= t('admin.products.filters.price_hint') %></p>
-            <% if invalid_range %>
-              <p id="products_price_range_error" class="products-filters__range-error" role="alert"><%= t('admin.catalog_design.product_price_range_invalid') %></p>
-            <% end %>
-          </fieldset>
+          <div class="products-filters__field">
+            <%= label_tag :products_min_price,
+                          "#{t('admin.catalog_design.minimum_price')} (#{product_currency_code})" %>
+            <%= number_field_tag :min_price, params[:min_price], id: 'products_min_price',
+                                 min: 0, step: '0.01', inputmode: 'decimal', placeholder: '0.00',
+                                 aria: { invalid: invalid_range, describedby: range_error_id } %>
+          </div>
+          <div class="products-filters__field">
+            <%= label_tag :products_max_price,
+                          "#{t('admin.catalog_design.maximum_price')} (#{product_currency_code})" %>
+            <%= number_field_tag :max_price, params[:max_price], id: 'products_max_price',
+                                 min: 0, step: '0.01', inputmode: 'decimal', placeholder: '0.00',
+                                 aria: { invalid: invalid_range, describedby: range_error_id } %>
+          </div>
+          <% if invalid_range %>
+            <p id="products_price_range_error" class="products-filters__range-error products-template-range-error"
+               role="alert"><%= t('admin.catalog_design.product_price_range_invalid') %></p>
+          <% end %>
         </div>
       </div>
-
     </div>
     <p class="products-filters__error" data-products-search-target="error" role="alert" hidden>
       <%= t('admin.catalog_design.product_filter_request_error') %>
     </p>
-
   <% end %>
-
 
   <% if active_filters.any? %>
     <nav class="products-filter-chips" aria-label="<%= t('admin.catalog_design.product_active_filters') %>">

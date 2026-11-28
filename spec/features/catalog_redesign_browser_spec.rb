@@ -166,7 +166,7 @@ RSpec.describe 'Catalog redesign workflows', type: :feature, js: true do
     expect(page).to have_css('.products-v9-filter-grid .products-v9-filter-submit')
     expect(page).to have_css('details.products-filters__advanced:not([open])')
     find('details.products-filters__advanced summary').click
-    expect(page).to have_css('fieldset.products-filters__group', count: 3)
+    expect(page).to have_css('.products-template-advanced-grid > .products-filters__field', count: 6)
     expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
   end
 

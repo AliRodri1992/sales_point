@@ -92,7 +92,7 @@ export default class extends Controller {
   }
 
   syncPriceRangeError(page) {
-    const group = this.element.querySelector(".products-filters__groups fieldset:last-child")
+    const group = this.element.querySelector(".products-template-advanced-grid")
     const error = page.querySelector("#products_price_range_error")
     if (!group) return
     group.querySelector("#products_price_range_error")?.remove()

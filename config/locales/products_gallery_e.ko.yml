@@ -38,3 +38,6 @@ ko:
         prices_notice: "가격표와 프로모션은 각각의 모듈에서 관리합니다."
         barcode_value: "추가 바코드"
         retire_inactive: "사용하지 않으려면 상태를 비활성으로 변경하세요."
+        filter_search_placeholder: "상품명, 코드, SKU 또는 바코드"
+        filter_status_label: "상태"
+        filter_stock_label: "재고 상태"

@@ -34,8 +34,13 @@ RSpec.describe 'Advanced product filter design', type: :feature, js: true do
           const apply = grid.querySelector('.products-v9-filter-submit').getBoundingClientRect()
           const controls = [...grid.querySelectorAll('.products-filters__field input, .products-filters__field select, .products-filters__advanced > summary, .products-v9-filter-submit')]
             .filter(node => node.getClientRects().length).map(node => node.getBoundingClientRect())
-          const fields = [...grid.querySelectorAll('.products-filters__group')].map(node => node.getBoundingClientRect())
-          return controls.every(box => box.height >= 40 && box.left >= 0 && box.right <= innerWidth) &&
+          const advanced = grid.querySelector('.products-template-advanced-grid')
+          const fields = [...advanced.querySelectorAll(':scope > .products-filters__field')]
+            .map(node => node.getBoundingClientRect())
+          const expectedColumns = innerWidth > 1100 ? 3 : innerWidth > 640 ? 2 : 1
+          return fields.length === 6 &&
+            getComputedStyle(advanced).gridTemplateColumns.split(' ').length === expectedColumns &&
+            controls.every(box => box.height >= 40 && box.left >= 0 && box.right <= innerWidth) &&
             apply.top < Math.min(...fields.map(box => box.top)) &&
             document.documentElement.scrollWidth <= innerWidth
         })()

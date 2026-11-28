@@ -38,3 +38,6 @@ es:
         prices_notice: "Las listas de precios y promociones se administran en sus propios módulos."
         barcode_value: "Código adicional"
         retire_inactive: "Para retirarla, cambia su estatus a Inactivo."
+        filter_search_placeholder: "Nombre, código, SKU o código de barras"
+        filter_status_label: "Estatus"
+        filter_stock_label: "Disponibilidad"

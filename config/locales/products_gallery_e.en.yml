@@ -38,3 +38,6 @@ en:
         prices_notice: "Price lists and promotions are managed in their respective modules."
         barcode_value: "Additional barcode"
         retire_inactive: "To retire it, set its status to Inactive."
+        filter_search_placeholder: "Name, code, SKU or barcode"
+        filter_status_label: "Status"
+        filter_stock_label: "Availability"
