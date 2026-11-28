@@ -33,7 +33,7 @@ es:
         no_deleted_accounts: "No hay cuentas dadas de baja."
         notification_active: "Tu cuenta fue reactivada."
         notification_suspended: "Tu cuenta fue suspendida."
-        notification_blocked: "Tu cuenta fue bloqueada por seguridad."
+        notification_blocked: "La cuenta está bloqueada por seguridad. Consulta las instrucciones de desbloqueo o contacta al administrador."
         notification_pending: "Tu cuenta requiere nueva activación."
         notification_deleted: "Tu cuenta fue dada de baja."
         resend_cooldown: Espera al menos un minuto antes de reenviar la invitación.
