@@ -7,7 +7,7 @@ es:
           attributes:
             rfc:
               person_type_mismatch: "El RFC no corresponde al tipo de persona seleccionado"
-              invalid_date: "El RFC contiene una fecha inexistente"
+              invalid_date: "El RFC contiene una fecha que no existe. Revisa el día, mes y año."
         contact:
           attributes:
             primary:
@@ -749,7 +749,7 @@ es:
         cancel: Cancelar
         details_subtitle: Define el nombre, tipo, estado y descripción del rol.
         details_title: Datos del rol
-        error_title: No se pudo guardar el rol
+        error_title: No se pudo guardar el rol. Revisa los campos señalados.
         fields:
           description: Descripción
           description_placeholder: Describe las responsabilidades de este rol.
@@ -855,7 +855,7 @@ es:
         delete: "Eliminar"
         edit: "Editar"
         view: "Ver"
-      cannot_delete_self: "No puedes eliminar tu propia cuenta."
+      cannot_delete_self: "La cuenta en uso no puede eliminarse desde aquí. Utiliza otra cuenta autorizada."
       confirm:
         cancel: Cancelar
       confirm_delete: "¿Estás seguro de que deseas eliminar al usuario %{name}?"
@@ -1148,7 +1148,7 @@ es:
       contact_title: Datos de Contacto
       continue: Continuar
       validation_title: Completa los campos requeridos.
-      invalid_email: El correo electrónico no es válido.
+      invalid_email: "El correo no tiene el formato esperado. Usa uno como nombre@empresa.com."
       copyright: "© %{year} Delta POS Inc. Todos los derechos reservados."
       email: Correo electrónico corporativo
       error_summary: No se pudo enviar la solicitud. Revisa los campos e inténtalo nuevamente.
@@ -1192,7 +1192,7 @@ es:
         back_home: Volver al inicio
       return_prompt: ¿Prefieres explorar la plataforma tú mismo?
       submit: Agendar Demo
-      invalid_message: El mensaje no puede superar los 2,000 caracteres.
+      invalid_message: "El mensaje supera los 2,000 caracteres. Reduce su extensión para continuar."
       theme: Tema
       theme_option: Color de tema %{number}
 
@@ -1265,9 +1265,9 @@ es:
         benefit_two_title: Compatibilidad Universal POS
         brand_alt: Isotipo de Delta POS
         brand_tagline: Punto de Venta
-        error_banner_title: "No pudimos completar tu registro"
+        error_banner_title: "No se pudo completar el registro. Revisa los campos señalados."
         client_validation_branches: El número de sucursales debe ser al menos 1.
-        client_validation_password_match: Las contraseñas no coinciden.
+        client_validation_password_match: "Las contraseñas no coinciden. Escribe la misma en ambos campos."
         client_validation_required: "%{field} es obligatorio."
         client_validation_tax_id: El RFC o identificador fiscal debe contener 12 o
           13 caracteres.
@@ -1465,7 +1465,7 @@ es:
       in_future: debe ser una fecha y hora futura
       invalid: no es válido
       invalid_format: no es válido
-      invalid_url: debe ser una URL válida
+      invalid_url: debe incluir una dirección completa, como https://ejemplo.com
       less_than: debe ser menor que %{count}
       less_than_or_equal_to: debe ser menor o igual que %{count}
       none: debe ser nil
