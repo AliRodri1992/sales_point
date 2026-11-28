@@ -15,7 +15,7 @@
   <%= link_to admin_languages_path(request.query_parameters.except('page').merge('sort' => sort, 'direction' => direction == 'asc' ? 'desc' : 'asc')),
               class: 'languages-sort-direction', title: t("#{d}.change_order"),
               aria: { label: t("#{d}.order_#{direction}") }, data: { turbo_frame: '_top' } do %>
-    <%= delta_icon(direction == 'asc' ? 'chevron-down' : 'chevron-up', class: 'size-4', aria: { hidden: true }) %>
+    <%= promotion_icon('sort', class: 'size-4') %>
   <% end %>
   <noscript><%= button_tag t("#{d}.apply"), type: :submit, name: nil, class: 'catalog-button' %></noscript>
 <% end %>
