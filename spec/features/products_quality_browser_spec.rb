@@ -195,6 +195,7 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
           find('.products-e-editor button[type="submit"]').click
           expect(page).to have_css('#product_name[aria-invalid="true"]')
           check_product_editor_state(mode, width, 'invalid', baseline)
+          capture_reference_editor(mode, width) if ENV['PRODUCT_VISUAL_EVIDENCE'] == '1'
         end
       ensure
         page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
@@ -258,10 +259,24 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
     JS
   end
 
+  def capture_reference_editor(mode, width)
+    reference = Rails.root.join('tmp/product-editor-reference/index.html')
+    route = mode == :new ? 'nuevo' : 'editar/1'
+    page.driver.browser.navigate.to("file://#{reference}##{route}")
+    expect(page).to have_css('#product-form .product-photo-stage')
+    capture_product_editor("#{mode}-product-#{width}-reference")
+  end
+
+  def capture_editor_metrics(directory, name)
+    script = Rails.root.join('script/visual/editor_metrics.js').read
+    File.write(directory.join("#{name}.json"), JSON.pretty_generate(page.evaluate_script(script)))
+  end
+
   def capture_product_editor(name)
     directory = Rails.root.join('tmp/product-visual-evidence')
     FileUtils.mkdir_p(directory)
     page.execute_script('window.scrollTo(0, 0)')
+    capture_editor_metrics(directory, name) if name.end_with?('-initial', '-reference')
     viewport = page.evaluate_script('window.innerWidth')
     screenshot = page.driver.browser.execute_cdp(
       'Page.captureScreenshot',

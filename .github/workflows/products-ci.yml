@@ -39,6 +39,8 @@ on:
       - 'spec/requests/admin/catalog_pagination_spec.rb'
       - 'spec/controllers/concerns/admin/product*'
       - 'spec/features/products_quality_browser_spec.rb'
+      - 'spec/fixtures/product_editor_e_v5.zip'
+      - 'script/visual/**'
       - 'docs/quality/modules/products.md'
 
 permissions:
@@ -139,18 +141,22 @@ jobs:
           yarn build:css
       - name: Fresh migrations
         run: bin/rails db:drop db:create db:migrate
+      - name: Extract original E v5 visual reference
+        run: unzip -q spec/fixtures/product_editor_e_v5.zip -d tmp/product-editor-reference
       - name: Verify real Products browser flows
         env:
           PRODUCT_VISUAL_EVIDENCE: '1'
           CHROME_BINARY: ${{ steps.browser.outputs.chrome-path }}
           CHROMEDRIVER_PATH: ${{ steps.browser.outputs.chromedriver-path }}
         run: bundle exec rspec spec/features/products_quality_browser_spec.rb spec/features/product_filters_design_browser_spec.rb spec/features/product_listing_design_browser_spec.rb
+      - name: Compare rendered E v5 reference with Rails
+        run: bundle exec ruby script/visual/compare_product_editor.rb
       - name: Upload real product editor screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: product-editor-visual-evidence
-          path: tmp/product-visual-evidence/*.png
+          path: tmp/product-visual-evidence/
           if-no-files-found: warn
           retention-days: 14
       - name: Verify models, isolation, requests and commercial transactions
