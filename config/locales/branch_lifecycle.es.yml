@@ -104,7 +104,7 @@ es:
         pending_orders: "Resuelve primero las órdenes de compra abiertas."
         pending_returns: "Resuelve primero las devoluciones pendientes."
         not_authorized: "No tienes permiso para cambiar esta sucursal."
-        invalid_transition: "La transición solicitada no está permitida."
+        invalid_transition: "No se puede realizar ese cambio de estado. Revisa el estado actual y las opciones disponibles."
         reason_required: "Debes indicar el motivo del cambio."
         reason_too_long: "El motivo no puede exceder 2000 caracteres."
         organization_inactive: "La organización debe estar activa."
