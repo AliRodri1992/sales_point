@@ -20,6 +20,17 @@ RSpec.describe 'Admin archived user restoration', type: :request do
     sign_in administrator
   end
 
+  it 'shows the same Deltin help panels as the users directory' do
+    get admin_user_restorations_path
+
+    expect(response).to have_http_status(:ok)
+    document = Nokogiri::HTML(response.body)
+    expect(document.css('.users-section-help [data-section-help-trigger]')
+                   .map { |trigger| trigger['aria-controls'] })
+      .to eq(%w[users-help-restorations users-help-restoration_search])
+    expect(document.css('.users-section-help .promotion-help-panel img').size).to eq(2)
+  end
+
   it 'lists only archived accounts belonging to the current organization' do
     foreign = create(:user, status: :deleted, deleted_at: Time.current)
     create(:organization_membership, user: foreign, account_status: :deleted)
