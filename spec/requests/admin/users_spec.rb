@@ -502,6 +502,37 @@ RSpec.describe 'Admin::Users', type: :request do
     end
   end
 
+  describe 'promotion-style advanced filters' do
+    it 'uses the promotions filter layout and keeps advanced fields collapsed without selections' do
+      get admin_users_path
+
+      document = Nokogiri::HTML(response.body)
+      form = document.at_css('form.promotion-directory-filters[data-controller="users-filters"]')
+      expect(form).to be_present
+      expect(form.at_css('.promotion-filter-grid')).to be_present
+      expect(form.at_css('.promotion-filter-search input[name="q"]')).to be_present
+      expect(form.at_css('.promotion-filter-status select[name="status"]')).to be_present
+      expect(form.at_css('details.promotion-directory-advanced[open]')).to be_nil
+      expect(form.at_css('summary[aria-controls="users-advanced-fields"]')).to be_present
+      expect(form.css('#users-advanced-fields select').pluck('name')).to eq(%w[user_type role branch])
+      expect(form.at_css('.promotion-filter-submit')).to be_present
+    end
+
+    it 'expands advanced fields and displays removable filter chips for selected criteria' do
+      get admin_users_path, params: { user_type: 'employee', status: 'pending',
+                                      sort: 'users.username', direction: 'desc' }
+
+      document = Nokogiri::HTML(response.body)
+      details = document.at_css('details.promotion-directory-advanced[open]')
+      expect(details).to be_present
+      expect(details.at_css('.promotion-advanced-count').text).to eq('1')
+      chips = document.css('#users-active-filters a[data-user-filter]')
+      expect(chips.pluck('data-user-filter')).to eq(%w[user_type status])
+      expect(document.at_css('form.promotion-directory-filters input[name="sort"]')['value']).to eq('users.username')
+      expect(document.at_css('form.promotion-directory-filters input[name="direction"]')['value']).to eq('desc')
+    end
+  end
+
   describe 'promotion-style directory controls' do
     it 'pairs translated sort labels with supported database columns' do
       get admin_users_path
