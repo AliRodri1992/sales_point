@@ -48,7 +48,7 @@
     <% end %>
   </section>
 
-  <% active_user_filters = %i[q status user_type role branch].filter { |key| params[key].present? } %>
+  <% active_user_filters = %i[q user_type status role branch].filter { |key| params[key].present? } %>
   <% advanced_user_filters = %i[user_type role branch].count { |key| params[key].present? } %>
   <section class="promotion-directory-workspace" aria-labelledby="users-filters-title">
     <%= form_with url: admin_users_path, method: :get, role: 'search',
@@ -122,7 +122,7 @@
         </div>
       </div>
       <% if active_user_filters.any? %>
-        <nav class="promotion-filter-chips" aria-label="<%= t('admin.users.ui.filters_title') %>">
+        <nav id="users-active-filters" class="promotion-filter-chips" aria-label="<%= t('admin.users.ui.filters_title') %>">
           <% active_user_filters.each do |field| %>
             <% label, display = case field
                when :q then [t('admin.users.ui.search_label'), params[:q]]
@@ -132,13 +132,15 @@
                when :branch then [t('admin.users.ui.branch_filter_label'), @filter_branches.find { |branch| branch.id.to_s == params[:branch].to_s }&.name || params[:branch]]
                end %>
             <%= link_to admin_users_path(request.query_parameters.except(field.to_s, 'page')),
-                        class: 'promotion-filter-chip', aria: { label: "#{label}: #{display}" } do %>
+                        class: 'promotion-filter-chip', data: { user_filter: field, turbo_frame: '_top' },
+                        aria: { label: "#{label}: #{display}" } do %>
               <span><%= label %>: <%= display %></span>
               <%= delta_icon('x-mark', class: 'size-3') %>
             <% end %>
           <% end %>
-          <%= link_to t('admin.users.index.filters.reset'), admin_users_path,
-                      class: 'promotion-filter-clear' %>
+          <%= link_to t('admin.users.ui.clear_active_filters'),
+                      admin_users_path(request.query_parameters.slice('sort', 'direction', 'per_page')),
+                      class: 'promotion-filter-clear', data: { turbo_frame: '_top' } %>
         </nav>
       <% end %>
     <% end %>
