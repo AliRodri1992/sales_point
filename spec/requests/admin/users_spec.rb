@@ -74,12 +74,14 @@ RSpec.describe 'Admin::Users', type: :request do
         detail_status detail_identity detail_security detail_roles detail_invitations detail_history
         detail_role_audit detail_incidents restorations restoration_search status_transition
       ]
+      labels = %w[label close how_to deltin_alt]
+      fields = %w[purpose usage example]
       %i[es en ko].each do |locale|
-        %w[label close how_to deltin_alt].each do |key|
+        labels.each do |key|
           expect(I18n.exists?("admin.users.help.#{key}", locale)).to be(true)
         end
         sections.each do |section|
-          %w[purpose usage example].each do |field|
+          fields.each do |field|
             key = "admin.users.help.#{section}.#{field}"
             expect(I18n.exists?(key, locale)).to be(true)
             expect(I18n.t(key, locale:)).to be_present
