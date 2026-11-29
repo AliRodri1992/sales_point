@@ -30,6 +30,10 @@
     </p>
   <% end %>
 
+  <div class="flex items-center justify-between gap-3">
+    <h2 class="font-jakarta text-sm font-bold text-slate-800"><%= t('admin.users.ui.summary') %></h2>
+    <%= render 'admin/users/section_help', section: 'summary', title: t('admin.users.ui.summary') %>
+  </div>
   <section class="grid grid-cols-2 gap-3 xl:grid-cols-5" aria-label="<%= t('admin.users.ui.summary') %>">
     <% [
       ['total', counts.except('deleted').values.sum, 'users', 'bg-slate-100 text-slate-700'],
@@ -58,6 +62,7 @@
                   class: 'catalog-card promotion-directory-filters' do %>
       <div class="promotion-filter-heading">
         <h2 id="users-filters-title"><%= t('admin.users.ui.filters_title') %></h2>
+        <%= render 'admin/users/section_help', section: 'filters', title: t('admin.users.ui.filters_title') %>
       </div>
       <%= hidden_field_tag :sort, params[:sort] if Admin::UsersController::SORTABLE_COLUMNS.include?(params[:sort]) %>
       <%= hidden_field_tag :direction, params[:direction] if Admin::UsersController::SORT_DIRECTIONS.include?(params[:direction]) %>
