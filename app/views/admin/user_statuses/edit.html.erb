@@ -1,7 +1,11 @@
 <div class="mx-auto max-w-2xl space-y-6">
   <header>
     <p class="text-xs font-bold uppercase tracking-wider text-emerald-700"><%= t('admin.users.status_management.eyebrow') %></p>
-    <h1 class="mt-2 font-jakarta text-2xl font-bold text-slate-900"><%= t("admin.users.status_management.#{@target}") %></h1>
+    <div class="flex items-center justify-between gap-3">
+      <h1 class="mt-2 font-jakarta text-2xl font-bold text-slate-900"><%= t("admin.users.status_management.#{@target}") %></h1>
+      <%= render 'admin/users/section_help', section: 'status_transition',
+                 title: t("admin.users.status_management.#{@target}") %>
+    </div>
     <p class="mt-2 text-sm text-slate-600"><%= @user.display_name %> · <%= @user.email %></p>
   </header>
   <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
