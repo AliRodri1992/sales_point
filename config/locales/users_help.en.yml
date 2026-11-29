@@ -1,0 +1,109 @@
+{
+  "en": {
+    "admin": {
+      "users": {
+        "help": {
+          "label": "Help: %{title}",
+          "close": "Close help",
+          "how_to": "How to use it",
+          "deltin_alt": "Deltin, Delta POS assistant",
+          "summary": {
+            "purpose": "Understand your organization's account overview.",
+            "usage": "Review the numbers of active, pending, suspended, and blocked accounts. These indicators are informational.",
+            "example": "For example, review Pending to spot accounts waiting for activation."
+          },
+          "filters": {
+            "purpose": "Find accounts using the same filter controls as Promotions.",
+            "usage": "Search by email or username; choose Status and open Advanced filters for account type, role, or branch.",
+            "example": "For example, select Pending and a role to find accounts needing review."
+          },
+          "directory": {
+            "purpose": "Review accounts, access, and actions allowed for your role.",
+            "usage": "Use Sort by, change rows per page when records exist, and open a user to review access or status.",
+            "example": "For example, sort by registration date to find recent accounts."
+          },
+          "form_identity": {
+            "purpose": "Identify the person without changing access status in this form.",
+            "usage": "Enter a valid email, optional username, and account type. New accounts start pending activation.",
+            "example": "For example, select Employee only when the person requires operational access."
+          },
+          "form_access": {
+            "purpose": "Grant only the general permissions required by the account.",
+            "usage": "Choose authorized roles; employees need at least one general or branch role. Inactive roles do not grant current access.",
+            "example": "For example, choose an operational role rather than an administrative role when appropriate."
+          },
+          "form_branches": {
+            "purpose": "Limit a person's access to approved branches.",
+            "usage": "Expand each branch to select its roles. Branch assignments are managed separately from general roles.",
+            "example": "For example, grant access to one branch when the employee only works there."
+          },
+          "form_preferences": {
+            "purpose": "Choose the account's initial language and appearance.",
+            "usage": "Select an available language and theme. These settings do not themselves modify permissions.",
+            "example": "For example, set English and the organization's theme for the invitation."
+          },
+          "form_review": {
+            "purpose": "Verify the information before saving.",
+            "usage": "Review identity, roles, branches, and preferences. Invitations follow the user onboarding process.",
+            "example": "For example, confirm the address and access are intended for the correct person."
+          },
+          "detail_status": {
+            "purpose": "Manage this account's access with an audit trail.",
+            "usage": "Only transitions authorized for your role are available. A state change may require a reason or follow-up.",
+            "example": "For example, suspend access temporarily and record why."
+          },
+          "detail_identity": {
+            "purpose": "Review the account's identifying details.",
+            "usage": "Check email, username, account type, language, and theme. Use Edit user when permitted.",
+            "example": "For example, confirm the email address before resending an invitation."
+          },
+          "detail_security": {
+            "purpose": "Review access status and recorded sign-in activity.",
+            "usage": "Check the status, number of sign-ins, and latest sign-in. Inactive accounts may face additional restrictions.",
+            "example": "For example, check whether the person signed in after accepting the invitation."
+          },
+          "detail_roles": {
+            "purpose": "Review general permissions and branch assignments.",
+            "usage": "Distinguish organization roles from branch roles. Access depends on the role and branch remaining active.",
+            "example": "For example, check the role assigned to the employee's branch."
+          },
+          "detail_invitations": {
+            "purpose": "Check the account invitation's progress.",
+            "usage": "Review delivery, expiry, and acceptance. Resending depends on account status and access requirements.",
+            "example": "For example, check the expiry date before requesting another invitation."
+          },
+          "detail_history": {
+            "purpose": "Review the account status change history.",
+            "usage": "Recorded events show the transition, reason, date, and responsible person when available.",
+            "example": "For example, find out when and why an account was blocked."
+          },
+          "detail_role_audit": {
+            "purpose": "Review how permission assignments changed.",
+            "usage": "Inspect granted or revoked roles, related branch, date, and the person who made each recorded change.",
+            "example": "For example, check who removed an administrative role."
+          },
+          "detail_incidents": {
+            "purpose": "Review account security incidents.",
+            "usage": "Read incident descriptions and resolution status to understand access decisions.",
+            "example": "For example, check whether a blocked account has an unresolved incident."
+          },
+          "restorations": {
+            "purpose": "Restore only accounts that meet security requirements.",
+            "usage": "Review each deleted account, record the reason, and confirm restoration according to your permissions. Roles may need reassignment.",
+            "example": "For example, document the reason for reinstatement before restoring access."
+          },
+          "restoration_search": {
+            "purpose": "Find deleted accounts without browsing the whole list.",
+            "usage": "Search by email or name, and clear the query to see all available results.",
+            "example": "For example, enter part of an email to find an account."
+          },
+          "status_transition": {
+            "purpose": "Record a justified, auditable status transition.",
+            "usage": "Enter the reason. Depending on the new status, you may also need a review date or incident resolution. Read the warnings first.",
+            "example": "For example, set a review date when temporarily suspending an account."
+          }
+        }
+      }
+    }
+  }
+}
