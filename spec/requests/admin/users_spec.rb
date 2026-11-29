@@ -38,6 +38,57 @@ RSpec.describe 'Admin::Users', type: :request do
     end
   end
 
+  describe 'Deltin help across user screens' do
+    it 'renders contextual help with Deltin and unique accessible panels on every main screen' do
+      member = add_member(create(:user, email: 'user-help@example.com'))
+      pages = {
+        admin_users_path => %w[summary filters directory],
+        new_admin_user_path => %w[form_identity form_access form_branches form_preferences form_review],
+        edit_admin_user_path(member) => %w[form_identity form_access form_branches form_preferences form_review],
+        admin_user_path(member) => %w[detail_identity detail_security detail_roles]
+      }
+
+      pages.each do |url, expected_sections|
+        get url
+        expect(response).to have_http_status(:ok)
+        document = Nokogiri::HTML(response.body)
+        helpers = document.css('.users-section-help')
+        controls = helpers.css('[data-section-help-trigger]').map { |button| button['aria-controls'] }
+        expected_sections.each { |section| expect(controls).to include("users-help-#{section}") }
+        expect(controls.uniq).to eq(controls)
+
+        helpers.each do |helper|
+          button = helper.at_css('button[data-section-help-trigger]')
+          panel = helper.at_css('.promotion-help-panel')
+          expect(button['aria-expanded']).to eq('false')
+          expect(button['aria-controls']).to eq(panel['id'])
+          expect(panel.key?('hidden')).to be(true)
+          expect(panel.at_css('img[alt]')['src']).to include('deltin/waving')
+        end
+      end
+    end
+
+    it 'provides help content in all supported user-interface languages' do
+      sections = %w[
+        summary filters directory form_identity form_access form_branches form_preferences form_review
+        detail_status detail_identity detail_security detail_roles detail_invitations detail_history
+        detail_role_audit detail_incidents restorations restoration_search status_transition
+      ]
+      %i[es en ko].each do |locale|
+        %w[label close how_to deltin_alt].each do |key|
+          expect(I18n.exists?("admin.users.help.#{key}", locale)).to be(true)
+        end
+        sections.each do |section|
+          %w[purpose usage example].each do |field|
+            key = "admin.users.help.#{section}.#{field}"
+            expect(I18n.exists?(key, locale)).to be(true)
+            expect(I18n.t(key, locale:)).to be_present
+          end
+        end
+      end
+    end
+  end
+
   describe 'Active users filter chips' do
     it 'shows a removable chip for every applied filter and preserves the other criteria' do
       get admin_users_path, params: {
