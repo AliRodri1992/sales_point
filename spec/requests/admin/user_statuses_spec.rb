@@ -56,6 +56,16 @@ RSpec.describe 'Admin user statuses', type: :request do
     expect(target.reload).to be_deleted
   end
 
+  it 'shows contextual Deltin help on the status transition screen' do
+    get edit_admin_user_status_path(target), params: { transition: 'suspended' }
+
+    expect(response).to have_http_status(:ok)
+    document = Nokogiri::HTML(response.body)
+    helper = document.at_css('.users-section-help')
+    expect(helper.at_css('[data-section-help-trigger]')['aria-controls']).to eq('users-help-status_transition')
+    expect(helper.at_css('.promotion-help-panel img')['src']).to include('deltin/waving')
+  end
+
   it 'renders inline model errors without HTML required when the reason is blank' do
     get edit_admin_user_status_path(target), params: { transition: 'suspended' }
     expect(response).to have_http_status(:ok)
