@@ -25,8 +25,7 @@ RSpec.describe 'Admin archived user restoration', type: :request do
 
     expect(response).to have_http_status(:ok)
     document = Nokogiri::HTML(response.body)
-    expect(document.css('.users-section-help [data-section-help-trigger]')
-                   .map { |trigger| trigger['aria-controls'] })
+    expect(document.css('.users-section-help [data-section-help-trigger]').pluck('aria-controls'))
       .to eq(%w[users-help-restorations users-help-restoration_search])
     expect(document.css('.users-section-help .promotion-help-panel img').size).to eq(2)
   end
