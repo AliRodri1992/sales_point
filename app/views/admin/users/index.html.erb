@@ -48,71 +48,99 @@
     <% end %>
   </section>
 
-  <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" aria-labelledby="users-filters-title">
-    <div class="mb-4 flex items-center justify-between gap-3">
-      <h2 id="users-filters-title" class="flex items-center gap-2 font-jakarta text-sm font-bold text-slate-800">
-        <%= delta_icon('funnel', class: 'size-5 text-emerald-700') %><%= t('admin.users.ui.filters_title') %>
-      </h2>
-      <%= link_to t('admin.users.index.filters.reset'), admin_users_path,
-                  data: { turbo_frame: '_top' }, class: 'text-xs font-semibold text-emerald-800 underline-offset-2 hover:underline' %>
-    </div>
-    <%= form_with url: admin_users_path, method: :get,
+  <% active_user_filters = %i[q status user_type role branch].filter { |key| params[key].present? } %>
+  <% advanced_user_filters = %i[user_type role branch].count { |key| params[key].present? } %>
+  <section class="promotion-directory-workspace" aria-labelledby="users-filters-title">
+    <%= form_with url: admin_users_path, method: :get, role: 'search',
+                  aria: { label: t('admin.users.ui.filters_title') },
                   data: { controller: 'users-filters', turbo_frame: '_top',
                           action: 'input->users-filters#searchChanged change->users-filters#filterChanged' },
-                  class: 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-[minmax(12rem,2fr)_repeat(4,minmax(8rem,1fr))_auto]' do %>
-      <div class="min-w-0 sm:col-span-2 xl:col-span-1">
-        <label for="users-filter-search" class="mb-1.5 block text-xs font-semibold text-slate-600"><%= t('admin.users.ui.search_label') %></label>
-        <div class="relative">
-          <%= delta_icon('magnifying-glass', class: 'pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-slate-400') %>
-          <%= search_field_tag :q, params[:q], id: 'users-filter-search',
-                               placeholder: t('admin.users.index.filters.search_placeholder'), autocomplete: 'off',
-                               class: 'min-h-11 w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100' %>
-        </div>
-      </div>
-      <div class="min-w-0">
-        <label for="users-filter-type" class="mb-1.5 block text-xs font-semibold text-slate-600"><%= t('admin.users.form.fields.user_type') %></label>
-        <div class="relative" data-controller="delta-select">
-          <%= select_tag :user_type, options_for_select(
-                [[t('admin.users.index.filters.all_types'), '']] +
-                  User.user_types.keys.map { |type| [t("admin.users.user_types.#{type}"), type] }, params[:user_type]),
-                id: 'users-filter-type', class: 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm' %>
-        </div>
-      </div>
-      <div class="min-w-0">
-        <label for="users-filter-status" class="mb-1.5 block text-xs font-semibold text-slate-600"><%= t('admin.users.form.fields.status') %></label>
-        <div class="relative" data-controller="delta-select">
-          <%= select_tag :status, options_for_select(
-                [[t('admin.users.index.filters.all_statuses'), '']] +
-                  (User.statuses.keys - ['deleted']).map { |status| [t("admin.users.statuses.#{status}"), status] }, params[:status]),
-                id: 'users-filter-status', class: 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm' %>
-        </div>
-      </div>
-      <div class="min-w-0">
-        <label for="users-filter-role" class="mb-1.5 block text-xs font-semibold text-slate-600"><%= t('admin.users.form.fields.system_roles') %></label>
-        <div class="relative" data-controller="delta-select">
-          <%= select_tag :role, options_for_select(
-                [[t('admin.users.index.filters.all_roles'), '']] +
-                  @filter_roles.map { |role| [system_role_name(role), role.id] }, params[:role]),
-                id: 'users-filter-role', class: 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm' %>
-        </div>
-      </div>
-      <div class="min-w-0">
-        <label for="users-filter-branch" class="mb-1.5 block text-xs font-semibold text-slate-600"><%= t('admin.users.ui.branch_filter_label') %></label>
-        <div class="relative" data-controller="delta-select">
-          <%= select_tag :branch, options_for_select(
-                [[t('admin.users.ui.all_branches'), '']] +
-                  @filter_branches.map { |branch| [branch.name, branch.id] }, params[:branch]),
-                id: 'users-filter-branch', class: 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm' %>
-        </div>
+                  class: 'catalog-card promotion-directory-filters' do %>
+      <div class="promotion-filter-heading">
+        <h2 id="users-filters-title"><%= t('admin.users.ui.filters_title') %></h2>
       </div>
       <%= hidden_field_tag :sort, params[:sort] if Admin::UsersController::SORTABLE_COLUMNS.include?(params[:sort]) %>
       <%= hidden_field_tag :direction, params[:direction] if Admin::UsersController::SORT_DIRECTIONS.include?(params[:direction]) %>
       <%= hidden_field_tag :per_page, params[:per_page] if params[:per_page].present? %>
-      <div class="flex items-end sm:col-span-2 xl:col-span-1">
-        <button type="submit" class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 xl:w-auto">
+      <div class="promotion-filter-grid">
+        <div class="catalog-field promotion-filter-search">
+          <%= label_tag 'users-filter-search', t('admin.users.ui.search_label') %>
+          <div class="promotion-search-wrap">
+            <%= delta_icon('magnifying-glass', class: 'size-4') %>
+            <%= search_field_tag :q, params[:q], id: 'users-filter-search',
+                                 placeholder: t('admin.users.index.filters.search_placeholder'),
+                                 autocomplete: 'off' %>
+          </div>
+        </div>
+        <div class="catalog-field promotion-filter-status">
+          <%= label_tag 'users-filter-status', t('admin.users.form.fields.status') %>
+          <div data-controller="delta-select">
+            <%= select_tag :status, options_for_select(
+                  [[t('admin.users.index.filters.all_statuses'), '']] +
+                    (User.statuses.keys - ['deleted']).map { |status| [t("admin.users.statuses.#{status}"), status] }, params[:status]),
+                  id: 'users-filter-status' %>
+          </div>
+        </div>
+        <%= tag.details class: 'promotion-directory-advanced', open: advanced_user_filters.positive? do %>
+          <summary class="promotion-advanced-summary catalog-button" aria-controls="users-advanced-fields">
+            <%= delta_icon('funnel', class: 'size-4') %>
+            <%= t('admin.catalog_design.advanced_filters') %>
+            <% if advanced_user_filters.positive? %><span class="promotion-advanced-count"><%= advanced_user_filters %></span><% end %>
+          </summary>
+        <% end %>
+        <%= button_tag name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
           <%= delta_icon('magnifying-glass', class: 'size-4') %><%= t('admin.users.index.filters.apply') %>
-        </button>
+        <% end %>
+        <div class="promotion-advanced-fields" id="users-advanced-fields">
+          <div class="catalog-field">
+            <%= label_tag 'users-filter-type', t('admin.users.form.fields.user_type') %>
+            <div data-controller="delta-select">
+              <%= select_tag :user_type, options_for_select(
+                    [[t('admin.users.index.filters.all_types'), '']] +
+                      User.user_types.keys.map { |type| [t("admin.users.user_types.#{type}"), type] }, params[:user_type]),
+                    id: 'users-filter-type' %>
+            </div>
+          </div>
+          <div class="catalog-field">
+            <%= label_tag 'users-filter-role', t('admin.users.form.fields.system_roles') %>
+            <div data-controller="delta-select">
+              <%= select_tag :role, options_for_select(
+                    [[t('admin.users.index.filters.all_roles'), '']] +
+                      @filter_roles.map { |role| [system_role_name(role), role.id] }, params[:role]),
+                    id: 'users-filter-role' %>
+            </div>
+          </div>
+          <div class="catalog-field">
+            <%= label_tag 'users-filter-branch', t('admin.users.ui.branch_filter_label') %>
+            <div data-controller="delta-select">
+              <%= select_tag :branch, options_for_select(
+                    [[t('admin.users.ui.all_branches'), '']] +
+                      @filter_branches.map { |branch| [branch.name, branch.id] }, params[:branch]),
+                    id: 'users-filter-branch' %>
+            </div>
+          </div>
+        </div>
       </div>
+      <% if active_user_filters.any? %>
+        <nav class="promotion-filter-chips" aria-label="<%= t('admin.users.ui.filters_title') %>">
+          <% active_user_filters.each do |field| %>
+            <% label, display = case field
+               when :q then [t('admin.users.ui.search_label'), params[:q]]
+               when :status then [t('admin.users.form.fields.status'), t("admin.users.statuses.#{params[:status]}", default: params[:status])]
+               when :user_type then [t('admin.users.form.fields.user_type'), t("admin.users.user_types.#{params[:user_type]}", default: params[:user_type])]
+               when :role then [t('admin.users.form.fields.system_roles'), @filter_roles.find { |role| role.id.to_s == params[:role].to_s }&.then { |role| system_role_name(role) } || params[:role]]
+               when :branch then [t('admin.users.ui.branch_filter_label'), @filter_branches.find { |branch| branch.id.to_s == params[:branch].to_s }&.name || params[:branch]]
+               end %>
+            <%= link_to admin_users_path(request.query_parameters.except(field.to_s, 'page')),
+                        class: 'promotion-filter-chip', aria: { label: "#{label}: #{display}" } do %>
+              <span><%= label %>: <%= display %></span>
+              <%= delta_icon('x-mark', class: 'size-3') %>
+            <% end %>
+          <% end %>
+          <%= link_to t('admin.users.index.filters.reset'), admin_users_path,
+                      class: 'promotion-filter-clear' %>
+        </nav>
+      <% end %>
     <% end %>
   </section>
 
