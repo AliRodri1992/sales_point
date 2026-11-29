@@ -1,0 +1,34 @@
+<% namespace = 'admin.users.help' %>
+<div class="promotion-help users-section-help ml-auto" data-controller="promotion-help"
+     data-action="keydown.esc->promotion-help#escape click@document->promotion-help#outside">
+  <button type="button" class="promotion-help-trigger" data-section-help-trigger
+          data-promotion-help-target="trigger" data-action="promotion-help#toggle"
+          aria-label="<%= t("#{namespace}.label", title: title) %>" aria-expanded="false"
+          aria-controls="users-help-<%= section %>" aria-haspopup="dialog">
+    <%= promotion_icon('help', class: 'size-5') %>
+  </button>
+  <div id="users-help-<%= section %>" class="promotion-help-panel" data-section-help-panel
+       data-promotion-help-target="panel" role="dialog" aria-modal="false"
+       aria-labelledby="users-help-title-<%= section %>" hidden>
+    <div class="promotion-help-header">
+      <%= promotion_icon('help', class: 'size-5 shrink-0') %>
+      <strong id="users-help-title-<%= section %>"><%= title %></strong>
+      <button type="button" class="promotion-help-close" data-action="promotion-help#closeAndFocus"
+              aria-label="<%= t("#{namespace}.close") %>">
+        <%= promotion_icon('x', class: 'size-4') %>
+      </button>
+    </div>
+    <div class="promotion-help-body">
+      <div class="flex items-start gap-3">
+        <p class="min-w-0 flex-1 font-semibold text-slate-800"><%= t("#{namespace}.#{section}.purpose") %></p>
+        <%= image_tag 'deltin/waving.svg', alt: t("#{namespace}.deltin_alt"),
+                      width: 64, height: 64, loading: 'lazy', class: 'size-16 shrink-0 object-contain' %>
+      </div>
+      <div>
+        <p class="promotion-help-eyebrow"><%= t("#{namespace}.how_to") %></p>
+        <p><%= t("#{namespace}.#{section}.usage") %></p>
+      </div>
+      <p class="promotion-help-example"><%= t("#{namespace}.#{section}.example") %></p>
+    </div>
+  </div>
+</div>
