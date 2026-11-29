@@ -22,14 +22,6 @@
     </div>
   </header>
 
-  <% capacity = Users::OrganizationCapacity.new(organization: current_organization) if current_organization %>
-  <% if capacity %>
-    <p class="text-sm text-slate-600" aria-live="polite">
-      <%= t('admin.users.status_management.seats_used', occupied: capacity.occupied,
-            limit: capacity.limit || '∞') %>
-    </p>
-  <% end %>
-
   <div class="flex items-center justify-between gap-3">
     <h2 class="font-jakarta text-sm font-bold text-slate-800"><%= t('admin.users.ui.summary') %></h2>
     <%= render 'admin/users/section_help', section: 'summary', title: t('admin.users.ui.summary') %>
