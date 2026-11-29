@@ -1,0 +1,109 @@
+{
+  "es": {
+    "admin": {
+      "users": {
+        "help": {
+          "label": "Ayuda: %{title}",
+          "close": "Cerrar ayuda",
+          "how_to": "Cómo utilizarlo",
+          "deltin_alt": "Deltín, asistente de Delta POS",
+          "summary": {
+            "purpose": "Interpreta el resumen de cuentas de tu empresa.",
+            "usage": "Consulta cuántas cuentas están activas, pendientes, suspendidas o bloqueadas. Los indicadores son informativos.",
+            "example": "Por ejemplo, revisa Pendientes para identificar altas que aún requieren activación."
+          },
+          "filters": {
+            "purpose": "Encuentra cuentas mediante los mismos controles que usa Promociones.",
+            "usage": "Busca por correo o nombre; selecciona Estado y despliega Filtros avanzados para limitar por tipo de usuario, rol o sucursal.",
+            "example": "Por ejemplo, selecciona Pendientes y un rol para localizar cuentas que necesitan revisión."
+          },
+          "directory": {
+            "purpose": "Consulta las cuentas, su acceso y las acciones que permite tu rol.",
+            "usage": "Usa Ordenar por, cambia la cantidad de filas cuando haya resultados y abre Ver usuario para revisar permisos o estado.",
+            "example": "Por ejemplo, ordena por Fecha de registro para consultar las cuentas recientes."
+          },
+          "form_identity": {
+            "purpose": "Identifica a la persona sin modificar su estado desde este formulario.",
+            "usage": "Indica un correo válido, nombre de usuario opcional y tipo de cuenta. Las cuentas nuevas quedan pendientes de activación.",
+            "example": "Por ejemplo, asigna el tipo Empleado solo si la persona necesita acceso a la operación."
+          },
+          "form_access": {
+            "purpose": "Asigna exclusivamente los permisos generales que necesita la cuenta.",
+            "usage": "Selecciona los roles autorizados; los empleados requieren al menos un rol general o por sucursal. Los roles inactivos no otorgan acceso vigente.",
+            "example": "Por ejemplo, asigna un rol operativo en lugar de uno administrativo si no necesita gestionar permisos."
+          },
+          "form_branches": {
+            "purpose": "Limita el acceso de la persona a las sucursales autorizadas.",
+            "usage": "Despliega cada sucursal y selecciona los roles correspondientes. Las asignaciones de sucursal se gestionan separadas de los roles generales.",
+            "example": "Por ejemplo, concede acceso a una sola sucursal cuando la persona trabaja únicamente ahí."
+          },
+          "form_preferences": {
+            "purpose": "Define el idioma y la apariencia inicial de la cuenta.",
+            "usage": "Selecciona un idioma disponible y el tema visual. Estos valores no cambian por sí solos los permisos.",
+            "example": "Por ejemplo, selecciona Español y el tema de la empresa para la invitación inicial."
+          },
+          "form_review": {
+            "purpose": "Comprueba la información antes de guardar los cambios.",
+            "usage": "Revisa identidad, roles, sucursales y preferencias. La invitación se envía según el flujo de alta de usuarios.",
+            "example": "Por ejemplo, confirma que el correo y los permisos correspondan a la persona correcta."
+          },
+          "detail_status": {
+            "purpose": "Gestiona el acceso de esta cuenta con trazabilidad.",
+            "usage": "Solo las transiciones permitidas para tu rol están disponibles. Los cambios de estado pueden requerir un motivo o revisión.",
+            "example": "Por ejemplo, suspende el acceso temporalmente y registra el motivo."
+          },
+          "detail_identity": {
+            "purpose": "Consulta los datos principales de identificación de la cuenta.",
+            "usage": "Revisa correo, nombre, tipo, idioma y tema. Para modificarlos, utiliza Editar usuario si tienes autorización.",
+            "example": "Por ejemplo, verifica el correo antes de reenviar una invitación."
+          },
+          "detail_security": {
+            "purpose": "Comprueba el estado de acceso y la actividad registrada.",
+            "usage": "Consulta el estado, la cantidad de accesos y el último inicio de sesión. Una cuenta inactiva puede tener restricciones adicionales.",
+            "example": "Por ejemplo, comprueba si la persona ha iniciado sesión tras aceptar la invitación."
+          },
+          "detail_roles": {
+            "purpose": "Revisa los permisos generales y los asignados por sucursal.",
+            "usage": "Distingue los roles de la empresa de los roles vinculados a una sucursal. Los permisos dependen de que el rol y la sucursal sigan vigentes.",
+            "example": "Por ejemplo, verifica el rol específico de la sucursal donde trabajará la persona."
+          },
+          "detail_invitations": {
+            "purpose": "Consulta el avance de la invitación de acceso.",
+            "usage": "Revisa su envío, vigencia y aceptación. La posibilidad de reenviar depende del estado y de las condiciones de acceso.",
+            "example": "Por ejemplo, comprueba la fecha de vencimiento antes de solicitar otro envío."
+          },
+          "detail_history": {
+            "purpose": "Consulta el historial de cambios de estado de la cuenta.",
+            "usage": "Cada evento muestra su transición, motivo, fecha y usuario que ejecutó el cambio cuando está registrado.",
+            "example": "Por ejemplo, identifica cuándo se bloqueó una cuenta y por qué."
+          },
+          "detail_role_audit": {
+            "purpose": "Verifica cómo cambiaron las asignaciones de permisos.",
+            "usage": "Consulta roles asignados o revocados, sucursal asociada, fecha y responsable de los cambios registrados.",
+            "example": "Por ejemplo, revisa quién retiró un permiso administrativo."
+          },
+          "detail_incidents": {
+            "purpose": "Revisa los incidentes de seguridad registrados para la cuenta.",
+            "usage": "Consulta la descripción y el estado de resolución. La información sirve para investigar decisiones de acceso.",
+            "example": "Por ejemplo, revisa si un bloqueo está asociado con un incidente aún abierto."
+          },
+          "restorations": {
+            "purpose": "Restaura únicamente las cuentas que cumplan las condiciones de seguridad.",
+            "usage": "Revisa cada cuenta eliminada, documenta el motivo y confirma la restauración según tus permisos. Puede requerir reasignar roles.",
+            "example": "Por ejemplo, registra el motivo de reincorporación antes de restaurar el acceso."
+          },
+          "restoration_search": {
+            "purpose": "Localiza cuentas eliminadas sin recorrer todo el listado.",
+            "usage": "Busca por correo o nombre y limpia la búsqueda para volver a mostrar los resultados disponibles.",
+            "example": "Por ejemplo, escribe parte del correo para encontrar la cuenta que deseas revisar."
+          },
+          "status_transition": {
+            "purpose": "Registra una transición de estado justificable y verificable.",
+            "usage": "Escribe el motivo del cambio. Según el estado, puede requerirse fecha de revisión o resolución del incidente. Comprueba los avisos antes de confirmar.",
+            "example": "Por ejemplo, al suspender temporalmente una cuenta registra cuándo debe revisarse."
+          }
+        }
+      }
+    }
+  }
+}
