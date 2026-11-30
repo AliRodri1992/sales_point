@@ -36,6 +36,15 @@ RSpec.describe DemoRequestMailer, type: :mailer do
       expect(mail.html_part.body.to_s).to include('비즈니스 정보')
     end
 
+    it 'includes the logo as an inline attachment without a localhost URL' do
+      mail = described_class.with(demo_request:, locale: 'en').new_request
+      html = mail.html_part.body.decoded
+
+      expect(html).to include('cid:delta-pos-email-logo@delta-pos')
+      expect(html).not_to include('localhost:3000')
+      expect(mail.attachments['delta-pos-email-logo.png'].content_id).to include('delta-pos-email-logo@delta-pos')
+    end
+
     it 'does not depend on Tailwind or JavaScript' do
       mail = described_class.with(demo_request:, locale: 'en').new_request
       html = mail.html_part.body.to_s

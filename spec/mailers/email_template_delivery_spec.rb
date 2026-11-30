@@ -30,6 +30,27 @@ RSpec.describe 'Published email template delivery', type: :mailer do
     end
   end
 
+  it 'uses SVG markup in the canonical invitation preview without an external logo URL' do
+    EmailTemplates::InvitationContent.ensure_published!
+    template = EmailTemplate.global.find_by!(key: 'user_invitation', locale: 'es')
+    _subject, html, _plain = template.render_with(EmailTemplates::SampleData.call(template))
+
+    expect(html).to include('<svg', 'data-delta-pos-email-logo="true"')
+    expect(html).not_to include('http://localhost:3000')
+  end
+
+  it 'sends CID logo image in a test invitation rather than a localhost request' do
+    EmailTemplates::InvitationContent.ensure_published!
+    template = EmailTemplate.global.find_by!(key: 'user_invitation', locale: 'es')
+    mail = EmailTemplateTestMailer.sample(template.id, 'recipient@example.org').message
+
+    expect(mail.html_part.body.decoded).to include('cid:delta-pos-email-logo@delta-pos')
+    logo = mail.attachments['delta-pos-email-logo.png']
+    expect(logo).to be_present
+    expect(logo.content_id).to include('delta-pos-email-logo@delta-pos')
+    expect(logo.content_disposition).to start_with('inline')
+  end
+
   it 'applies organization button colors to both CSS and email-client fallback attributes' do
     EmailTemplates::InvitationContent.ensure_published!
     invitation = EmailTemplate.global.find_by!(key: 'user_invitation', locale: 'es')

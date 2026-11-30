@@ -28,6 +28,29 @@ RSpec.describe EmailTemplates::Renderer do
     expect(html).to include('&lt;img')
   end
 
+  it 'renders the original SVG paths in new templates after sanitization' do
+    source = template("<div>#{EmailTemplates::Branding.platform_logo_svg}</div>")
+    _subject, html, _plain = described_class.new(source:, values: { recipient_name: 'Sample' }, preview: true).render
+
+    expect(html).to include('<svg', 'linearGradient', 'POINT OF SALE')
+    expect(html).not_to include('DELTA_POS_TRUSTED_EMAIL_LOGO_SVG', 'localhost')
+  end
+
+  it 'upgrades the official legacy logo URL to pure SVG without modifying published templates' do
+    source = template('<img src="http://localhost:3000/assets/delta-pos-email-logo.png" width="320">')
+    _subject, html, _plain = described_class.new(source:, values: { recipient_name: 'Sample' }, preview: true).render
+
+    expect(html).to include('<svg', 'data-delta-pos-email-logo="true"')
+    expect(html).not_to include('http://localhost:3000')
+  end
+
+  it 'continues to remove untrusted inline SVG and event handlers' do
+    source = template('<svg onload="alert(1)"><script>alert(1)</script></svg>')
+    _subject, html, _plain = described_class.new(source:, values: { recipient_name: 'Sample' }).render
+
+    expect(html).not_to include('<svg', 'onload=', '<script')
+  end
+
   it 'enlarges older standard platform logos when rendering published email content' do
     legacy_markup = '<img src="{{platform_logo}}" width="244" alt="Delta POS" ' \
                     'style="display:block;width:244px;max-width:100%;height:auto">'

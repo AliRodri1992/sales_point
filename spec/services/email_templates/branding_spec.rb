@@ -46,6 +46,22 @@ RSpec.describe EmailTemplates::Branding do
     expect(values[:logo_url]).to include('delta-pos-email-logo')
   end
 
+  it 'embeds the real SVG code without a localhost image request' do
+    logo = described_class.platform_logo_svg
+
+    expect(logo).to include('<svg', '<path', 'linearGradient', 'DELTA', 'POINT OF SALE')
+    expect(logo).to include('data-delta-pos-email-logo="true"')
+    expect(logo).not_to include('localhost', '<script')
+  end
+
+  it 'provides a CID image for real mail rather than linking to an asset host' do
+    html = "<div>#{described_class.platform_logo_svg}</div>"
+    delivered = described_class.for_delivery(html)
+
+    expect(delivered).to include('cid:delta-pos-email-logo@delta-pos')
+    expect(delivered).not_to include('<svg', 'localhost')
+  end
+
   it 'uses the official Delta POS SVG on screen and its matching PNG for email clients' do
     values = described_class.values
     expect(described_class::PLATFORM_LOGO_WEB).to eq('delta-pos-email-logo.svg')
