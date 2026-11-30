@@ -8,6 +8,8 @@ module Admin
     include CatalogNavigation
     include Admin::UserFormSetup
     include Admin::UserListingSorting
+    include Admin::UserDirectoryFilters
+    include Admin::UserScopedParameters
 
     before_action :set_user, only: %i[show edit update destroy]
     before_action :load_form_options, only: %i[new create edit update]
@@ -20,21 +22,10 @@ module Admin
 
     def index
       authorize User
-      scope = Users::AdministrationAccess.new(actor: current_user, organization: current_organization)
-      @visible_directory_branches = scope.branch_ids_for(:index) unless scope.company?(:index)
+      load_directory_filters
       load_users
       @can_manage_users = policy(User).create?
       load_status_counts
-      @filter_roles = SystemRole.active.not_deleted
-      @filter_branches = current_organization.branches.not_deleted.where(operational_status: 'active')
-      unless scope.company?(:index)
-        roles = UserRole.active.where(organization: current_organization,
-                                    branch_id: @visible_directory_branches).select(:system_role_id)
-        @filter_roles = @filter_roles.where(id: roles)
-        @filter_branches = @filter_branches.where(id: @visible_directory_branches)
-      end
-      @filter_roles = @filter_roles.order(:role_type, :name)
-      @filter_branches = @filter_branches.order(:name)
     end
 
     def show
@@ -47,7 +38,7 @@ module Admin
 
     def new
       @user = User.new(status: 'pending',
-                       user_type: (current_user.admin? || policy(User).branch_only_create?) ? 'employee' : 'customer',
+                       user_type: current_user.admin? || policy(User).branch_only_create? ? 'employee' : 'customer',
                        theme: Theme::DEFAULT)
       @user.language = Language.selectable.find_by(code: I18n.locale.to_s) ||
                        Language.selectable.find_by(code: 'es')
@@ -133,32 +124,6 @@ module Admin
       scope = scoped_users.includes(:organization_memberships, user_roles: [:system_role, { branch: :organization }])
       UsersQuery.new(scope, params, organization: current_organization,
                       visible_branch_ids: @visible_directory_branches).call
-    end
-
-    def user_params
-      if @user.persisted? && policy(@user).branch_only_update?
-        fields = params.require(:user)
-        raise Pundit::NotAuthorizedError unless fields.keys.all? { |key| key == 'branch_role_assignments' }
-
-        return params.expect(user: [{ branch_role_assignments: [] }])
-      end
-      if @user.new_record? && policy(User).branch_only_create?
-        raise Pundit::NotAuthorizedError if params[:user]&.key?(:system_role_ids)
-
-        return params.expect(user: [:email, :username, :user_type, :theme, :language_id,
-                                    { branch_role_assignments: [] }])
-      end
-
-      reject_delegated_role_changes!
-      params.expect(user: [:email, :username, :user_type, :theme, :language_id,
-                           { system_role_ids: [], branch_role_assignments: [] }])
-    end
-
-    def reject_delegated_role_changes!
-      return if current_user.admin?
-
-      fields = params[:user] || {}
-      raise Pundit::NotAuthorizedError if fields.key?(:system_role_ids) || fields.key?(:branch_role_assignments)
     end
 
     def invitation_delivery_failed
