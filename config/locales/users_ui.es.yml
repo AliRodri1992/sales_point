@@ -1,6 +1,8 @@
 es:
   admin:
     users:
+      themes:
+        theme-delta-emerald: "Delta Emerald"
       ui:
         shared_global_roles_warning: "Los roles de sistema se administran por empresa. Los cambios aquí no modifican los permisos de las otras empresas de esta cuenta."
         role_audit_title: "Historial de permisos"
