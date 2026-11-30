@@ -16,6 +16,7 @@ module Users
       @organization = organization
       @tokens = tokens
       @actor = actor
+      @operation = user.new_record? ? :create : :update
     end
 
     def valid?
@@ -109,7 +110,7 @@ module Users
     end
 
     def operation
-      @user.new_record? ? :create : :update
+      @operation
     end
 
     def managed_branch_ids
