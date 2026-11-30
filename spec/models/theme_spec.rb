@@ -3,6 +3,11 @@
 require 'rails_helper'
 
 RSpec.describe Theme do
+  it 'uses the Delta Emerald visual identity by default' do
+    expect(described_class::DEFAULT).to eq('theme-delta-emerald')
+    expect(described_class.exists?(described_class::DEFAULT)).to be(true)
+  end
+
   it 'returns the catalog and ids' do
     expect(described_class.all).to eq(described_class::ALL)
     expect(described_class.ids).to eq(described_class::ALL.pluck(:id))
