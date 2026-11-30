@@ -1,6 +1,8 @@
 en:
   admin:
     users:
+      themes:
+        theme-delta-emerald: "Delta Emerald"
       ui:
         shared_global_roles_warning: "System roles are managed per organization. Changes here do not affect this account's other organizations."
         role_audit_title: "Role change history"
