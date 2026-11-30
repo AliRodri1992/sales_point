@@ -50,7 +50,7 @@ RSpec.describe 'Email template creation workflow', type: :feature, js: true do
 
     expect(page).to have_css('#template-editor-title')
     template = EmailTemplate.find_by!(key: 'welcome_staff', organization:)
-    expect(template.html_body).to include('{{platform_logo}}')
+    expect(template.html_body).to include('<svg', 'data-delta-pos-email-logo')
     expect(template.versions.where(status: 'draft')).to exist
   end
 
