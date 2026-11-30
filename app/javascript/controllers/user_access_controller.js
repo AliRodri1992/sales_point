@@ -127,7 +127,8 @@ export default class extends Controller {
         ? this.roleWarningTarget.dataset.employeeMessage
         : this.roleWarningTarget.dataset.optionalMessage
       this.roleWarningTarget.classList.toggle(
-        "hidden", roles.length > 0 || this.branchRoleTargets.some((input) => input.checked)
+        "hidden", !this.hasUserTypeTarget || !this.userTypeTarget.value ||
+          roles.length > 0 || this.branchRoleTargets.some((input) => input.checked)
       )
     }
     const branchNames = [...new Set(this.branchRoleTargets.filter((input) => input.checked)
