@@ -1,0 +1,8 @@
+<nav class="catalog-nav" aria-label="<%= t('admin.catalog_design.sections') %>">
+  <a href="#users-identity-title"><%= t('admin.users.ui.form_identity') %></a>
+  <% if current_user.admin? %>
+    <a href="#users-access-title"><%= t('admin.users.form.fields.system_roles') %></a>
+    <a href="#users-branches-title"><%= t('admin.users.ui.branch_access_title') %></a>
+  <% end %>
+  <a href="#users-preferences-title"><%= t('admin.users.ui.form_preferences') %></a>
+</nav>
