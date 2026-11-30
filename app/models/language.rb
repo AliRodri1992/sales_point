@@ -40,6 +40,7 @@ class Language < ApplicationRecord
   ACTIVATION_KEYS = %w[admin.languages.index.title admin.languages.form.name admin.languages.statuses.active].freeze
 
   after_initialize :set_default_status, if: :new_record?
+  after_commit :invalidate_translation_revision
 
   scope :available, lambda {
     where(status: :active, deleted_at: nil)
@@ -113,6 +114,10 @@ class Language < ApplicationRecord
   def flag_srcset = "#{flag_url} 1x"
 
   private
+
+  def invalidate_translation_revision
+    Translate.invalidate_cache_revision!
+  end
 
   def supported_locale_if_active
     return unless active? && code.present?
