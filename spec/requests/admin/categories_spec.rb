@@ -521,6 +521,7 @@ RSpec.describe 'Admin::Categories', type: :request do
     end
 
     it 'shows descending name order as a removable sorting chip' do
+      create(:category, organization:, name: 'Visible category', code: 'visible_category')
       get admin_categories_path(sort: 'name', direction: 'desc')
 
       document = Nokogiri::HTML(response.body)
