@@ -3,7 +3,9 @@
        assignment.system_role && assignment.system_role.deleted_at.nil? &&
        (assignment.branch_id.nil? || (assignment.branch&.organization_id == current_organization&.id &&
                                      assignment.branch.deleted_at.nil?))
-   end.sort_by do |assignment|
+   end
+   roles = roles.select { |assignment| @visible_directory_branches.include?(assignment.branch_id) } if @visible_directory_branches
+   roles = roles.sort_by do |assignment|
      available = assignment.system_role.active? && (assignment.branch.nil? || assignment.branch.operationally_active?)
      [available ? 0 : 1, assignment.id]
    end %>
