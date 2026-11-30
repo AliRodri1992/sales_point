@@ -149,7 +149,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
 
   add_check_constraint "categories", "code IS NOT NULL AND code::text ~ '^[a-z0-9_]{1,20}$'::text", name: "chk_categories_code_valid", validate: false
   add_check_constraint "categories", "name IS NOT NULL AND btrim(name::text) <> ''::text", name: "chk_categories_name_present", validate: false
-  add_check_constraint "categories", "status IS NOT NULL AND (status::text = ANY (ARRAY['active'::character varying, 'inactive'::character varying]::text[]))", name: "chk_categories_status_valid", validate: false
+  add_check_constraint "categories", "status IS NOT NULL AND (status::text = ANY (ARRAY['active'::character varying::text, 'inactive'::character varying::text]))", name: "chk_categories_status_valid", validate: false
 
   create_table "clients", force: :cascade do |t|
     t.string "code", limit: 30, null: false
@@ -605,7 +605,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
 
   create_table "incident_types", force: :cascade do |t|
     t.string "code", null: false
-    t.boolean "active", null: false, default: true
+    t.boolean "active", default: true, null: false
     t.datetime "deleted_at"
     t.index ["code"], name: "index_incident_types_on_code", unique: true
   end
@@ -647,9 +647,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
     t.index ["branch_id"], name: "index_incidents_on_branch_id"
     t.index ["duplicate_of_id"], name: "index_incidents_on_duplicate_of_id"
     t.index ["folio"], name: "index_incidents_on_folio", unique: true
-    t.index ["organization_id"], name: "index_incidents_on_organization_id"
     t.index ["organization_id", "reporter_id", "created_at"], name: "idx_on_organization_id_reporter_id_created_at_fe5ffedf4c"
     t.index ["organization_id", "reporter_id", "submission_key"], name: "idx_on_organization_id_reporter_id_submission_key_dd72d06316", unique: true
+    t.index ["organization_id"], name: "index_incidents_on_organization_id"
     t.index ["reporter_id"], name: "index_incidents_on_reporter_id"
     t.index ["resolved_by_id"], name: "index_incidents_on_resolved_by_id"
   end
@@ -1183,7 +1183,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
     t.datetime "updated_at", null: false
     t.index ["organization_id"], name: "index_promotion_benefits_on_organization_id"
     t.index ["promotion_id"], name: "index_promotion_benefits_on_promotion_id"
-    t.check_constraint "kind::text = ANY (ARRAY['percentage'::character varying, 'fixed_amount'::character varying]::text[])", name: "promotion_benefit_kind_allowed", validate: false
+    t.check_constraint "kind::text = ANY (ARRAY['percentage'::character varying::text, 'fixed_amount'::character varying::text])", name: "promotion_benefit_kind_allowed"
     t.check_constraint "value > 0::numeric AND (kind::text <> 'percentage'::text OR value <= 100::numeric)", name: "promotion_valid_benefit"
   end
 
@@ -1203,7 +1203,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
     t.index ["organization_id"], name: "index_promotion_conditions_on_organization_id"
     t.index ["product_id"], name: "index_promotion_conditions_on_product_id"
     t.index ["promotion_id"], name: "index_promotion_conditions_on_promotion_id"
-    t.check_constraint "kind::text = ANY (ARRAY['product'::character varying, 'category'::character varying, 'excluded_product'::character varying, 'excluded_category'::character varying, 'min_quantity'::character varying, 'min_subtotal'::character varying, 'customer_segment'::character varying]::text[])", name: "promotion_condition_kind_allowed", validate: false
+    t.check_constraint "kind::text = ANY (ARRAY['product'::character varying::text, 'category'::character varying::text, 'excluded_product'::character varying::text, 'excluded_category'::character varying::text, 'min_quantity'::character varying::text, 'min_subtotal'::character varying::text, 'customer_segment'::character varying::text])", name: "promotion_condition_kind_allowed"
   end
 
   create_table "promotion_redemptions", force: :cascade do |t|
@@ -1248,7 +1248,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
     t.index ["organization_id"], name: "index_promotions_on_organization_id"
     t.index ["price_list_id"], name: "index_promotions_on_price_list_id"
     t.check_constraint "(usage_limit IS NULL OR usage_limit > 0) AND (customer_limit IS NULL OR customer_limit > 0)", name: "promotion_positive_limits"
-    t.check_constraint "combination_mode::text = ANY (ARRAY['best_price'::character varying, 'exclusive'::character varying]::text[])", name: "promotion_combination_modes"
+    t.check_constraint "combination_mode::text = ANY (ARRAY['best_price'::character varying::text, 'exclusive'::character varying::text])", name: "promotion_combination_modes"
     t.check_constraint "ends_at IS NULL OR starts_at IS NULL OR ends_at > starts_at", name: "promotion_dates"
     t.check_constraint "maximum_discount IS NULL OR maximum_discount > 0::numeric", name: "promotion_positive_cap"
   end
@@ -2373,9 +2373,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
     t.index ["organization_id"], name: "index_taxes_on_organization_id"
     t.index ["sat_tax_id"], name: "index_taxes_on_sat_tax_id"
     t.index ["sat_tax_rate_id"], name: "index_taxes_on_sat_tax_rate_id"
+    t.check_constraint "factor_type::text = 'exempt'::text AND rate IS NULL OR factor_type::text <> 'exempt'::text AND rate IS NOT NULL AND rate >= 0::numeric", name: "chk_taxes_rate"
     t.check_constraint "factor_type::text = ANY (ARRAY['rate'::character varying::text, 'quota'::character varying::text, 'exempt'::character varying::text])", name: "chk_taxes_factor"
     t.check_constraint "priority >= 0", name: "chk_taxes_priority"
-    t.check_constraint "factor_type::text = 'exempt'::text AND rate IS NULL OR factor_type::text <> 'exempt'::text AND rate IS NOT NULL AND rate >= 0::numeric", name: "chk_taxes_rate"
     t.check_constraint "tax_type::text = ANY (ARRAY['transfer'::character varying::text, 'withheld'::character varying::text])", name: "chk_taxes_type"
     t.check_constraint "valid_to IS NULL OR valid_from IS NULL OR valid_to >= valid_from", name: "chk_taxes_validity"
   end
@@ -2430,7 +2430,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
     t.index ["sat_unit_key_id"], name: "index_units_of_measure_on_sat_unit_key_id"
     t.check_constraint "code::text ~ '^[A-Z0-9_]+$'::text", name: "chk_units_measure_code_format"
     t.check_constraint "decimal_precision >= 0 AND decimal_precision <= 6", name: "chk_units_measure_precision"
-    t.check_constraint "status::text = ANY (ARRAY['active'::character varying, 'inactive'::character varying]::text[])", name: "chk_units_measure_status"
+    t.check_constraint "status::text = ANY (ARRAY['active'::character varying::text, 'inactive'::character varying::text])", name: "chk_units_measure_status"
   end
 
   create_table "user_invitations", force: :cascade do |t|
@@ -2712,9 +2712,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
   add_foreign_key "products", "categories"
   add_foreign_key "products", "organizations"
   add_foreign_key "products", "sat_unit_keys"
+  add_foreign_key "products", "suppliers", column: "preferred_supplier_id"
   add_foreign_key "products", "taxes"
   add_foreign_key "products", "taxes", column: ["organization_id", "tax_id"], primary_key: ["organization_id", "id"], name: "fk_products_tax_organization"
-  add_foreign_key "products", "suppliers", column: "preferred_supplier_id"
   add_foreign_key "promotion_benefits", "organizations"
   add_foreign_key "promotion_benefits", "promotions"
   add_foreign_key "promotion_benefits", "promotions", column: ["organization_id", "promotion_id"], primary_key: ["organization_id", "id"]
