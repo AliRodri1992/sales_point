@@ -38,6 +38,38 @@ RSpec.describe 'Admin::Users', type: :request do
     end
   end
 
+  describe 'directory action language and mandatory field notes' do
+    it 'uses a centered action column and identifies the destructive action as deactivation' do
+      add_member(create(:user, email: 'deactivation-action@example.com'))
+
+      get admin_users_path
+
+      document = Nokogiri::HTML(response.body)
+      table = document.at_css('table.users-directory-table')
+      expect(table).to be_present
+      heading = table.css('th').find { |cell| cell.text.include?(I18n.t('admin.users.index.columns.actions')) }
+      expect(heading['class'].split).to include('text-center')
+      button = table.at_css('button[data-action*="user-deactivation#open"]')
+      expect(button).to be_present
+      expect(button['aria-label']).to eq(I18n.t('admin.users.ui.deactivation_title'))
+      expect(button['title']).to eq(I18n.t('admin.users.ui.deactivation_title'))
+    end
+
+    it 'shows the mandatory field legend on new and edit user forms' do
+      member = add_member(create(:user, email: 'mandatory-note@example.com'))
+
+      [new_admin_user_path, edit_admin_user_path(member)].each do |url|
+        get url
+
+        document = Nokogiri::HTML(response.body)
+        footer = document.at_css('form[data-controller="user-access"] footer')
+        expect(footer).to be_present
+        expect(footer.text).to include(I18n.t('admin.users.ui.required_field_note'))
+        expect(footer.at_css('span.text-rose-600').text).to eq('*')
+      end
+    end
+  end
+
   describe 'Deltin help across user screens' do
     it 'renders contextual help with Deltin and unique accessible panels on every main screen' do
       member = add_member(create(:user, email: 'user-help@example.com'))
@@ -102,6 +134,8 @@ RSpec.describe 'Admin::Users', type: :request do
       document = Nokogiri::HTML(response.body)
       section = document.at_css('#users-active-filters')
       expect(section).to be_present
+      expect(document.css('#users-active-filters').size).to eq(1)
+      expect(section.ancestors('form').size).to eq(1)
       chips = section.css('a[data-user-filter]')
       expect(chips.pluck('data-user-filter')).to eq(%w[q user_type status role])
       expect(section.text).to include(
