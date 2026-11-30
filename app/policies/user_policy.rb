@@ -18,7 +18,7 @@ class UserPolicy < CatalogPolicy
   end
 
   def update?(account = record)
-    return false if administrative_account?(account) && !user.role?('super_admin')
+    return false if account.is_a?(User) && administrative_account?(account) && !user.role?('super_admin')
     return editable_account?(account) if access.company?(:update)
 
     access.branch_account?(account, :update)
@@ -91,7 +91,8 @@ class UserPolicy < CatalogPolicy
   end
 
   def administrative_account?(account)
-    return account.admin? unless account.is_a?(User) && account.association(:user_roles).loaded?
+    return false unless account.is_a?(User)
+    return account.admin? unless account.association(:user_roles).loaded?
 
     account.user_roles.any? do |assignment|
       role = assignment.system_role
