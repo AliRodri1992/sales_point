@@ -23,7 +23,22 @@ module Users
       return invalid_role_error?(:branch_role_assignments) unless branch_roles.valid?
 
       prepare_admin_access_validation(role_ids, branch_roles)
+      return missing_branch_assignment? if branch_assignment_required? && branch_roles.selected_pairs.empty?
+
       true
+    end
+
+    def branch_assignment_required?
+      return false unless @actor && @user.new_record?
+
+      access = Users::AdministrationAccess.new(actor: @actor, organization: @organization)
+      !access.company?(:create) && access.branch_ids_for(:create).any?
+    end
+
+    def missing_branch_assignment?
+      @user.valid?
+      @user.errors.add(:branch_role_assignments, :blank)
+      false
     end
 
     def invalid_role_error?(attribute)
