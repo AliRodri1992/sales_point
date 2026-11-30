@@ -3,6 +3,27 @@
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
+  describe 'user type validation' do
+    it 'shows only the required error for an unselected user type' do
+      user = build(:user)
+
+      [nil, ''].each do |value|
+        user.user_type = value
+
+        expect(user).to be_invalid
+        expect(user.errors.where(:user_type).map(&:type)).to eq([:blank])
+      end
+    end
+
+    it 'still rejects a supplied user type that is not allowed' do
+      user = build(:user, user_type: 'unsupported')
+
+      expect(user).to be_invalid
+      expect(user.errors.added?(:user_type, :inclusion, value: 'unsupported')).to be(true)
+      expect(user.errors.added?(:user_type, :blank)).to be(false)
+    end
+  end
+
   describe 'admin user creation validation' do
     it 'requires a global or branch role for an employee only in the admin creation context' do
       user = build(:user)
