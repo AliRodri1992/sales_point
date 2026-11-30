@@ -44,7 +44,7 @@ RSpec.describe 'Empty catalog directories', type: :request do
   end
 
   it 'hides the category mobile sorter when search has no matching rows' do
-    create(:category, organization:, name: 'Existing category', code: 'CAT-EXISTING')
+    create(:category, organization:, name: 'Existing category', code: 'existing_cat')
     get admin_categories_path(search: missing)
 
     expect(response).to have_http_status(:ok)
@@ -77,7 +77,7 @@ RSpec.describe 'Empty catalog directories', type: :request do
   end
 
   it 'keeps filtering available when an existing catalog has zero search matches' do
-    create(:category, organization:, name: 'Existing category', code: 'CAT-EXISTING')
+    create(:category, organization:, name: 'Existing category', code: 'existing_cat')
     get admin_categories_path(search: missing)
 
     document = Nokogiri::HTML(response.body)
@@ -92,11 +92,11 @@ RSpec.describe 'Empty catalog directories', type: :request do
     expect(Nokogiri::HTML(response.body).at_css('#categories_filters .categories-filter-panel')).to be_nil
 
     post admin_categories_path(format: :turbo_stream),
-         params: { category: { name: 'First category', code: 'FIRST-CATEGORY' } }
+         params: { category: { name: 'First category', code: 'first_category' } }
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('target="categories_filters"', 'categories-filter-panel')
 
-    category = organization.categories.find_by!(code: 'FIRST-CATEGORY')
+    category = organization.categories.find_by!(code: 'first_category')
     delete admin_category_path(category, format: :turbo_stream)
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('target="categories_filters"')
