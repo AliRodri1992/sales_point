@@ -6,6 +6,7 @@ module Users
   class AdminAccountWriter
     include AdminAccountTenantGuard
     include AdminAccountFormValidations
+    include AdminAccountActorScope
 
     def initialize(user:, organization:, attributes:, actor: nil)
       @user = user
@@ -36,23 +37,6 @@ module Users
     end
 
     private
-
-    def validate_actor_scope!
-      return unless @actor
-
-      access = Users::AdministrationAccess.new(actor: @actor, organization: @organization)
-      operation = @user.new_record? ? :create : :update
-      if access.company?(operation)
-        return if @actor.admin? || (!@attributes.key?(:system_role_ids) &&
-                                    !@attributes.key?(:branch_role_assignments))
-      elsif @user.new_record?
-        return if access.branch_ids_for(:create).any? && !@attributes.key?(:system_role_ids)
-      elsif access.branch_account?(@user, :update)
-        return if @attributes.keys.all? { |key| key.to_sym == :branch_role_assignments }
-      end
-
-      raise Pundit::NotAuthorizedError
-    end
 
     def prepare_new_account
       @user.status = :pending
