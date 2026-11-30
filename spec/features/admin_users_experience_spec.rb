@@ -143,6 +143,7 @@ RSpec.describe 'Admin users redesigned screens', type: :feature, js: true do
 
     expect(page).to have_css('#user_user_type_error')
     expect(page).to have_css('#user_user_type[aria-invalid="true"]', visible: :all)
+    expect(page).to have_css('[data-controller="delta-select"] > button[aria-invalid="true"]:focus')
     expect(page.evaluate_script(<<~JS)).to be(true)
       (() => {
         const native = document.getElementById('user_user_type')
