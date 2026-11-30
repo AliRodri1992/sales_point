@@ -37,7 +37,7 @@ class User < ApplicationRecord
          customer: 'customer',
          supplier: 'supplier'
        },
-       validate: { allow_blank: true }
+       validate: { allow_blank: true, message: ->(*) { I18n.t('errors.messages.invalid') } }
 
   enum :status,
        {
