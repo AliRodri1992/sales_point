@@ -32,6 +32,7 @@ class UserInvitationMailer < ApplicationMailer
 
   def send_invitation(invitation, subject:, html:, plain:)
     headers = EmailTemplates::Sender.headers_for(organization: invitation.organization)
+    html = EmailTemplates::Branding.for_delivery(html)
     mail(to: invitation.user.email, subject:, **headers) do |format|
       format.html { render body: html, content_type: 'text/html' }
       format.text { render plain: }

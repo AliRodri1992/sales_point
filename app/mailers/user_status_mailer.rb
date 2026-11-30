@@ -5,6 +5,7 @@ class UserStatusMailer < ApplicationMailer
     @event = UserStatusEvent.includes(:organization).find(event_id)
     @user = User.with_deleted.find(@event.user_id)
     subject, html, plain = status_template.render_with(template_values)
+    html = EmailTemplates::Branding.for_delivery(html)
     headers = EmailTemplates::Sender.headers_for(organization: @event.organization)
     mail(to: @user.email, subject:, **headers) do |format|
       format.html { render body: html, content_type: 'text/html' }

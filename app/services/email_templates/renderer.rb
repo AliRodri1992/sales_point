@@ -54,8 +54,9 @@ module EmailTemplates
 
     def render_html
       html = replace(enlarge_standard_logo(@source.html_body), :html)
-      sanitized = self.class.sanitize_html(html)
-      inject_preheader(sanitized)
+      html = Branding.with_inline_logo(html)
+      sanitized = self.class.sanitize_html(html.gsub(Branding.platform_logo_svg, Branding::SVG_PLACEHOLDER))
+      inject_preheader(sanitized.gsub(Branding::SVG_PLACEHOLDER, Branding.platform_logo_svg))
     end
 
     # Adapt legacy stock logo markup without editing immutable published versions.

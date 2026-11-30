@@ -4,6 +4,35 @@ module EmailTemplates
   class Branding
     PLATFORM_LOGO_WEB = 'delta-pos-email-logo.svg'
     PLATFORM_LOGO_EMAIL = 'delta-pos-email-logo.png'
+    PLATFORM_LOGO_CID = 'cid:delta-pos-email-logo@delta-pos'
+    SVG_PLACEHOLDER = 'DELTA_POS_TRUSTED_EMAIL_LOGO_SVG'
+    EMAIL_LOGO_IMAGE = /<img\b[^>]*\bsrc=(["'])https?:\/\/[^"']*\/delta-pos-email-logo[^"']*\.png\1[^>]*>/i
+
+    # Preserve the official SVG geometry and text in previews and saved templates.
+    # Only the exact server-owned image is restored after email HTML sanitization.
+    def self.platform_logo_svg
+      @platform_logo_svg ||= Rails.root.join('app/assets/images', PLATFORM_LOGO_WEB).read
+        .sub('<svg ', '<svg data-delta-pos-email-logo="true" ')
+        .sub('width="372" height="94"',
+             'width="320" height="81" style="display:block;width:320px;max-width:100%;height:auto"')
+    end
+
+    def self.with_inline_logo(html)
+      html.to_s.gsub(EMAIL_LOGO_IMAGE, platform_logo_svg)
+    end
+
+    # Clients that strip SVG get the bundled PNG through a MIME Content-ID.
+    # This does not depend on a public web server or a localhost tunnel.
+    def self.for_delivery(html)
+      html.to_s.gsub(platform_logo_svg, email_logo_img)
+               .gsub(EMAIL_LOGO_IMAGE, email_logo_img)
+    end
+
+    def self.email_logo_img
+      %(<img src="#{PLATFORM_LOGO_CID}" width="320" height="81" alt="Delta POS" ) +
+        %(style="display:block;width:320px;max-width:100%;height:auto;border:0;text-decoration:none;">)
+    end
+
 
     def self.values(organization: nil)
       global = EmailBrandingSetting.find_by(organization_id: nil)

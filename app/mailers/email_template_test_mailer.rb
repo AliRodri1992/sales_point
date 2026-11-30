@@ -7,6 +7,7 @@ class EmailTemplateTestMailer < ApplicationMailer
 
     version = version_id ? template.versions.find_by!(id: version_id, status: 'published') : template.published_version
     subject, html, plain = sample_content(template, recipient, version)
+    html = EmailTemplates::Branding.for_delivery(html)
     headers = EmailTemplates::Sender.headers_for(organization: template.organization)
     mail(to: recipient, subject: "[TEST] #{subject}", **headers) do |format|
       format.html { render body: html, content_type: 'text/html' }

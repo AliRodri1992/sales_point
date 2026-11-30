@@ -34,7 +34,7 @@ module EmailTemplates
           <tr><td align="center" style="padding:32px 14px;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:600px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;">
               <tr><td style="padding:26px 32px;border-bottom:1px solid #e2e8f0;">
-                <img src="{{platform_logo}}" alt="Delta POS" width="320" style="display:block;width:320px;max-width:100%;height:auto;border:0;">
+                __DELTA_LOGO_SVG__
               </td></tr>
               <tr><td style="padding:36px 32px;">
                 <h1 style="margin:0 0 20px;font-size:25px;line-height:1.3;color:{{primary_color}};">__DELTA_HEADING__</h1>
@@ -54,7 +54,8 @@ module EmailTemplates
 
     def self.html(locale)
       copy = COPY.fetch(locale.to_s, COPY.fetch('es'))
-      HTML_TEMPLATE.gsub('__DELTA_LOCALE__', locale.to_s)
+      HTML_TEMPLATE.gsub('__DELTA_LOGO_SVG__', Branding.platform_logo_svg)
+                   .gsub('__DELTA_LOCALE__', locale.to_s)
                    .gsub('__DELTA_HEADING__', copy.fetch(:heading))
                    .gsub('__DELTA_HELLO__', copy.fetch(:hello))
                    .gsub('__DELTA_INTRO__', copy.fetch(:intro))
