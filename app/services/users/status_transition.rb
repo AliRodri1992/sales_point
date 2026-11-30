@@ -94,7 +94,8 @@ module Users
     def actor_authorized?
       return false unless @actor.active?
       return false unless UserPolicy.new(@actor, @user).manage_status?
-      return false unless @actor.permission?(transition_permission, organization: @organization)
+      access = Users::AdministrationAccess.new(actor: @actor, organization: @organization)
+      return false unless access.company?(transition_permission.delete_prefix('users.'))
       return true unless @user.admin?
 
       @actor.role?('super_admin') && !@user.role?('super_admin')
