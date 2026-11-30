@@ -8,6 +8,9 @@
   gap: .375rem;
 }
 .delta-table-actions > form { display: inline-flex; margin: 0; flex: 0 0 auto; }
+/* Desktop directory headings and buttons share the same centered axis.
+   Mobile cards keep their trailing actions on the right. */
+.users-directory-table .delta-table-actions { justify-content: center; }
 .delta-table-actions .delta-table-action {
   display: inline-flex;
   align-items: center;
