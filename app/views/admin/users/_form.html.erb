@@ -21,6 +21,9 @@
     <% end %>
   </header>
 
+  <%# For editing, navigation spans both columns so the identity card and help sidebar start together. %>
+  <%= render 'form_navigation' if editing %>
+
   <%= form_with model: @user, url: editing ? admin_user_path(@user) : admin_users_path,
                 html: { novalidate: true }, data: { controller: 'user-access',
                         action: 'submit->user-access#submit turbo:submit-end->user-access#resetSubmission input->user-access#formChanged change->user-access#formChanged',
@@ -64,7 +67,7 @@
         </section>
       <% end %>
 
-      <nav class="catalog-nav" aria-label="<%= t('admin.catalog_design.sections') %>"><a href="#users-identity-title"><%= t('admin.users.ui.form_identity') %></a><% if current_user.admin? %><a href="#users-access-title"><%= t('admin.users.form.fields.system_roles') %></a><a href="#users-branches-title"><%= t('admin.users.ui.branch_access_title') %></a><% end %><a href="#users-preferences-title"><%= t('admin.users.ui.form_preferences') %></a></nav>
+      <%= render 'form_navigation' unless editing %>
 
       <section class="rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="users-identity-title">
         <header class="flex items-center gap-3 border-b border-slate-100 px-5 py-5 sm:px-6">
