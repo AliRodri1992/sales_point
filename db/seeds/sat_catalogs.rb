@@ -18,16 +18,23 @@ module SatCatalogSeeds
     SatCatalogCoreData::CORE.each do |model, entries|
       SeedConsole.track(model.table_name, model) do
         entries.each do |code, description|
-          attributes = { description: }
-          if model == SatCfdiUse
-            attributes[:applies_to_individual] = true
-            attributes[:applies_to_company] = !code.start_with?('D')
-          end
-          attributes.merge!(allows_withholding: true, allows_transfer: code != '001') if model == SatTax
-          insert_if_missing(model, { code: }, **attributes)
+          insert_if_missing(model, { code: }, **basic_entry_attributes(model, code, description))
         end
       end
     end
+  end
+
+  def self.basic_entry_attributes(model, code, description)
+    attributes = { description: }
+    if model == SatCfdiUse
+      attributes[:applies_to_individual] = true
+      attributes[:applies_to_company] = !code.start_with?('D')
+    end
+    if model == SatTax
+      attributes[:allows_withholding] = true
+      attributes[:allows_transfer] = code != '001'
+    end
+    attributes
   end
 
   def self.insert_if_missing(model, key, **attributes)
