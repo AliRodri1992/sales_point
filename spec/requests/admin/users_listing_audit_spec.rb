@@ -82,6 +82,15 @@ RSpec.describe 'Audited users listing', type: :request do
     end
   end
 
+  it 'exposes a single required annotation on the deactivation reason' do
+    get admin_users_path
+    doc = Nokogiri::HTML(response.body)
+    label = doc.at_css('label[for="users-deactivation-reason"]')
+    required_label = I18n.t('admin.users.ui.required_field')
+    expect(label.text.scan(required_label).size).to eq(1)
+    expect(doc.at_css('#users-deactivation-reason')['aria-required']).to eq('true')
+  end
+
   it 'exposes the active sort direction to screen readers' do
     get admin_users_path, params: { sort: 'users.username', direction: 'asc' }
 

@@ -30,6 +30,15 @@ RSpec.describe 'Admin archived user restoration', type: :request do
     expect(document.css('.users-section-help .promotion-help-panel img').size).to eq(2)
   end
 
+  it 'exposes the reason as required without repeating its accessible name' do
+    get admin_user_restorations_path
+    doc = Nokogiri::HTML(response.body)
+    label = doc.at_css("label[for='restore_reason_#{user.id}']")
+    required_label = I18n.t('admin.users.ui.required_field')
+    expect(label.text.scan(required_label).size).to eq(1)
+    expect(doc.at_css("input#restore_reason_#{user.id}")['aria-required']).to eq('true')
+  end
+
   it 'lists only archived accounts belonging to the current organization' do
     foreign = create(:user, status: :deleted, deleted_at: Time.current)
     create(:organization_membership, user: foreign, account_status: :deleted)
@@ -175,7 +184,7 @@ RSpec.describe 'Admin archived user restoration', type: :request do
 
     returned_ids = lambda do
       Nokogiri::HTML(response.body).css('form[action*="/restoration"]').filter_map do |form|
-        form['action'][%r{/users/(\\d+)/restoration}, 1]&.to_i
+        form['action'][%r{/users/([0-9]+)/restoration}, 1]&.to_i
       end
     end
     archived.each do |character, expected_record|

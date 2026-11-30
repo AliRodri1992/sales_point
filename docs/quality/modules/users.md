@@ -196,3 +196,30 @@
 **Próximo paso técnico:** corregir o decidir P1; crear pruebas de regresión; después P2, mediciones, UI real, CI especializado y general del SHA final y reauditoría independiente sobre estos **mismos IDs**. No fusionar con CI requerido fallido o pendiente.
 
 Referencia: [calidad modular](../module-quality-standard.md) · [plantilla](../module-audit-template.md).
+
+### Auditoría 2026-11-29 · correcciones USERS-006/007/016–020
+
+Referencia: `Auditoria-Usuarios.md` (Delta-POS-Auditoria-Usuarios.zip). Se
+conservan los folios históricos USERS-006 y USERS-007 sin renumerarlos.
+El inventario USERS-016–020 se incorpora a este mismo expediente.
+
+| ID | Prioridad | Causa raíz y corrección | Regresión | Estado |
+| --- | --- | --- | --- | --- |
+| USERS-017 | P2 | Escapar los comodines `ILIKE` en Directorio y restauraciones | `users_query_spec`, `user_restorations_spec` | **IMPLEMENTADO; verificación pendiente** |
+| USERS-016 | P2 | Limpiar únicamente el error mínimo de roles cuando existe una selección válida | `admin_users_experience_spec` | **IMPLEMENTADO; verificación pendiente** |
+| USERS-007 | P2 | Normalizar la dirección en consulta, selector, indicadores y `aria-sort` | `users_listing_audit_spec` | **IMPLEMENTADO; verificación pendiente** |
+| USERS-018 | P2 | Revisión antes de las acciones en el DOM de Editar, con panel lateral conservado | `admin_users_experience_spec` | **IMPLEMENTADO; verificación pendiente** |
+| USERS-006 | P3 | Quitar el doble anuncio de obligatoriedad en motivo y resolución, es/en/ko | `user_statuses_spec`, `users_listing_audit_spec`, `user_restorations_spec` | **IMPLEMENTADO; verificación pendiente** |
+| USERS-019 | P3 | Pluralización 0/1/2 en es/en/ko | `users_listing_audit_spec` | **IMPLEMENTADO; verificación pendiente** |
+| USERS-020 | P3 | Leyenda de campos obligatorios en la activación pendiente | `user_invitations_spec` | **IMPLEMENTADO; verificación pendiente** |
+
+**Evidencias:** código, pruebas de regresión y commits de esta entrega en
+`feature/fixes`. Para alcanzar **VERIFICADO** falta ejecución satisfactoria
+de RSpec focalizado, RuboCop, I18n y navegador; para **CERRADO**, CI general
+verde y revisión independiente en el SHA de aceptación.
+
+**No se cambia** USERS-002 (revisión histórica de privilegios multiempresa),
+ni la autorización 403 de restauración para Administrador. El posible
+desempate insuficiente de columnas con valores repetidos conserva estado de
+riesgo no reproducido; solo se corregirá con evidencia de duplicación u omisión
+de IDs en páginas consecutivas.

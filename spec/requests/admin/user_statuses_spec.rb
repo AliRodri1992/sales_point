@@ -66,6 +66,19 @@ RSpec.describe 'Admin user statuses', type: :request do
     expect(helper.at_css('.promotion-help-panel img')['src']).to include('deltin/waving')
   end
 
+  it 'announces the suspension reason required once in es, en and ko' do
+    %i[es en ko].each do |locale|
+      label = I18n.t('admin.users.status_management.reason', locale:)
+      required = I18n.t('admin.users.ui.required_field', locale:)
+      expect(label).not_to include("(#{required})")
+    end
+    get edit_admin_user_status_path(target), params: { transition: 'suspended' }
+    doc = Nokogiri::HTML(response.body)
+    label = doc.at_css('label[for="reason"]')
+    expect(label.text.scan(I18n.t('admin.users.ui.required_field')).size).to eq(1)
+    expect(doc.at_css('textarea#reason')['aria-required']).to eq('true')
+  end
+
   it 'renders inline model errors without HTML required when the reason is blank' do
     get edit_admin_user_status_path(target), params: { transition: 'suspended' }
     expect(response).to have_http_status(:ok)
