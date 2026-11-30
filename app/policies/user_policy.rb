@@ -94,12 +94,14 @@ class UserPolicy < CatalogPolicy
     return false unless account.is_a?(User)
     return account.admin? unless account.association(:user_roles).loaded?
 
-    account.user_roles.any? do |assignment|
-      role = assignment.system_role
-      role && assignment.deleted_at.nil? && role.deleted_at.nil? && role.active? &&
-        local_administrative_grant?(assignment) &&
-        SystemRole::ADMINISTRATIVE_CODES.include?(role.code)
-    end
+    account.user_roles.any? { |assignment| administrative_assignment?(assignment) }
+  end
+
+  def administrative_assignment?(assignment)
+    role = assignment.system_role
+    role && assignment.deleted_at.nil? && role.deleted_at.nil? && role.active? &&
+      local_administrative_grant?(assignment) &&
+      SystemRole::ADMINISTRATIVE_CODES.include?(role.code)
   end
 
   def local_administrative_grant?(assignment)
