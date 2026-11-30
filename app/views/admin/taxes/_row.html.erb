@@ -1,0 +1,14 @@
+<tr class="promotion-directory-row" role="row">
+  <td class="promotion-directory-identity" role="cell">
+    <% if policy(record).show? %><%= link_to record.name, admin_tax_path(record, tax_filters), class: 'promotion-directory-name' %>
+    <% else %><strong><%= record.name %></strong><% end %>
+    <span class="promotion-directory-meta font-mono"><%= record.code %></span>
+  </td>
+  <% { country_id: record.country&.localized_name, tax_type: tax_text("options.tax_type.#{record.tax_type}"),
+       factor_type: tax_text("options.factor_type.#{record.factor_type}"), rate: tax_rate_label(record),
+       validity: [record.valid_from && l(record.valid_from), record.valid_to && l(record.valid_to)].map { |date| date || '—' }.join(' – ') }.each do |key, value| %>
+    <td role="cell"><span class="promotion-directory-mobile-label"><%= tax_text("fields.#{key}") %></span><%= value %></td>
+  <% end %>
+  <td class="promotion-directory-status" role="cell"><%= catalog_status(record.active?, scope: 'admin.taxes.states') %></td>
+  <td class="promotion-directory-actions" role="cell"><%= render 'row_actions', record: record %></td>
+</tr>

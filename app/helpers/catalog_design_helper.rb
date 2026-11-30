@@ -2,6 +2,7 @@
 
 module CatalogDesignHelper
   CATALOG_TITLE_KEYS = {
+    'admin/taxes' => 'admin.taxes.title',
     'admin/categories' => 'admin.categories.index.title',
     'admin/languages' => 'admin.languages.index.title',
     'admin/products' => 'admin.products.index.title',

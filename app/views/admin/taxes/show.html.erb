@@ -1,0 +1,22 @@
+<% content_for :title, tax_text('show') %>
+<div class="catalog-workspace">
+  <header class="catalog-header">
+    <div><h1><%= @tax.name %></h1><p><%= @tax.code %></p></div>
+    <div class="catalog-actions">
+      <%= link_to tax_text('back'), catalog_back_path(Tax), class: 'catalog-button' %>
+      <% if policy(@tax).update? %><%= link_to tax_text('edit'), edit_admin_tax_path(@tax), class: 'catalog-button catalog-button-primary' %><% end %>
+    </div>
+  </header>
+  <% { identity: { code: @tax.code, name: @tax.name, description: @tax.description, country_id: @tax.country&.localized_name },
+       calculation: { tax_type: tax_text("options.tax_type.#{@tax.tax_type}"), factor_type: tax_text("options.factor_type.#{@tax.factor_type}"), rate: tax_rate_label(@tax), price_included: tax_text("options.price_included.#{@tax.price_included}"), priority: @tax.priority },
+       fiscal: { sat_tax_id: @tax.sat_tax&.description, sat_tax_rate_id: @tax.sat_tax_rate&.catalog_key },
+       validity: { valid_from: @tax.valid_from && l(@tax.valid_from), valid_to: @tax.valid_to && l(@tax.valid_to), status: tax_text("options.status.#{@tax.status}") } }.each do |section, fields| %>
+    <section class="catalog-card products-e-section !overflow-visible">
+      <%= catalog_heading(tax_text("help.#{section}.title"), tax_text("help.#{section}.purpose"), icon: 'calculator') %>
+      <%= render 'help', section: section.to_s %>
+      <dl class="catalog-card-body catalog-definition">
+        <% fields.each do |key, value| %><div><dt><%= tax_text("fields.#{key}") %></dt><dd><%= value.presence || '—' %></dd></div><% end %>
+      </dl>
+    </section>
+  <% end %>
+</div>

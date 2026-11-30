@@ -1,0 +1,16 @@
+# Registro de calidad — Impuestos
+
+- Ruta: `/admin/taxes`.
+- Base: `feature/fixes` / `7399a435d2f7bd8c949df12f3fadc38c940277f2`.
+- Estado: implementado, pendiente de verificación.
+
+Alcance: listado, búsqueda literal, filtros avanzados, orden, paginación, alta, detalle, edición, baja lógica, permisos y aislamiento por organización. El catálogo SAT se consulta como referencia; no se modifica. Productos conserva su relación operativa.
+
+| ID | Prioridad | Criterio | Evidencia pendiente |
+|---|---|---|---|
+| TAXES-001 | P1 | CRUD autorizado y aislado por organización | RSpec request |
+| TAXES-002 | P1 | No eliminar impuestos asignados a productos; validar referencias fiscales | RSpec modelo/request |
+| TAXES-003 | P2 | Filtros, orden, resultados, estados vacíos y paginación coherentes | RSpec request y navegador |
+| TAXES-004 | P2 | Ayuda Deltín, campos obligatorios, es/en/ko, responsive | Navegador y auditoría I18n |
+
+Fuera de alcance: cálculo de ventas, emisión CFDI, múltiples impuestos y cambios de los catálogos oficiales. No se declara cierre hasta validar CI y navegador.

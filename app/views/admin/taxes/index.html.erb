@@ -1,0 +1,54 @@
+<% content_for :title, tax_text('title') %>
+<div class="catalog-workspace promotion-workspace promotion-directory-workspace">
+  <header class="catalog-header promotion-directory-heading">
+    <div class="promotion-module-heading flex min-w-0 items-start gap-4">
+      <span class="promotion-module-icon" aria-hidden="true"><%= sidebar_navigation_icon(:taxes, class_name: 'size-7') %></span>
+      <div class="min-w-0"><h1><%= tax_text('title') %></h1><p><%= tax_text('intro') %></p></div>
+    </div>
+    <% if policy(Tax).create? %>
+      <%= link_to new_admin_tax_path, class: 'catalog-button catalog-button-primary' do %>
+        <%= promotion_icon('plus', class: 'size-4') %><%= tax_text('new') %>
+      <% end %>
+    <% end %>
+  </header>
+  <%= render 'filters' if @unfiltered_count.positive? %>
+  <section class="catalog-list-directory promotion-directory" aria-labelledby="tax-results-title">
+    <header class="promotion-directory-titlebar">
+      <div class="min-w-0">
+        <div class="promotion-directory-title">
+          <h2 id="tax-results-title"><%= tax_text('directory') %></h2>
+          <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
+          <%= render 'help', section: 'directory' %>
+        </div>
+        <p><%= tax_text('showing', shown: @records.size, total: @total_count) %></p>
+      </div>
+      <%= render 'sort' if @records.any? %>
+    </header>
+    <% if @records.any? %>
+      <table class="promotion-directory-table" role="table">
+        <caption class="sr-only"><%= tax_text('directory') %></caption>
+        <thead role="rowgroup"><tr role="row">
+          <% %w[name country_id tax_type factor_type rate validity status actions].each do |key| %>
+            <th scope="col" role="columnheader"><%= tax_text("fields.#{key}") %></th>
+          <% end %>
+        </tr></thead>
+        <tbody role="rowgroup">
+          <% @records.each do |record| %><%= render 'row', record: record %><% end %>
+        </tbody>
+      </table>
+      <%= render 'admin/shared/catalog_pagination', key: 'taxes', total_pages: @total_pages,
+                 current_page: @current_page, per_page_label: tax_text('rows_per_page'), frame: '_top' %>
+    <% else %>
+      <div class="promotion-directory-empty">
+        <span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:taxes) %></span>
+        <h3><%= tax_text(@unfiltered_count.positive? ? 'empty_filtered' : 'empty') %></h3>
+        <p><%= tax_text(@unfiltered_count.positive? ? 'empty_filtered_hint' : 'empty_hint') %></p>
+        <% if @unfiltered_count.positive? %>
+          <%= link_to tax_text('clear_filters'), admin_taxes_path(tax_filters.slice(:sort, :direction, :per_page)), class: 'catalog-button' %>
+        <% elsif policy(Tax).create? %>
+          <%= link_to tax_text('new'), new_admin_tax_path, class: 'catalog-button catalog-button-primary' %>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+</div>

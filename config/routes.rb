@@ -72,6 +72,7 @@ Rails.application.routes.draw do
         get :preview
       end
     end
+    resources :taxes
     resources :price_lists, concerns: :commercial_workflow
     resources :promotions, concerns: :commercial_workflow do
       collection { get :categories_lookup }

@@ -1,0 +1,20 @@
+<div class="catalog-list-row-actions promotion-row-actions delta-table-actions" role="group" aria-label="<%= tax_text('fields.actions') %>">
+  <% if policy(record).show? %>
+    <%= link_to admin_tax_path(record, tax_filters), class: 'catalog-list-icon-button delta-table-action', data: { tooltip: tax_text('show') }, aria: { label: "#{tax_text('show')}: #{record.name}" } do %>
+      <%= promotion_icon('eye', class: 'size-4') %>
+    <% end %>
+  <% end %>
+  <% if policy(record).update? %>
+    <%= link_to edit_admin_tax_path(record, tax_filters), class: 'catalog-list-icon-button delta-table-action', data: { tooltip: tax_text('edit') }, aria: { label: "#{tax_text('edit')}: #{record.name}" } do %>
+      <%= promotion_icon('edit', class: 'size-4') %>
+    <% end %>
+  <% end %>
+  <% if policy(record).destroy? %>
+    <%= button_to admin_tax_path(record, tax_filters), method: :delete,
+                  class: 'catalog-list-icon-button catalog-list-icon-button--danger delta-table-action delta-table-action--danger',
+                  data: { controller: 'swal-confirm', turbo_confirm: tax_text('confirm_delete'), tooltip: tax_text('delete') },
+                  aria: { label: "#{tax_text('delete')}: #{record.name}" } do %>
+      <%= promotion_icon('trash', class: 'size-4') %>
+    <% end %>
+  <% end %>
+</div>

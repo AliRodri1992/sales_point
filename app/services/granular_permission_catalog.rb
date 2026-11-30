@@ -4,7 +4,7 @@ class GranularPermissionCatalog
   MODULES = {
     'languages' => 'Idiomas', 'products' => 'Productos', 'customers' => 'Clientes',
     'users' => 'Usuarios', 'categories' => 'Categorías',
-    'units_of_measure' => 'Unidades de medida'
+    'units_of_measure' => 'Unidades de medida', 'taxes' => 'Impuestos'
   }.freeze
   ACTIONS = %w[access index show create update destroy].freeze
   COMMERCIAL_ACTIONS = %w[access index show create update archive activate pause resume duplicate history].freeze

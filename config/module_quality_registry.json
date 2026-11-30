@@ -199,6 +199,12 @@
       "entry_route": "/admin/incidents",
       "kind": "module",
       "record": "docs/quality/modules/incidents.md"
+    },
+    {
+      "slug": "taxes",
+      "entry_route": "/admin/taxes",
+      "kind": "module",
+      "record": "docs/quality/modules/taxes.md"
     }
   ],
   "admin_resource_owners": {
@@ -230,6 +236,7 @@
     "supplier_credit_notes": "supplier-credit-notes",
     "suppliers": "suppliers",
     "units_of_measure": "units-of-measure",
-    "incidents": "incidents"
+    "incidents": "incidents",
+    "taxes": "taxes"
   }
 }

@@ -1,0 +1,16 @@
+<% filters = tax_filters %>
+<% direction = filters[:direction] == 'desc' ? 'desc' : 'asc' %>
+<%= form_with url: admin_taxes_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory' } do %>
+  <% filters.except(:sort, :direction).each do |key, value| %><%= hidden_field_tag key, value, id: nil %><% end %>
+  <%= hidden_field_tag :direction, direction, id: nil %>
+  <%= label_tag :tax_sort, tax_text('sort') %>
+  <div class="min-w-0" data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(TaxesQuery::SORTS.map { |key| [tax_text("fields.#{key}"), key] }, filters[:sort] || 'name'),
+                   id: 'tax_sort', data: { action: 'change->promotion-directory#sort' } %>
+  </div>
+  <%= link_to admin_taxes_path(filters.merge(direction: direction == 'asc' ? 'desc' : 'asc')), class: 'promotion-sort-direction',
+              title: tax_text('change_order'), aria: { label: tax_text("order.#{direction}") } do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag tax_text('sort'), name: nil, class: 'catalog-button' %></noscript>
+<% end %>

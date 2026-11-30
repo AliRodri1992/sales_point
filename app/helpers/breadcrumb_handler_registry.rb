@@ -2,6 +2,7 @@
 
 module BreadcrumbHandlerRegistry
   HANDLERS = {
+    'admin/taxes' => :tax_breadcrumb_items,
     'admin/products' => :product_breadcrumb_items,
     'admin/price_lists' => :price_list_breadcrumb_items,
     'admin/promotions' => :promotion_breadcrumb_items,

@@ -1,0 +1,26 @@
+<% title = tax_text("help.#{section}.title") %>
+<div class="promotion-help" data-controller="promotion-help" data-action="keydown.esc->promotion-help#escape click@document->promotion-help#outside">
+  <button type="button" class="promotion-help-trigger" data-section-help-trigger data-promotion-help-target="trigger"
+          data-action="promotion-help#toggle" aria-label="<%= title %>" aria-expanded="false"
+          aria-controls="tax-help-<%= section %>" aria-haspopup="dialog">
+    <%= promotion_icon('help', class: 'size-5') %>
+  </button>
+  <div id="tax-help-<%= section %>" class="promotion-help-panel" data-section-help-panel data-promotion-help-target="panel"
+       role="dialog" aria-modal="false" aria-labelledby="tax-help-title-<%= section %>" hidden>
+    <div class="promotion-help-header">
+      <%= promotion_icon('help', class: 'size-5 shrink-0') %>
+      <strong id="tax-help-title-<%= section %>"><%= title %></strong>
+      <button type="button" class="promotion-help-close" data-action="promotion-help#closeAndFocus" aria-label="<%= tax_text('close_help') %>">
+        <%= promotion_icon('x', class: 'size-4') %>
+      </button>
+    </div>
+    <div class="promotion-help-body">
+      <div class="products-e-help-intro">
+        <%= image_tag 'deltin/portrait.svg', alt: '', class: 'products-e-help-avatar' %>
+        <div><strong>Deltín</strong><p class="font-semibold text-slate-800"><%= tax_text("help.#{section}.purpose") %></p></div>
+      </div>
+      <div><p class="promotion-help-eyebrow"><%= tax_text('how_to') %></p><p><%= tax_text("help.#{section}.usage") %></p></div>
+      <p class="promotion-help-example"><strong><%= tax_text('example') %>:</strong> <%= tax_text("help.#{section}.example") %></p>
+    </div>
+  </div>
+</div>
