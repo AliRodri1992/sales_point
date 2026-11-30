@@ -544,7 +544,7 @@ RSpec.describe 'Admin::Languages', type: :request do
 
     it 'uses the Promotions action icons and table presentation' do
       language = create(:language, name: 'French draft', code: 'fr', flag_iso: 'fr', status: 'inactive')
-      get admin_languages_path
+      get admin_languages_path(code: language.code)
 
       document = Nokogiri::HTML(response.body)
       table = document.at_css('table.languages-directory-table')
