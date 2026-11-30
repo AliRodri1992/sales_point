@@ -67,7 +67,38 @@ export default class extends Controller {
 
   formChanged(event) {
     this.clearCorrectedError(event.target)
+    this.clearSatisfiedRoleRequirement()
     this.updateReview()
+  }
+
+  clearSatisfiedRoleRequirement() {
+    const minimumError = this.element.querySelector('[data-validation-error-code="at_least_one"]')
+    if (!minimumError) return
+
+    const employee = this.hasUserTypeTarget && this.userTypeTarget.value === "employee"
+    const validSystemRole = this.selectedRoles().some((role) => {
+      const input = role.querySelector('input[type="checkbox"]')
+      return input && !input.disabled && input.dataset.roleActive === "true"
+    })
+    const validBranchRole = this.branchRoleTargets.some((input) =>
+      input.checked && !input.disabled && input.dataset.roleActive === "true"
+    )
+    if (employee && !validSystemRole && !validBranchRole) return
+
+    minimumError.remove()
+    const remaining = [...this.element.querySelectorAll(
+      '[data-server-field-error][data-validation-attribute="system_role_ids"]'
+    )].map((message) => message.id)
+    const section = this.element.querySelector('#users-access-title')?.closest('section')
+    if (remaining.length) section?.setAttribute("aria-describedby", remaining.join(" "))
+    else section?.removeAttribute("aria-describedby")
+    this.roleTargets.forEach((role) => {
+      const field = role.querySelector('input[type="checkbox"]')
+      if (!field) return
+      field.setAttribute("aria-invalid", String(remaining.length > 0))
+      if (remaining.length) field.setAttribute("aria-describedby", remaining.join(" "))
+      else field.removeAttribute("aria-describedby")
+    })
   }
 
   clearCorrectedError(field) {

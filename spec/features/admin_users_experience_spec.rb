@@ -280,6 +280,65 @@ RSpec.describe 'Admin users redesigned screens', type: :feature, js: true do
     expect(page).to have_no_css('form[data-controller="user-access"] [required]')
   end
 
+  scenario 'clears the minimum-role error after selecting a valid system role' do
+    visit new_admin_user_path
+    fill_in 'Email address', with: 'invalid-email'
+    click_button 'Create user'
+    expect(page).to have_css('#user_system_role_ids_error')
+    expect(page).to have_css('#user_email_error')
+
+    role = first('input[data-role-active="true"][name="user[system_role_ids][]"]', visible: :all)
+    role.check
+    expect(page).to have_no_css('[data-validation-error-code="at_least_one"]')
+    expect(page).to have_css('#user_email_error')
+    expect(role['aria-invalid']).to eq('false')
+    expect(role['aria-describedby'].to_s).not_to include('user_system_role_ids_error')
+
+    role.uncheck
+    click_button 'Create user'
+    expect(page).to have_css('#user_system_role_ids_error')
+  end
+
+  scenario 'clears the minimum-role error after selecting a valid branch role' do
+    branch = create(:branch, organization:, name: 'Role Repair')
+    role = create(:system_role, :branch, code: 'branch_role_repair')
+    visit new_admin_user_path
+    fill_in 'Email address', with: 'invalid-email'
+    click_button 'Create user'
+    expect(page).to have_css('#user_system_role_ids_error')
+
+    page.execute_script(<<~JS)
+      const input = document.getElementById('user_branch_role_#{branch.id}_#{role.id}')
+      input.checked = true
+      input.dispatchEvent(new Event('change', { bubbles: true }))
+    JS
+    expect(page).to have_no_css('#user_system_role_ids_error')
+    expect(page).to have_css('#user_email_error')
+  end
+
+  scenario 'places edit review before the single submit action at all viewports' do
+    target = create(:user, username: 'Review Order')
+    create(:organization_membership, user: target, organization:)
+    visit edit_admin_user_path(target)
+    expect(page).to have_css('form[data-controller="user-access"] input[type="submit"]', count: 1)
+
+    [320, 390, 768, 1024, 1280, 1440].each do |width|
+      page.driver.browser.manage.window.resize_to(width, 900)
+      expect(page.evaluate_script(<<~JS)).to be(true)
+        (() => {
+          const aside = document.querySelector('form[data-controller="user-access"] aside')
+          const footer = document.querySelector('form[data-controller="user-access"] footer')
+          if (!aside || !footer) return false
+          const order = Boolean(aside.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING)
+          return order && (window.innerWidth >= 1280 ||
+            aside.getBoundingClientRect().top < footer.getBoundingClientRect().top)
+        })()
+      JS
+      expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth + 2'))
+        .to be(true)
+    end
+  end
+
   scenario 'describes the employee role group for accessible model errors' do
     visit new_admin_user_path
     fill_in 'Email address', with: 'unassigned@example.com'

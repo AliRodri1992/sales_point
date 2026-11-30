@@ -29,7 +29,7 @@
                         action: 'submit->user-access#submit turbo:submit-end->user-access#resetSubmission input->user-access#formChanged change->user-access#formChanged',
                         empty_value: t('admin.users.ui.not_provided'),
                         role_warning: t('admin.users.ui.no_role_warning'),
-                        new_account: !editing }, class: editing ? 'grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]' : 'mx-auto w-full max-w-6xl' do |form| %>
+                        new_account: !editing }, class: editing ? 'grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]' : 'mx-auto w-full max-w-6xl space-y-5' do |form| %>
     <div class="min-w-0 space-y-5">
       <%# Field errors belong to their controls; only non-field errors appear here. %>
       <% @user.errors[:base].uniq.each do |message| %>
@@ -160,7 +160,7 @@
               <% @roles.each do |role| %>
                 <label data-user-access-target="role" data-role-name="<%= system_role_name(role) %>" for="user_role_<%= role.id %>" class="flex min-w-0 cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/40 px-4 py-3 transition hover:border-emerald-300 hover:bg-emerald-50/50 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100">
                   <%= check_box_tag 'user[system_role_ids][]', role.id, selected_role_ids.include?(role.id),
-                                    id: "user_role_#{role.id}", data: { action: 'change->user-access#summarize' },
+                                    id: "user_role_#{role.id}", data: { action: 'change->user-access#summarize', role_active: role.active? },
                                     aria: { invalid: @user.errors[:system_role_ids].any?,
                                             describedby: @user.errors[:system_role_ids].any? ? 'user_system_role_ids_error' : nil },
                                     class: 'mt-1 size-4 shrink-0 rounded border-slate-300 text-emerald-700 focus:ring-emerald-500' %>
@@ -177,7 +177,12 @@
           <% else %>
             <p class="text-sm text-slate-500"><%= t('admin.users.ui.no_roles_available') %></p>
           <% end %>
-          <%= error_message_for(@user, :system_role_ids, label: t('admin.users.ui.roles_and_permissions')) %>
+          <% @user.errors.details[:system_role_ids].each_with_index do |detail, index| %>
+            <p id="<%= index.zero? ? 'user_system_role_ids_error' : "user_system_role_ids_error_#{index + 1}" %>"
+               role="alert" class="mt-1 text-xs text-rose-600"
+               data-server-field-error data-validation-attribute="system_role_ids"
+               data-validation-error-code="<%= detail[:error] %>"><%= t('admin.users.ui.roles_and_permissions') %> <%= @user.errors[:system_role_ids][index] %></p>
+          <% end %>
 
         </div>
       </section>
@@ -231,7 +236,10 @@
                         <%= check_box_tag 'user[branch_role_assignments][]', "#{branch.id}:#{role.id}",
                                           selected_branch_assignments.include?("#{branch.id}:#{role.id}"),
                                           disabled: !branch.operationally_active? && !selected_branch_assignments.include?("#{branch.id}:#{role.id}"),
-                                          id: input_id, data: { action: 'change->user-access#updateBranchSummary', user_access_target: 'branchRole' }, class: 'mt-0.5 size-4 shrink-0 rounded border-slate-300 text-emerald-700 focus:ring-emerald-500' %>
+                                          id: input_id, data: { action: 'change->user-access#updateBranchSummary',
+                                                               user_access_target: 'branchRole',
+                                                               role_active: role.active? && branch.operationally_active? },
+                                          class: 'mt-0.5 size-4 shrink-0 rounded border-slate-300 text-emerald-700 focus:ring-emerald-500' %>
                         <span class="min-w-0">
                           <span class="block break-words font-semibold"><%= system_role_name(role) %></span>
                     <% if role.inactive? %><span class="mt-1 block text-xs text-amber-800"><%= t('admin.system_roles.lifecycle.assignment_hint') %></span><% end %>
@@ -332,16 +340,7 @@
         </section>
       <% end %>
 
-      <footer class="flex flex-wrap items-center justify-end gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:px-6">
-        <p class="mr-auto text-xs text-slate-600" role="note">
-          <span class="font-bold text-rose-600" aria-hidden="true">*</span>
-          <%= t('admin.users.ui.required_field_note') %>
-        </p>
-        <%= link_to t('admin.users.form.buttons.cancel'), editing ? admin_user_path(@user) : admin_users_path,
-                    class: 'inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50' %>
-        <%= form.submit submit_label, data: { user_access_target: 'submitButton' },
-                        class: 'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl bg-emerald-700 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700' %>
-      </footer>
+
     </div>
 
     <% if editing %>
@@ -382,5 +381,16 @@
       <% end %>
     </aside>
     <% end %>
+
+      <footer class="flex flex-wrap items-center justify-end gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:px-6 xl:col-start-1">
+        <p class="mr-auto text-xs text-slate-600" role="note">
+          <span class="font-bold text-rose-600" aria-hidden="true">*</span>
+          <%= t('admin.users.ui.required_field_note') %>
+        </p>
+        <%= link_to t('admin.users.form.buttons.cancel'), editing ? admin_user_path(@user) : admin_users_path,
+                    class: 'inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50' %>
+        <%= form.submit submit_label, data: { user_access_target: 'submitButton' },
+                        class: 'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl bg-emerald-700 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700' %>
+      </footer>
   <% end %>
 </div>
