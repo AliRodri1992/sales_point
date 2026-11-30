@@ -19,6 +19,7 @@ module Users
     end
 
     def save
+      validate_actor_scope!
       @user.assign_attributes(user_attributes)
       prepare_new_account if @user.new_record?
       role_ids = requested_role_ids
@@ -35,6 +36,23 @@ module Users
     end
 
     private
+
+    def validate_actor_scope!
+      return unless @actor
+
+      access = Users::AdministrationAccess.new(actor: @actor, organization: @organization)
+      operation = @user.new_record? ? :create : :update
+      if access.company?(operation)
+        return if @actor.admin? || @attributes.keys.exclude?(:system_role_ids) &&
+                                   @attributes.keys.exclude?(:branch_role_assignments)
+      elsif @user.new_record?
+        return if access.branch_ids_for(:create).any? && @attributes.keys.exclude?(:system_role_ids)
+      elsif access.branch_account?(@user, :update)
+        return if @attributes.keys.all? { |key| key.to_sym == :branch_role_assignments }
+      end
+
+      raise Pundit::NotAuthorizedError
+    end
 
     def prepare_new_account
       @user.status = :pending
