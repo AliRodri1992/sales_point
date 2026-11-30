@@ -1,6 +1,8 @@
 ko:
   admin:
     users:
+      themes:
+        theme-delta-emerald: "Delta Emerald"
       ui:
         shared_global_roles_warning: "시스템 역할은 조직별로 관리됩니다. 여기서 변경한 권한은 이 계정의 다른 조직에 영향을 주지 않습니다."
         role_audit_title: "역할 변경 기록"
