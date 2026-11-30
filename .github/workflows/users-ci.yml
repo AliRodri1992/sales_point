@@ -87,8 +87,7 @@ jobs:
             app/controllers/admin/user_statuses_controller.rb \
             app/controllers/admin/user_restorations_controller.rb \
             app/controllers/admin/user_invitations_controller.rb \
-            app/controllers/concerns/admin/user_form_setup.rb \
-            app/controllers/concerns/admin/user_listing_sorting.rb \
+            app/controllers/concerns/admin/user_*.rb \
             app/models/user.rb app/models/user_role.rb app/models/organization_membership.rb app/models/user_invitation.rb \
             app/models/users_query.rb app/models/current_organization_access.rb \
             app/mailers/user_invitation_mailer.rb \
