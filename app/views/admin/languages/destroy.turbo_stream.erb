@@ -1,3 +1,6 @@
+<%= turbo_stream.update "languages_filters" do %>
+  <%= render 'filters' if @unfiltered_count.positive? %>
+<% end %>
 <%= turbo_stream.replace "languages-metrics", partial: "admin/languages/metrics" %>
 <%= turbo_stream.update "languages_list" do %>
   <%= render "list", languages: @languages, total_count: @total_count, total_pages: @total_pages %>

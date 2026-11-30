@@ -17,7 +17,7 @@
   </header>
 
   <%= render 'metrics' %>
-  <%= render 'filters' if @unfiltered_count.positive? %>
+  <div id="languages_filters"><%= render 'filters' if @unfiltered_count.positive? %></div>
 
   <%= turbo_stream_from 'languages_catalog' %>
   <div class="delta-skeleton-region" data-controller="skeleton-loading"
