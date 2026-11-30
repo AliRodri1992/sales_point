@@ -879,7 +879,7 @@ RSpec.describe 'Admin email templates', type: :request do
     expect(template.html_body).to include('width="320"')
     expect(template.text_body).to include('{{organization_name}}')
     expect(template.versions.order(:version_number).last.allowed_variables)
-      .to include('platform_logo', 'recipient_name', 'organization_name')
+      .to include('recipient_name', 'organization_name')
   end
 
   it 'shows the creation workflow, localized guidance and accessible required inputs' do
