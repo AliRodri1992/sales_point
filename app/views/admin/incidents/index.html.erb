@@ -6,6 +6,11 @@
     <%= link_to t('incidents.team'), admin_incidents_path(view: 'team'), class: 'incident-secondary' %>
   </nav>
 <% end %>
-<% if @incidents.empty? %><p><%= t('incidents.empty') %></p><% end %>
+<% if @incidents.empty? %>
+  <div class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-slate-200 px-6 py-10 text-center" role="status">
+    <span class="inline-flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"><%= delta_icon('bug', class: 'size-7') %></span>
+    <p class="text-sm text-slate-600"><%= t('incidents.empty') %></p>
+  </div>
+<% end %>
 <ul class="divide-y divide-slate-200"><% @incidents.each do |incident| %><li class="flex flex-wrap items-center justify-between gap-2 py-3"><%= link_to incident.folio, admin_incident_path(incident), class: 'font-semibold text-emerald-700 underline' %><span><%= incident.description.truncate(70) %></span><span><%= t("incidents.choices.#{incident.status}") %></span></li><% end %></ul>
-<nav class="flex gap-3"><%= link_to '←', admin_incidents_path(view: ('team' if @team), page: @page - 1), aria: { label: t('incidents.prev') } if @page > 1 %><%= link_to '→', admin_incidents_path(view: ('team' if @team), page: @page + 1), aria: { label: t('incidents.next') } if @more %></nav></div>
+<% if @incidents.any? %><nav class="flex gap-3"><%= link_to '←', admin_incidents_path(view: ('team' if @team), page: @page - 1), aria: { label: t('incidents.prev') } if @page > 1 %><%= link_to '→', admin_incidents_path(view: ('team' if @team), page: @page + 1), aria: { label: t('incidents.next') } if @more %></nav><% end %></div>

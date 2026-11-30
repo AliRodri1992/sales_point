@@ -17,6 +17,7 @@
   </header>
 
   <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+    <% if @account_counts.fetch(:all).positive? %>
     <%= form_with url: admin_supplier_bank_accounts_path(@supplier), method: :get,
                   class: 'grid items-end gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(11rem,14rem)_minmax(11rem,14rem)_auto]' do %>
       <div class="relative min-w-0">
@@ -70,6 +71,7 @@
         <% end %>
       <% end %>
     </nav>
+    <% end %>
 
     <div data-supplier-bank-accounts-target="list"
          class="mt-5 grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -90,7 +92,7 @@
     </div>
 
     <% if @accounts.empty? %>
-      <% bank_filters_active = params[:q].present? || params[:bank].present? || @status != 'all' %>
+      <% bank_filters_active = @account_counts.fetch(:all).positive? && (params[:q].present? || params[:bank].present? || @status != 'all') %>
       <div data-bank-accounts-empty class="mt-5 flex flex-col items-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 px-6 py-10 text-center sm:py-12">
         <span class="flex size-16 items-center justify-center rounded-2xl border border-emerald-100 bg-white text-emerald-700 shadow-sm">
           <%= sidebar_empty_state_icon(:suppliers, class_name: 'size-8') %>
