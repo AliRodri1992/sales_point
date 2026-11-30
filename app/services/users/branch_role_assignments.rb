@@ -46,20 +46,27 @@ module Users
       ids = parsed.map(&:first).uniq
       allowed = @organization.branches.not_deleted.where(operational_status: 'active', id: ids).pluck(:id)
       existing = local_assignments.pluck(:branch_id, :system_role_id)
-      parsed.all? { |pair| allowed.include?(pair.first) || existing.include?(pair) }
+      parsed.all? do |pair|
+        (allowed.include?(pair.first) || existing.include?(pair)) &&
+          (!restricted? || managed_branch_ids.include?(pair.first))
+      end
     end
 
     def valid_role_ids?(parsed)
       ids = parsed.map(&:last).uniq
       allowed = SystemRole.branch.active.not_deleted.where(id: ids).pluck(:id)
       existing = local_assignments.pluck(:branch_id, :system_role_id)
-      parsed.all? { |pair| allowed.include?(pair.last) || existing.include?(pair) }
+      parsed.all? do |pair|
+        existing.include?(pair) || (allowed.include?(pair.last) &&
+          (!restricted? || access.branch_role_assignable?(pair.first, pair.last, action: operation)))
+      end
     end
 
     def local_assignments
-      @user.user_roles.joins(:system_role).where(deleted_at: nil)
-           .where(branch_id: @organization.branches.with_deleted.select(:id))
-           .where(system_roles: { role_type: 'branch' })
+      assignments = @user.user_roles.joins(:system_role).where(deleted_at: nil)
+                         .where(branch_id: @organization.branches.with_deleted.select(:id))
+                         .where(system_roles: { role_type: 'branch' })
+      restricted? ? assignments.where(branch_id: managed_branch_ids) : assignments
     end
 
     def revoke_missing!(existing, desired)
@@ -83,6 +90,24 @@ module Users
       UserRoleAuditEvent.record!(
         user: @user, organization: @organization, actor: @actor, assignment:, action:
       )
+    end
+
+    # Keep assignments in other branches untouched even when the request contains
+    # a forged token. Controller authorization does not replace this write guard.
+    def restricted?
+      @actor && !access.company?(operation)
+    end
+
+    def operation
+      @user.new_record? ? :create : :update
+    end
+
+    def managed_branch_ids
+      access.branch_ids_for(operation)
+    end
+
+    def access
+      @access ||= Users::AdministrationAccess.new(actor: @actor, organization: @organization)
     end
 
     def parse_tokens
