@@ -345,4 +345,25 @@ RSpec.describe 'Languages administration quality', type: :feature, js: true do
     expect(page).to have_css('#language_status[role="status"]')
     expect(page).to have_no_css('select#language_status')
   end
+
+  scenario 'uses the catalog design and responsive translation cards' do
+    language = Language.find_by(code: 'en') || create(:language, :english)
+    page.driver.browser.manage.window.resize_to(1440, 900)
+    visit translations_admin_language_path(language)
+
+    expect(page).to have_css('.translations-workspace.languages-directory-workspace')
+    expect(page).to have_css('.translations-values-table', visible: true)
+    expect(page).to have_css('.translations-metric', count: 6)
+    expect(page.evaluate_script("getComputedStyle(document.querySelector('.translations-workspace')).display")).to eq('grid')
+    expect(page.evaluate_script("getComputedStyle(document.querySelector('.translations-filters')).paddingTop")).not_to eq('0px')
+
+    [768, 390, 320].each do |width|
+      page.driver.browser.manage.window.resize_to(width, 900)
+      expect(page).to have_css('.translations-mobile-card', visible: true)
+      expect(page).to have_no_css('.translations-values-table', visible: true)
+      expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
+    end
+  ensure
+    page.driver.browser.manage.window.resize_to(1280, 900)
+  end
 end

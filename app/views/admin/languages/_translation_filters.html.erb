@@ -1,8 +1,8 @@
 <%= form_with url: translations_admin_language_path(@language), method: :get,
-              class: 'catalog-card languages-filters languages-filter-form !overflow-visible', role: :search,
+              class: 'catalog-card languages-filters languages-filter-form translations-filters', role: :search,
               data: { controller: 'languages-search', turbo_frame: '_top' } do %>
   <div class="languages-filter-heading">
-    <h2><%= t('admin.languages.ui.filters_title') %></h2>
+    <h2><%= t('admin.catalog_directory.filters_title') %></h2>
     <%= render 'section_help', section: 'translation_filters', title: t('admin.languages.ui.filters_title') %>
   </div>
   <% %i[sort direction per_page].each do |field| %>
@@ -40,8 +40,8 @@
     </div>
   </div>
   <% if params.values_at(:search, :status, :prefix).any?(&:present?) %>
-    <div class="mt-3 flex justify-end">
-      <%= link_to t('admin.translation_manager.clear'), translations_admin_language_path(@language), class: 'catalog-button' %>
+    <div class="translations-filter-clear">
+      <%= link_to t('admin.translation_manager.clear'), translations_admin_language_path(@language, request.query_parameters.except('search', 'status', 'prefix', 'page')), class: 'languages-filter-clear' %>
     </div>
   <% end %>
 <% end %>

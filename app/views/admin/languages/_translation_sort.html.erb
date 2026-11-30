@@ -5,7 +5,7 @@
   <% end %>
   <%= hidden_field_tag :direction, params[:direction] == 'desc' ? 'desc' : 'asc', id: nil %>
   <%= label_tag :translation_sort, t('admin.languages.ui.sort.label') %>
-  <div data-controller="delta-select">
+  <div class="min-w-0" data-controller="delta-select">
     <%= select_tag :sort, options_for_select(%w[key status].map { |field| [t("admin.translation_manager.#{field}"), field] }, params[:sort]),
                    id: 'translation_sort', data: { action: 'change->languages-search#submitNow' } %>
   </div>

@@ -1,8 +1,8 @@
-<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-  <% %w[total synced new changed removed missing].each do |key| %>
-    <div class="rounded-xl border border-slate-200 bg-white p-3">
-      <p class="text-xs font-semibold text-slate-500"><%= t("admin.translation_manager.metrics.#{key}") %></p>
-      <p class="mt-1 text-xl font-bold tabular-nums <%= key == 'synced' ? 'text-emerald-700' : 'text-slate-900' %>"><%= number_with_delimiter(counts.fetch(key, 0)) %></p>
+<div class="languages-metrics translations-metrics" aria-label="<%= t('admin.translation_manager.title') %>">
+  <% { 'total' => 'language', 'synced' => 'check-circle', 'new' => 'plus', 'changed' => 'pencil-square', 'removed' => 'trash', 'missing' => 'exclamation-triangle' }.each do |key, icon| %>
+    <div class="languages-metric translations-metric translations-metric--<%= key %>">
+      <span class="min-w-0"><span class="languages-metric-label"><%= t("admin.translation_manager.metrics.#{key}") %></span><strong><%= number_with_delimiter(counts.fetch(key, 0)) %></strong></span>
+      <span class="languages-metric-icon"><%= delta_icon(icon, class: 'size-5', aria: { hidden: true }) %></span>
     </div>
   <% end %>
 </div>
