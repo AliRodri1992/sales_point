@@ -14,19 +14,34 @@ module Admin
     def load_form_options
       @languages = Language.selectable.or(Language.where(id: @user&.language_id)).order(:name)
       @themes = Theme.all
-      selectable_roles = organization_selectable_roles
-      @roles = selectable_roles.system
+      roles = organization_selectable_roles
+      load_system_roles(roles)
+      load_branch_roles(roles)
+    end
+
+    def load_system_roles(roles)
+      @roles = roles.system
       @roles = @roles.where.not(code: SystemRole::ADMINISTRATIVE_CODES) unless current_user.role?('super_admin')
       @roles = @roles.order(:name)
+    end
+
+    def load_branch_roles(roles)
       @branches = Users::BranchRoleAssignments.branch_options(user: @user, organization: current_organization)
-      @branch_scoped_editor = @user&.persisted? ? policy(@user).branch_only_update? :
-                                                 policy(User).branch_only_create?
-      if @branch_scoped_editor
-        @branches = @branches.where(id: @user&.persisted? ? policy(@user).writable_branch_ids :
-                                                             policy(User).writable_branch_ids)
-        @branch_grant_access = Users::AdministrationAccess.new(actor: current_user, organization: current_organization)
-      end
-      @branch_roles = selectable_roles.branch.order(:name)
+      @branch_scoped_editor = branch_scoped_form?
+      restrict_branch_options if @branch_scoped_editor
+      @branch_roles = roles.branch.order(:name)
+    end
+
+    def branch_scoped_form?
+      return policy(@user).branch_only_update? if @user&.persisted?
+
+      policy(User).branch_only_create?
+    end
+
+    def restrict_branch_options
+      policy_record = @user&.persisted? ? @user : User
+      @branches = @branches.where(id: policy(policy_record).writable_branch_ids)
+      @branch_grant_access = Users::AdministrationAccess.new(actor: current_user, organization: current_organization)
     end
 
     def organization_selectable_roles
