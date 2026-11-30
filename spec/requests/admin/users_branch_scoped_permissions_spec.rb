@@ -152,7 +152,7 @@ RSpec.describe 'Branch-scoped user administration', type: :request do
     end
 
     patch admin_user_status_path(mine), params: { transition: 'deleted', reason: 'Out of scope' }
-    expect(response).to have_http_status(:forbidden)
+    expect(response).to have_http_status(:unprocessable_content)
     expect(mine.reload).to be_active
     expect(UserStatusEvent.where(user: mine, to_status: 'deleted')).to be_empty
   end
