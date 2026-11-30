@@ -6,7 +6,6 @@ module EmailTemplateListing
 
   def load_template_catalog
     visible = policy_scope(EmailTemplate)
-    @unfiltered_count = visible.count
     preload_email_template_access
     @categories = visible.distinct.order(:category).pluck(:category).compact_blank
     query = EmailTemplatesQuery.new(visible, params)
@@ -40,6 +39,7 @@ module EmailTemplateListing
   end
 
   def prepare_template_pagination(scope)
+    @unfiltered_count = policy_scope(EmailTemplate).count
     @total = scope.count
     @per_page = table_page_size_for('email_templates')
     @total_pages = [(@total.to_f / @per_page).ceil, 1].max

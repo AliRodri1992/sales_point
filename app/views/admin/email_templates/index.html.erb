@@ -25,7 +25,7 @@
   </header>
 
 
-  <% if @unfiltered_count.positive? %>
+  <% if @unfiltered_count.positive? || @filter_errors.present? %>
 <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" aria-labelledby="email-template-filter-title">
     <header class="mb-4 flex items-center justify-between gap-3">
       <h2 id="email-template-filter-title" class="flex items-center gap-2 font-jakarta text-sm font-bold text-slate-800">

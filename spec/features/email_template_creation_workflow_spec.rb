@@ -76,6 +76,11 @@ RSpec.describe 'Email template creation workflow', type: :feature, js: true do
   end
 
   scenario 'refreshes date validation feedback outside the list frame while keeping live search' do
+    EmailTemplate.create!(
+      organization:, key: 'filter_test', name: 'Filter example', locale: 'en',
+      category: 'notifications', status: 'draft', enabled: false,
+      subject: 'Notice', html_body: '<p>Notice</p>', text_body: 'Notice'
+    )
     visit admin_email_templates_path
 
     find('details summary', text: I18n.t('admin.email_templates.advanced_filters', locale: :en)).click
