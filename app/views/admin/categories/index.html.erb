@@ -15,7 +15,8 @@
     <% end %>
   </header>
 
-  <section class="categories-filter-panel catalog-list-filter-panel" aria-labelledby="categories-filter-title">
+  <% if @unfiltered_count.positive? %>
+<section class="categories-filter-panel catalog-list-filter-panel" aria-labelledby="categories-filter-title">
     <div class="categories-filter-heading catalog-list-filter-heading">
       <h2 id="categories-filter-title"><%= t('admin.categories.index.search_label') %></h2>
       <p><%= t('admin.categories.index.filter_hint') %></p>
@@ -75,6 +76,7 @@
       </button>
     <% end %>
   </section>
+<% end %>
 
   <%= turbo_stream_from "categories_catalog_#{current_organization.id}" %>
 

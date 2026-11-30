@@ -10,7 +10,7 @@
     <% end %>
   </header>
   <%= render 'metrics' %>
-  <%= render 'filters' %>
+  <%= render 'filters' if @unfiltered_count.positive? %>
   <section id="campaign-results" class="catalog-list-directory promotion-directory" aria-labelledby="campaign-results-title">
     <header class="promotion-directory-titlebar">
       <div class="min-w-0">

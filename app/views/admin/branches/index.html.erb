@@ -17,7 +17,7 @@
   <%= render 'overview' %>
 
   <section class="branch-directory-panel" aria-labelledby="branches-result-title">
-    <%= render 'filters' %>
+    <%= render 'filters' if @unfiltered_count.positive? %>
     <div data-branch-directory-target="error" class="branch-filter-error mx-5 my-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800" role="alert" hidden>
       <%= t('admin.branch_workspace.request_error') %>
       <button type="button" class="ml-2 font-semibold underline" data-action="branch-directory#retry"><%= t('admin.skeleton_loading.retry') %></button>

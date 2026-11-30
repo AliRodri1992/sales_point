@@ -15,6 +15,7 @@
 
 <%= render 'stats' %>
 
+<% if @unfiltered_count.positive? %>
 <section class="catalog-list-filter-panel" aria-labelledby="units-filter-title">
   <div class="catalog-list-filter-heading">
     <h2 id="units-filter-title"><%= t('admin.catalog_directory.filters_title') %></h2>
@@ -81,6 +82,7 @@
     </div>
   <% end %>
 </section>
+<% end %>
 
 <div id="units_of_measure_alert" aria-live="polite"></div>
 <div class="delta-skeleton-region" data-controller="skeleton-loading"
