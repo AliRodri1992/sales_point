@@ -15,68 +15,9 @@
     <% end %>
   </header>
 
-  <% if @unfiltered_count.positive? %>
-<section class="categories-filter-panel catalog-list-filter-panel" aria-labelledby="categories-filter-title">
-    <div class="categories-filter-heading catalog-list-filter-heading">
-      <h2 id="categories-filter-title"><%= t('admin.categories.index.search_label') %></h2>
-      <p><%= t('admin.categories.index.filter_hint') %></p>
-    </div>
-    <% sort_labels = {
-      'name' => t('admin.categories.index.columns.name'),
-      'code' => t('admin.categories.index.columns.code'),
-      'status' => t('admin.categories.index.columns.status'),
-      'created_at' => t('admin.categories.index.filters.sort_created_at'),
-      'updated_at' => t('admin.categories.index.filters.sort_updated_at')
-    } %>
-    <% mobile_sort_options = sort_labels.flat_map do |column, label|
-      %w[asc desc].map do |direction|
-        direction_label = t("admin.categories.index.filters.#{direction == 'asc' ? 'ascending' : 'descending'}")
-        ["#{label} · #{direction_label}", "#{column}:#{direction}"]
-      end
-    end %>
-    <% selected_sort = sort_labels.key?(params[:sort]) ? params[:sort] : 'name' %>
-    <% selected_direction = params[:direction] == 'desc' ? 'desc' : 'asc' %>
-    <%= form_with url: admin_categories_path, method: :get,
-                  data: { turbo_frame: 'categories_list', controller: 'categories-search' },
-                  class: 'categories-filter-form catalog-list-filter-form' do %>
-      <%= hidden_field_tag :sort, params[:sort].presence || 'name', id: 'category_sort' %>
-      <%= hidden_field_tag :direction, params[:direction].presence || 'asc', id: 'category_direction' %>
-      <div class="categories-filter-field catalog-list-filter-field categories-search-field catalog-list-search-field">
-        <%= label_tag :category_search, t('admin.categories.index.search_label') %>
-        <%= search_field_tag :search, params[:search], id: 'category_search',
-              maxlength: 100, autocomplete: 'off',
-              placeholder: t('admin.categories.index.search_placeholder'),
-              data: { action: 'input->categories-search#debouncedSubmit' } %>
-      </div>
-      <div class="categories-filter-field catalog-list-filter-field categories-status-field catalog-list-status-field">
-        <%= label_tag :category_status, t('admin.categories.form.status') %>
-        <div class="relative" data-controller="delta-select">
-          <%= select_tag :status,
-                options_for_select([
-                  [t('admin.categories.index.filters.all_statuses'), 'all'],
-                  [t('admin.categories.statuses.active'), 'active'],
-                  [t('admin.categories.statuses.inactive'), 'inactive']
-                ], params[:status].presence || 'all'),
-                id: 'category_status',
-                data: { action: 'change->categories-search#submitNow' } %>
-        </div>
-      </div>
-      <div class="categories-filter-field catalog-list-filter-field categories-mobile-sort-field<%= ' hidden' if @categories.empty? %>"
-           data-categories-sort-control <%= 'hidden' if @categories.empty? %>>
-        <%= label_tag :category_mobile_sort, t('admin.categories.index.filters.sort_by') %>
-        <div class="relative" data-controller="delta-select">
-          <select id="category_mobile_sort" data-action="change->categories-search#changeSort">
-            <%= options_for_select(mobile_sort_options, "#{selected_sort}:#{selected_direction}") %>
-          </select>
-        </div>
-      </div>
-      <button type="submit" class="categories-apply-button catalog-list-apply-button">
-        <%= delta_icon('funnel', class: 'size-4', aria: { hidden: true }) %>
-        <%= t('admin.categories.index.filters.apply') %>
-      </button>
-    <% end %>
-  </section>
-<% end %>
+  <div id="categories_filters">
+  <%= render 'filters' if @unfiltered_count.positive? %>
+</div>
 
   <%= turbo_stream_from "categories_catalog_#{current_organization.id}" %>
 
