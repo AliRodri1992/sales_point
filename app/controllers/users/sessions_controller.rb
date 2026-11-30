@@ -103,7 +103,7 @@ module Users
         'en'
 
       cookies[:terminal_theme] ||=
-        'theme-material-red'
+        Theme::DEFAULT
     end
 
     def terminal_language
@@ -119,7 +119,7 @@ module Users
         .dig(:terminal, :theme)
         .presence ||
         cookies[:terminal_theme] ||
-        'theme-material-red'
+        Theme::DEFAULT
     end
 
     def after_sign_in_path_for(_resource)
