@@ -528,7 +528,7 @@ RSpec.describe 'Admin::Languages', type: :request do
       expect(document.at_css('.languages-filters .languages-new-button')).to be_nil
       expect(document.css('.languages-new-button').size).to eq(1)
       expect(document.at_css('header.languages-page-header + .languages-metrics')).to be_present
-      expect(document.at_css('.languages-metrics + form.languages-filters')).to eq(filters)
+      expect(document.at_css('.languages-metrics + #languages_filters form.languages-filters')).to eq(filters)
     end
 
     it 'renders compact automatic filters without a wide submit input' do
