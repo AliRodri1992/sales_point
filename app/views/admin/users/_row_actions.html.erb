@@ -1,5 +1,5 @@
 <div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.users.index.columns.actions') %>">
-  <% if policy(User).show? %>
+  <% if policy(User).show?(user) %>
   <%= link_to admin_user_path(user), data: { turbo_frame: '_top', tooltip: t('admin.users.actions.view') },
               aria: { label: t('admin.users.actions.view') },
               class: 'catalog-list-icon-button delta-table-action' do %>
