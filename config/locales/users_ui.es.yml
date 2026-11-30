@@ -70,6 +70,7 @@ es:
         optional_role_warning: "Esta cuenta puede crearse sin roles, pero no tendrá permisos asignados."
         employee_role_warning: "Para crear un empleado debes asignar al menos un rol general o por sucursal."
         required_field: "Obligatorio"
+        required_field_note: "Campo obligatorio"
         form_identity: "Identidad de la cuenta"
         form_identity_hint: "Datos con los que el usuario se identificará en el sistema."
         form_security: "Credenciales y seguridad"
