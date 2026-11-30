@@ -6,6 +6,9 @@
        (assignment.branch_id.nil? || (assignment.branch&.organization_id == current_organization&.id &&
                                     assignment.branch.deleted_at.nil?))
    end %>
+<% if @visible_role_branches %>
+  <% assignments = assignments.select { |assignment| @visible_role_branches.include?(assignment.branch_id) } %>
+<% end %>
 <% global_roles = assignments.select { |assignment| assignment.branch_id.nil? } %>
 <% branch_roles = assignments.reject { |assignment| assignment.branch_id.nil? } %>
 
