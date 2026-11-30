@@ -1,0 +1,8 @@
+<header class="catalog-card-heading promotion-section-heading">
+  <span class="catalog-icon" aria-hidden="true"><%= delta_icon(icon, class: 'size-5') %></span>
+  <div class="min-w-0 flex-1">
+    <h2><%= tax_text("help.#{section}.title") %></h2>
+    <p><%= tax_text("help.#{section}.purpose") %></p>
+  </div>
+  <%= render 'help', section: section %>
+</header>

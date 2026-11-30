@@ -66,4 +66,13 @@ RSpec.describe 'Admin::Taxes', type: :request do
       expect(Nokogiri::HTML(response.body).at_css('.catalog-footer .text-rose-600')).to be_present
     end
   end
+  it 'places contextual help inside the section headings in new, edit and detail views' do
+    tax = organization.taxes.create!(attributes)
+    [new_admin_tax_path, edit_admin_tax_path(tax), admin_tax_path(tax)].each do |path|
+      get path
+      expect(response).to have_http_status(:ok)
+      document = Nokogiri::HTML(response.body)
+      expect(document.css('.catalog-card-heading > .promotion-help > [data-section-help-trigger]').size).to eq(4)
+    end
+  end
 end

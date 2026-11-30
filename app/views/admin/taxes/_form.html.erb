@@ -11,8 +11,7 @@
   <%= form_with model: [:admin, tax], html: { novalidate: true }, class: 'catalog-main' do |form| %>
     <%= catalog_errors(tax) %>
     <section class="catalog-card products-e-section !overflow-visible">
-      <%= catalog_heading(tax_text('help.identity.title'), tax_text('help.identity.purpose'), icon: 'tag') %>
-      <%= render 'help', section: 'identity' %>
+      <%= render 'section_heading', section: 'identity', icon: 'tag' %>
       <div class="catalog-card-body catalog-fields">
         <% %i[code name].each do |key| %>
           <%= catalog_field(form, key, label: required_field_label(tax_text("fields.#{key}")), maxlength: key == :code ? 50 : 100, aria: { required: true }) %>
@@ -24,8 +23,7 @@
       </div>
     </section>
     <section class="catalog-card products-e-section !overflow-visible">
-      <%= catalog_heading(tax_text('help.calculation.title'), tax_text('help.calculation.purpose'), icon: 'calculator') %>
-      <%= render 'help', section: 'calculation' %>
+      <%= render 'section_heading', section: 'calculation', icon: 'calculator' %>
       <div class="catalog-card-body catalog-fields">
         <% %i[tax_type factor_type].each do |key| %>
           <div data-controller="delta-select"><%= catalog_select(form, key, tax_options(key), label: required_field_label(tax_text("fields.#{key}")), include_blank: false) %></div>
@@ -37,8 +35,7 @@
       </div>
     </section>
     <section class="catalog-card products-e-section !overflow-visible">
-      <%= catalog_heading(tax_text('help.fiscal.title'), tax_text('help.fiscal.purpose'), icon: 'document-text') %>
-      <%= render 'help', section: 'fiscal' %>
+      <%= render 'section_heading', section: 'fiscal', icon: 'document-text' %>
       <div class="catalog-card-body catalog-fields">
         <div data-controller="delta-select" data-searchable="true">
           <%= catalog_select(form, :sat_tax_id, catalog_reference_choices(SatTax.current.order(:code), tax.sat_tax_id, label: :description), label: tax_text('fields.sat_tax_id')) %>
@@ -50,8 +47,7 @@
       </div>
     </section>
     <section class="catalog-card products-e-section !overflow-visible">
-      <%= catalog_heading(tax_text('help.validity.title'), tax_text('help.validity.purpose'), icon: 'calendar') %>
-      <%= render 'help', section: 'validity' %>
+      <%= render 'section_heading', section: 'validity', icon: 'calendar' %>
       <div class="catalog-card-body catalog-fields">
         <% %i[valid_from valid_to].each do |key| %>
           <%= catalog_field(form, key, type: :date_field, label: tax_text("fields.#{key}")) %>

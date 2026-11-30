@@ -12,8 +12,7 @@
        fiscal: { sat_tax_id: @tax.sat_tax&.description, sat_tax_rate_id: @tax.sat_tax_rate&.catalog_key },
        validity: { valid_from: @tax.valid_from && l(@tax.valid_from), valid_to: @tax.valid_to && l(@tax.valid_to), status: tax_text("options.status.#{@tax.status}") } }.each do |section, fields| %>
     <section class="catalog-card products-e-section !overflow-visible">
-      <%= catalog_heading(tax_text("help.#{section}.title"), tax_text("help.#{section}.purpose"), icon: 'calculator') %>
-      <%= render 'help', section: section.to_s %>
+      <%= render 'section_heading', section: section.to_s, icon: 'calculator' %>
       <dl class="catalog-card-body catalog-definition">
         <% fields.each do |key, value| %><div><dt><%= tax_text("fields.#{key}") %></dt><dd><%= value.presence || '—' %></dd></div><% end %>
       </dl>
