@@ -20,6 +20,7 @@ module SystemRoles
 
     def load_directory_records
       scope = @archived ? SystemRole.deprecated : SystemRole.available
+      @unfiltered_count = scope.count
       @system_roles = paginate_table_listing(sort_directory(filter_directory(scope)), table_key: 'system_roles')
     end
 

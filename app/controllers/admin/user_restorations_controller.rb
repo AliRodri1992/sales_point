@@ -43,15 +43,20 @@ module Admin
     end
 
     def load_deleted_users
+      @unfiltered_count = deleted_users_scope.count
       scope = filtered_deleted_users
       @total_count = scope.count
       @deleted_users = paginate_deleted_users(scope)
     end
 
-    def filtered_deleted_users
+    def deleted_users_scope
       members = current_organization.organization_memberships.active
                                     .where(account_status: 'deleted').select(:user_id)
-      scope = User.with_deleted.where(id: members)
+      User.with_deleted.where(id: members)
+    end
+
+    def filtered_deleted_users
+      scope = deleted_users_scope
       query = params[:q].to_s.strip
       return scope if query.blank?
 

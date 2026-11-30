@@ -6,6 +6,7 @@ module FinancialPagination
   private
 
   def paginate_filtered_financial(scope, includes:, reference_column:)
+    @unfiltered_count = scope.count
     filtered = filter_financial_listing(scope, statuses: scope.klass.statuses.keys, reference_column:)
     paginate_financial(filtered, includes:)
   end

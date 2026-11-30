@@ -16,6 +16,7 @@ module Admin
       load_filters
 
       scope = base_scope
+      @unfiltered_count = scope.count
       @summary = Inventories::Directory.summary(scope)
       @inventories = paginate_table_listing(
         ordered(filtered(scope)).includes(:branch, :product), table_key: 'inventories'

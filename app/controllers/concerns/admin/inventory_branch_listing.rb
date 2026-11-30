@@ -12,6 +12,7 @@ module Admin
 
       scope = policy_scope(@branch.inventories).joins(:product)
       @inventory_totals = Inventories::Directory.summary(scope)
+      @unfiltered_count = @inventory_totals.fetch(:records)
       @inventories = paginate_table_listing(inventory_rows(scope), table_key: 'branch_inventories')
       load_recent_movements
     end
