@@ -2,7 +2,8 @@
 
 - Ruta: `/admin/taxes`.
 - Base: `feature/fixes` / `7399a435d2f7bd8c949df12f3fadc38c940277f2`.
-- Estado: implementado, pendiente de verificación.
+- Estado: IMPLEMENTADO, NO CERRADO.
+- Evidencia: PENDIENTE de RSpec, RuboCop y comprobación visual.
 
 Alcance: listado, búsqueda literal, filtros avanzados, orden, paginación, alta, detalle, edición, baja lógica, permisos y aislamiento por organización. El catálogo SAT se consulta como referencia; no se modifica. Productos conserva su relación operativa.
 

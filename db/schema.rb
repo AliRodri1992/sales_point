@@ -2422,6 +2422,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_010000) do
     t.datetime "updated_at", null: false
     t.bigint "language_id"
     t.text "yaml_value"
+    t.string "yaml_digest"
     t.index ["deleted_at"], name: "index_translates_on_deleted_at"
     t.index ["key", "locale"], name: "index_translates_on_key_and_locale", unique: true, where: "(deleted_at IS NULL)"
     t.index ["key"], name: "index_translates_on_key"

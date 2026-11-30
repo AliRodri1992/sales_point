@@ -47,8 +47,9 @@ module Admin
     end
 
     def translation_backups
-      scope = @language.translation_backups.select(:id, :language_id, :requested_by_id, :kind, :status, :counts, :created_at)
-                       .includes(:requested_by).order(created_at: :desc, id: :desc)
+      scope = @language.translation_backups.select(
+        :id, :language_id, :requested_by_id, :kind, :status, :counts, :created_at
+      ).includes(:requested_by).order(created_at: :desc, id: :desc)
       @backups = paginate_translation_rows(scope, 'translation_backups')
     end
 

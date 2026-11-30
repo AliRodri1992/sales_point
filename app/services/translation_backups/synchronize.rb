@@ -2,6 +2,8 @@
 
 module TranslationBackups
   class Synchronize
+    CHANGE_STATES = %w[new changed removed].freeze
+
     def initialize(backup)
       @backup = backup
     end
@@ -14,7 +16,7 @@ module TranslationBackups
         directory = Directory.new(@backup.language)
         raise Catalog::InvalidSource, 'Empty locale source' if directory.source.empty?
 
-        changes = directory.rows.select { |row| %w[new changed removed].include?(row[:status]) }
+        changes = directory.rows.select { |row| CHANGE_STATES.include?(row[:status]) }
         write_changes(changes)
         complete(directory, changes)
         true
@@ -26,7 +28,7 @@ module TranslationBackups
     def write_changes(changes)
       removed, writable = changes.partition { |row| row[:status] == 'removed' }
       removed.each_slice(500) { |batch| archive(batch) }
-      writable.each_slice(500) { |batch| upsert(batch) }
+      writable.each_slice(500) { |batch| write_batch(batch) }
     end
 
     def archive(batch)
@@ -37,7 +39,8 @@ module TranslationBackups
 
     def upsert(batch)
       records = batch.map do |row|
-        { language_id: @backup.language_id, key: row[:key], value: row[:value], yaml_value: row[:value] }
+        { language_id: @backup.language_id, key: row[:key], value: row[:value],
+          yaml_value: row[:value], yaml_digest: row[:digest] }
       end
       # rubocop:disable-next Rails/SkipsModelValidations
       Translate.upsert_all(records, unique_by: :index_translates_on_language_id_and_key)

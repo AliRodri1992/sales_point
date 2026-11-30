@@ -43,17 +43,21 @@ module TranslationBackups
 
       case value
       when Hash
-        value.each do |key, child|
-          raise Catalog::InvalidSource, 'Invalid YAML key' unless key.is_a?(String) && key.present?
-
-          validate_tree(child, depth + 1)
-        end
+        validate_hash(value, depth)
       when Array
         value.each { |child| validate_tree(child, depth + 1) }
       when String, Numeric, TrueClass, FalseClass, NilClass
         nil
       else
         raise Catalog::InvalidSource, 'Invalid YAML type'
+      end
+    end
+
+    def validate_hash(value, depth)
+      value.each do |key, child|
+        raise Catalog::InvalidSource, 'Invalid YAML key' unless key.is_a?(String) && key.present?
+
+        validate_tree(child, depth + 1)
       end
     end
   end

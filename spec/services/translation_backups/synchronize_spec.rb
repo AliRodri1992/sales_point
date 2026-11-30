@@ -6,9 +6,9 @@ RSpec.describe TranslationBackups::Synchronize do
   let(:language) { create(:language, code: 'es', name: 'Español', flag_iso: 'mx') }
   let(:tree) { { 'test' => { 'new' => 'Nuevo', 'changed' => 'Actualizado', 'same' => 'Igual' } } }
   let(:catalog) do
-    instance_double(TranslationBackups::Catalog, locale: 'es',
-                    entries: { 'test.new' => 'Nuevo', 'test.changed' => 'Actualizado', 'test.same' => 'Igual' },
-                    yaml: YAML.dump('es' => tree))
+    entries = { 'test.new' => 'Nuevo', 'test.changed' => 'Actualizado', 'test.same' => 'Igual' }
+    digests = entries.transform_values { |value| Digest::SHA256.hexdigest(value.to_json) }
+    instance_double(TranslationBackups::Catalog, locale: 'es', entries:, digests:, yaml: YAML.dump('es' => tree))
   end
 
   before do
@@ -17,7 +17,8 @@ RSpec.describe TranslationBackups::Synchronize do
 
   it 'writes only new and changed values, archives removed keys and stores a verified snapshot' do
     changed = create(:translate, language:, key: 'test.changed', value: 'Anterior', yaml_value: 'Anterior')
-    same = create(:translate, language:, key: 'test.same', value: 'Igual', yaml_value: 'Igual')
+    same = create(:translate, language:, key: 'test.same', value: 'Igual', yaml_value: 'Igual',
+                              yaml_digest: catalog.digests.fetch('test.same'))
     removed = create(:translate, language:, key: 'test.removed', value: 'Retirado')
     original_timestamp = same.updated_at
     backup = language.translation_backups.create!(kind: :sync)

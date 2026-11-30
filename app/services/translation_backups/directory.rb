@@ -8,8 +8,8 @@ module TranslationBackups
 
     def initialize(language)
       @catalog = Catalog.new(language.code)
-      @stored = language.translates.pluck(:key, :value, :yaml_value).to_h do |key, value, baseline|
-        [key, [value, baseline]]
+      @stored = language.translates.pluck(:key, :value, :yaml_value, :yaml_digest).to_h do |key, value, baseline, digest|
+        [key, [value, baseline, digest]]
       end
     end
 
@@ -41,7 +41,7 @@ module TranslationBackups
     def build_rows
       keys = source.keys | stored.keys | default_keys
       keys.map do |key|
-        { key:, value: source[key], backup: stored[key]&.first, status: state_for(key) }
+        { key:, value: source[key], backup: stored[key]&.first, status: state_for(key), digest: catalog.digests[key] }
       end
     end
 
@@ -49,7 +49,7 @@ module TranslationBackups
       return stored.key?(key) ? 'removed' : 'missing' unless source.key?(key)
       return 'new' unless stored.key?(key)
 
-      stored[key] == [source[key], source[key]] ? 'synced' : 'changed'
+      stored[key] == [source[key], source[key], catalog.digests[key]] ? 'synced' : 'changed'
     end
 
     def default_keys
@@ -59,7 +59,7 @@ module TranslationBackups
     end
 
     def matches?(row, term, status, prefix)
-      (!STATUSES.include?(status) || row[:status] == status) &&
+      (STATUSES.exclude?(status) || row[:status] == status) &&
         row[:key].start_with?(prefix) &&
         [row[:key], row[:value], row[:backup]].any? { |value| value.to_s.downcase.include?(term) }
     end

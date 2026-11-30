@@ -21,7 +21,11 @@ module TranslationBackups
     end
 
     def entries
-      flatten(tree)
+      raw_entries.transform_values { |value| self.class.text(value) }
+    end
+
+    def digests
+      @digests ||= raw_entries.transform_values { |value| Digest::SHA256.hexdigest(value.to_json) }
     end
 
     def yaml
@@ -33,6 +37,10 @@ module TranslationBackups
     end
 
     private
+
+    def raw_entries
+      @raw_entries ||= flatten(tree)
+    end
 
     def merge_file(file)
       content = YAML.safe_load_file(file, permitted_classes: [Date, Time, Symbol], aliases: true)
@@ -56,7 +64,7 @@ module TranslationBackups
         else
           raise InvalidSource, 'Duplicate translation key' if result.key?(name)
 
-          result[name] = self.class.text(value)
+          result[name] = value
         end
       end
       result

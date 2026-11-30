@@ -52,8 +52,8 @@ RSpec.describe 'Admin language translations', type: :request do
   it 'downloads only a verified backup belonging to the selected language' do
     %w[view history restore].each { |action| grant("languages.translations.#{action}") }
     yaml = YAML.dump('es' => { 'title' => 'Respaldo' })
-    backup = language.translation_backups.create!(kind: :sync, status: :completed,
-                                                 yaml_content: yaml, checksum: Digest::SHA256.hexdigest(yaml))
+    attributes = { kind: :sync, status: :completed, yaml_content: yaml, checksum: Digest::SHA256.hexdigest(yaml) }
+    backup = language.translation_backups.create!(attributes)
     get restore_translation_backup_admin_language_path(language, backup_id: backup.id)
     expect(response).to have_http_status(:ok)
     expect(response.body).to eq(yaml)
