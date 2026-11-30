@@ -18,6 +18,27 @@
     border-radius: inherit;
     animation: delta-skeleton-progress 1.5s ease-in-out infinite;
 }
+
+/* Keep the users table loader within its rounded top corners.
+   Clip only the indicator, not the table's action menus. */
+.delta-skeleton-region[data-skeleton-loading-region-value="users_list"] > .delta-skeleton-region__progress {
+    inset: 0 0 auto;
+    height: .75rem;
+    border-radius: .75rem .75rem 0 0;
+    background-color: transparent;
+}
+.delta-skeleton-region[data-skeleton-loading-region-value="users_list"] > .delta-skeleton-region__progress::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background-color: #d1fae5;
+}
+.delta-skeleton-region[data-skeleton-loading-region-value="users_list"] > .delta-skeleton-region__progress span {
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: 3px;
+}
 @keyframes delta-skeleton-progress {
     from { transform: translateX(-110%); }
     to { transform: translateX(290%); }
