@@ -41,8 +41,13 @@
     <% else %>
       <div class="promotion-directory-empty">
         <span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:promotions) %></span>
-        <h3><%= campaign_text('directory.empty_title') %></h3>
-        <p><%= campaign_text('directory.empty_hint') %></p>
+        <% if @unfiltered_count.positive? %>
+          <h3><%= campaign_text('directory.empty_title') %></h3>
+          <p><%= campaign_text('directory.empty_hint') %></p>
+        <% else %>
+          <h3><%= campaign_text('directory.initial_empty_title') %></h3>
+          <p><%= campaign_text('directory.initial_empty_hint') %></p>
+        <% end %>
         <% if @unfiltered_count.positive? %>
           <%= link_to campaign_text('directory.clear_filters'), admin_promotions_path(campaign_filters.slice(:sort, :direction, :per_page)), class: 'catalog-button' %>
         <% elsif policy(Promotion).create? %>
