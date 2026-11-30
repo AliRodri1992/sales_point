@@ -44,6 +44,7 @@ RSpec.describe 'Empty catalog directories', type: :request do
   end
 
   it 'hides the category mobile sorter when search has no matching rows' do
+    create(:category, organization:, name: 'Existing category', code: 'CAT-EXISTING')
     get admin_categories_path(search: missing)
 
     expect(response).to have_http_status(:ok)
@@ -53,6 +54,37 @@ RSpec.describe 'Empty catalog directories', type: :request do
     expect(sort['hidden']).not_to be_nil
     expect(sort['class']).to include('hidden')
     expect(document.at_css('.categories-empty-state svg[data-sidebar-icon="categories"]')).to be_present
+    expect(document.at_css('.catalog-list-pagination')).to be_nil
+  end
+
+
+  it 'hides the filter panel before a catalog has its first record' do
+    cases = [
+      [admin_categories_path, '.categories-filter-panel', '.categories-empty-state'],
+      [admin_products_path, '.products-filter-panel', '.catalog-list-empty-state'],
+      [admin_units_of_measure_path, '.catalog-list-filter-panel', '.catalog-list-empty-state'],
+      [admin_promotions_path, '.promotion-directory-filters', '.promotion-directory-empty'],
+      [admin_price_lists_path, '.products-filter-panel', '.catalog-list-empty-state']
+    ]
+
+    cases.each do |url, filter_selector, empty_selector|
+      get url
+      expect(response).to have_http_status(:ok), url
+      document = Nokogiri::HTML(response.body)
+      expect(document.at_css(empty_selector)).to be_present, url
+      expect(document.at_css(filter_selector)).to be_nil, url
+      expect(document.at_css('.catalog-list-pagination')).to be_nil, url
+    end
+  end
+
+  it 'keeps filtering available when an existing catalog has zero search matches' do
+    create(:category, organization:, name: 'Existing category', code: 'CAT-EXISTING')
+    get admin_categories_path(search: missing)
+
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('.categories-filter-panel')).to be_present
+    expect(document.at_css('.categories-empty-state')).to be_present
+    expect(document.at_css('[data-categories-sort-control][hidden]')).to be_present
     expect(document.at_css('.catalog-list-pagination')).to be_nil
   end
 
