@@ -3,7 +3,7 @@
 <% total_pages = local_assigns[:total_pages] || @total_pages || 1 %>
 <% product_rows = products.to_a %>
 <% stock_totals = Inventory.where(organization_id: current_organization&.id, product_id: product_rows.map(&:id)).group(:product_id).sum(:stock) %>
-<% filtered = request.query_parameters.slice('search', 'status', 'category_id', 'featured', 'tracking_mode', 'stock_status', 'min_price', 'max_price').values.any? { |value| value.present? && value != 'all' } %>
+<% filtered = (@unfiltered_count || 0).positive? && request.query_parameters.slice('search', 'status', 'category_id', 'featured', 'tracking_mode', 'stock_status', 'min_price', 'max_price').values.any? { |value| value.present? && value != 'all' } %>
 
 <section class="catalog-list-directory products-directory products-v9-directory" aria-labelledby="products-directory-title">
   <header class="catalog-list-directory-heading">
@@ -69,6 +69,11 @@
       <% if filtered %>
         <%= link_to t('admin.catalog_design.product_clear_all'), admin_products_path,
                     class: 'catalog-list-secondary-button', data: { turbo_frame: '_top' } %>
+      <% elsif policy(Product).create? %>
+        <%= link_to new_admin_product_path, class: 'catalog-list-primary-button', data: { turbo_frame: '_top' } do %>
+          <%= delta_icon('plus', class: 'size-4', aria: { hidden: true }) %>
+          <%= t('admin.products.index.new') %>
+        <% end %>
       <% end %>
     </div>
   <% end %>

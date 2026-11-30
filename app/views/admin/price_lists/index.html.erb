@@ -89,9 +89,11 @@
     <% else %>
       <div class="catalog-list-empty-state">
         <span class="catalog-list-empty-icon" aria-hidden="true"><%= sidebar_empty_state_icon(:price_lists) %></span>
-        <h3><%= t(filters.any? ? 'admin.catalog_design.no_results' : 'admin.price_lists_ui.empty_directory') %></h3>
-        <% if filters.any? %>
+        <h3><%= t(@unfiltered_count.positive? ? 'admin.catalog_design.no_results' : 'admin.price_lists_ui.empty_directory') %></h3>
+        <% if @unfiltered_count.positive? && filters.any? %>
           <%= link_to t('admin.catalog_design.product_clear_all'), admin_price_lists_path, class: 'catalog-button' %>
+        <% elsif @unfiltered_count.zero? && policy(PriceList).create? %>
+          <%= link_to t('admin.price_lists_ui.create'), new_admin_price_list_path, class: 'catalog-button catalog-button-primary' %>
         <% end %>
       </div>
     <% end %>

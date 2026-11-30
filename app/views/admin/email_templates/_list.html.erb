@@ -5,6 +5,7 @@
         <h2 id="email-templates-list-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.list_title') %></h2>
         <p class="mt-1 text-xs text-slate-500"><%= t('admin.email_templates.result_count', count: @total) %></p>
       </div>
+      <% if @unfiltered_count.to_i.positive? %>
       <nav class="flex flex-wrap items-center gap-1.5" aria-label="<%= t('admin.email_templates.status_summary') %>">
         <% EmailTemplate::STATUSES.each do |state| %>
           <% selected = params[:status] == state %>
@@ -17,12 +18,13 @@
           <% end %>
         <% end %>
       </nav>
+      <% end %>
     </div>
     <% active = { 'q' => params[:q], 'locale' => params[:locale], 'status' => params[:status],
                   'category' => params[:category], 'scope' => params[:scope],
                   'origin' => params[:origin], 'updated_from' => params[:updated_from],
                   'updated_to' => params[:updated_to] }.compact_blank %>
-    <% if active.any? %>
+    <% if @unfiltered_count.to_i.positive? && active.any? %>
       <div class="flex flex-wrap items-center gap-2" aria-label="<%= t('admin.email_templates.active_filters') %>">
         <span class="text-xs font-semibold text-slate-500"><%= t('admin.email_templates.active_filters') %>:</span>
         <% active.each do |field, value| %>
@@ -198,9 +200,9 @@
   <% else %>
     <div class="flex flex-col items-center px-5 py-12 text-center">
       <span class="mb-4 inline-flex size-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"><%= sidebar_empty_state_icon(:email_templates, class_name: 'size-6') %></span>
-      <h3 class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.empty_title') %></h3>
+      <h3 class="font-jakarta text-base font-bold text-slate-900"><%= t(@unfiltered_count.to_i.positive? ? 'admin.catalog_design.no_results' : 'admin.email_templates.empty_title') %></h3>
       <p class="mt-2 max-w-md text-sm leading-6 text-slate-500"><%= t('admin.email_templates.empty') %></p>
-      <% if active.any? %>
+      <% if @unfiltered_count.to_i.positive? && active.any? %>
         <%= link_to t('admin.email_templates.clear_filters'), admin_email_templates_path, data: { turbo_frame: '_top' },
                     class: 'mt-4 inline-flex min-h-11 items-center rounded-xl border border-emerald-200 px-4 text-sm font-semibold text-emerald-700 hover:bg-emerald-50' %>
       <% elsif policy(EmailTemplate).create? %>
