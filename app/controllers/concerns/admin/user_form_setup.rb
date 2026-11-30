@@ -22,7 +22,8 @@ module Admin
       @branch_scoped_editor = @user&.persisted? ? policy(@user).branch_only_update? :
                                                  policy(User).branch_only_create?
       if @branch_scoped_editor
-        @branches = @branches.where(id: policy(@user).writable_branch_ids)
+        @branches = @branches.where(id: @user&.persisted? ? policy(@user).writable_branch_ids :
+                                                             policy(User).writable_branch_ids)
         @branch_grant_access = Users::AdministrationAccess.new(actor: current_user, organization: current_organization)
       end
       @branch_roles = selectable_roles.branch.order(:name)
