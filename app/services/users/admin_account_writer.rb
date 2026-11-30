@@ -22,6 +22,12 @@ module Users
     def save
       return false unless validate_actor_scope!
 
+      save_account
+    end
+
+    private
+
+    def save_account
       @user.assign_attributes(user_attributes)
       prepare_new_account if @user.new_record?
       role_ids = requested_role_ids
@@ -36,8 +42,6 @@ module Users
       @user.errors.add(:base, e.message) if @user.errors.empty?
       false
     end
-
-    private
 
     def prepare_new_account
       @user.status = :pending
