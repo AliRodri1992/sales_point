@@ -14,14 +14,14 @@
     <% end %>
   <% end %>
     <% if policy(User).destroy?(user) %>
-      <%= button_tag type: 'button', title: t('admin.users.actions.delete'),
+      <%= button_tag type: 'button', title: t('admin.users.ui.deactivation_title'),
                      data: { action: 'click->user-deactivation#open',
                              deactivation_url: admin_user_status_path(user),
                              deactivation_account: user.email,
-                             tooltip: t('admin.users.actions.delete') },
-                     aria: { label: t('admin.users.actions.delete') },
+                             tooltip: t('admin.users.ui.deactivation_title') },
+                     aria: { label: t('admin.users.ui.deactivation_title') },
                   class: 'catalog-list-icon-button delta-table-action delta-table-action--danger' do %>
-        <%= promotion_icon('trash', class: 'size-4') %>
+        <%= promotion_icon('archive', class: 'size-4') %>
       <% end %>
     <% end %>
 </div>
