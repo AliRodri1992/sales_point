@@ -22,11 +22,16 @@ module Users
     end
 
     def actor_scope_allowed?(access)
-      operation = @user.new_record? ? :create : :update
-      return company_fields_allowed? if access.company?(operation)
-      return branch_create_allowed?(access) if @user.new_record?
+      return create_scope_allowed?(access) if @user.new_record?
+      return company_fields_allowed? if access.company?(:update)
 
       access.branch_account?(@user, :update) && @attributes.keys.all? { |key| key.to_sym == :branch_role_assignments }
+    end
+
+    def create_scope_allowed?(access)
+      return company_fields_allowed? if access.company_create?
+
+      branch_create_allowed?(access)
     end
 
     def company_fields_allowed?
