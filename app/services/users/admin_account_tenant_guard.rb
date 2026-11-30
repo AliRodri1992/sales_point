@@ -21,6 +21,9 @@ module Users
     def delegated_employee_allowed?
       return true unless @user.new_record? && @user.employee? && @actor && !@actor.admin?
 
+      access = Users::AdministrationAccess.new(actor: @actor, organization: @organization)
+      return true if access.branch_ids_for(:create).any?
+
       @user.errors.add(:user_type, I18n.t('admin.users.ui.delegated_employee_restricted'))
       false
     end
