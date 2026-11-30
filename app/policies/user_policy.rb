@@ -3,26 +3,52 @@
 class UserPolicy < CatalogPolicy
   self.permission_prefix = 'users'
 
+  def index?
+    access.company?(:index) || access.branch_ids_for(:index).any?
+  end
+
+  def show?(account = record)
+    access.company?(:show) || access.branch_account?(account, :show)
+  end
+
   def create?
-    permitted_action?(:create) && (administrator? || user.permission?('users.invite'))
+    return true if access.company?(:create) && (administrator? || access.company?(:invite))
+
+    access.branch_ids_for(:create).any?
   end
 
   def update?(account = record)
-    permitted_action?(:update) && editable_account?(account)
+    return false if administrative_account?(account) && !user.role?('super_admin')
+    return editable_account?(account) if access.company?(:update)
+
+    access.branch_account?(account, :update)
   end
 
   def destroy?(account = record)
-    return false unless permitted_action?(:destroy) && user.permission?('users.destroy')
+    return false unless access.company?(:destroy) && user.permission?('users.destroy')
 
     manageable_status_target?(account) && account != user
   end
 
   def manage_status?
-    status_actor? && manageable_status_target? && record != user
+    access.company_any?(%w[suspend reactivate block unblock destroy]) &&
+      manageable_status_target? && record != user
   end
 
   def resend_invitation?
-    permitted_action?(:resend_invitation) && user.permission?('users.resend_invitation') && editable_account?
+    access.company?(:resend_invitation) && user.permission?('users.resend_invitation') && editable_account?
+  end
+
+  def branch_only_update?(account = record)
+    !access.company?(:update) && access.branch_account?(account, :update)
+  end
+
+  def branch_only_create?
+    !access.company?(:create) && access.branch_ids_for(:create).any?
+  end
+
+  def writable_branch_ids(account = record)
+    access.branch_ids_for(account.is_a?(User) && account.persisted? ? :update : :create)
   end
 
   class Scope < ApplicationPolicy::Scope
@@ -30,16 +56,24 @@ class UserPolicy < CatalogPolicy
                     %w[invite resend_invitation suspend reactivate block unblock]).freeze
 
     def resolve
-      codes = USER_ACTIONS.map { |action| "users.#{action}" }
       return scope.none unless user
-      return scope.not_deleted if user.admin?
 
-      allowed = user.permission?('users.access') && codes.any? { |code| user.permission?(code) }
-      allowed ? scope.not_deleted : scope.none
+      access = Users::AdministrationAccess.new(actor: user)
+      return scope.not_deleted if access.company_any?(USER_ACTIONS)
+
+      branches = access.branch_ids_for_any(USER_ACTIONS)
+      return scope.none if branches.empty?
+
+      members = UserRole.active.where(organization: access.organization, branch_id: branches).select(:user_id)
+      scope.not_deleted.where(id: members)
     end
   end
 
   private
+
+  def access
+    @access ||= Users::AdministrationAccess.new(actor: user)
+  end
 
   def editable_account?(account = record)
     return true unless account.is_a?(User) && account.persisted?
@@ -57,7 +91,7 @@ class UserPolicy < CatalogPolicy
   end
 
   def administrative_account?(account)
-    return account.admin? unless account.association(:user_roles).loaded?
+    return account.admin? unless account.is_a?(User) && account.association(:user_roles).loaded?
 
     account.user_roles.any? do |assignment|
       role = assignment.system_role
@@ -76,13 +110,5 @@ class UserPolicy < CatalogPolicy
     return account.organization_memberships.active.one? unless account.association(:organization_memberships).loaded?
 
     account.organization_memberships.one? { |membership| membership.active? && membership.deleted_at.nil? }
-  end
-
-  def status_actor?
-    user.present? && (administrator? || (user.permission?('users.access') && status_permissions?))
-  end
-
-  def status_permissions?
-    %w[suspend reactivate block unblock destroy].any? { |action| user.permission?("users.#{action}") }
   end
 end
