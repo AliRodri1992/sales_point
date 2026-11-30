@@ -4,10 +4,11 @@
 # index (search box, type, status and role). Kept out of the controller so the
 # action respects the project's Metrics/Clean Architecture thresholds.
 class UsersQuery
-  def initialize(scope, params, organization: nil)
+  def initialize(scope, params, organization: nil, visible_branch_ids: nil)
     @scope = scope
     @params = params
     @organization = organization
+    @visible_branch_ids = visible_branch_ids
   end
 
   def call
@@ -44,6 +45,7 @@ class UsersQuery
     return scope if @params[:role].blank?
 
     assignments = UserRole.active.where(system_role_id: @params[:role])
+    assignments = assignments.where(branch_id: @visible_branch_ids) if @visible_branch_ids
     if @organization
       branch_ids = @organization.branches.not_deleted.where(operational_status: 'active').select(:id)
       assignments = assignments.where(organization: @organization)
@@ -60,6 +62,8 @@ class UsersQuery
   end
 
   def active_branch_selected?
+    return false if @visible_branch_ids && !@visible_branch_ids.include?(@params[:branch].to_i)
+
     @organization.branches.not_deleted.where(operational_status: 'active')
                  .exists?(id: @params[:branch])
   end
