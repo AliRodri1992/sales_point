@@ -8,6 +8,22 @@ RSpec.describe 'User invitation activation', type: :request do
 
   before { create(:organization_membership, user:, organization:, account_status: :pending) }
 
+  it 'renders translated required-field information only in pending invitation forms' do
+    invitation = UserInvitation.issue!(user:, organization:)
+    get user_invitation_path(token: invitation.raw_token)
+    document = Nokogiri::HTML(response.body)
+    form = document.at_css('form[novalidate]')
+    expect(form.at_css('[role="note"]').text).to include(I18n.t('admin.users.ui.required_field_note'))
+    expect(form.css('input[aria-required="true"]').size).to eq(2)
+    %i[es en ko].each do |locale|
+      expect(I18n.t('admin.users.ui.required_field_note', locale:)).to be_present
+    end
+
+    user.update!(status: :active)
+    get user_invitation_path(token: invitation.raw_token)
+    expect(Nokogiri::HTML(response.body).at_css('form[novalidate]')).to be_nil
+  end
+
   it 'renders activation and accepts a valid one-time token' do
     invitation = UserInvitation.issue!(user:, organization:)
     get user_invitation_path(token: invitation.raw_token)

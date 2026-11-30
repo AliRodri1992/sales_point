@@ -19,7 +19,7 @@ es:
         open: "Abierto"
         seats_used: "Cupos ocupados: %{occupied} de %{limit}"
         review_at: "Fecha de revisión (opcional)"
-        resolution: "Resolución del incidente (obligatoria)"
+        resolution: "Resolución del incidente"
         invitation_history: "Última invitación"
         delivery: "Entrega"
         expires: "Vence"
@@ -42,7 +42,7 @@ es:
         resend: Reenviar invitación
         resent: Se generó una nueva invitación para el usuario.
         eyebrow: Administrar estatus
-        reason: Motivo del cambio (obligatorio)
+        reason: Motivo del cambio
         warning: El cambio se auditará y puede revocar sesiones activas.
         confirm: Confirmar cambio
         changed: El estatus se actualizó correctamente.

@@ -35,7 +35,9 @@ es:
         filters_title: "Buscar y filtrar usuarios"
         search_label: "Correo o nombre de usuario"
         results_title: "Directorio de usuarios"
-        results_count: "%{count} usuarios encontrados"
+        results_count:
+          one: "%{count} usuario encontrado"
+          other: "%{count} usuarios encontrados"
         active_filters_title: "Filtros activos"
         remove_filter: "Quitar filtro %{name}"
         clear_active_filters: "Quitar todos"

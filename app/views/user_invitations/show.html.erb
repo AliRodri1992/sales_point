@@ -31,6 +31,10 @@
       <%= error_message_for(@invitation.user, :password_confirmation, label: t('user_invitations.password_confirmation')) %>
     </div>
     <%= form.submit t('user_invitations.activate'), class: 'w-full rounded-xl bg-emerald-700 px-5 py-3 font-semibold text-white' %>
+    <p class="text-xs text-slate-600" role="note">
+      <span class="font-bold text-rose-600" aria-hidden="true">*</span>
+      <%= t('admin.users.ui.required_field_note') %>
+    </p>
   <% end %>
   <% end %>
 </main>

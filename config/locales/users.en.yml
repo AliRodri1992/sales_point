@@ -19,7 +19,7 @@ en:
         open: "Open"
         seats_used: "Occupied seats: %{occupied} of %{limit}"
         review_at: "Review date (optional)"
-        resolution: "Incident resolution (required)"
+        resolution: "Incident resolution"
         invitation_history: "Latest invitation"
         delivery: "Delivery"
         expires: "Expires"
@@ -42,7 +42,7 @@ en:
         resend: Resend invitation
         resent: A new invitation has been generated.
         eyebrow: Manage account status
-        reason: Reason for change (required)
+        reason: Reason for change
         warning: This change is audited and may revoke active sessions.
         confirm: Confirm change
         changed: Account status updated.
