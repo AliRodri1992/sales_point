@@ -7,7 +7,6 @@ class EmailTemplateTestMailer < ApplicationMailer
 
     version = version_id ? template.versions.find_by!(id: version_id, status: 'published') : template.published_version
     subject, html, plain = sample_content(template, recipient, version)
-    html = EmailTemplates::Branding.for_delivery(html)
     headers = EmailTemplates::Sender.headers_for(organization: template.organization)
     mail(to: recipient, subject: "[TEST] #{subject}", **headers) do |format|
       format.html { render body: html, content_type: 'text/html' }
@@ -25,7 +24,7 @@ class EmailTemplateTestMailer < ApplicationMailer
     variables = EmailTemplates::SampleData.call(template)
     variables[:recipient_email] = recipient
     subject, html, plain = EmailTemplates::Renderer.new(source: version, values: variables, preview: true).render
-    [subject, disable_sample_links(html), redact_sample_links(plain)]
+    [subject, disable_sample_links(EmailTemplates::Branding.for_delivery(html)), redact_sample_links(plain)]
   end
 
   # Test emails may show sample content, but must not include actionable example-domain links.
