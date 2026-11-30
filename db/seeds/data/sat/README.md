@@ -107,3 +107,22 @@ docker compose -f docker-compose.dev.yml exec web bin/rails db:seed
 El catálogo SAT es global; las unidades de ejemplo no se crean automáticamente
 en otras organizaciones. Las organizaciones reales administran sus propias
 unidades desde el módulo correspondiente.
+
+## Tasas y cuotas SAT (c_TasaOCuota)
+
+`SatTaxRateData` carga las 19 reglas de referencia publicadas para CFDI 4.0,
+normalizadas a 31 registros por dirección (traslado o retención), siempre que
+existan las claves del impuesto y factor. Para las cuotas IEPS utiliza el rango
+2026 de 0 a 72.160500. Los valores fijos conservan el mínimo vacío y se validan
+por igualdad con el máximo. Exento no genera una regla de tasa o cuota.
+
+Fuentes de contraste (consulta 29-11-2026):
+- https://www.gasmanager.com/docs/cfdi_4_0/c_tasaocuota.html (reglas base y fechas 2022).
+- https://blog.misolucionaqui.com/2023/08/26/c_tasaocuota-catalogo-sat/ (tabla de 19 reglas con cuota 2026).
+- https://developers.sw.com.mx/knowledge-base/01-enero-2026-actualizacion-de-catalogos-cfdi-4-0/ (actualización de cuota).
+
+El archivo original vigente del SAT no fue cotejado directamente. Verificar su
+versión y vigencia antes de facturar; esta carga de referencia no certifica
+que una tasa sea aplicable a un producto, operación o contribuyente específico.
+Se conserva el importador de CSV oficiales y no se sobrescriben reglas existentes
+ni se reactivan bajas lógicas. Los identificadores compuestos son internos.

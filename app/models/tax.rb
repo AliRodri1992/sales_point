@@ -77,8 +77,13 @@ class Tax < ApplicationRecord
 
   def validate_rate_bounds
     return if rate.nil?
+    return validate_fixed_rate if sat_tax_rate.fixed_rate?
 
     errors.add(:rate, :invalid) if sat_tax_rate.minimum_rate && rate < sat_tax_rate.minimum_rate
     errors.add(:rate, :invalid) if sat_tax_rate.maximum_rate && rate > sat_tax_rate.maximum_rate
+  end
+
+  def validate_fixed_rate
+    errors.add(:rate, :invalid) unless rate == sat_tax_rate.maximum_rate
   end
 end

@@ -2,10 +2,12 @@
 
 require_relative 'sat_catalog_core_data'
 require_relative 'sat_catalog_extra_data'
+require_relative 'sat_tax_rate_data'
 
 module SatCatalogSeeds
   def self.seed!
     seed_basic_entries
+    SatTaxRateData.seed!
     seed_regimes
     seed_months
     seed_banks

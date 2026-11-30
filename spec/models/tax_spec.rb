@@ -37,4 +37,11 @@ RSpec.describe Tax, type: :model do
   it 'rejects a missing SAT reference for Mexico' do
     expect(build_tax(sat_tax: nil)).not_to be_valid
   end
+  it 'requires exact equality for fixed SAT rates with no minimum' do
+    reference = SatTaxRate.create!(catalog_key: 'IVA16', description: 'IVA', tax_code: '002',
+                                   factor_type: 'Tasa', tax_type: 'transfer', fixed_rate: true,
+                                   maximum_rate: '0.16')
+    expect(build_tax(sat_tax_rate: reference)).to be_valid
+    expect(build_tax(sat_tax_rate: reference, rate: '0.08')).not_to be_valid
+  end
 end

@@ -22,6 +22,27 @@ RSpec.describe 'SAT catalog seeds', type: :model do
     expect(SatTax.find_by!(code: '001').allows_transfer).to be(false)
   end
 
+  it 'loads fixed rates and ranges for all three SAT taxes' do
+    SatCatalogSeeds.seed!
+
+    expect(SatTaxRate.current.count).to eq(31)
+    expect(SatTaxRate.current.where(tax_code: '002', tax_type: 'transfer').pluck(:maximum_rate))
+      .to contain_exactly(0.to_d, '0.08'.to_d, '0.16'.to_d)
+    expect(SatTaxRate.current.where(tax_code: '001', tax_type: 'withheld').pick(:maximum_rate)).to eq('0.35'.to_d)
+    expect(SatTaxRate.current.where(tax_code: '003', factor_type: 'Cuota').pluck(:maximum_rate))
+      .to contain_exactly('72.160500'.to_d, '72.160500'.to_d)
+    expect(SatTaxRate.where(factor_type: 'Exento')).to be_empty
+  end
+
+  it 'does not duplicate or restore archived tax rate rules' do
+    SatCatalogSeeds.seed!
+    rule = SatTaxRate.find_by!(catalog_key: '002/Tasa/transfer/0.160000')
+    rule.destroy!
+
+    expect { SatCatalogSeeds.seed! }.not_to change { SatTaxRate.with_deleted.count }
+    expect(SatTaxRate.find_by(id: rule.id)).to be_nil
+  end
+
   it 'does not overwrite edited values or duplicate rows when run repeatedly' do
     SatCatalogSeeds.seed!
     bank = SatBank.find_by!(code: '012')
