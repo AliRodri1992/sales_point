@@ -23,10 +23,7 @@ module SatCatalogSeeds
             attributes[:applies_to_individual] = true
             attributes[:applies_to_company] = !code.start_with?('D')
           end
-          if model == SatTax
-            attributes[:allows_withholding] = true
-            attributes[:allows_transfer] = code != '001'
-          end
+          attributes.merge!(allows_withholding: true, allows_transfer: code != '001') if model == SatTax
           insert_if_missing(model, { code: }, **attributes)
         end
       end

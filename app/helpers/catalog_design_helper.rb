@@ -88,6 +88,7 @@ module CatalogDesignHelper
 
     record = scope.klass.with_deleted.find_by(id: selected_id)
     return unless record
+
     record if catalog_reference_visible?(record)
   end
 
