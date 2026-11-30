@@ -57,7 +57,6 @@ RSpec.describe 'Empty catalog directories', type: :request do
     expect(document.at_css('.catalog-list-pagination')).to be_nil
   end
 
-
   it 'hides the filter panel before a catalog has its first record' do
     cases = [
       [admin_categories_path, '.categories-filter-panel', '.categories-empty-state'],
