@@ -123,7 +123,7 @@ module Admin
     def filtered_users
       scope = scoped_users.includes(:organization_memberships, user_roles: [:system_role, { branch: :organization }])
       UsersQuery.new(scope, params, organization: current_organization,
-                      visible_branch_ids: @visible_directory_branches).call
+                                    visible_branch_ids: @visible_directory_branches).call
     end
 
     def invitation_delivery_failed
