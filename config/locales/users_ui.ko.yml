@@ -36,6 +36,7 @@ ko:
         search_label: "이메일 또는 사용자명"
         results_title: "사용자 목록"
         results_count:
+          one: "사용자 %{count}명"
           other: "사용자 %{count}명"
         active_filters_title: "활성 필터"
         remove_filter: "%{name} 필터 제거"
