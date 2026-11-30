@@ -32,7 +32,8 @@
     <% end %>
   </section>
 
-  <section class="catalog-card role-directory-filters" aria-labelledby="role-directory-filters-heading">
+  <% if @unfiltered_count.positive? %>
+<section class="catalog-card role-directory-filters" aria-labelledby="role-directory-filters-heading">
     <div class="role-directory-panel-heading">
       <div class="flex min-w-0 items-center gap-2">
         <span class="text-emerald-700"><%= delta_icon('magnifying-glass', class: 'size-4') %></span>
@@ -97,6 +98,7 @@
       </div>
     <% end %>
   </section>
+<% end %>
 
   <section class="role-directory-results" aria-labelledby="role-directory-results-heading">
     <div class="role-directory-results-heading">
@@ -164,9 +166,11 @@
     <% else %>
       <div class="role-directory-empty" role="status">
         <span class="role-directory-empty-icon"><%= sidebar_empty_state_icon(:roles_permissions, class_name: 'size-6') %></span>
-        <h3 class="font-jakarta text-base font-bold text-slate-900"><%= t(@archived ? 'admin.system_roles.lifecycle.empty_archived_title' : "#{d}.roles.empty_title") %></h3>
+        <h3 class="font-jakarta text-base font-bold text-slate-900"><%= t(@unfiltered_count.positive? ? 'admin.catalog_design.no_results' : @archived ? 'admin.system_roles.lifecycle.empty_archived_title' : "#{d}.roles.empty_title") %></h3>
         <p class="text-sm text-slate-500"><%= t(@archived ? 'admin.system_roles.lifecycle.empty_archived_hint' : "#{d}.roles.empty_hint") %></p>
-        <%= link_to t("#{d}.filters.clear"), system_roles_path(filter: @archived ? 'archived' : nil), class: 'catalog-button' %>
+        <% if @unfiltered_count.positive? %>
+          <%= link_to t("#{d}.filters.clear"), system_roles_path(filter: @archived ? 'archived' : nil), class: 'catalog-button' %>
+        <% end %>
       </div>
     <% end %>
     <%= render 'system_roles/directory_pagination' if @system_roles.any? %>
