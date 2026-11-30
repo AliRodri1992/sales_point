@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
+require 'fileutils'
 
 RSpec.describe 'Admin users redesigned screens', type: :feature, js: true do
   include Warden::Test::Helpers
@@ -34,6 +35,40 @@ RSpec.describe 'Admin users redesigned screens', type: :feature, js: true do
     expect(page).to have_css('a[aria-label="View"]', minimum: 1)
     expect(page).to have_no_css('input[type="radio"]', visible: :all)
     expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth + 2')).to be(true)
+  end
+
+  scenario 'checks directory, creation, editing and details at three viewport sizes with screenshots' do
+    target = create(:user, username: 'Visual QA Employee', email: 'visual-qa@example.com')
+    create(:organization_membership, organization:, user: target)
+    screens = {
+      'directory' => admin_users_path,
+      'create' => new_admin_user_path,
+      'edit' => edit_admin_user_path(target),
+      'detail' => admin_user_path(target)
+    }
+    screenshot_dir = Rails.root.join('tmp/users-visual-qa')
+    FileUtils.mkdir_p(screenshot_dir)
+
+    { 'desktop' => 1440, 'tablet' => 768, 'mobile' => 390 }.each do |size, width|
+      page.driver.browser.manage.window.resize_to(width, 900)
+
+      screens.each do |screen, path|
+        visit path
+        expect(page).to have_current_path(path)
+        page.save_screenshot(screenshot_dir.join("#{size}-#{screen}.png"))
+        expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth + 2')).to be(true)
+
+        next unless size == 'desktop' && screen == 'edit'
+
+        top_offset = page.evaluate_script(<<~JS)
+          Math.abs(
+            document.querySelector('section[aria-labelledby="users-identity-title"]').getBoundingClientRect().top -
+            document.querySelector('form[data-controller="user-access"] > aside > div').getBoundingClientRect().top
+          )
+        JS
+        expect(top_offset).to be <= 4
+      end
+    end
   end
 
   scenario 'removes a filter chip without losing other active filters on mobile' do
@@ -220,6 +255,17 @@ RSpec.describe 'Admin users redesigned screens', type: :feature, js: true do
       type.dispatchEvent(new Event('change', { bubbles: true }))
     JS
     expect(page).to have_css('#users-access-title [data-user-access-target="employeeRolesRequired"]:not(.hidden)')
+  end
+
+  scenario 'does not claim an unselected user type is allowed to omit roles' do
+    visit new_admin_user_path
+    page.execute_script(<<~JS)
+      const type = document.getElementById('user_user_type')
+      type.value = ''
+      type.dispatchEvent(new Event('change', { bubbles: true }))
+    JS
+
+    expect(page).to have_css('[data-user-access-target="roleWarning"].hidden', visible: :all)
   end
 
   scenario 'renders red required stars without browser required attributes' do
