@@ -6,7 +6,7 @@
       <%= link_to t('admin.accounts_payable.new_invoice'), new_admin_supplier_invoice_path, class: 'inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800' %>
     <% end %>
   </div>
-  <%= render 'admin/financials/filters', path: admin_supplier_invoices_path, statuses: SupplierInvoice.statuses.keys %>
+  <%= render 'admin/financials/filters', path: admin_supplier_invoices_path, statuses: SupplierInvoice.statuses.keys if @unfiltered_count.positive? %>
   <div class="overflow-x-auto rounded-xl border border-slate-200"><% if @invoices.any? %>
   <table data-financial-table="invoices" class="w-full min-w-[760px] text-left text-sm">
     <thead class="bg-slate-50 text-slate-500"><tr><% %w[invoice supplier issued_on due_on amount status].each do |key| %>
@@ -24,7 +24,8 @@
     <% end %></tbody>
   </table>
   <% else %>
-    <%= render 'admin/shared/table_empty_state', icon: :account_payables, message: t('admin.accounts_payable.empty') %>
+    <%= render 'admin/shared/table_empty_state', icon: :account_payables, message: t('admin.accounts_payable.empty'),
+               filtered: @unfiltered_count.positive?, clear_path: admin_supplier_invoices_path %>
   <% end %>
 </div>
   

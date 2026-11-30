@@ -1,5 +1,9 @@
 <div class="flex flex-col items-center gap-3 px-6 py-10 text-center" role="status">
   <span class="inline-flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"
         aria-hidden="true"><%= sidebar_empty_state_icon(icon) %></span>
-  <p class="max-w-md text-sm leading-6 text-slate-600"><%= message %></p>
+  <p class="max-w-md text-sm leading-6 text-slate-600"><%= local_assigns[:filtered] ? t('admin.catalog_design.no_results') : message %></p>
+  <% if local_assigns[:filtered] && local_assigns[:clear_path].present? %>
+    <%= link_to t('admin.catalog_design.product_clear_all'), clear_path,
+                class: 'catalog-button' %>
+  <% end %>
 </div>

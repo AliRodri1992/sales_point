@@ -6,6 +6,7 @@
     <p class="mt-1 text-sm text-slate-500"><%= t('admin.demo_requests.index.subtitle') %></p>
   </div>
 
+  <% if @metrics.fetch(:total).positive? %>
   <%= form_with url: admin_demo_requests_path, method: :get, class: 'flex flex-col gap-2 sm:flex-row' do %>
     <%= text_field_tag :search, params[:search],
                        placeholder: t('admin.demo_requests.index.search_placeholder'),
@@ -32,6 +33,7 @@
       <%= delta_icon('funnel', class: 'size-4') %>
       <%= t('admin.demo_requests.filters.apply') %>
     <% end %>
+  <% end %>
   <% end %>
 </div>
 
@@ -193,8 +195,12 @@
       <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
         <%= sidebar_empty_state_icon(:demo_requests, class_name: 'size-6') %>
       </div>
-      <h2 class="mt-4 text-base font-semibold text-slate-900"><%= t('admin.demo_requests.index.empty_title') %></h2>
+      <h2 class="mt-4 text-base font-semibold text-slate-900"><%= t(@metrics.fetch(:total).positive? ? 'admin.catalog_design.no_results' : 'admin.demo_requests.index.empty_title') %></h2>
       <p class="mt-1 text-sm text-slate-500"><%= t('admin.demo_requests.index.empty_subtitle') %></p>
+      <% if @metrics.fetch(:total).positive? %>
+        <%= link_to t('admin.catalog_design.product_clear_all'), admin_demo_requests_path,
+                    class: 'catalog-button mt-4' %>
+      <% end %>
     </div>
   <% end %>
 </div>
