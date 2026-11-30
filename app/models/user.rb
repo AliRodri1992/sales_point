@@ -37,7 +37,7 @@ class User < ApplicationRecord
          customer: 'customer',
          supplier: 'supplier'
        },
-       validate: true
+       validate: { allow_blank: true }
 
   enum :status,
        {
