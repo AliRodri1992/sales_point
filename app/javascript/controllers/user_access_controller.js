@@ -13,12 +13,18 @@ export default class extends Controller {
   connect() {
     this.summarize()
     this.updateReview()
-    // Model errors are authoritative; move both focus and the viewport to the first invalid field.
-    const invalidField = this.element.querySelector('[aria-invalid="true"], [data-user-access-error-group]')
-    if (invalidField) {
+    // Server errors are authoritative. Wait for child delta-select controllers
+    // so focus lands on the visible trigger rather than its hidden native select.
+    requestAnimationFrame(() => {
+      if (!this.element.isConnected) return
+      const invalidField = this.element.querySelector('[aria-invalid="true"], [data-user-access-error-group]')
+      if (!invalidField) return
+
       invalidField.closest("details")?.setAttribute("open", "")
-      invalidField.focus()
-    }
+      const dropdown = invalidField.closest('[data-controller~="delta-select"]')
+      const visibleTrigger = dropdown?.querySelector('button[data-delta-select-generated]')
+      ;(visibleTrigger || invalidField).focus()
+    })
   }
 
   filter(event) {
@@ -59,8 +65,38 @@ export default class extends Controller {
     return this.roleTargets.filter((role) => role.querySelector("input")?.checked)
   }
 
-  formChanged() {
+  formChanged(event) {
+    this.clearCorrectedError(event.target)
     this.updateReview()
+  }
+
+  clearCorrectedError(field) {
+    if (!field?.matches?.('input, select, textarea') || field.getAttribute("aria-invalid") !== "true") return
+
+    // Clear outdated server feedback only after the edited field is locally valid.
+    // Uniqueness and permission rules remain authoritative on the next submission.
+    const attribute = field.id?.replace(/^user_/, "")
+    if (!["email", "username", "user_type", "language_id", "theme"].includes(attribute)) return
+    if (["email", "user_type", "theme"].includes(attribute) && !field.value.trim()) return
+    if (!field.checkValidity()) return
+
+    const messages = [...this.element.querySelectorAll("[data-server-field-error]")]
+      .filter((message) => message.dataset.validationAttribute === attribute)
+    const messageIds = messages.map((message) => message.id)
+    const describedBy = (field.getAttribute("aria-describedby") || "").split(/\s+/)
+      .filter((id) => id && !messageIds.includes(id))
+
+    if (describedBy.length) field.setAttribute("aria-describedby", describedBy.join(" "))
+    else field.removeAttribute("aria-describedby")
+
+    messages.forEach((message) => message.remove())
+    field.setAttribute("aria-invalid", "false")
+    field.classList.remove("input-field-error", "border-rose-500", "bg-rose-50")
+    field.classList.add("border-slate-200", "bg-slate-50")
+
+    // Keep the generated dropdown's visual and accessible state in sync immediately.
+    field.closest('[data-controller~="delta-select"]')
+      ?.querySelector("button[data-delta-select-generated]")?.setAttribute("aria-invalid", "false")
   }
 
   updateReview() {
