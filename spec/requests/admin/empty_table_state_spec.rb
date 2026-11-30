@@ -87,6 +87,22 @@ RSpec.describe 'Empty catalog directories', type: :request do
     expect(document.at_css('.catalog-list-pagination')).to be_nil
   end
 
+  it 'adds and removes category filters when the first and last record change through Turbo' do
+    get admin_categories_path
+    expect(Nokogiri::HTML(response.body).at_css('#categories_filters .categories-filter-panel')).to be_nil
+
+    post admin_categories_path(format: :turbo_stream),
+         params: { category: { name: 'First category', code: 'FIRST-CATEGORY' } }
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include('target="categories_filters"', 'categories-filter-panel')
+
+    category = organization.categories.find_by!(code: 'FIRST-CATEGORY')
+    delete admin_category_path(category, format: :turbo_stream)
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include('target="categories_filters"')
+    expect(response.body).not_to include('categories-filter-panel')
+  end
+
   it 'restores sorting when product rows are available' do
     create(:product, organization:, name: 'Available product', code: 'AVAILABLE-EMPTY-STATE')
 
