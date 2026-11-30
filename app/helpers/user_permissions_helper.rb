@@ -12,7 +12,7 @@ module UserPermissionsHelper
                    else
                      Users::StatusTransition::PERMISSIONS.fetch(target)
                    end
-      access.company?(permission.delete_prefix('users.'))
+      access.company_grant?(permission.delete_prefix('users.'))
     end
   end
 end
