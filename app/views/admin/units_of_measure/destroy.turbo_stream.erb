@@ -1,3 +1,6 @@
+<%= turbo_stream.update 'units_of_measure_filters' do %>
+  <%= render 'filters' if @unfiltered_count.positive? %>
+<% end %>
 <%= turbo_stream.replace 'units_of_measure_stats' do %>
   <%= render 'stats' %>
 <% end %>
