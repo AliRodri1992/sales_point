@@ -33,39 +33,52 @@ class Tax < ApplicationRecord
   private
 
   def fiscal_reference
-    if country&.iso_alpha2 != 'MX'
-      errors.add(:sat_tax, :invalid) if sat_tax_id.present?
-      errors.add(:sat_tax_rate, :invalid) if sat_tax_rate_id.present?
-      return
-    end
+    return validate_non_mexican_reference unless country&.iso_alpha2 == 'MX'
 
-    unless sat_tax&.status && sat_tax.valid_for_date?(valid_from || Date.current)
-      errors.add(:sat_tax, :invalid)
-      return
-    end
+    errors.add(:sat_tax, :invalid) unless valid_sat_tax?
+  end
 
-    allowed = transfer? ? sat_tax.allows_transfer : sat_tax.allows_withholding
-    errors.add(:sat_tax, :invalid) unless allowed
+  def validate_non_mexican_reference
+    errors.add(:sat_tax, :invalid) if sat_tax_id.present?
+    errors.add(:sat_tax_rate, :invalid) if sat_tax_rate_id.present?
+  end
+
+  def valid_sat_tax?
+    return false unless current_fiscal_reference?(sat_tax)
+
+    transfer? ? sat_tax.allows_transfer : sat_tax.allows_withholding
+  end
+
+  def current_fiscal_reference?(reference)
+    reference&.status && reference.valid_for_date?(valid_from || Date.current)
   end
 
   def fiscal_rate_reference
     return if sat_tax_rate_id.blank?
 
-    reference = sat_tax_rate
-    unless reference && sat_tax && reference.status && reference.valid_for_date?(valid_from || Date.current)
+    unless valid_sat_rate_reference?
       errors.add(:sat_tax_rate, :invalid)
       return
     end
 
-    factor = { 'rate' => 'Tasa', 'quota' => 'Cuota', 'exempt' => 'Exento' }.fetch(factor_type, nil)
-    unless reference.tax_code == sat_tax.code && reference.factor_type == factor && reference.tax_type == tax_type
-      errors.add(:sat_tax_rate, :invalid)
-      return
-    end
+    validate_rate_bounds
+  end
 
+  def valid_sat_rate_reference?
+    return false unless sat_tax && current_fiscal_reference?(sat_tax_rate)
+
+    sat_tax_rate.tax_code == sat_tax.code && sat_tax_rate.factor_type == sat_factor &&
+      sat_tax_rate.tax_type == tax_type
+  end
+
+  def sat_factor
+    { 'rate' => 'Tasa', 'quota' => 'Cuota', 'exempt' => 'Exento' }[factor_type]
+  end
+
+  def validate_rate_bounds
     return if rate.nil?
 
-    errors.add(:rate, :invalid) if reference.minimum_rate && rate < reference.minimum_rate
-    errors.add(:rate, :invalid) if reference.maximum_rate && rate > reference.maximum_rate
+    errors.add(:rate, :invalid) if sat_tax_rate.minimum_rate && rate < sat_tax_rate.minimum_rate
+    errors.add(:rate, :invalid) if sat_tax_rate.maximum_rate && rate > sat_tax_rate.maximum_rate
   end
 end

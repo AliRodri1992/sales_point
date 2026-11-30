@@ -113,10 +113,10 @@ class Product < ApplicationRecord
   def valid_catalog_reference?(association)
     reference = public_send(association)
     return false unless reference
-    return reference.organization_id == organization_id && reference.active? && reference.valid_for_date? if association == :tax
-    return true unless association == :category
+    return true unless %i[category tax].include?(association)
+    return false unless reference.organization_id == organization_id && reference.active? && reference.deleted_at.nil?
 
-    reference.organization_id == organization_id && reference.active? && reference.deleted_at.nil?
+    association != :tax || reference.valid_for_date?
   end
 
   def code_slug_namespace_available

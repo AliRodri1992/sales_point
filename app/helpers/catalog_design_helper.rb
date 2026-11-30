@@ -87,9 +87,13 @@ module CatalogDesignHelper
 
     record = scope.klass.with_deleted.find_by(id: selected_id)
     return unless record
-    return record unless record.is_a?(Category) || record.is_a?(Tax)
+    record if catalog_reference_visible?(record)
+  end
 
-    record if current_organization && record.organization_id == current_organization.id
+  def catalog_reference_visible?(record)
+    return true unless record.is_a?(Category) || record.is_a?(Tax)
+
+    current_organization && record.organization_id == current_organization.id
   end
 
   def product_money(amount, currency: nil)
