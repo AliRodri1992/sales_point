@@ -70,6 +70,7 @@ ko:
         optional_role_warning: "역할 없이 계정을 만들 수 있지만 접근 권한은 부여되지 않습니다."
         employee_role_warning: "직원을 생성하려면 전체 역할 또는 지점별 역할을 하나 이상 지정하세요."
         required_field: "필수"
+        required_field_note: "필수 입력 항목"
         form_identity: "계정 정보"
         form_identity_hint: "시스템에서 사용자를 식별하는 기본 정보입니다."
         form_security: "인증 정보 및 보안"
