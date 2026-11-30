@@ -17,6 +17,10 @@ module Users
         global_codes.include?("users.#{action}")))
     end
 
+    def company_create?
+      company?(:create) && (administrator? || company?(:invite))
+    end
+
     def company_any?(actions)
       eligible? && (administrator? || (global_codes.include?('users.access') &&
         actions.any? { |action| global_codes.include?("users.#{action}") }))
@@ -45,7 +49,7 @@ module Users
     end
 
     def branch_role_assignable?(branch_id, role_id, action:)
-      return true if company?(action)
+      return true if company_role_assignment?(action)
       return false unless branch_ids_for(action).include?(branch_id)
 
       role = SystemRole.branch.active.not_deleted.find_by(id: role_id)
@@ -57,6 +61,10 @@ module Users
     end
 
     private
+
+    def company_role_assignment?(action)
+      action.to_sym == :create ? company_create? : company?(action)
+    end
 
     def eligible?
       return false unless @actor&.active? && @actor.deleted_at.nil?
