@@ -14,3 +14,8 @@ Alcance: listado, búsqueda literal, filtros avanzados, orden, paginación, alta
 | TAXES-004 | P2 | Ayuda Deltín, campos obligatorios, es/en/ko, responsive | Navegador y auditoría I18n |
 
 Fuera de alcance: cálculo de ventas, emisión CFDI, múltiples impuestos y cambios de los catálogos oficiales. No se declara cierre hasta validar CI y navegador.
+
+## Adecuación de formularios y controles de fecha
+
+- TAXES-005 · P2 · Pie de Nuevo/Editar: la leyenda de obligatorios y las acciones heredaban una alineación al extremo derecho. Se separan con un pie flexible y se apilan en móvil.
+- TAXES-006 · P2 · Componente transversal de fecha: identidad visual común, calendario localizado, edición directa, límites min/max y compatibilidad Turbo. No se cambian parámetros, tipos de columna ni reglas fiscales. Pendiente de ejecución de RSpec, CI y navegador en desktop/móvil.

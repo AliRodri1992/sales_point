@@ -1,0 +1,101 @@
+/* Shared form date controls. Native inputs remain editable and keep their constraints. */
+form input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"]) {
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: .625rem;
+  padding: .625rem .875rem;
+  background-color: #fff;
+  color: #334155;
+  font-family: var(--font-sans);
+  font-size: .875rem;
+  accent-color: var(--brand, #059669);
+  color-scheme: light;
+}
+form input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"]):focus-visible {
+  border-color: var(--brand, #059669);
+  outline: 2px solid var(--brand-on-white, #047857);
+  outline-offset: 2px;
+}
+form input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"]):is(:disabled, [readonly]) {
+  background-color: #f8fafc;
+  color: #64748b;
+}
+.delta-date-field.promotion-date-enhanced {
+  display: block;
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+.delta-date-field.promotion-date-enhanced > input:is([type="date"], [type="datetime-local"]) {
+  width: 100%;
+  min-width: 0;
+  padding-inline-end: 2.75rem;
+}
+.delta-date-field.promotion-date-enhanced > input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  pointer-events: none;
+}
+.delta-date-field .delta-date-open {
+  position: absolute;
+  inset-inline-end: .375rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  min-width: 36px;
+  width: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: .5rem;
+  background: transparent;
+  color: var(--brand-on-white, #047857);
+}
+.delta-date-field .delta-date-open:hover,
+.delta-date-field .delta-date-open[aria-expanded="true"] {
+  background: var(--brand-light, #ecfdf5);
+}
+.delta-date-field .delta-date-open:focus-visible {
+  outline: 2px solid var(--brand-on-white, #047857);
+  outline-offset: 1px;
+}
+.delta-date-field [hidden],
+.delta-date-field:has(> input:is(:disabled, [readonly])) .delta-date-open {
+  display: none !important;
+}
+.delta-date-field .promotion-date-panel {
+  z-index: 130;
+  border-color: #cbd5e1;
+  font: .875rem var(--font-sans);
+  color: #334155;
+}
+.promotion-date-day:disabled {
+  color: #94a3b8;
+  cursor: not-allowed;
+  background: transparent;
+}
+.catalog-footer.delta-required-footer {
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+.delta-required-footer > p {
+  flex: 1 1 180px;
+  margin: 0;
+  font-size: .75rem;
+  color: #64748b;
+}
+.delta-required-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+@media (max-width: 639px) {
+  .catalog-footer.delta-required-footer { align-items: stretch; flex-direction: column; }
+  .delta-required-footer > p { flex: 0 0 auto; }
+  .delta-required-footer-actions > .catalog-button { flex: 1 1 120px; }
+}

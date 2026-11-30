@@ -55,9 +55,9 @@
         <div data-controller="delta-select"><%= catalog_select(form, :status, tax_options(:status), label: required_field_label(tax_text('fields.status')), include_blank: false) %></div>
       </div>
     </section>
-    <footer class="catalog-footer products-e-footer">
+    <footer class="catalog-footer delta-required-footer">
       <p><span class="text-rose-600" aria-hidden="true">*</span> <%= tax_text('required_hint') %></p>
-      <div class="products-e-footer-actions">
+      <div class="delta-required-footer-actions">
         <%= link_to tax_text('cancel'), catalog_back_path(Tax), class: 'catalog-button' %>
         <%= form.submit tax_text(tax.persisted? ? 'save' : 'create'), class: 'catalog-button catalog-button-primary', data: { turbo_submits_with: t('admin.action_loader.processing') } %>
       </div>

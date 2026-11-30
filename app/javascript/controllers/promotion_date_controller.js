@@ -12,21 +12,28 @@ export default class extends Controller {
   static values = { today: String, placeholder: String }
 
   connect() {
-    this.input = this.element.querySelector('input[type="datetime-local"]')
+    this.input = this.element.querySelector('input[type="date"], input[type="datetime-local"]')
     if (!this.input) return
+    this.dateOnly = this.input.type === "date"
+    this.automatic = this.element.hasAttribute("data-auto-delta-date")
     this.element.classList.add("promotion-date-enhanced")
     this.triggerTarget.hidden = false
-    this.input.classList.add("promotion-date-native")
-    this.input.tabIndex = -1
-    this.input.setAttribute("aria-hidden", "true")
-    this.input.after(this.triggerTarget)
+    if (!this.automatic) {
+      this.input.classList.add("promotion-date-native")
+      this.input.tabIndex = -1
+      this.input.setAttribute("aria-hidden", "true")
+      this.input.after(this.triggerTarget)
+    }
+    this.timeTarget.closest(".promotion-date-time").hidden = this.dateOnly
     this.fieldLabel = this.input.labels?.[0]?.textContent?.trim() || this.triggerTarget.dataset.label
     this.locale = document.documentElement.lang || "en"
     this.onLabelClick = (event) => { event.preventDefault(); this.triggerTarget.focus() }
-    this.input.labels?.forEach((node) => node.addEventListener("click", this.onLabelClick))
+    if (!this.automatic) this.input.labels?.forEach((node) => node.addEventListener("click", this.onLabelClick))
     this.refresh = () => this.refreshLabel()
     this.input.addEventListener("input", this.refresh)
     this.input.addEventListener("change", this.refresh)
+    this.onReset = () => queueMicrotask(() => { if (this.element.isConnected) this.refreshLabel() })
+    this.input.form?.addEventListener("reset", this.onReset)
     this.refreshLabel()
     this.reposition = () => { if (!this.panelTarget.hidden) this.position() }
     window.addEventListener("resize", this.reposition)
@@ -40,15 +47,19 @@ export default class extends Controller {
     this.input.labels?.forEach((node) => node.removeEventListener("click", this.onLabelClick))
     this.input.removeEventListener("input", this.refresh)
     this.input.removeEventListener("change", this.refresh)
-    this.input.classList.remove("promotion-date-native")
-    this.input.removeAttribute("tabindex")
-    this.input.removeAttribute("aria-hidden")
+    this.input.form?.removeEventListener("reset", this.onReset)
+    if (!this.automatic) {
+      this.input.classList.remove("promotion-date-native")
+      this.input.removeAttribute("tabindex")
+      this.input.removeAttribute("aria-hidden")
+    }
     this.element.classList.remove("promotion-date-enhanced")
     this.triggerTarget.hidden = true
     this.close()
   }
 
   toggle() {
+    if (this.input.disabled || this.input.readOnly) return
     if (!this.panelTarget.hidden) return this.close()
     const date = new Date(`${this.input.value.split("T")[0] || this.todayValue}T00:00:00Z`)
     const [selected, time] = this.input.value.split("T")
@@ -99,6 +110,7 @@ export default class extends Controller {
       button.setAttribute("aria-label", format(date, { dateStyle: "full" }))
       button.setAttribute("aria-pressed", String(this.selected === value))
       if (value === this.todayValue) button.setAttribute("aria-current", "date")
+      button.disabled = this.outsideDateBounds(value)
       button.addEventListener("click", () => this.select(value))
       this.daysTarget.append(button)
     }
@@ -109,10 +121,12 @@ export default class extends Controller {
     this.daysTarget.querySelectorAll("[data-date]").forEach((button) =>
       button.setAttribute("aria-pressed", String(button.dataset.date === value))
     )
-    if (this.validateTime()) this.commit(`${value}T${this.timeTarget.value}${this.seconds}`, false)
+    if (this.dateOnly) this.commit(value, false)
+    else if (this.validateTime()) this.commit(`${value}T${this.timeTarget.value}${this.seconds}`, false)
   }
 
   today() {
+    if (this.outsideDateBounds(this.todayValue)) return
     const now = new Date(`${this.todayValue}T00:00:00Z`)
     this.cursor = dateAt(now.getUTCFullYear(), now.getUTCMonth())
     this.selected = this.todayValue
@@ -122,6 +136,7 @@ export default class extends Controller {
   clear() { this.commit("") }
 
   validateTime() {
+    if (this.dateOnly) return true
     const valid = /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(this.timeTarget.value)
     this.timeTarget.setAttribute("aria-invalid", String(!valid))
     return valid
@@ -130,23 +145,39 @@ export default class extends Controller {
   apply() {
     if (!this.validateTime()) return this.timeTarget.focus()
     if (!this.selected) return this.daysTarget.querySelector("button")?.focus()
-    this.commit(`${this.selected}T${this.timeTarget.value}${this.seconds}`)
+    this.commit(this.dateOnly ? this.selected : `${this.selected}T${this.timeTarget.value}${this.seconds}`)
   }
 
   refreshLabel() {
     const [date, time] = this.input.value.split("T")
     const format = new Intl.DateTimeFormat(this.locale, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" })
-    this.labelTarget.textContent = date ? `${format.format(new Date(`${date}T00:00:00Z`))} · ${time.slice(0, 5)}` : this.placeholderValue
+    const formatted = date ? format.format(new Date(`${date}T00:00:00Z`)) : this.placeholderValue
+    this.labelTarget.textContent = time ? `${formatted} · ${time.slice(0, 5)}` : formatted
     this.triggerTarget.classList.toggle("is-placeholder", !date)
     this.triggerTarget.setAttribute("aria-label", `${this.fieldLabel}: ${this.labelTarget.textContent}`)
     for (const attr of ["aria-invalid", "aria-describedby"]) {
       const value = this.input.getAttribute(attr)
       if (value !== null) this.triggerTarget.setAttribute(attr, value)
+      else this.triggerTarget.removeAttribute(attr)
     }
   }
 
+  outsideDateBounds(value) {
+    const minimum = this.input.min.split("T")[0]
+    const maximum = this.input.max.split("T")[0]
+    return Boolean((minimum && value < minimum) || (maximum && value > maximum))
+  }
+
   commit(value, close = true) {
+    if (this.input.disabled || this.input.readOnly) return
+    if (value && this.outsideDateBounds(value.split("T")[0])) return
+    const previous = this.input.value
     this.input.value = value
+    if (this.input.validity.rangeUnderflow || this.input.validity.rangeOverflow) {
+      this.input.value = previous
+      if (!this.dateOnly) this.timeTarget.setAttribute("aria-invalid", "true")
+      return
+    }
     this.input.dispatchEvent(new Event("input", { bubbles: true }))
     this.input.dispatchEvent(new Event("change", { bubbles: true }))
     if (close) this.closeAndFocus()

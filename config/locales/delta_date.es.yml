@@ -1,0 +1,11 @@
+es:
+  delta_date:
+    placeholder: "Seleccionar fecha"
+    datetime_placeholder: "Seleccionar fecha y hora"
+    open: "Abrir calendario"
+    previous: "Mes anterior"
+    next: "Mes siguiente"
+    time: "Hora (24 h)"
+    clear: "Limpiar"
+    today: "Hoy"
+    apply: "Aceptar"
