@@ -120,7 +120,7 @@ RSpec.describe 'Branch-scoped user administration', type: :request do
     }
 
     created = User.find_by!(email: 'new-local-employee@example.com')
-    expect(response).to have_http_status(:see_other)
+    expect(response).to have_http_status(:redirect)
     expect(created.user_roles.active.exists?(branch: first_branch, system_role: staff_role)).to be(true)
     expect(created.user_roles.active.where(branch_id: nil)).to be_empty
   end
