@@ -66,6 +66,7 @@
         </section>
       <% end %>
     </div>
+    <p class="text-xs text-slate-600" role="note"><span class="font-bold text-rose-600" aria-hidden="true">*</span> <%= t('admin.users.ui.required_field_note') %></p>
     <% if @total_pages > 1 %>
       <nav class="mt-5 flex flex-wrap gap-2" aria-label="<%= t('user_restore_ui.pagination') %>">
         <%= pagination_links(@total_pages, window: 2) %>
