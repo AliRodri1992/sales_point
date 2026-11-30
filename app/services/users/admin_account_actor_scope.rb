@@ -7,12 +7,18 @@ module Users
     private
 
     def validate_actor_scope!
-      return unless @actor
+      return true unless @actor
 
       access = Users::AdministrationAccess.new(actor: @actor, organization: @organization)
-      return if actor_scope_allowed?(access)
+      return true if actor_scope_allowed?(access)
+      return reject_delegated_employee if @user.new_record? && @user.employee? && !@actor.admin?
 
       raise Pundit::NotAuthorizedError
+    end
+
+    def reject_delegated_employee
+      @user.errors.add(:user_type, I18n.t('admin.users.ui.delegated_employee_restricted'))
+      false
     end
 
     def actor_scope_allowed?(access)
