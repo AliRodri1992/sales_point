@@ -1,6 +1,6 @@
 <% filters = request.query_parameters.slice('q', 'user_type', 'status', 'role', 'branch', 'per_page') %>
-<% sort = Admin::UsersController::SORTABLE_COLUMNS.include?(params[:sort]) ? params[:sort] : 'users.email' %>
-<% direction = Admin::UsersController::SORT_DIRECTIONS.include?(params[:direction]) ? params[:direction] : 'asc' %>
+<% sort = @effective_users_sort_column %>
+<% direction = @effective_users_sort_direction %>
 <% columns = Admin::UsersController::SORTABLE_COLUMNS.map do |column|
      [t("admin.users.index.sort_options.#{column.delete_prefix('users.')}"), column]
    end %>

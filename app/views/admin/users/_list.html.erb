@@ -21,12 +21,14 @@
           <tr>
             <% { 'users.username' => 'username', 'users.user_type' => 'user_type',
                  'users.status' => 'status' }.each do |column, label| %>
-              <th scope="col" aria-sort="<%= params[:sort] == column ? (params[:direction] == 'asc' ? 'ascending' : 'descending') : 'none' %>" class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
-                <%= sort_link(column, t("admin.users.index.columns.#{label}"), frame: '_top') %>
+              <th scope="col" aria-sort="<%= @effective_users_sort_column == column ? (@effective_users_sort_direction == 'asc' ? 'ascending' : 'descending') : 'none' %>" class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
+                <%= sort_link(column, t("admin.users.index.columns.#{label}"), frame: '_top',
+                             effective_direction: @effective_users_sort_direction) %>
               </th>
             <% end %>
             <th scope="col" class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600"><%= t('admin.users.index.columns.roles') %></th>
-            <th scope="col" aria-sort="<%= params[:sort] == 'users.created_at' ? (params[:direction] == 'asc' ? 'ascending' : 'descending') : 'none' %>" class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600"><%= sort_link('users.created_at', t('admin.users.index.columns.created_at'), frame: '_top') %></th>
+            <th scope="col" aria-sort="<%= @effective_users_sort_column == 'users.created_at' ? (@effective_users_sort_direction == 'asc' ? 'ascending' : 'descending') : 'none' %>" class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600"><%= sort_link('users.created_at', t('admin.users.index.columns.created_at'), frame: '_top',
+                                                                         effective_direction: @effective_users_sort_direction) %></th>
             <th scope="col" class="px-5 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600"><%= t('admin.users.index.columns.actions') %></th>
           </tr>
         </thead>

@@ -5,9 +5,17 @@ module Admin
   module UserListingSorting
     private
 
+    def effective_user_sort_column
+      self.class::SORTABLE_COLUMNS.include?(params[:sort]) ? params[:sort] : 'users.email'
+    end
+
+    def effective_user_sort_direction
+      self.class::SORT_DIRECTIONS.include?(params[:direction]) ? params[:direction] : 'asc'
+    end
+
     def apply_sorting(scope)
-      column = self.class::SORTABLE_COLUMNS.include?(params[:sort]) ? params[:sort] : 'users.email'
-      direction = self.class::SORT_DIRECTIONS.include?(params[:direction]) ? params[:direction] : 'asc'
+      column = effective_user_sort_column
+      direction = effective_user_sort_direction
       return scope.order(column => direction) unless column == 'users.status'
 
       order_by_membership_status(scope, direction)

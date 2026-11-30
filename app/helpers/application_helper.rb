@@ -99,10 +99,10 @@ module ApplicationHelper
     end)
   end
 
-  def sort_link(column, title = nil, frame: nil, url_options: {})
+  def sort_link(column, title = nil, frame: nil, url_options: {}, effective_direction: nil)
     title ||= column.titleize
-    direction = params[:sort] == column && params[:direction] != 'asc' ? 'asc' : 'desc'
-    indicator = sort_indicator(column)
+    direction = params[:sort] == column && (effective_direction || params[:direction]) != 'asc' ? 'asc' : 'desc'
+    indicator = sort_indicator(column, effective_direction:)
     query = request.query_parameters.merge(sort: column, direction: direction, page: nil)
     destination = url_for(query.merge(url_options))
 
@@ -111,11 +111,11 @@ module ApplicationHelper
             data: frame ? { turbo_frame: frame } : nil)
   end
 
-  def sort_indicator(column)
+  def sort_indicator(column, effective_direction: nil)
     active = params[:sort] == column
     css = active ? 'size-3 text-slate-800' : 'size-3 text-slate-300 opacity-50'
 
-    delta_icon(active && params[:direction] != 'asc' ? 'arrow-down' : 'arrow-up', class: css)
+    delta_icon(active && (effective_direction || params[:direction]) != 'asc' ? 'arrow-down' : 'arrow-up', class: css)
   end
 
   def user_status_badge(status)
