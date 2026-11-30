@@ -20,14 +20,14 @@ module Admin
 
     def index
       authorize User
+      scope = Users::AdministrationAccess.new(actor: current_user, organization: current_organization)
+      @visible_directory_branches = scope.branch_ids_for(:index) unless scope.company?(:index)
       load_users
       @can_manage_users = policy(User).create?
       load_status_counts
-      scope = Users::AdministrationAccess.new(actor: current_user, organization: current_organization)
       @filter_roles = SystemRole.active.not_deleted
       @filter_branches = current_organization.branches.not_deleted.where(operational_status: 'active')
       unless scope.company?(:index)
-        @visible_directory_branches = scope.branch_ids_for(:index)
         roles = UserRole.active.where(organization: current_organization,
                                     branch_id: @visible_directory_branches).select(:system_role_id)
         @filter_roles = @filter_roles.where(id: roles)
