@@ -9,7 +9,7 @@ module RolePermissionCatalogHelper
     access index list show view create update edit destroy delete archive restore manage
     approve receive returns pay reveal review set_primary geocode prefer activate suspend
     reactivate block unblock invite resend_invitation publish preview send_test versions
-    pause resume duplicate history view_margin authorize_below_cost
+    pause resume duplicate history view_margin authorize_below_cost sync import export
   ].freeze
   MATRIX_ACTIONS = {
     'access' => %w[access], 'index' => %w[index list], 'show' => %w[show view],

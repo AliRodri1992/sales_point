@@ -441,3 +441,7 @@ depende del almacén Redis configurado en producción/desarrollo.
 fallback después de borrado lógico, no consultar SQL en búsquedas repetidas,
 cambio de revisión remoto y ausencia de esquema. **Estado: IMPLEMENTADO; la
 verificación mediante RSpec, RuboCop y CI del SHA final sigue pendiente.**
+
+## Administración de traducciones y respaldo (opción C)
+
+Contrato posterior: YAML es fuente exclusiva de ejecución. Se retira el backend de BD restaurado en la sección anterior y su invalidación. Se amplía Idiomas con rutas miembro para directorio, sincronización incremental, historial, exportación y revisión de importaciones. Los permisos languages.translations.* exigen acceso a Idiomas; no se añade entrada al sidebar. La restauración descarga un YAML para revisión y despliegue, nunca modifica archivos activos. Los respaldos son globales al catálogo de idiomas, no por tenant. Pendientes: ejecutar RSpec, RuboCop, I18n, migraciones y verificar navegador y CI antes de cerrar.

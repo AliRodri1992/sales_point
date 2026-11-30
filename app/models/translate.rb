@@ -1,29 +1,7 @@
 # frozen_string_literal: true
 
 class Translate < ApplicationRecord
-  CACHE_REVISION_KEY = "delta-pos:i18n:#{Rails.env}:revision".freeze
-
   belongs_to :language, optional: true
-  after_commit :invalidate_runtime_translations
-
-  # Reading Redis once per backend check interval avoids SQL/Redis per I18n.t.
-  def self.cache_revision
-    Rails.cache.read(CACHE_REVISION_KEY).presence || @local_revision || 'initial'
-  rescue StandardError => e
-    Rails.logger.warn("Could not check I18n revision: #{e.class}: #{e.message}")
-    @local_revision || 'initial'
-  end
-
-  def self.invalidate_cache_revision!
-    @local_revision = SecureRandom.hex(16)
-    Rails.cache.write(CACHE_REVISION_KEY, @local_revision)
-  rescue StandardError => e
-    Rails.logger.warn("Could not publish I18n revision: #{e.class}: #{e.message}")
-  ensure
-    backend = I18n.backend
-    backends = backend.respond_to?(:backends) ? backend.backends : [backend]
-    backends.each { |item| item.invalidate! if item.is_a?(I18n::Backend::DatabaseBackend) }
-  end
 
   validates :key, presence: true, length: { maximum: 255 }
   validates :value, presence: true
@@ -121,10 +99,6 @@ class Translate < ApplicationRecord
   end
 
   private
-
-  def invalidate_runtime_translations
-    self.class.invalidate_cache_revision!
-  end
 
   def validate_uniqueness
     return unless translation_duplicates.exists?

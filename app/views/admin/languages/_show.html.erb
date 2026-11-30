@@ -92,3 +92,17 @@
     <% end %>
   </aside>
 </div>
+
+<% if @translation_summary %>
+  <section class="catalog-card mt-4 !overflow-visible">
+    <header class="catalog-card-heading promotion-section-heading">
+      <span class="catalog-icon"><%= delta_icon('language', class: 'size-5') %></span>
+      <div class="flex-1 min-w-0"><h2><%= t('admin.translation_manager.title') %></h2><p><%= t('admin.translation_manager.intro') %></p></div>
+      <%= render 'section_help', section: 'translations', title: t('admin.translation_manager.title') %>
+    </header>
+    <div class="catalog-card-body">
+      <%= render 'translation_metrics', counts: @translation_summary %>
+      <div class="mt-4 flex justify-end"><%= link_to t('admin.translation_manager.manage'), translations_admin_language_path(@language), class: 'catalog-button catalog-button-primary', data: { turbo_frame: '_top' } %></div>
+    </div>
+  </section>
+<% end %>

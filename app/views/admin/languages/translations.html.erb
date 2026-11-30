@@ -1,0 +1,74 @@
+<% content_for :title, t('admin.translation_manager.title') %>
+<div class="catalog-workspace languages-workspace">
+  <%= render 'translation_header' %>
+  <%= render 'translation_metrics', counts: @translation_counts %>
+  <section class="catalog-card !overflow-visible">
+    <header class="catalog-card-heading promotion-section-heading">
+      <span class="catalog-icon"><%= delta_icon('arrow-path', class: 'size-5') %></span>
+      <div class="min-w-0 flex-1"><h2><%= t('admin.translation_manager.backup_title') %></h2><p><%= t('admin.translation_manager.backup_hint') %></p></div>
+      <%= render 'section_help', section: 'translation_backup', title: t('admin.translation_manager.backup_title') %>
+    </header>
+    <div class="catalog-card-body flex flex-wrap items-center gap-3">
+      <% if @pending_backup %>
+        <p role="status" class="flex-1 text-sm text-amber-700"><%= t("admin.translation_manager.jobs.#{@pending_backup.status}") %></p>
+        <%= link_to t('admin.translation_manager.refresh'), translations_admin_language_path(@language, request.query_parameters), class: 'catalog-button' %>
+      <% elsif policy(@language).sync_translations? && @source_available %>
+        <%= button_to t('admin.translation_manager.sync'), sync_translations_admin_language_path(@language), method: :post,
+                      class: 'catalog-button catalog-button-primary',
+                      form: { data: { controller: 'swal-confirm', turbo_confirm: t('admin.translation_manager.confirm_sync') } } %>
+      <% end %>
+      <% if policy(@language).export_translations? && @source_available %>
+        <%= link_to t('admin.translation_manager.export'), export_translations_admin_language_path(@language), class: 'catalog-button', data: { turbo: false } %>
+      <% end %>
+      <% if policy(@language).import_translations? %>
+        <details class="w-full rounded-lg border border-slate-200 p-3">
+          <summary class="cursor-pointer text-sm font-semibold"><%= t('admin.translation_manager.import') %></summary>
+          <%= form_with url: import_translations_admin_language_path(@language), method: :post, multipart: true, class: 'mt-3 flex flex-wrap items-end gap-3', data: { turbo: false } do %>
+            <div class="catalog-field flex-1 min-w-0">
+              <%= label_tag :yaml_file, t('admin.translation_manager.file') %>
+              <%= file_field_tag :yaml_file, accept: '.yaml,.yml', required: true %>
+              <p class="catalog-hint"><%= t('admin.translation_manager.import_hint') %></p>
+            </div>
+            <%= submit_tag t('admin.translation_manager.import'), class: 'catalog-button catalog-button-primary' %>
+          <% end %>
+        </details>
+      <% end %>
+      <% unless @source_available %><p class="text-sm text-slate-600"><%= t('admin.translation_manager.no_source') %></p><% end %>
+    </div>
+  </section>
+  <%= render 'translation_filters' %>
+  <section class="catalog-card !overflow-visible">
+    <div class="promotion-directory-titlebar">
+      <div class="promotion-directory-title"><h2><%= t('admin.translation_manager.directory') %></h2>
+        <%= render 'section_help', section: 'translation_directory', title: t('admin.translation_manager.directory') %>
+        <p aria-live="polite"><%= t('admin.translation_manager.results', count: @total_count) %></p>
+      </div>
+      <%= render 'translation_sort' if @total_count.positive? %>
+    </div>
+    <% if @translation_rows.any? %>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 text-xs text-slate-600"><tr>
+            <% %w[key yaml_value backup_value status].each do |field| %><th scope="col" class="px-4 py-3"><%= t("admin.translation_manager.#{field}") %></th><% end %>
+          </tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <% @translation_rows.each do |row| %>
+              <tr>
+                <td class="px-4 py-3 align-top"><code class="break-all text-xs"><%= row[:key] %></code></td>
+                <td class="px-4 py-3 align-top whitespace-pre-wrap break-words min-w-40 max-w-md"><%= row[:value].nil? ? '—' : row[:value] %></td>
+                <td class="px-4 py-3 align-top whitespace-pre-wrap break-words min-w-40 max-w-md"><%= row[:backup].nil? ? '—' : row[:backup] %></td>
+                <td class="px-4 py-3 align-top"><span class="rounded-full px-2 py-1 text-xs font-semibold <%= row[:status] == 'synced' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800' %>"><%= t("admin.translation_manager.states.#{row[:status]}") %></span></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <%= render 'translation_pagination', key: 'translations' %>
+    <% else %>
+      <div class="promotion-directory-empty p-8 text-center">
+        <%= delta_icon('language', class: 'size-10 mx-auto text-slate-400') %>
+        <p><%= t('admin.translation_manager.empty') %></p>
+      </div>
+    <% end %>
+  </section>
+</div>

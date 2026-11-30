@@ -1,0 +1,151 @@
+{
+  "es": {
+    "admin": {
+      "translation_manager": {
+        "title": "Traducciones",
+        "manage": "Administrar traducciones",
+        "intro": "Consulta los archivos YAML y sus respaldos. Los cambios aquí no modifican el sistema activo.",
+        "history": "Historial de respaldos",
+        "backup_title": "Respaldo y recuperación",
+        "backup_hint": "Sincroniza únicamente las diferencias y conserva una versión para revisión.",
+        "sync": "Sincronizar respaldo",
+        "refresh": "Actualizar estado",
+        "confirm_sync": "¿Respaldar las traducciones actuales? Los archivos YAML activos no se modificarán.",
+        "queued": "Sincronización en cola. Consulta su estado en el historial.",
+        "already_running": "Ya hay una sincronización pendiente. Consulta su estado.",
+        "sync_failed": "No se pudo sincronizar. Consulta el historial e inténtalo nuevamente.",
+        "import": "Importar YAML",
+        "imported": "Archivo validado y guardado para revisión. No se modificaron las traducciones activas.",
+        "invalid_import": "No se pudo importar. Selecciona un YAML válido del idioma de hasta 1 MB.",
+        "file": "Archivo YAML",
+        "import_hint": "El archivo se combina con las traducciones actuales en una versión revisable, sin publicarla.",
+        "export": "Exportar YAML",
+        "restore": "Descargar para restaurar",
+        "restore_hint": "Descarga una versión para revisar y publicar mediante un despliegue. No se sobrescriben los archivos activos.",
+        "invalid_source": "No se pudo leer el YAML. Revisa los archivos del idioma.",
+        "no_source": "Este idioma todavía no tiene archivos YAML en la aplicación.",
+        "directory": "Directorio de traducciones",
+        "results": "%{count} resultados",
+        "search_placeholder": "Buscar clave o traducción",
+        "prefix": "Prefijo de clave",
+        "prefix_hint": "Limita la búsqueda a una sección, por ejemplo admin.products.",
+        "clear": "Limpiar filtros",
+        "key": "Clave",
+        "yaml_value": "Traducción YAML",
+        "backup_value": "Respaldo",
+        "status": "Estado",
+        "empty": "No se encontraron traducciones. Revisa los filtros o añade archivos YAML.",
+        "no_history": "Todavía no hay respaldos. Ejecuta una sincronización para comenzar.",
+        "version": "Versión",
+        "date": "Fecha",
+        "user": "Usuario",
+        "kind": "Operación",
+        "changes": "Cambios",
+        "actions": "Acciones",
+        "per_page": "Filas por página",
+        "states": {
+          "synced": "Sincronizadas",
+          "new": "Nuevas",
+          "changed": "Modificadas",
+          "removed": "Retiradas",
+          "missing": "Faltantes"
+        },
+        "metrics": {
+          "total": "Total YAML",
+          "synced": "Sincronizadas",
+          "new": "Nuevas",
+          "changed": "Modificadas",
+          "removed": "Retiradas",
+          "missing": "Faltantes"
+        },
+        "jobs": {
+          "queued": "En cola",
+          "running": "Procesando",
+          "completed": "Completado",
+          "failed": "Fallido"
+        },
+        "kinds": {
+          "sync": "Sincronización",
+          "import": "Importación"
+        }
+      },
+      "languages": {
+        "ui": {
+          "help": {
+            "translations": {
+              "purpose": "Consulta los archivos YAML y sus respaldos. Los cambios aquí no modifican el sistema activo.",
+              "usage": "Administrar traducciones",
+              "example": "Sincroniza únicamente las diferencias y conserva una versión para revisión."
+            },
+            "translation_filters": {
+              "purpose": "Buscar clave o traducción",
+              "usage": "Limita la búsqueda a una sección, por ejemplo admin.products.",
+              "example": "Limpiar filtros"
+            },
+            "translation_backup": {
+              "purpose": "Sincroniza únicamente las diferencias y conserva una versión para revisión.",
+              "usage": "Sincronizar respaldo",
+              "example": "Descarga una versión para revisar y publicar mediante un despliegue. No se sobrescriben los archivos activos."
+            },
+            "translation_directory": {
+              "purpose": "Directorio de traducciones",
+              "usage": "Buscar clave o traducción",
+              "example": "Limita la búsqueda a una sección, por ejemplo admin.products."
+            },
+            "translation_history": {
+              "purpose": "Descarga una versión para revisar y publicar mediante un despliegue. No se sobrescriben los archivos activos.",
+              "usage": "Descargar para restaurar",
+              "example": "Sincroniza únicamente las diferencias y conserva una versión para revisión."
+            }
+          }
+        }
+      },
+      "system_roles": {
+        "catalog": {
+          "resources": {
+            "languages_translations": "Traducciones"
+          },
+          "actions": {
+            "sync": "Sincronizar respaldo",
+            "import": "Importar YAML",
+            "export": "Exportar YAML"
+          }
+        },
+        "permissions": {
+          "languages_translations_view": {
+            "name": "Consultar traducciones",
+            "description": "Consultar traducciones"
+          },
+          "languages_translations_sync": {
+            "name": "Sincronizar respaldo",
+            "description": "Sincronizar respaldo"
+          },
+          "languages_translations_import": {
+            "name": "Importar YAML",
+            "description": "Importar YAML"
+          },
+          "languages_translations_export": {
+            "name": "Exportar YAML",
+            "description": "Exportar YAML"
+          },
+          "languages_translations_history": {
+            "name": "Ver historial de respaldos",
+            "description": "Ver historial de respaldos"
+          },
+          "languages_translations_restore": {
+            "name": "Descargar respaldo para restaurar",
+            "description": "Descargar respaldo para restaurar"
+          }
+        }
+      },
+      "shared": {
+        "notifications": {
+          "language": {
+            "backup_completed": "Respaldo de %{name} completado.",
+            "backup_failed": "No se pudo respaldar %{name}. Consulta el historial."
+          }
+        }
+      }
+    }
+  }
+}

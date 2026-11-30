@@ -4,6 +4,7 @@ module Admin
   class LanguagesController < ApplicationController
     include Admin::LanguagesListing
     include Admin::LanguageLifecycle
+    include Admin::LanguageTranslations
 
     layout 'admin_dashboard'
     before_action :authenticate_user!
@@ -21,7 +22,13 @@ module Admin
       load_languages
     end
 
-    def show; end
+    def show
+      return unless policy(@language).translations?
+
+      @translation_summary = TranslationBackups::Directory.new(@language).counts
+    rescue TranslationBackups::Catalog::InvalidSource
+      @translation_summary = nil
+    end
 
     def new
       @language = Language.new

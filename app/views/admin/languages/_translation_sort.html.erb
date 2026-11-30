@@ -1,0 +1,17 @@
+<%= form_with url: translations_admin_language_path(@language), method: :get, class: 'languages-directory-sort',
+              data: { controller: 'languages-search', turbo_frame: '_top' } do %>
+  <% %i[search status prefix per_page].each do |field| %>
+    <%= hidden_field_tag field, params[field], id: nil if params[field].present? %>
+  <% end %>
+  <%= hidden_field_tag :direction, params[:direction] == 'desc' ? 'desc' : 'asc', id: nil %>
+  <%= label_tag :translation_sort, t('admin.languages.ui.sort.label') %>
+  <div data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(%w[key status].map { |field| [t("admin.translation_manager.#{field}"), field] }, params[:sort]),
+                   id: 'translation_sort', data: { action: 'change->languages-search#submitNow' } %>
+  </div>
+  <%= link_to translations_admin_language_path(@language, request.query_parameters.except('page').merge('direction' => params[:direction] == 'desc' ? 'asc' : 'desc')),
+              class: 'languages-sort-direction', aria: { label: t('admin.languages.ui.sort.change_order') } do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag t('admin.languages.ui.sort.apply'), type: :submit, name: nil, class: 'catalog-button' %></noscript>
+<% end %>

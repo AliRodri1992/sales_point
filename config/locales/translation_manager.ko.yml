@@ -1,0 +1,151 @@
+{
+  "ko": {
+    "admin": {
+      "translation_manager": {
+        "title": "번역",
+        "manage": "번역 관리",
+        "intro": "YAML 파일과 백업을 확인합니다. 여기서 변경해도 운영 시스템은 변경되지 않습니다.",
+        "history": "백업 기록",
+        "backup_title": "백업 및 복구",
+        "backup_hint": "차이점만 동기화하고 검토할 버전을 보존합니다.",
+        "sync": "백업 동기화",
+        "refresh": "상태 새로 고침",
+        "confirm_sync": "현재 번역을 백업하시겠습니까? 활성 YAML 파일은 변경되지 않습니다.",
+        "queued": "동기화가 대기 중입니다. 기록에서 상태를 확인하세요.",
+        "already_running": "이미 동기화가 대기 중입니다. 상태를 확인하세요.",
+        "sync_failed": "동기화하지 못했습니다. 기록을 확인하고 다시 시도하세요.",
+        "import": "YAML 가져오기",
+        "imported": "파일을 검증하고 검토용으로 저장했습니다. 운영 번역은 변경되지 않았습니다.",
+        "invalid_import": "가져오지 못했습니다. 이 언어의 유효한 1MB 이하 YAML 파일을 선택하세요.",
+        "file": "YAML 파일",
+        "import_hint": "현재 번역과 병합하여 게시하지 않고 검토용 버전으로 저장합니다.",
+        "export": "YAML 내보내기",
+        "restore": "복구용 다운로드",
+        "restore_hint": "검토 후 배포할 버전을 다운로드합니다. 활성 파일은 덮어쓰지 않습니다.",
+        "invalid_source": "YAML을 읽을 수 없습니다. 언어 파일을 확인하세요.",
+        "no_source": "이 언어의 YAML 파일이 아직 없습니다.",
+        "directory": "번역 목록",
+        "results": "결과 %{count}개",
+        "search_placeholder": "키 또는 번역 검색",
+        "prefix": "키 접두사",
+        "prefix_hint": "admin.products 등의 섹션으로 검색을 제한합니다.",
+        "clear": "필터 지우기",
+        "key": "키",
+        "yaml_value": "YAML 번역",
+        "backup_value": "백업",
+        "status": "상태",
+        "empty": "번역이 없습니다. 필터를 확인하거나 YAML 파일을 추가하세요.",
+        "no_history": "백업이 없습니다. 동기화를 실행하세요.",
+        "version": "버전",
+        "date": "날짜",
+        "user": "사용자",
+        "kind": "작업",
+        "changes": "변경 사항",
+        "actions": "작업",
+        "per_page": "페이지당 행 수",
+        "states": {
+          "synced": "동기화됨",
+          "new": "신규",
+          "changed": "변경됨",
+          "removed": "제거됨",
+          "missing": "누락"
+        },
+        "metrics": {
+          "total": "YAML 총계",
+          "synced": "동기화됨",
+          "new": "신규",
+          "changed": "변경됨",
+          "removed": "제거됨",
+          "missing": "누락"
+        },
+        "jobs": {
+          "queued": "대기 중",
+          "running": "처리 중",
+          "completed": "완료",
+          "failed": "실패"
+        },
+        "kinds": {
+          "sync": "동기화",
+          "import": "가져오기"
+        }
+      },
+      "languages": {
+        "ui": {
+          "help": {
+            "translations": {
+              "purpose": "YAML 파일과 백업을 확인합니다. 여기서 변경해도 운영 시스템은 변경되지 않습니다.",
+              "usage": "번역 관리",
+              "example": "차이점만 동기화하고 검토할 버전을 보존합니다."
+            },
+            "translation_filters": {
+              "purpose": "키 또는 번역 검색",
+              "usage": "admin.products 등의 섹션으로 검색을 제한합니다.",
+              "example": "필터 지우기"
+            },
+            "translation_backup": {
+              "purpose": "차이점만 동기화하고 검토할 버전을 보존합니다.",
+              "usage": "백업 동기화",
+              "example": "검토 후 배포할 버전을 다운로드합니다. 활성 파일은 덮어쓰지 않습니다."
+            },
+            "translation_directory": {
+              "purpose": "번역 목록",
+              "usage": "키 또는 번역 검색",
+              "example": "admin.products 등의 섹션으로 검색을 제한합니다."
+            },
+            "translation_history": {
+              "purpose": "검토 후 배포할 버전을 다운로드합니다. 활성 파일은 덮어쓰지 않습니다.",
+              "usage": "복구용 다운로드",
+              "example": "차이점만 동기화하고 검토할 버전을 보존합니다."
+            }
+          }
+        }
+      },
+      "system_roles": {
+        "catalog": {
+          "resources": {
+            "languages_translations": "번역"
+          },
+          "actions": {
+            "sync": "백업 동기화",
+            "import": "YAML 가져오기",
+            "export": "YAML 내보내기"
+          }
+        },
+        "permissions": {
+          "languages_translations_view": {
+            "name": "번역 조회",
+            "description": "번역 조회"
+          },
+          "languages_translations_sync": {
+            "name": "백업 동기화",
+            "description": "백업 동기화"
+          },
+          "languages_translations_import": {
+            "name": "YAML 가져오기",
+            "description": "YAML 가져오기"
+          },
+          "languages_translations_export": {
+            "name": "YAML 내보내기",
+            "description": "YAML 내보내기"
+          },
+          "languages_translations_history": {
+            "name": "백업 기록 조회",
+            "description": "백업 기록 조회"
+          },
+          "languages_translations_restore": {
+            "name": "복구용 백업 다운로드",
+            "description": "복구용 백업 다운로드"
+          }
+        }
+      },
+      "shared": {
+        "notifications": {
+          "language": {
+            "backup_completed": "%{name} 백업이 완료되었습니다.",
+            "backup_failed": "%{name} 백업에 실패했습니다. 기록을 확인하세요."
+          }
+        }
+      }
+    }
+  }
+}

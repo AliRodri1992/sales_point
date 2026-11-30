@@ -1,0 +1,151 @@
+{
+  "en": {
+    "admin": {
+      "translation_manager": {
+        "title": "Translations",
+        "manage": "Manage translations",
+        "intro": "Review YAML files and their backups. Changes here do not modify the live system.",
+        "history": "Backup history",
+        "backup_title": "Backup and recovery",
+        "backup_hint": "Synchronize differences only and retain a version for review.",
+        "sync": "Synchronize backup",
+        "refresh": "Refresh status",
+        "confirm_sync": "Back up the current translations? Active YAML files will not be modified.",
+        "queued": "Synchronization queued. Check its status in history.",
+        "already_running": "A synchronization is already pending. Check its status.",
+        "sync_failed": "Synchronization failed. Check history and try again.",
+        "import": "Import YAML",
+        "imported": "File validated and saved for review. Live translations were not modified.",
+        "invalid_import": "Import failed. Select a valid YAML file for this language, up to 1 MB.",
+        "file": "YAML file",
+        "import_hint": "The file is merged with current translations into a reviewable version without publishing it.",
+        "export": "Export YAML",
+        "restore": "Download for recovery",
+        "restore_hint": "Download a version to review and publish through deployment. Active files are not overwritten.",
+        "invalid_source": "Could not read YAML. Check the language files.",
+        "no_source": "This language does not yet have YAML files in the application.",
+        "directory": "Translation directory",
+        "results": "%{count} results",
+        "search_placeholder": "Search key or translation",
+        "prefix": "Key prefix",
+        "prefix_hint": "Limit your search to a section, such as admin.products.",
+        "clear": "Clear filters",
+        "key": "Key",
+        "yaml_value": "YAML translation",
+        "backup_value": "Backup",
+        "status": "Status",
+        "empty": "No translations found. Check filters or add YAML files.",
+        "no_history": "No backups yet. Run a synchronization to get started.",
+        "version": "Version",
+        "date": "Date",
+        "user": "User",
+        "kind": "Operation",
+        "changes": "Changes",
+        "actions": "Actions",
+        "per_page": "Rows per page",
+        "states": {
+          "synced": "Synced",
+          "new": "New",
+          "changed": "Changed",
+          "removed": "Removed",
+          "missing": "Missing"
+        },
+        "metrics": {
+          "total": "YAML total",
+          "synced": "Synced",
+          "new": "New",
+          "changed": "Changed",
+          "removed": "Removed",
+          "missing": "Missing"
+        },
+        "jobs": {
+          "queued": "Queued",
+          "running": "Processing",
+          "completed": "Completed",
+          "failed": "Failed"
+        },
+        "kinds": {
+          "sync": "Synchronization",
+          "import": "Import"
+        }
+      },
+      "languages": {
+        "ui": {
+          "help": {
+            "translations": {
+              "purpose": "Review YAML files and their backups. Changes here do not modify the live system.",
+              "usage": "Manage translations",
+              "example": "Synchronize differences only and retain a version for review."
+            },
+            "translation_filters": {
+              "purpose": "Search key or translation",
+              "usage": "Limit your search to a section, such as admin.products.",
+              "example": "Clear filters"
+            },
+            "translation_backup": {
+              "purpose": "Synchronize differences only and retain a version for review.",
+              "usage": "Synchronize backup",
+              "example": "Download a version to review and publish through deployment. Active files are not overwritten."
+            },
+            "translation_directory": {
+              "purpose": "Translation directory",
+              "usage": "Search key or translation",
+              "example": "Limit your search to a section, such as admin.products."
+            },
+            "translation_history": {
+              "purpose": "Download a version to review and publish through deployment. Active files are not overwritten.",
+              "usage": "Download for recovery",
+              "example": "Synchronize differences only and retain a version for review."
+            }
+          }
+        }
+      },
+      "system_roles": {
+        "catalog": {
+          "resources": {
+            "languages_translations": "Translations"
+          },
+          "actions": {
+            "sync": "Synchronize backup",
+            "import": "Import YAML",
+            "export": "Export YAML"
+          }
+        },
+        "permissions": {
+          "languages_translations_view": {
+            "name": "View translations",
+            "description": "View translations"
+          },
+          "languages_translations_sync": {
+            "name": "Synchronize backup",
+            "description": "Synchronize backup"
+          },
+          "languages_translations_import": {
+            "name": "Import YAML",
+            "description": "Import YAML"
+          },
+          "languages_translations_export": {
+            "name": "Export YAML",
+            "description": "Export YAML"
+          },
+          "languages_translations_history": {
+            "name": "View backup history",
+            "description": "View backup history"
+          },
+          "languages_translations_restore": {
+            "name": "Download backup for recovery",
+            "description": "Download backup for recovery"
+          }
+        }
+      },
+      "shared": {
+        "notifications": {
+          "language": {
+            "backup_completed": "Backup for %{name} completed.",
+            "backup_failed": "Could not back up %{name}. Check history."
+          }
+        }
+      }
+    }
+  }
+}

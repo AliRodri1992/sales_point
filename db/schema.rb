@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_220000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_010000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -2394,6 +2394,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_220000) do
     t.check_constraint "status::text = ANY (ARRAY['active'::character varying::text, 'inactive'::character varying::text])", name: "check_terminals_status"
   end
 
+  create_table "translation_backups", force: :cascade do |t|
+    t.bigint "language_id", null: false
+    t.bigint "requested_by_id"
+    t.string "kind", null: false
+    t.string "status", default: "queued", null: false
+    t.text "yaml_content"
+    t.string "checksum"
+    t.jsonb "counts", default: {}, null: false
+    t.jsonb "previous_values", default: {}, null: false
+    t.string "error_code"
+    t.datetime "finished_at"
+    t.datetime "deleted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["language_id"], name: "index_translation_backups_on_language_id"
+    t.index ["requested_by_id"], name: "index_translation_backups_on_requested_by_id"
+    t.index ["language_id"], name: "index_translation_backups_one_pending", unique: true, where: "(((status)::text = ANY ((ARRAY['queued'::character varying, 'running'::character varying])::text[])) AND (deleted_at IS NULL))"
+  end
+
   create_table "translates", force: :cascade do |t|
     t.string "key", limit: 255, null: false
     t.text "value", null: false
@@ -2835,6 +2854,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_220000) do
   add_foreign_key "taxes", "sat_tax_rates"
   add_foreign_key "taxes", "sat_taxes"
   add_foreign_key "terminals", "branches"
+  add_foreign_key "translation_backups", "languages"
+  add_foreign_key "translation_backups", "users", column: "requested_by_id", on_delete: :nullify
   add_foreign_key "translates", "languages"
   add_foreign_key "units_of_measure", "organizations"
   add_foreign_key "units_of_measure", "sat_unit_keys"

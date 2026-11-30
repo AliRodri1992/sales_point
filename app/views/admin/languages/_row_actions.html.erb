@@ -16,6 +16,13 @@
       <%= promotion_icon('edit', class: 'size-4') %>
     <% end %>
   <% end %>
+  <% if permissions.translations? %>
+    <%= link_to translations_admin_language_path(language), class: 'catalog-list-icon-button languages-icon-button delta-table-action',
+                data: { turbo_frame: '_top', tooltip: t('admin.translation_manager.title') },
+                aria: { label: t('admin.translation_manager.title') } do %>
+      <%= delta_icon('language', class: 'size-4') %>
+    <% end %>
+  <% end %>
   <% if permissions.destroy? %>
     <% if language.code == I18n.default_locale.to_s %>
       <%= button_tag type: :button, disabled: true,

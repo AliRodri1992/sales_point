@@ -1,0 +1,40 @@
+<% content_for :title, t('admin.translation_manager.history') %>
+<div class="catalog-workspace languages-workspace">
+  <%= render 'translation_header' %>
+  <section class="catalog-card !overflow-visible">
+    <header class="catalog-card-heading promotion-section-heading">
+      <span class="catalog-icon"><%= delta_icon('clock', class: 'size-5') %></span>
+      <div class="min-w-0 flex-1"><h2><%= t('admin.translation_manager.history') %></h2><p><%= t('admin.translation_manager.restore_hint') %></p></div>
+      <%= render 'section_help', section: 'translation_history', title: t('admin.translation_manager.history') %>
+    </header>
+    <% if @backups.any? %>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 text-xs text-slate-600"><tr>
+            <% %w[version date user kind status changes actions].each do |field| %><th scope="col" class="px-4 py-3"><%= t("admin.translation_manager.#{field}") %></th><% end %>
+          </tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <% @backups.each do |backup| %>
+              <tr>
+                <td class="px-4 py-3">#<%= backup.id %></td>
+                <td class="px-4 py-3"><%= l(backup.created_at, format: :short) %></td>
+                <td class="px-4 py-3"><%= backup.requested_by&.email || '—' %></td>
+                <td class="px-4 py-3"><%= t("admin.translation_manager.kinds.#{backup.kind}") %></td>
+                <td class="px-4 py-3"><%= t("admin.translation_manager.jobs.#{backup.status}") %></td>
+                <td class="px-4 py-3"><%= %w[new changed removed].sum { |key| backup.counts.fetch(key, 0) } %></td>
+                <td class="px-4 py-3">
+                  <% if backup.completed? && policy(@language).restore_translation_backup? %>
+                    <%= link_to t('admin.translation_manager.restore'), restore_translation_backup_admin_language_path(@language, backup_id: backup.id), class: 'catalog-button', data: { turbo: false } %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <%= render 'translation_pagination', key: 'translation_backups' %>
+    <% else %>
+      <div class="promotion-directory-empty p-8 text-center"><%= delta_icon('language', class: 'size-10 mx-auto text-slate-400') %><p><%= t('admin.translation_manager.no_history') %></p></div>
+    <% end %>
+  </section>
+</div>

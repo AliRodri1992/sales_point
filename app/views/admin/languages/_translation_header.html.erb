@@ -1,0 +1,27 @@
+<header class="catalog-header languages-page-header">
+  <div class="flex min-w-0 items-start gap-3">
+    <span class="promotion-module-icon"><%= delta_icon('language', class: 'size-7') %></span>
+    <div class="min-w-0">
+      <p class="catalog-eyebrow"><%= @language.name %> · <%= @language.code.upcase %></p>
+      <h1><%= t('admin.translation_manager.title') %></h1>
+      <p><%= t('admin.translation_manager.intro') %></p>
+    </div>
+  </div>
+  <div class="catalog-actions">
+    <% if policy(@language).show? %>
+      <%= link_to t('admin.catalog_design.back'), admin_language_path(@language), class: 'catalog-button' %>
+    <% elsif policy(Language).index? %>
+      <%= link_to t('admin.catalog_design.back'), admin_languages_path, class: 'catalog-button' %>
+    <% end %>
+  </div>
+</header>
+<nav class="flex flex-wrap gap-2 border-b border-slate-200 pb-3" aria-label="<%= t('admin.translation_manager.title') %>">
+  <%= link_to t('admin.translation_manager.title'), translations_admin_language_path(@language),
+              class: "catalog-button #{'catalog-button-primary' if action_name == 'translations'}",
+              aria: { current: action_name == 'translations' ? 'page' : nil } %>
+  <% if policy(@language).translation_backups? %>
+    <%= link_to t('admin.translation_manager.history'), translation_backups_admin_language_path(@language),
+                class: "catalog-button #{'catalog-button-primary' if action_name == 'translation_backups'}",
+                aria: { current: action_name == 'translation_backups' ? 'page' : nil } %>
+  <% end %>
+</nav>

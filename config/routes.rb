@@ -55,6 +55,12 @@ Rails.application.routes.draw do
       member do
         patch :activate
         patch :deactivate
+        get :translations
+        post :sync_translations
+        post :import_translations
+        get :export_translations
+        get :translation_backups
+        get 'translation_backups/:backup_id/download', action: :restore_translation_backup, as: :restore_translation_backup
       end
     end
     resources :categories do

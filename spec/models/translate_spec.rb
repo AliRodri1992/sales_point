@@ -269,56 +269,13 @@ RSpec.describe Translate, type: :model do
     end
   end
 
-  describe 'database-first runtime translations' do
-    it 'overrides YAML from PostgreSQL and falls back to YAML after removal' do
+  describe 'YAML-backed runtime translations' do
+    it 'does not use stored backups as runtime overrides' do
       language = create(:language, code: 'es', name: 'Español', flag_iso: 'mx')
       key = 'admin.languages.index.title'
       original = I18n.t(key, locale: :es)
-      translation = create(:translate, language:, key:, value: 'Idiomas personalizados')
-
-      expect(I18n.t(key, locale: :es)).to eq('Idiomas personalizados')
-      translation.update!(value: 'Idiomas actualizados')
-      expect(I18n.t(key, locale: :es)).to eq('Idiomas actualizados')
-      translation.destroy!
+      create(:translate, language:, key:, value: 'Stored backup')
       expect(I18n.t(key, locale: :es)).to eq(original)
-    end
-
-    it 'does not query translations on repeated lookups or navigation' do
-      language = create(:language, code: 'en', name: 'English', flag_iso: 'gb')
-      create(:translate, language:, key: 'runtime.probe', value: 'Database first')
-      expect(I18n.t('runtime.probe', locale: :en)).to eq('Database first')
-
-      statements = []
-      subscriber = ->(*args) { statements << args.last[:sql] }
-      ActiveSupport::Notifications.subscribed(subscriber, 'sql.active_record') do
-        20.times { I18n.t('runtime.probe', locale: :en) }
-        %i[es en ko].each { |locale| I18n.t('admin.languages.index.title', locale:, raise: true) }
-      end
-      expect(statements.grep(/\\bFROM\\s+"?translates"?\\b/i)).to be_empty
-    end
-
-    it 'picks up changes committed in another process on the next revision check' do
-      language = create(:language, code: 'en', name: 'English', flag_iso: 'gb')
-      translation = create(:translate, language:, key: 'runtime.remote', value: 'Before')
-      backend = I18n.backend.backends.first
-      expect(I18n.t('runtime.remote', locale: :en)).to eq('Before')
-
-      # Mimics a different process: no local invalidation, but a new shared revision.
-      allow(described_class).to receive(:invalidate_cache_revision!)
-      translation.update!(value: 'After')
-      allow(described_class).to receive(:cache_revision).and_return('remote-updated')
-      backend.instance_variable_set(:@next_check_at, 0.0)
-      expect(I18n.t('runtime.remote', locale: :en)).to eq('After')
-    ensure
-      backend&.invalidate!
-    end
-
-    it 'uses YAML while the translation schema is not available' do
-      backend = I18n::Backend::DatabaseBackend.new
-      allow(backend).to receive(:translation_tables_exist?).and_return(false)
-      chain = I18n::Backend::Chain.new(backend, I18n::Backend::Simple.new)
-
-      expect(chain.translate(:es, 'admin.languages.index.title')).to be_present
     end
   end
 

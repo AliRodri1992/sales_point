@@ -14,6 +14,12 @@ on:
       - 'app/controllers/concerns/admin/languages_listing.rb'
       - 'app/models/language.rb'
       - 'app/models/translate.rb'
+      - 'app/models/translation_backup.rb'
+      - 'app/controllers/concerns/admin/language_translations.rb'
+      - 'app/services/translation_backups/**'
+      - 'app/jobs/translation_backup_job.rb'
+      - 'spec/services/translation_backups/**'
+      - 'db/migrate/*create_translation_backups.rb'
       - 'app/policies/language_policy.rb'
       - 'app/views/admin/languages/**'
       - 'app/views/admin/shared/_catalog_pagination.html.erb'
@@ -68,6 +74,10 @@ jobs:
       - name: Lint language modules and regression specs
         run: |
           bin/rubocop -f simple \
+            app/controllers/concerns/admin/language_translations.rb \
+            app/models/translation_backup.rb app/jobs/translation_backup_job.rb \
+            app/services/translation_backups/ db/migrate/20261130010000_create_translation_backups.rb \
+            spec/services/translation_backups/ spec/requests/admin/languages_translations_spec.rb \
             app/controllers/admin/languages_controller.rb \
             app/controllers/languages_controller.rb \
             app/controllers/concerns/admin/languages_listing.rb \
@@ -156,6 +166,7 @@ jobs:
           CHROMEDRIVER_PATH: ${{ steps.browser.outputs.chromedriver-path }}
         run: |
           bundle exec rspec \
+            spec/services/translation_backups/ spec/requests/admin/languages_translations_spec.rb \
             spec/models/language_spec.rb spec/models/translate_spec.rb \
             spec/requests/admin/languages_spec.rb \
             spec/requests/admin/languages_diagnostic_spec.rb \

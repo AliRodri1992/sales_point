@@ -1,0 +1,32 @@
+<% if @total_count.positive? %>
+  <footer class="catalog-list-pagination">
+    <div class="catalog-list-pagination-size">
+      <%= label_tag "#{key}_per_page", t('admin.translation_manager.per_page') %>
+      <div data-controller="delta-select">
+        <%= select_tag :per_page, options_for_select(TablePagePreference::OPTIONS, @per_page),
+                       id: "#{key}_per_page", data: { controller: 'table-page-size', table_page_size_key_value: key,
+                       action: 'change->table-page-size#apply' } %>
+      </div>
+      <span><%= t('admin.catalog_directory.page', page: @current_page, total: @total_pages) %></span>
+    </div>
+    <nav class="catalog-list-pagination-links" aria-label="<%= t('admin.catalog_directory.pagination') %>">
+      <% pages = ([1, @total_pages] + ((@current_page - 1)..(@current_page + 1)).to_a).select { |number| number.between?(1, @total_pages) }.uniq.sort %>
+      <% if @current_page > 1 %>
+        <%= link_to url_for(request.query_parameters.merge(page: @current_page - 1)), class: 'promotion-pagination-arrow languages-pagination-arrow', aria: { label: t('admin.pagination.prev') } do %>
+          <%= promotion_icon('chevron-left', class: 'size-4') %>
+        <% end %>
+      <% end %>
+      <% pages.each_with_index do |number, index| %>
+        <% if index.positive? && number - pages[index - 1] > 1 %><span aria-hidden="true">…</span><% end %>
+        <%= link_to number, url_for(request.query_parameters.merge(page: number)),
+                    class: "catalog-button #{'catalog-button-primary' if number == @current_page}",
+                    aria: { current: number == @current_page ? 'page' : nil } %>
+      <% end %>
+      <% if @current_page < @total_pages %>
+        <%= link_to url_for(request.query_parameters.merge(page: @current_page + 1)), class: 'promotion-pagination-arrow languages-pagination-arrow', aria: { label: t('admin.pagination.next') } do %>
+          <%= promotion_icon('chevron-right', class: 'size-4') %>
+        <% end %>
+      <% end %>
+    </nav>
+  </footer>
+<% end %>
