@@ -13,7 +13,7 @@ module Users
       @user.admin_selected_system_roles = role_ids ||
                                           @user.user_roles.active.where(branch_id: nil, organization: @organization)
                                                .pluck(:system_role_id)
-      @user.admin_selected_branch_roles = branch_roles.selected_pairs
+      @user.admin_selected_branch_roles = branch_roles.validation_pairs
     end
 
     def valid_access_selection?(role_ids, branch_roles)
