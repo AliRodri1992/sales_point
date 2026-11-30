@@ -12,9 +12,7 @@ class UserPolicy < CatalogPolicy
   end
 
   def create?
-    return true if access.company?(:create) && (administrator? || access.company?(:invite))
-
-    access.branch_ids_for(:create).any?
+    access.company_create? || access.branch_ids_for(:create).any?
   end
 
   def update?(account = record)
@@ -44,7 +42,7 @@ class UserPolicy < CatalogPolicy
   end
 
   def branch_only_create?
-    !access.company?(:create) && access.branch_ids_for(:create).any?
+    !access.company_create? && access.branch_ids_for(:create).any?
   end
 
   def writable_branch_ids(account = record)
