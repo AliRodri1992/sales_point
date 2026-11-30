@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_26_000003) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -2554,7 +2554,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_000003) do
     t.datetime "updated_at", null: false
     t.datetime "deleted_at", precision: nil
     t.bigint "language_id"
-    t.string "theme", limit: 50, default: "theme-material-red", null: false
+    t.string "theme", limit: 50, default: "theme-delta-emerald", null: false
     t.boolean "sidebar_collapsed", default: false, null: false
     t.bigint "employee_id"
     t.datetime "terms_accepted_at"
