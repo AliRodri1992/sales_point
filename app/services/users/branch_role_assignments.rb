@@ -31,6 +31,16 @@ module Users
       parse_tokens || []
     end
 
+    def validation_pairs
+      return selected_pairs unless restricted?
+
+      retained = @user.user_roles.joins(:system_role).where(deleted_at: nil, organization: @organization)
+                      .where.not(branch_id: managed_branch_ids)
+                      .where(system_roles: { role_type: 'branch' })
+                      .pluck(:branch_id, :system_role_id)
+      (selected_pairs + retained).uniq
+    end
+
     def apply!
       return if @tokens.nil?
 
