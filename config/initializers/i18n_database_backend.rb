@@ -13,6 +13,8 @@ module I18n
         super
         @reload_mutex = Mutex.new
         @translations_loaded = false
+        @translations = {}
+        @initialized = true
         @next_check_at = 0.0
       end
 

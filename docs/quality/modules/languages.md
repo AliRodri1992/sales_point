@@ -31,8 +31,8 @@ Rama: `feature/fixes` · Alcance: `/admin/languages`, selector y traducciones I1
 
 - `Language.selectable`: activo, no eliminado y permitido por Rails.
 - `PATCH /language`: conserva preferencia de sesión, cookie y usuario solo para idiomas seleccionables.
-- `Translate`: respaldo de datos activos y únicos por idioma + clave; sin invalidación de caché de I18n.
-- `I18n.backend`: fuente exclusiva en ejecución: archivos YAML mediante el backend estándar de Rails. La BD es respaldo. (Contrato actualizado por decisión de negocio; sustituye IDI-002/003.)
+- `Translate`: valores almacenados que pueden sobrescribir el YAML; invalidación compartida por revisión Redis con recarga local después del commit.
+- `I18n.backend`: cadena PostgreSQL → backend YAML de Rails. No consulta PostgreSQL en cada lookup; reintenta si aún faltan tablas. (Contrato restaurado por solicitud posterior del usuario.)
 - Los códigos de idioma no pueden modificarse después del alta; `es` continúa siendo obligatorio mientras sea el idioma predeterminado.
 - Cambios circunscritos a Idiomas y sus dependencias directas.
 
@@ -418,3 +418,26 @@ conservando otros textos personalizados. CI del SHA publicado pendiente.
 ## Cambio de contrato — YAML como fuente exclusiva de ejecución
 
 Decisión del usuario: al iniciar Rails, navegar o cambiar idioma, resolver traducciones desde YAML. La tabla `translates` es respaldo; no participa en el lookup de I18n. Se elimina el inicializador de backend de BD y su invalidación de revisión en Redis. Se conservan los modelos, datos, importación explícita `translations:load` y semillas existentes. La selección de idioma sigue consultando su catálogo para disponibilidad y preferencias. No se implementa todavía la futura acción administrativa de sincronización. Los hallazgos históricos IDI-002 e IDI-003 reflejan el contrato anterior, ahora sustituido. Pruebas de regresión: `translate_spec` y `application_locale_spec`, con instrumentación SQL. Estado: implementado, pendiente de ejecución y CI.
+
+## Restauración del backend PostgreSQL + YAML — 2026-11-29
+
+**Decisión posterior a la sección histórica de YAML exclusivo:** restaurar
+`config/initializers/i18n_database_backend.rb` sin devolver la carga completa
+a cada navegación. PostgreSQL vuelve a preceder a YAML, con el backend de Rails
+conservado como respaldo. El backend no accede a la BD durante el arranque,
+comprueba revisión compartida (Redis mediante `Rails.cache`) como máximo cada
+10 segundos por proceso y reconstruye la memoria solo si cambia dicha revisión.
+Los callbacks de `Translate` y `Language` invalidan inmediatamente el proceso
+que escribe y publican una nueva revisión tras commit. Si las tablas no existen
+o la BD falla, conserva el último snapshot válido y YAML sigue disponible.
+
+**Contrato de rendimiento:** una navegación no implica una recarga completa;
+después de reiniciar Rails cada proceso hace una carga inicial al primer uso
+si la BD ya está preparada. Los cambios efectuados en otro proceso pueden
+tardar hasta 10 segundos en reflejarse en la interfaz. La caché compartida
+depende del almacén Redis configurado en producción/desarrollo.
+
+**Pruebas:** `spec/models/translate_spec.rb` comprueba prioridad de BD,
+fallback después de borrado lógico, no consultar SQL en búsquedas repetidas,
+cambio de revisión remoto y ausencia de esquema. **Estado: IMPLEMENTADO; la
+verificación mediante RSpec, RuboCop y CI del SHA final sigue pendiente.**
