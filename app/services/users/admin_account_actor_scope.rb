@@ -11,12 +11,12 @@ module Users
 
       access = Users::AdministrationAccess.new(actor: @actor, organization: @organization)
       return true if actor_scope_allowed?(access)
-      return reject_delegated_employee if @user.new_record? && @user.employee? && !@actor.admin?
+      return reject_delegated_employee? if @user.new_record? && @user.employee? && !@actor.admin?
 
       raise Pundit::NotAuthorizedError
     end
 
-    def reject_delegated_employee
+    def reject_delegated_employee?
       @user.errors.add(:user_type, I18n.t('admin.users.ui.delegated_employee_restricted'))
       false
     end
