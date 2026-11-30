@@ -41,7 +41,7 @@ module Users
       return false if account == @actor || account.admin?
 
       ids = branch_ids_for(action)
-      ids.any? && UserRole.active.where(user: account, organization:, branch_id: ids).exists?
+      ids.any? && UserRole.active.exists?(user: account, organization:, branch_id: ids)
     end
 
     def branch_role_assignable?(branch_id, role_id, action:)
@@ -49,7 +49,7 @@ module Users
       return false unless branch_ids_for(action).include?(branch_id)
 
       role = SystemRole.branch.active.not_deleted.find_by(id: role_id)
-      return false unless role && !SystemRole::ADMINISTRATIVE_CODES.include?(role.code)
+      return false unless role && SystemRole::ADMINISTRATIVE_CODES.exclude?(role.code)
 
       role_codes = role.permissions.where(status: 'active')
                        .where(system_role_permissions: { deleted_at: nil }).pluck(:code)
