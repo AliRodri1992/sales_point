@@ -67,10 +67,12 @@ module Users
       ids = parsed.map(&:last).uniq
       allowed = SystemRole.branch.active.not_deleted.where(id: ids).pluck(:id)
       existing = local_assignments.pluck(:branch_id, :system_role_id)
-      parsed.all? do |pair|
-        existing.include?(pair) || (allowed.include?(pair.last) &&
-          (!restricted? || access.branch_role_assignable?(pair.first, pair.last, action: operation)))
-      end
+      parsed.all? { |pair| existing.include?(pair) || assignable_role_pair?(pair, allowed) }
+    end
+
+    def assignable_role_pair?(pair, allowed)
+      allowed.include?(pair.last) &&
+        (!restricted? || access.branch_role_assignable?(pair.first, pair.last, action: operation))
     end
 
     def local_assignments
@@ -109,9 +111,7 @@ module Users
       @actor && !access.company?(operation)
     end
 
-    def operation
-      @operation
-    end
+    attr_reader :operation
 
     def managed_branch_ids
       access.branch_ids_for(operation)
