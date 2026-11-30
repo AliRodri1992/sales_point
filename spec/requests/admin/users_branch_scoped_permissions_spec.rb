@@ -136,6 +136,27 @@ RSpec.describe 'Branch-scoped user administration', type: :request do
     expect(Nokogiri::HTML(response.body).at_css('#user_branch_role_assignments_error')).to be_present
   end
 
+  it 'does not promote a branch-only destroy grant through a different company status grant' do
+    company_role = create(:system_role, :system, code: 'company_status_only')
+    create(:user_role, user: manager, system_role: company_role, organization:)
+    { manager_role => ['users.destroy'],
+      company_role => %w[users.access users.suspend] }.each do |role, codes|
+      codes.each do |code|
+        permission = Permission.find_or_create_by!(code:) do |record|
+          record.name = code
+          record.module_name = 'Usuarios'
+          record.status = :active
+        end
+        SystemRolePermission.find_or_create_by!(system_role: role, permission:)
+      end
+    end
+
+    patch admin_user_status_path(mine), params: { transition: 'deleted', reason: 'Out of scope' }
+    expect(response).to have_http_status(:forbidden)
+    expect(mine.reload).to be_active
+    expect(UserStatusEvent.where(user: mine, to_status: 'deleted')).to be_empty
+  end
+
   it 'denies company-wide suspension, deactivation and invitation resend' do
     patch admin_user_status_path(mine), params: { transition: 'deleted', reason: 'Not authorized' }
     expect(response).to have_http_status(:forbidden)
