@@ -23,10 +23,17 @@ module Admin
       load_users
       @can_manage_users = policy(User).create?
       load_status_counts
-      @filter_roles = SystemRole.active.not_deleted.order(:role_type, :name)
-      @filter_branches = current_organization.branches.not_deleted.where(operational_status: 'active')
       scope = Users::AdministrationAccess.new(actor: current_user, organization: current_organization)
-      @filter_branches = @filter_branches.where(id: scope.branch_ids_for(:index)) unless scope.company?(:index)
+      @filter_roles = SystemRole.active.not_deleted
+      @filter_branches = current_organization.branches.not_deleted.where(operational_status: 'active')
+      unless scope.company?(:index)
+        @visible_directory_branches = scope.branch_ids_for(:index)
+        roles = UserRole.active.where(organization: current_organization,
+                                    branch_id: @visible_directory_branches).select(:system_role_id)
+        @filter_roles = @filter_roles.where(id: roles)
+        @filter_branches = @filter_branches.where(id: @visible_directory_branches)
+      end
+      @filter_roles = @filter_roles.order(:role_type, :name)
       @filter_branches = @filter_branches.order(:name)
     end
 
@@ -34,7 +41,8 @@ module Admin
       authorize @user
       @can_manage_users = (policy(@user).update? && !policy(@user).branch_only_update?) ||
                           policy(@user).manage_status? || policy(@user).resend_invitation?
-      @visible_role_branches = policy(@user).writable_branch_ids if policy(@user).branch_only_update?
+      scope = Users::AdministrationAccess.new(actor: current_user, organization: current_organization)
+      @visible_role_branches = scope.branch_ids_for(:show) unless scope.company?(:show)
     end
 
     def new
@@ -123,7 +131,8 @@ module Admin
 
     def filtered_users
       scope = scoped_users.includes(:organization_memberships, user_roles: [:system_role, { branch: :organization }])
-      UsersQuery.new(scope, params, organization: current_organization).call
+      UsersQuery.new(scope, params, organization: current_organization,
+                      visible_branch_ids: @visible_directory_branches).call
     end
 
     def user_params
