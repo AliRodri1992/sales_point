@@ -56,9 +56,8 @@ RSpec.describe 'Admin users redesigned screens', type: :feature, js: true do
         visit path
         expect(page).to have_current_path(path)
         # Intentional screenshot collection for visual QA artifacts in Users CI.
-        # rubocop:disable Lint/Debugger
+        # rubocop:disable-next-line Lint/Debugger
         page.save_screenshot(screenshot_dir.join("#{size}-#{screen}.png").to_s)
-        # rubocop:enable Lint/Debugger
         expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth + 2')).to be(true)
 
         next unless size == 'desktop' && screen == 'edit'
