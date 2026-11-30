@@ -24,17 +24,22 @@ module Admin
       @can_manage_users = policy(User).create?
       load_status_counts
       @filter_roles = SystemRole.active.not_deleted.order(:role_type, :name)
-      @filter_branches = current_organization.branches.not_deleted.where(operational_status: 'active').order(:name)
+      @filter_branches = current_organization.branches.not_deleted.where(operational_status: 'active')
+      scope = Users::AdministrationAccess.new(actor: current_user, organization: current_organization)
+      @filter_branches = @filter_branches.where(id: scope.branch_ids_for(:index)) unless scope.company?(:index)
+      @filter_branches = @filter_branches.order(:name)
     end
 
     def show
       authorize @user
-      @can_manage_users = policy(@user).update? || policy(@user).manage_status? ||
-                          policy(@user).resend_invitation?
+      @can_manage_users = (policy(@user).update? && !policy(@user).branch_only_update?) ||
+                          policy(@user).manage_status? || policy(@user).resend_invitation?
+      @visible_role_branches = policy(@user).writable_branch_ids if policy(@user).branch_only_update?
     end
 
     def new
-      @user = User.new(status: 'pending', user_type: current_user.admin? ? 'employee' : 'customer',
+      @user = User.new(status: 'pending',
+                       user_type: (current_user.admin? || policy(User).branch_only_create?) ? 'employee' : 'customer',
                        theme: Theme::DEFAULT)
       @user.language = Language.selectable.find_by(code: I18n.locale.to_s) ||
                        Language.selectable.find_by(code: 'es')
@@ -122,14 +127,22 @@ module Admin
     end
 
     def user_params
+      if @user.persisted? && policy(@user).branch_only_update?
+        fields = params.require(:user)
+        raise Pundit::NotAuthorizedError unless fields.keys.all? { |key| key == 'branch_role_assignments' }
+
+        return params.expect(user: [{ branch_role_assignments: [] }])
+      end
+      if @user.new_record? && policy(User).branch_only_create?
+        raise Pundit::NotAuthorizedError if params[:user]&.key?(:system_role_ids)
+
+        return params.expect(user: [:email, :username, :user_type, :theme, :language_id,
+                                    { branch_role_assignments: [] }])
+      end
+
       reject_delegated_role_changes!
-      params.expect(
-        user: [
-          :email, :username,
-          :user_type, :theme, :language_id,
-          { system_role_ids: [], branch_role_assignments: [] }
-        ]
-      )
+      params.expect(user: [:email, :username, :user_type, :theme, :language_id,
+                           { system_role_ids: [], branch_role_assignments: [] }])
     end
 
     def reject_delegated_role_changes!
