@@ -6,6 +6,7 @@ module EmailTemplateListing
 
   def load_template_catalog
     visible = policy_scope(EmailTemplate)
+    @unfiltered_count = visible.count
     preload_email_template_access
     @categories = visible.distinct.order(:category).pluck(:category).compact_blank
     query = EmailTemplatesQuery.new(visible, params)

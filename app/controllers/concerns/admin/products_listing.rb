@@ -23,7 +23,9 @@ module Admin
     end
 
     def load_products
-      @products = filter_scope(accessible_products)
+      base = accessible_products
+      @unfiltered_count = base.count
+      @products = filter_scope(base)
       @total_count = @products.count
       @products = apply_sorting(@products)
       @products = paginate(@products).includes(:category, image_attachment: :blob)

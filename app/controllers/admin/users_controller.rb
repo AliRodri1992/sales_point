@@ -112,6 +112,7 @@ module Admin
     end
 
     def load_users
+      @unfiltered_count = scoped_users.count
       scope = filtered_users
       @total_count = scope.count
       @per_page = table_page_size_for('users')

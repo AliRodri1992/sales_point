@@ -16,6 +16,7 @@ module Admin
     before_action :authorize_commercial_action
 
     def index
+      @unfiltered_count = commercial_scope.count
       scope = CommercialCatalogQuery.new(commercial_scope, params.permit(*FILTERS)).call
       paginate_records(scope)
       @selected_product = current_organization.products.find_by(id: params.permit(:product_id)[:product_id])

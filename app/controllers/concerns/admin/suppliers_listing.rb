@@ -23,7 +23,9 @@ module Admin
       load_supplier_stats
       @supplier_regimes = SatFiscalRegime.current.order(:code)
       @supplier_currencies = Currency.active.order(:code)
-      @suppliers = apply_filters(suppliers_list_scope.includes(:sat_fiscal_regime))
+      base = suppliers_list_scope
+      @unfiltered_count = base.count
+      @suppliers = apply_filters(base.includes(:sat_fiscal_regime))
       @total_count = @suppliers.count
       @suppliers = paginate(apply_sorting(@suppliers))
     end
