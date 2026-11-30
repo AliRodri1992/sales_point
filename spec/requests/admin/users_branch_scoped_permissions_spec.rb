@@ -125,6 +125,17 @@ RSpec.describe 'Branch-scoped user administration', type: :request do
     expect(created.user_roles.active.where(branch_id: nil)).to be_empty
   end
 
+  it 'requires a local assignment even for customers created by a branch manager' do
+    post admin_users_path, params: {
+      user: { email: 'unscoped-local-customer@example.com', user_type: 'customer', theme: Theme::DEFAULT,
+              branch_role_assignments: [''] }
+    }
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(User.exists?(email: 'unscoped-local-customer@example.com')).to be(false)
+    expect(Nokogiri::HTML(response.body).at_css('#user_branch_role_assignments_error')).to be_present
+  end
+
   it 'denies company-wide suspension, deactivation and invitation resend' do
     patch admin_user_status_path(mine), params: { transition: 'deleted', reason: 'Not authorized' }
     expect(response).to have_http_status(:forbidden)
