@@ -62,7 +62,7 @@ class UsersQuery
   end
 
   def active_branch_selected?
-    return false if @visible_branch_ids && @visible_branch_ids.exclude?(@params[:branch].to_i)
+    return false if @visible_branch_ids&.exclude?(@params[:branch].to_i)
 
     @organization.branches.not_deleted.where(operational_status: 'active')
                  .exists?(id: @params[:branch])
