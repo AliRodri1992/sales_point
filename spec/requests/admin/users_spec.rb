@@ -370,6 +370,20 @@ RSpec.describe 'Admin::Users', type: :request do
       expect(document.at_css('#user_user_type[aria-invalid="true"]')).to be_present
     end
 
+    it 'rejects an unexpected user type without exposing an inclusion-list message' do
+      post admin_users_path, params: {
+        user: { email: 'forged-type@example.com', user_type: 'unsupported', theme: Theme::DEFAULT }
+      }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      document = Nokogiri::HTML(response.body)
+      messages = document.css('[data-server-field-error][data-validation-attribute="user_type"]')
+      expect(messages.size).to eq(1)
+      expect(messages.first.text).to include(I18n.t('errors.messages.invalid'))
+      expect(messages.first.text).not_to include(I18n.t('errors.messages.inclusion'))
+      expect(document.at_css('#user_user_type[aria-invalid="true"]')).to be_present
+    end
+
     it 'places all model validation messages beneath the correct field' do
       post admin_users_path, params: {
         user: { email: 'not-an-email', user_type: '', theme: 'invalid-theme' }
