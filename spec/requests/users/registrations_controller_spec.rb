@@ -44,6 +44,7 @@ RSpec.describe Users::RegistrationsController, type: :request do
     expect(response).to redirect_to(admin_dashboard_path)
     expect(User.find_by(email: 'owner@example.com').employee.organization).to be_present
     expect(Organization.count).to eq(1)
+    expect(User.find_by!(email: 'owner@example.com').theme).to eq(Theme::DEFAULT)
     expect(administrator.permissions).to include(permission)
     expect(OrganizationMembership.count).to eq(1)
     expect(Branch.count).to eq(1)
