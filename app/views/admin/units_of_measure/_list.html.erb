@@ -13,7 +13,7 @@
        'sat_health' => [t('admin.units_of_measure.filters.sat_health'),
                         %w[current invalid].include?(params[:sat_health]) ? t("admin.units_of_measure.sat.#{params[:sat_health]}") : nil]
      }.select { |_key, (_label, value)| value.present? } %>
-  <% if active_filters.any? %>
+  <% if active_filters.any? && @unfiltered_count.positive? %>
     <nav id="units_of_measure_active_filters"
          aria-label="<%= t('admin.units_of_measure.filters.active') %>"
          class="catalog-list-filter-chips catalog-list-inline-chips">

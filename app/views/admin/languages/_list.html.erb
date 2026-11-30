@@ -8,7 +8,7 @@
 <% default_filter = params[:default_only] if %w[yes no].include?(params[:default_only]) %>
 <% filtered = search_filter.present? || status_filter.present? || code_filter.present? || default_filter.present? %>
 
-<% if filtered %>
+<% if filtered && unfiltered_count.positive? %>
   <nav class="languages-active-filters catalog-list-filter-chips" aria-label="<%= t('admin.languages.ui.active_filters') %>">
     <span class="languages-active-filters__label catalog-list-filter-chips-label"><%= t('admin.languages.ui.active_filters') %></span>
     <% if search_filter.present? %>

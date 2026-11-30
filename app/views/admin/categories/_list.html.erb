@@ -9,7 +9,7 @@
 <% sort_is_custom = (sort_filter.present? && sort_filter != 'name') || sort_direction == 'desc' %>
 <% has_filters = search_filter.present? || status_filter.present? || sort_is_custom %>
 
-<% if has_filters %>
+<% if has_filters && unfiltered_count.positive? %>
   <nav class="categories-filter-chips catalog-list-filter-chips" aria-label="<%= t('admin.categories.index.active_filters') %>">
     <span class="categories-filter-chips-label catalog-list-filter-chips-label"><%= t('admin.categories.index.active_filters') %></span>
     <% if search_filter.present? %>
