@@ -17,6 +17,12 @@ module Users
         global_codes.include?("users.#{action}")))
     end
 
+    # Explicit global grants are mandatory for sensitive account transitions,
+    # including administrators that bypass catalog access checks.
+    def company_grant?(action)
+      eligible? && global_codes.include?("users.#{action}")
+    end
+
     def company_create?
       company?(:create) && (administrator? || company?(:invite))
     end
