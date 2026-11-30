@@ -5,7 +5,7 @@
 # app/assets/stylesheets/components/themes.css — adding one is a code change,
 # not data. Keep both lists in sync.
 class Theme
-  DEFAULT = 'theme-material-red'
+  DEFAULT = 'theme-delta-emerald'
 
   ALL = [
     {
