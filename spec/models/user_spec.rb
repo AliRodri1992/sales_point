@@ -21,6 +21,8 @@ RSpec.describe User, type: :model do
       expect(user).to be_invalid
       expect(user.errors.of_kind?(:user_type, :inclusion)).to be(true)
       expect(user.errors.of_kind?(:user_type, :blank)).to be(false)
+      expect(user.errors[:user_type]).to eq([I18n.t('errors.messages.invalid')])
+      expect(user.errors[:user_type]).not_to include(I18n.t('errors.messages.inclusion'))
     end
   end
 
