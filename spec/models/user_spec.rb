@@ -3,6 +3,16 @@
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
+  describe 'default theme' do
+    it 'uses Delta Emerald for new accounts while retaining an explicitly selected legacy theme' do
+      expect(described_class.new.theme).to eq(Theme::DEFAULT)
+      expect(build(:user).theme).to eq('theme-delta-emerald')
+
+      existing = create(:user, theme: 'theme-material-red')
+      expect(existing.reload.theme).to eq('theme-material-red')
+    end
+  end
+
   describe 'user type validation' do
     it 'shows only the required error for an unselected user type' do
       user = build(:user)
