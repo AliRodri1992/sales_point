@@ -9,6 +9,7 @@
 .translations-tabs a { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.625rem .875rem; min-height:44px; border-radius:.5rem; font-size:.8125rem; font-weight:650; color:#475569; }
 .translations-tabs a:hover,.translations-tabs a[aria-current="page"] { color:var(--brand-on-white); background:var(--brand-light); }
 .translations-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; }
+.translations-workspace .translations-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .translations-metric { cursor:default; }
 .translations-metric:hover { background:#fff; border-color:#e2e8f0; }
 .translations-metric--synced .languages-metric-icon { background:var(--brand-light); color:var(--brand-on-white); }
@@ -57,7 +58,7 @@
 .translations-mobile-list { display:none; }
 @media (min-width:1280px) { .translations-workspace .translations-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:1099px) {
-  .translations-values-table { display:none; }
+  .translations-values-table,.translations-history-table { display:none; }
   .translations-mobile-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; padding:0 1rem 1rem; }
   .translations-mobile-card { min-width:0; padding:1rem; border:1px solid #e2e8f0; border-radius:.75rem; background:#fff; }
   .translations-mobile-heading { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; padding-bottom:.75rem; border-bottom:1px solid #f1f5f9; }
@@ -65,7 +66,7 @@
   .translations-mobile-facts dt { color:#64748b; font-size:.6875rem; font-weight:650; margin-bottom:.25rem; }
 }
 @media (max-width:760px) {
-  .translations-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .translations-metrics,.translations-workspace .translations-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .translations-directory-tools { justify-content:space-between; }
   .translations-directory-tools .languages-directory-sort { flex:1 1 14rem; }
   .translations-mobile-list { grid-template-columns:minmax(0,1fr); }
@@ -80,4 +81,4 @@
   .translations-mobile-list { padding-inline:.75rem; }
   .translations-section-heading .catalog-icon { width:34px; height:34px; }
 }
-@media (max-width:350px) { .translations-metrics { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:350px) { .translations-metrics,.translations-workspace .translations-metrics { grid-template-columns:minmax(0,1fr); } }

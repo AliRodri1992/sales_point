@@ -37,8 +37,8 @@
     </div>
   </section>
   <%= render 'translation_filters' %>
-  <section class="catalog-card !overflow-visible">
-    <div class="promotion-directory-titlebar">
+  <section class="languages-results catalog-list-directory translations-directory">
+    <header class="languages-results__header catalog-list-directory-heading">
       <div class="translations-section-copy">
         <div class="languages-results-heading-title"><h2><%= t('admin.translation_manager.directory') %></h2><span class="languages-results-count"><%= number_with_delimiter(@total_count) %></span></div>
         <p aria-live="polite"><%= t('admin.translation_manager.results', count: @total_count) %></p>
@@ -57,7 +57,7 @@
               <tr>
                 <td class="translations-key"><code><%= row[:key] %></code></td>
                 <td class="translations-value"><%= row[:value].nil? ? '—' : row[:value] %></td>
-                <td class="px-4 py-3 align-top whitespace-pre-wrap break-words min-w-40 max-w-md"><%= row[:backup].nil? ? '—' : row[:backup] %></td>
+                <td class="translations-value"><%= row[:backup].nil? ? '—' : row[:backup] %></td>
                 <td class="translations-status-cell"><span class="translations-status translations-status--<%= row[:status] %>"><%= t("admin.translation_manager.states.#{row[:status]}") %></span></td>
               </tr>
             <% end %>

@@ -354,8 +354,10 @@ RSpec.describe 'Languages administration quality', type: :feature, js: true do
     expect(page).to have_css('.translations-workspace.languages-directory-workspace')
     expect(page).to have_css('.translations-values-table', visible: true)
     expect(page).to have_css('.translations-metric', count: 6)
-    expect(page.evaluate_script("getComputedStyle(document.querySelector('.translations-workspace')).display")).to eq('grid')
-    expect(page.evaluate_script("getComputedStyle(document.querySelector('.translations-filters')).paddingTop")).not_to eq('0px')
+    display = page.evaluate_script("getComputedStyle(document.querySelector('.translations-workspace')).display")
+    expect(display).to eq('grid')
+    padding = page.evaluate_script("getComputedStyle(document.querySelector('.translations-filters')).paddingTop")
+    expect(padding).not_to eq('0px')
 
     [768, 390, 320].each do |width|
       page.driver.browser.manage.window.resize_to(width, 900)

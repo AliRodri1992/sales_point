@@ -24,7 +24,7 @@
                 <td><%= %w[new changed removed].sum { |key| backup.counts.fetch(key, 0) } %></td>
                 <td>
                   <% if backup.completed? && policy(@language).restore_translation_backup? %>
-                    <%= link_to t('admin.translation_manager.restore'), restore_translation_backup_admin_language_path(@language, backup_id: backup.id), class: 'catalog-list-icon-button delta-table-action', aria: { label: t('admin.translation_manager.restore') }, data: { turbo: false, tooltip: t('admin.translation_manager.restore') } do %>
+                    <%= link_to restore_translation_backup_admin_language_path(@language, backup_id: backup.id), class: 'catalog-list-icon-button delta-table-action', aria: { label: t('admin.translation_manager.restore') }, data: { turbo: false, tooltip: t('admin.translation_manager.restore') } do %>
                       <%= delta_icon('arrow-down-tray', class: 'size-4') %>
                     <% end %>
                   <% end %>
@@ -33,6 +33,24 @@
             <% end %>
           </tbody>
         </table>
+      </div>
+      <div class="translations-mobile-list">
+        <% @backups.each do |backup| %>
+          <article class="catalog-list-mobile-card translations-mobile-card">
+            <div class="translations-mobile-heading">
+              <strong>#<%= backup.id %> · <%= t("admin.translation_manager.kinds.#{backup.kind}") %></strong>
+              <span class="translations-status translations-status--<%= backup.status %>"><%= t("admin.translation_manager.jobs.#{backup.status}") %></span>
+            </div>
+            <dl class="translations-mobile-facts">
+              <div><dt><%= t('admin.translation_manager.date') %></dt><dd><%= l(backup.created_at, format: :short) %></dd></div>
+              <div><dt><%= t('admin.translation_manager.user') %></dt><dd><%= backup.requested_by&.email || '—' %></dd></div>
+              <div><dt><%= t('admin.translation_manager.changes') %></dt><dd><%= %w[new changed removed].sum { |key| backup.counts.fetch(key, 0) } %></dd></div>
+            </dl>
+            <% if backup.completed? && policy(@language).restore_translation_backup? %>
+              <div class="translations-summary-actions"><%= link_to t('admin.translation_manager.restore'), restore_translation_backup_admin_language_path(@language, backup_id: backup.id), class: 'catalog-list-secondary-button', data: { turbo: false } %></div>
+            <% end %>
+          </article>
+        <% end %>
       </div>
       <%= render 'translation_pagination', key: 'translation_backups' %>
     <% else %>
