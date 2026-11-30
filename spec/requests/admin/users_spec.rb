@@ -182,6 +182,23 @@ RSpec.describe 'Admin::Users', type: :request do
       expect(required['class'].split).not_to include('hidden')
     end
 
+    it 'aligns the edit guidance with identity below the shared section navigation' do
+      target = add_member(create(:user, email: 'aligned-guidance@example.com'))
+
+      get edit_admin_user_path(target)
+
+      expect(response).to have_http_status(:ok)
+      document = Nokogiri::HTML(response.body)
+      form = document.at_css('form[data-controller="user-access"]')
+      navigation = document.at_css('.catalog-workspace > nav.catalog-nav')
+
+      expect(navigation).to be_present
+      expect(form.previous_element).to eq(navigation)
+      expect(form.at_css('nav.catalog-nav')).to be_nil
+      expect(form.at_css('section[aria-labelledby="users-identity-title"]')).to be_present
+      expect(form.at_css('aside[aria-label]')).to be_present
+    end
+
     it 'renders the edit form for an existing user' do
       target = add_member(create(:user, email: 'edit-profile@example.com'))
 
