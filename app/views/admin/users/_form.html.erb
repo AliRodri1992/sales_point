@@ -323,6 +323,10 @@
       <% end %>
 
       <footer class="flex flex-wrap items-center justify-end gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:px-6">
+        <p class="mr-auto text-xs text-slate-600" role="note">
+          <span class="font-bold text-rose-600" aria-hidden="true">*</span>
+          <%= t('admin.users.ui.required_field_note') %>
+        </p>
         <%= link_to t('admin.users.form.buttons.cancel'), editing ? admin_user_path(@user) : admin_users_path,
                     class: 'inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50' %>
         <%= form.submit submit_label, data: { user_access_target: 'submitButton' },
