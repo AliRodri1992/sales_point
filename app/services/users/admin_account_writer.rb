@@ -20,7 +20,8 @@ module Users
     end
 
     def save
-      validate_actor_scope!
+      return false unless validate_actor_scope!
+
       @user.assign_attributes(user_attributes)
       prepare_new_account if @user.new_record?
       role_ids = requested_role_ids
