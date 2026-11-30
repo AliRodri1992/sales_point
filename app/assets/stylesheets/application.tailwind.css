@@ -1576,6 +1576,23 @@ form[data-controller~="supplier-form"] [data-controller~="delta-select"] > butto
     transition-property: background-color, box-shadow !important;
 }
 
+/* Users: validation takes priority over emerald focus on native fields and Delta dropdowns. */
+form[data-controller~="user-access"] :is(input, select, textarea)[aria-invalid="true"]:not([type="checkbox"]),
+form[data-controller~="user-access"] [data-controller~="delta-select"] > button[aria-invalid="true"] {
+    border-color: #e11d48 !important;
+    background-color: #fff1f2 !important;
+    transition-property: background-color, box-shadow !important;
+}
+
+form[data-controller~="user-access"] :is(input, select, textarea)[aria-invalid="true"]:focus:not([type="checkbox"]),
+form[data-controller~="user-access"] [data-controller~="delta-select"] > button[aria-invalid="true"]:focus,
+form[data-controller~="user-access"] [data-controller~="delta-select"] > button[aria-invalid="true"]:focus-visible {
+    border-color: #e11d48 !important;
+    background-color: #fff1f2 !important;
+    outline-color: #e11d48;
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, .14) !important;
+}
+
 /* Respect reduced-motion settings for the sidebar width and drawer transition. */
 @media (prefers-reduced-motion: reduce) {
     #adminSidebar { transition: none; }
