@@ -96,7 +96,7 @@ module Users
       return false unless UserPolicy.new(@actor, @user).manage_status?
 
       access = Users::AdministrationAccess.new(actor: @actor, organization: @organization)
-      return false unless access.company?(transition_permission.delete_prefix('users.'))
+      return false unless access.company_grant?(transition_permission.delete_prefix('users.'))
       return true unless @user.admin?
 
       @actor.role?('super_admin') && !@user.role?('super_admin')
