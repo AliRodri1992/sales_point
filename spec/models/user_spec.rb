@@ -19,8 +19,8 @@ RSpec.describe User, type: :model do
       user = build(:user, user_type: 'unsupported')
 
       expect(user).to be_invalid
-      expect(user.errors.added?(:user_type, :inclusion, value: 'unsupported')).to be(true)
-      expect(user.errors.added?(:user_type, :blank)).to be(false)
+      expect(user.errors.of_kind?(:user_type, :inclusion)).to be(true)
+      expect(user.errors.of_kind?(:user_type, :blank)).to be(false)
     end
   end
 
