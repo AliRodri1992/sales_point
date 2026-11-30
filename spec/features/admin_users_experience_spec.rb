@@ -101,6 +101,87 @@ RSpec.describe 'Admin users redesigned screens', type: :feature, js: true do
     expect(page).to have_no_css('[data-user-access-target="emailError"]')
   end
 
+  scenario 'keeps email and the custom user-type dropdown red while invalid and focused' do
+    visit new_admin_user_path
+    fill_in 'Email address', with: 'not-an-email'
+    page.execute_script(<<~JS)
+      const select = document.getElementById('user_user_type')
+      select.value = ''
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+    JS
+
+    click_button 'Create user'
+
+    expect(page).to have_css('#user_email[aria-invalid="true"].input-field-error')
+    expect(page).to have_css('#user_user_type[aria-invalid="true"]', visible: :all)
+    expect(page).to have_css('#user_user_type_error')
+    expect(page).to have_css('[data-controller="delta-select"] > button[aria-invalid="true"]')
+    expect(page.evaluate_script('getComputedStyle(document.getElementById("user_email")).borderTopColor'))
+      .to eq('rgb(225, 29, 72)')
+
+    page.execute_script(<<~JS)
+      document.getElementById('user_user_type').closest('[data-controller~="delta-select"]')
+        .querySelector('button[data-delta-select-generated]').focus()
+    JS
+    color = page.evaluate_script(<<~JS)
+      getComputedStyle(document.getElementById('user_user_type')
+        .closest('[data-controller~="delta-select"]')
+        .querySelector('button[data-delta-select-generated]')).borderTopColor
+    JS
+    expect(color).to eq('rgb(225, 29, 72)')
+  end
+
+  scenario 'focuses the visible dropdown when user type is the first invalid field' do
+    visit new_admin_user_path
+    fill_in 'Email address', with: 'valid-user@example.com'
+    page.execute_script(<<~JS)
+      const select = document.getElementById('user_user_type')
+      select.value = ''
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+    JS
+    click_button 'Create user'
+
+    expect(page).to have_css('#user_user_type_error')
+    expect(page).to have_css('#user_user_type[aria-invalid="true"]', visible: :all)
+    expect(page.evaluate_script(<<~JS)).to be(true)
+      (() => {
+        const native = document.getElementById('user_user_type')
+        const trigger = native.closest('[data-controller~="delta-select"]')
+          .querySelector('button[data-delta-select-generated]')
+        return document.activeElement === trigger && trigger.getAttribute('aria-invalid') === 'true'
+      })()
+    JS
+  end
+
+  scenario 'clears corrected user validation errors without hiding errors on other fields' do
+    visit new_admin_user_path
+    fill_in 'Email address', with: 'not-an-email'
+    page.execute_script(<<~JS)
+      const select = document.getElementById('user_user_type')
+      select.value = ''
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+    JS
+    click_button 'Create user'
+
+    expect(page).to have_css('#user_email_error')
+    expect(page).to have_css('#user_user_type_error')
+
+    fill_in 'Email address', with: 'corrected@example.com'
+    expect(page).to have_css('#user_email[aria-invalid="false"]')
+    expect(page).to have_no_css('#user_email_error')
+    expect(page).to have_css('#user_user_type_error')
+
+    page.execute_script(<<~JS)
+      const select = document.getElementById('user_user_type')
+      select.value = 'employee'
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+    JS
+
+    expect(page).to have_css('#user_user_type[aria-invalid="false"]', visible: :all)
+    expect(page).to have_no_css('#user_user_type_error')
+    expect(page).to have_css('[data-controller="delta-select"] > button[aria-invalid="false"]')
+  end
+
   scenario 'edits branch access through accessible accordion checkboxes' do
     target = create(:user, username: 'Branch Employee')
     create(:organization_membership, organization:, user: target)
