@@ -60,8 +60,10 @@ RSpec.describe 'Audited users listing', type: :request do
     zulu = create(:user, username: 'ZuluSort', email: 'sort-direct-z@example.com')
     [alpha, zulu].each { |record| create(:organization_membership, user: record, organization:) }
 
-    { nil => ['AlphaSort', 'ZuluSort'], 'unknown' => ['AlphaSort', 'ZuluSort'],
-      'asc' => ['AlphaSort', 'ZuluSort'], 'desc' => ['ZuluSort', 'AlphaSort'] }.each do |direction, names|
+    ascending = %w[AlphaSort ZuluSort]
+    descending = %w[ZuluSort AlphaSort]
+    { nil => ascending, 'unknown' => ascending,
+      'asc' => ascending, 'desc' => descending }.each do |direction, names|
       get admin_users_path, params: { q: 'sort-direct-', sort: 'users.username', direction: }
       expect(response).to have_http_status(:ok)
       doc = Nokogiri::HTML(response.body)
@@ -74,10 +76,11 @@ RSpec.describe 'Audited users listing', type: :request do
   end
 
   it 'pluralizes results counts correctly in es, en and ko' do
+    counts = [0, 1, 2]
     { es: ['0 usuarios encontrados', '1 usuario encontrado', '2 usuarios encontrados'],
       en: ['0 users found', '1 user found', '2 users found'],
       ko: ['사용자 0명', '사용자 1명', '사용자 2명'] }.each do |locale, expected|
-      expect([0, 1, 2].map { |count| I18n.t('admin.users.ui.results_count', locale:, count:) })
+      expect(counts.map { |count| I18n.t('admin.users.ui.results_count', locale:, count:) })
         .to eq(expected)
     end
   end

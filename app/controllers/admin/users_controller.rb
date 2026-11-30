@@ -118,8 +118,7 @@ module Admin
       @per_page = table_page_size_for('users')
       @total_pages = [(@total_count / @per_page.to_f).ceil, 1].max
       @current_page = params[:page].to_i.clamp(1, @total_pages)
-      @effective_users_sort_column = effective_user_sort_column
-      @effective_users_sort_direction = effective_user_sort_direction
+      expose_effective_user_sort
       @users = apply_sorting(scope).limit(@per_page).offset((@current_page - 1) * @per_page)
     end
 

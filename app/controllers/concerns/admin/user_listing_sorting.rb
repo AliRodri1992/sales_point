@@ -13,6 +13,11 @@ module Admin
       self.class::SORT_DIRECTIONS.include?(params[:direction]) ? params[:direction] : 'asc'
     end
 
+    def expose_effective_user_sort
+      @effective_users_sort_column = effective_user_sort_column
+      @effective_users_sort_direction = effective_user_sort_direction
+    end
+
     def apply_sorting(scope)
       column = effective_user_sort_column
       direction = effective_user_sort_direction
