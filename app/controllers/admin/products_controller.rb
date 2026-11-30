@@ -33,7 +33,7 @@ module Admin
     end
 
     def new
-      @product = Product.new
+      @product = Product.new(organization: current_organization)
     end
 
     def edit; end

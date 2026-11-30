@@ -117,9 +117,9 @@
         <%= catalog_select(form, :sat_unit_key_id,
                            catalog_reference_choices(SatUnitKey.current.order(:code), product.sat_unit_key_id, label: :to_label),
                            label: t('admin.products.gallery_e.sat_unit'), include_blank: t('admin.products.gallery_e.select_unit')) %>
-        <%= catalog_select(form, :sat_tax_id,
-                           catalog_reference_choices(SatTax.active.for_products.order(:code), product.sat_tax_id),
-                           label: t('admin.products.form.sat_tax'), include_blank: t('admin.products.gallery_e.select_tax')) %>
+        <%= catalog_select(form, :tax_id,
+                           catalog_reference_choices(Tax.current.where(organization_id: product.organization_id).order(:code), product.tax_id),
+                           label: t('admin.products.form.tax'), include_blank: t('admin.products.gallery_e.select_tax')) %>
       </div>
     </section>
   </div>

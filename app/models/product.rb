@@ -14,7 +14,7 @@ class Product < ApplicationRecord
 
   belongs_to :category, optional: true
   belongs_to :sat_unit_key, optional: true
-  belongs_to :sat_tax, optional: true
+  belongs_to :tax, optional: true
 
   has_one_attached :image
   include ProductCommercialCatalog
@@ -102,7 +102,7 @@ class Product < ApplicationRecord
   private
 
   def valid_catalog_references
-    %i[category sat_unit_key sat_tax].each do |association|
+    %i[category sat_unit_key tax].each do |association|
       attribute = "#{association}_id"
       next unless will_save_change_to_attribute?(attribute) && public_send(attribute).present?
 
@@ -113,6 +113,7 @@ class Product < ApplicationRecord
   def valid_catalog_reference?(association)
     reference = public_send(association)
     return false unless reference
+    return reference.organization_id == organization_id && reference.active? && reference.valid_for_date? if association == :tax
     return true unless association == :category
 
     reference.organization_id == organization_id && reference.active? && reference.deleted_at.nil?

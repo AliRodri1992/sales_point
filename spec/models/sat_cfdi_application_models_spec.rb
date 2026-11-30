@@ -115,9 +115,9 @@ RSpec.describe 'SAT CFDI 4.0 application models', type: :model do
     expect(model.valid_on(Date.current).to_sql).to include('valid_from')
   end
 
-  it 'maps SatTaxCode to tax_codes and supports validity and soft deletion' do
-    model = SatTaxCode
-    expect(model.table_name).to eq('sat_tax_codes')
+  it 'maps SatTax to taxes and supports validity and soft deletion' do
+    model = SatTax
+    expect(model.table_name).to eq('sat_taxes')
     expect(model.column_names).to include('deleted_at', 'valid_from', 'valid_to')
     expect(model.respond_to?(:with_deleted)).to be(true)
     expect(model.valid_on(Date.current).to_sql).to include('valid_from')
@@ -210,5 +210,6 @@ RSpec.describe 'SAT CFDI 4.0 application models', type: :model do
 
   it 'connects tax rates to tax codes using SAT identifiers' do
     expect(SatTaxRate.reflect_on_association(:tax_code_catalog).foreign_key).to eq('tax_code')
+    expect(SatTaxRate.reflect_on_association(:tax_code_catalog).klass).to eq(SatTax)
   end
 end

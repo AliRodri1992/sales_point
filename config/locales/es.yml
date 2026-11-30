@@ -608,7 +608,7 @@ es:
         price: Precio
         price_hint: Precio de venta del producto.
         price_placeholder: ej. 199.99
-        sat_tax: Impuesto SAT
+        tax: Impuesto
         sat_unit_key: Unidad SAT
         sku: SKU
         sku_placeholder: ej. SKU-ABC12345

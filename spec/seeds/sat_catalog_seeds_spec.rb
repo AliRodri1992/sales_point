@@ -18,6 +18,8 @@ RSpec.describe 'SAT catalog seeds', type: :model do
     expect(SatPaymentMethodType.order(:code).pluck(:code)).to include('PUE', 'PPD')
     expect(SatPaymentMethod.find_by!(code: '03').description).to include('Transferencia')
     expect(SatCfdiUse.find_by!(code: 'G03').description).to eq('Gastos en general')
+    expect(SatTax.find_by!(code: '002').allows_transfer).to be(true)
+    expect(SatTax.find_by!(code: '001').allows_transfer).to be(false)
   end
 
   it 'does not overwrite edited values or duplicate rows when run repeatedly' do

@@ -8,10 +8,10 @@ RSpec.describe 'SAT catalog migration chronology', type: :model do
       Rails.root.glob('db/migrate/*_align_existing_sat_catalogs_with_cfdi40.rb')
   end
 
-  it 'places all 28 SAT catalog migrations before the initial countries migration' do
+  it 'places all 27 SAT catalog migrations before the initial countries migration' do
     versions = catalog_migrations.map { |path| path.basename.to_s.split('_').first }
 
-    expect(versions.size).to eq(28)
+    expect(versions.size).to eq(27)
     expect(versions.max).to be < '20260415180630'
     expect(versions.uniq.size).to eq(versions.size)
   end

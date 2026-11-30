@@ -5,7 +5,7 @@ class SatTaxRate < ApplicationRecord
   include SatCatalogValidity
 
   belongs_to :tax_code_catalog,
-             class_name: 'SatTaxCode',
+             class_name: 'SatTax',
              foreign_key: :tax_code,
              primary_key: :code,
              inverse_of: :rates,

@@ -3,7 +3,7 @@
 ## Diagnóstico y alcance
 
 `db:seed` ahora incluye claves básicas **no exhaustivas** para las tablas fiscales
-más usadas y permite cargar CSV completos y verificables para los 27 catálogos.
+más usadas y permite cargar CSV completos y verificables para los 26 catálogos.
 No se deben considerar las claves de referencia como la publicación íntegra del SAT.
 
 - **Incluidos como claves iniciales:** CFDI (uso, comprobante, objeto,
@@ -14,8 +14,10 @@ No se deben considerar las claves de referencia como la publicación íntegra de
   servicios, unidades, países, claves postales, colonias, estados, localidades,
   municipios, aduanas, patentes y pedimentos, rangos de tasas/cuotas, bancos,
   monedas, regímenes, y el resto de catálogos SAT.
-- `SatTax` es una configuración interna de impuestos y **no equivale** al
-  catálogo `c_Impuesto`; no insertar configuraciones fiscales por suposición.
+- `SatTax` representa el catálogo oficial `c_Impuesto` (`sat_taxes.csv`).
+  `Tax` contiene configuraciones operativas por organización; las semillas de
+  demostración no son parte del catálogo SAT. No utilizar el CSV antiguo
+  `sat_tax_codes.csv` ni el formato legado de `sat_taxes.csv`.
 
 ## Fuente y formato
 

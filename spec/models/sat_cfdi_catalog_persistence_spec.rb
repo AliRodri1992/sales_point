@@ -21,7 +21,7 @@ RSpec.describe 'SAT CFDI 4.0 catalog persistence', type: :model do
     ['sat_tax_rates', %w[catalog_key],
      { catalog_key: '002/Tasa/transfer/0.16', description: 'IVA',
        tax_code: '002', factor_type: 'Tasa', tax_type: 'transfer' }],
-    ['sat_tax_codes', %w[code], { code: '002', description: 'IVA' }],
+    ['sat_taxes', %w[code], { code: '002', description: 'IVA' }],
     ['sat_neighborhoods', %w[postal_code code],
      { code: '0001', description: 'Colonia', postal_code: '01000' }],
     ['sat_states', %w[country_code code],

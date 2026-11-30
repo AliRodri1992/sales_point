@@ -87,7 +87,7 @@ module CatalogDesignHelper
 
     record = scope.klass.with_deleted.find_by(id: selected_id)
     return unless record
-    return record unless record.is_a?(Category)
+    return record unless record.is_a?(Category) || record.is_a?(Tax)
 
     record if current_organization && record.organization_id == current_organization.id
   end

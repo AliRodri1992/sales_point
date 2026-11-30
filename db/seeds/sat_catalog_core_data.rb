@@ -14,7 +14,7 @@ module SatCatalogCoreData
       '01' => 'No objeto de impuesto', '02' => 'Sí objeto de impuesto',
       '03' => 'Sí objeto del impuesto y no obligado al desglose'
     },
-    SatTaxCode => {
+    SatTax => {
       '001' => 'ISR', '002' => 'IVA', '003' => 'IEPS'
     },
     SatExportType => {

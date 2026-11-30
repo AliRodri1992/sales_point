@@ -682,6 +682,12 @@ SeedConsole.track('Categorías', Category) do
   end
 end
 
+require_relative 'seeds/tax_examples'
+SeedConsole.track('Impuestos', Tax) do
+  organization = Organization.find_by!(tax_id: SupplierExamples::ORGANIZATION_TAX_ID)
+  TaxExamples.seed!(organization:)
+end
+
 SeedConsole.track('Productos', Product) do
   organization = Organization.find_by!(tax_id: SupplierExamples::ORGANIZATION_TAX_ID)
   categories = organization.categories.not_deleted.available.order(:id).to_a
@@ -701,6 +707,7 @@ SeedConsole.track('Productos', Product) do
       sku: format('SKU-DELTA-%04d', number),
       barcode: format('75000000%05d', number),
       category: categories[index % categories.length],
+      tax: organization.taxes.current.find_by(code: 'IVA16'),
       status: (number % 5).zero? ? :inactive : :active
     )
   end

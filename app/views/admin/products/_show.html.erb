@@ -101,7 +101,7 @@
 
 <section class="catalog-card"><%= catalog_heading(t('admin.catalog_design.identity'), t('admin.catalog_design.product_identity_hint'), icon: 'cube') %>
 <%= render 'section_help', section: 'details-identity', title: t('admin.catalog_design.identity'), hint: t('admin.catalog_design.product_identity_hint') %><dl class="catalog-card-body catalog-definition">
-<% { code: product.code, sku: product.sku, barcode: product.barcode, description: product.description, category: product.category&.name, sat_unit_key: product.sat_unit_key&.description, sat_tax: product.sat_tax&.name, cost: product.cost ? product_money(product.cost) : '—' }.each do |key, value| %><div><dt><%= t("admin.products.form.#{key}") %></dt><dd><%= value.presence || '—' %></dd></div><% end %>
+<% { code: product.code, sku: product.sku, barcode: product.barcode, description: product.description, category: product.category&.name, sat_unit_key: product.sat_unit_key&.description, tax: product.tax&.name, cost: product.cost ? product_money(product.cost) : '—' }.each do |key, value| %><div><dt><%= t("admin.products.form.#{key}") %></dt><dd><%= value.presence || '—' %></dd></div><% end %>
 </dl></section>
 
 <section class="catalog-card"><%= catalog_heading(t('admin.catalog_design.price_history'), t('admin.catalog_design.price_approval_hint'), icon: 'clock') %>

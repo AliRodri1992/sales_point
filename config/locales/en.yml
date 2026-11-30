@@ -604,7 +604,7 @@ en:
         price: Price
         price_hint: Product sale price.
         price_placeholder: e.g. 199.99
-        sat_tax: SAT tax
+        tax: Tax
         sat_unit_key: SAT unit
         sku: SKU
         sku_placeholder: e.g. SKU-ABC12345

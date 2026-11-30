@@ -90,7 +90,7 @@ module Admin
     def product_params
       params.expect(product: [
                       :code, :name, :description, :price, :cost, :barcode, :sku, :category_id,
-                      :sat_unit_key_id, :sat_tax_id, :tracking_mode, :status, :image, :image_signed_id,
+                      :sat_unit_key_id, :tax_id, :tracking_mode, :status, :image, :image_signed_id,
                       :position, :featured, :price_change_reason,
                       { product_variants_attributes: [%i[id name sku status size color model client_key]],
                         product_presentations_attributes: [%i[id name units status client_key]],

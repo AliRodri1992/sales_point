@@ -27,7 +27,6 @@ module SatCatalogCsv
     'sat_product_service_keys' => [SatProductServiceKey, %w[code]],
     'sat_relationship_types' => [SatRelationshipType, %w[code]],
     'sat_states' => [SatState, %w[country_code code]],
-    'sat_tax_codes' => [SatTaxCode, %w[code]],
     'sat_tax_objects' => [SatTaxObject, %w[code]],
     'sat_tax_rates' => [SatTaxRate, %w[catalog_key]],
     'sat_taxes' => [SatTax, %w[code]],

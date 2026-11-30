@@ -600,7 +600,7 @@ ko:
         price: 판매 가격
         price_hint: 상품 판매 가격입니다.
         price_placeholder: '예: 199.99'
-        sat_tax: SAT 세금
+        tax: 세금
         sat_unit_key: SAT 단위
         sku: SKU
         sku_placeholder: '예: SKU-ABC12345'

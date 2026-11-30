@@ -1143,7 +1143,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
     t.string "sku"
     t.bigint "category_id"
     t.bigint "sat_unit_key_id"
-    t.bigint "sat_tax_id"
+    t.bigint "tax_id"
     t.string "status", default: "active", null: false
     t.datetime "deleted_at", precision: nil
     t.datetime "created_at", null: false
@@ -1168,8 +1168,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
     t.index ["organization_id"], name: "index_products_on_organization_id"
     t.index ["position"], name: "index_products_on_position"
     t.index ["preferred_supplier_id"], name: "index_products_on_preferred_supplier_id"
-    t.index ["sat_tax_id"], name: "index_products_on_sat_tax_id"
     t.index ["sat_unit_key_id"], name: "index_products_on_sat_unit_key_id"
+    t.index ["tax_id"], name: "index_products_on_tax_id"
     t.check_constraint "tracking_mode::text = ANY (ARRAY['none'::character varying::text, 'lot'::character varying::text, 'serial'::character varying::text])", name: "chk_products_tracking_mode"
   end
 
@@ -1817,24 +1817,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
     t.check_constraint "valid_from IS NULL OR valid_to IS NULL OR valid_to >= valid_from", name: "chk_sat_states_validity"
   end
 
-  create_table "sat_tax_codes", force: :cascade do |t|
-    t.string "code", limit: 3, null: false
-    t.string "description", limit: 255, null: false
-    t.boolean "allows_withholding", default: false, null: false
-    t.boolean "allows_transfer", default: false, null: false
-    t.date "valid_from"
-    t.date "valid_to"
-    t.boolean "status", default: true, null: false
-    t.datetime "deleted_at", precision: nil
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["code"], name: "idx_sat_tax_codes_active_key", unique: true, where: "(deleted_at IS NULL)"
-    t.index ["deleted_at"], name: "index_sat_tax_codes_on_deleted_at"
-    t.index ["valid_from", "valid_to"], name: "idx_sat_tax_codes_validity"
-    t.check_constraint "code::text ~ '^[0-9]{3}$'::text", name: "chk_sat_tax_codes_code_format"
-    t.check_constraint "valid_from IS NULL OR valid_to IS NULL OR valid_to >= valid_from", name: "chk_sat_tax_codes_validity"
-  end
-
   create_table "sat_tax_objects", force: :cascade do |t|
     t.string "code", limit: 2, null: false
     t.string "description", limit: 255, null: false
@@ -1877,33 +1859,1005 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_000001) do
   end
 
   create_table "sat_taxes", force: :cascade do |t|
-    t.string "code", null: false
-    t.string "name", null: false
-    t.string "tax_type", default: "transfer", null: false
-    t.string "factor_type", default: "rate", null: false
-    t.string "description", limit: 255
-    t.string "applies_to"
-    t.integer "priority", default: 1, null: false
-    t.boolean "is_retainable", default: false
-    t.boolean "is_transferrable", default: true
+    t.string "code", limit: 3, null: false
+    t.string "description", limit: 255, null: false
+    t.boolean "allows_withholding", default: false, null: false
+    t.boolean "allows_transfer", default: false, null: false
     t.date "valid_from"
     t.date "valid_to"
-    t.boolean "status", default: true
+    t.boolean "status", default: true, null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "idx_sat_taxes_active_key", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["deleted_at"], name: "index_sat_taxes_on_deleted_at"
+    t.index ["valid_from", "valid_to"], name: "idx_sat_taxes_validity"
+    t.check_constraint "code::text ~ '^[0-9]{3}
+  create_table "sat_unit_keys", force: :cascade do |t|
+    t.string "code", limit: 5, null: false
+    t.string "description", limit: 255, null: false
+    t.string "symbol", limit: 10
+    t.datetime "valid_from", precision: nil
+    t.datetime "valid_to", precision: nil
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "deleted_at", precision: nil
-    t.index "lower(TRIM(BOTH FROM code))", name: "index_sat_taxes_on_LOWER_TRIM_code", unique: true, where: "(deleted_at IS NULL)"
-    t.index ["applies_to"], name: "index_sat_taxes_on_applies_to"
-    t.index ["factor_type"], name: "index_sat_taxes_on_factor_type"
-    t.index ["status", "deleted_at"], name: "index_sat_taxes_on_status_and_deleted_at"
-    t.index ["status"], name: "index_sat_taxes_on_status"
-    t.index ["tax_type"], name: "index_sat_taxes_on_tax_type"
-    t.index ["valid_from", "valid_to"], name: "index_sat_taxes_on_valid_from_and_valid_to", where: "(deleted_at IS NULL)"
-    t.check_constraint "(applies_to::text = ANY (ARRAY['product'::character varying::text, 'service'::character varying::text, 'both'::character varying::text])) OR applies_to IS NULL"
-    t.check_constraint "factor_type::text = ANY (ARRAY['rate'::character varying::text, 'quota'::character varying::text, 'exempt'::character varying::text])"
-    t.check_constraint "tax_type::text = 'transfer'::text AND is_transferrable = true OR tax_type::text = 'withheld'::text AND is_retainable = true"
-    t.check_constraint "tax_type::text = ANY (ARRAY['transfer'::character varying::text, 'withheld'::character varying::text])"
-    t.check_constraint "valid_to IS NULL OR valid_from IS NULL OR valid_to >= valid_from"
+    t.index ["code"], name: "index_sat_unit_keys_on_code", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["deleted_at"], name: "index_sat_unit_keys_on_deleted_at"
+    t.index ["valid_from"], name: "index_sat_unit_keys_on_valid_from"
+    t.index ["valid_to"], name: "index_sat_unit_keys_on_valid_to"
+    t.check_constraint "code::text = upper(code::text)", name: "chk_sat_unit_keys_upper_code"
+    t.check_constraint "valid_to IS NULL OR valid_from IS NULL OR valid_to >= valid_from", name: "chk_sat_unit_keys_valid_range"
+  end
+
+  create_table "sat_voucher_types", force: :cascade do |t|
+    t.string "code", limit: 1, null: false
+    t.string "description", limit: 255, null: false
+    t.date "valid_from"
+    t.date "valid_to"
+    t.boolean "status", default: true, null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "idx_sat_voucher_types_active_key", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["deleted_at"], name: "index_sat_voucher_types_on_deleted_at"
+    t.index ["valid_from", "valid_to"], name: "idx_sat_voucher_types_validity"
+    t.check_constraint "code::text ~ '^[IETNP]$'::text", name: "chk_sat_voucher_types_code_format"
+    t.check_constraint "valid_from IS NULL OR valid_to IS NULL OR valid_to >= valid_from", name: "chk_sat_voucher_types_validity"
+  end
+
+  create_table "supplier_bank_accounts", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.bigint "supplier_id", null: false
+    t.string "sat_bank_code", limit: 3
+    t.string "bank_name", limit: 120
+    t.string "holder_name", limit: 180, null: false
+    t.string "clabe"
+    t.string "last_four", limit: 4
+    t.string "account_type", limit: 30
+    t.string "status", limit: 20, default: "active", null: false
+    t.string "verification_status", limit: 20, default: "pending", null: false
+    t.datetime "verified_at", precision: nil
+    t.string "blocked_reason", limit: 500
+    t.boolean "primary", default: false, null: false
+    t.string "currency_code", limit: 3, default: "MXN", null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["deleted_at"], name: "index_supplier_bank_accounts_on_deleted_at"
+    t.index ["organization_id", "supplier_id", "primary"], name: "idx_supplier_bank_accounts_org_supplier"
+    t.index ["organization_id", "supplier_id", "status"], name: "idx_supplier_bank_account_status"
+    t.index ["organization_id"], name: "index_supplier_bank_accounts_on_organization_id"
+    t.index ["sat_bank_code"], name: "index_supplier_bank_accounts_on_sat_bank_code"
+    t.index ["supplier_id", "primary"], name: "idx_supplier_one_primary_bank_account", unique: true, where: "((\"primary\" = true) AND (deleted_at IS NULL))"
+    t.index ["supplier_id"], name: "index_supplier_bank_accounts_on_supplier_id"
+  end
+
+  create_table "supplier_credit_allocations", force: :cascade do |t|
+    t.datetime "deleted_at", precision: nil
+    t.bigint "organization_id", null: false
+    t.bigint "supplier_credit_note_id", null: false
+    t.bigint "account_payable_id", null: false
+    t.decimal "amount", precision: 18, scale: 2, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_payable_id"], name: "index_supplier_credit_allocations_on_account_payable_id"
+    t.index ["organization_id"], name: "index_supplier_credit_allocations_on_organization_id"
+    t.index ["supplier_credit_note_id", "account_payable_id"], name: "idx_supplier_credit_allocation_unique", unique: true
+    t.index ["supplier_credit_note_id"], name: "index_supplier_credit_allocations_on_supplier_credit_note_id"
+    t.check_constraint "amount > 0::numeric", name: "chk_supplier_credit_allocation_amount"
+  end
+
+  create_table "supplier_credit_notes", force: :cascade do |t|
+    t.datetime "deleted_at", precision: nil
+    t.bigint "organization_id", null: false
+    t.bigint "supplier_id", null: false
+    t.bigint "currency_id", null: false
+    t.bigint "supplier_invoice_id"
+    t.bigint "purchase_return_id"
+    t.bigint "created_by_id", null: false
+    t.string "uuid", limit: 36
+    t.string "folio", limit: 60
+    t.date "issued_on", null: false
+    t.decimal "total", precision: 18, scale: 2, null: false
+    t.string "status", limit: 20, default: "draft", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_by_id"], name: "index_supplier_credit_notes_on_created_by_id"
+    t.index ["currency_id"], name: "index_supplier_credit_notes_on_currency_id"
+    t.index ["organization_id", "uuid"], name: "idx_supplier_credit_notes_org_uuid", unique: true, where: "(uuid IS NOT NULL)"
+    t.index ["organization_id"], name: "index_supplier_credit_notes_on_organization_id"
+    t.index ["purchase_return_id"], name: "index_supplier_credit_notes_on_purchase_return_id"
+    t.index ["supplier_id"], name: "index_supplier_credit_notes_on_supplier_id"
+    t.index ["supplier_invoice_id"], name: "index_supplier_credit_notes_on_supplier_invoice_id"
+    t.check_constraint "total > 0::numeric", name: "chk_supplier_credit_note_amount"
+  end
+
+  create_table "supplier_documents", force: :cascade do |t|
+    t.bigint "supplier_id", null: false
+    t.bigint "attachment_id", null: false
+    t.bigint "previous_version_id"
+    t.bigint "uploaded_by_id"
+    t.bigint "updated_by_id"
+    t.bigint "deleted_by_id"
+    t.string "series_id", null: false
+    t.integer "revision_number", default: 1, null: false
+    t.boolean "current_version", default: true, null: false
+    t.string "category", default: "other", null: false
+    t.string "status", default: "active", null: false
+    t.string "description", limit: 300
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["attachment_id"], name: "index_supplier_documents_on_attachment_id", unique: true
+    t.index ["deleted_by_id"], name: "index_supplier_documents_on_deleted_by_id"
+    t.index ["previous_version_id"], name: "index_supplier_documents_on_previous_version_id"
+    t.index ["supplier_id", "current_version", "deleted_at"], name: "idx_supplier_document_listing"
+    t.index ["supplier_id", "series_id", "revision_number"], name: "idx_supplier_document_version", unique: true
+    t.index ["supplier_id"], name: "index_supplier_documents_on_supplier_id"
+    t.index ["updated_by_id"], name: "index_supplier_documents_on_updated_by_id"
+    t.index ["uploaded_by_id"], name: "index_supplier_documents_on_uploaded_by_id"
+  end
+
+  create_table "supplier_event_deliveries", force: :cascade do |t|
+    t.bigint "supplier_id", null: false
+    t.bigint "recipient_id", null: false
+    t.string "event_key", limit: 64, null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_key"], name: "index_supplier_event_deliveries_on_event_key", unique: true
+    t.index ["recipient_id"], name: "index_supplier_event_deliveries_on_recipient_id"
+    t.index ["supplier_id"], name: "index_supplier_event_deliveries_on_supplier_id"
+  end
+
+  create_table "supplier_events", force: :cascade do |t|
+    t.bigint "supplier_id", null: false
+    t.bigint "branch_id", null: false
+    t.bigint "created_by_id"
+    t.string "title", limit: 150, null: false
+    t.string "kind", null: false
+    t.datetime "starts_at", precision: nil, null: false
+    t.datetime "ends_at", precision: nil
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "all_day", default: false, null: false
+    t.string "status", default: "scheduled", null: false
+    t.index ["branch_id"], name: "index_supplier_events_on_branch_id"
+    t.index ["created_by_id"], name: "index_supplier_events_on_created_by_id"
+    t.index ["deleted_at"], name: "index_supplier_events_on_deleted_at"
+    t.index ["supplier_id", "starts_at"], name: "idx_supplier_events_by_date"
+    t.index ["supplier_id", "status", "starts_at"], name: "idx_supplier_events_status_date"
+    t.index ["supplier_id"], name: "index_supplier_events_on_supplier_id"
+    t.check_constraint "ends_at IS NULL OR ends_at > starts_at", name: "chk_supplier_event_period"
+    t.check_constraint "status::text = ANY (ARRAY['scheduled'::character varying::text, 'completed'::character varying::text, 'cancelled'::character varying::text])", name: "chk_supplier_event_status"
+  end
+
+  create_table "supplier_invoice_lines", force: :cascade do |t|
+    t.datetime "deleted_at", precision: nil
+    t.bigint "supplier_invoice_id", null: false
+    t.string "description", limit: 500, null: false
+    t.decimal "quantity", precision: 18, scale: 6, null: false
+    t.decimal "unit_price", precision: 18, scale: 6, null: false
+    t.decimal "amount", precision: 18, scale: 2, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["supplier_invoice_id"], name: "index_supplier_invoice_lines_on_supplier_invoice_id"
+    t.check_constraint "quantity > 0::numeric AND unit_price >= 0::numeric AND amount >= 0::numeric", name: "chk_supplier_invoice_lines"
+  end
+
+  create_table "supplier_invoice_receipts", force: :cascade do |t|
+    t.datetime "deleted_at", precision: nil
+    t.bigint "supplier_invoice_id", null: false
+    t.bigint "goods_receipt_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["goods_receipt_id"], name: "index_supplier_invoice_receipts_on_goods_receipt_id"
+    t.index ["supplier_invoice_id", "goods_receipt_id"], name: "idx_supplier_invoice_receipt_unique", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["supplier_invoice_id"], name: "index_supplier_invoice_receipts_on_supplier_invoice_id"
+  end
+
+  create_table "supplier_invoices", force: :cascade do |t|
+    t.datetime "deleted_at", precision: nil
+    t.bigint "organization_id", null: false
+    t.bigint "supplier_id", null: false
+    t.bigint "purchase_order_id"
+    t.bigint "currency_id", null: false
+    t.bigint "created_by_id", null: false
+    t.string "uuid", limit: 36
+    t.string "series", limit: 30
+    t.string "folio", limit: 60
+    t.string "issuer_rfc", limit: 13
+    t.string "receiver_rfc", limit: 13
+    t.string "payment_method", limit: 3
+    t.date "issued_on", null: false
+    t.date "received_on", null: false
+    t.date "due_on", null: false
+    t.decimal "exchange_rate", precision: 18, scale: 8, default: "1.0", null: false
+    t.decimal "subtotal", precision: 18, scale: 2, default: "0.0", null: false
+    t.decimal "discount", precision: 18, scale: 2, default: "0.0", null: false
+    t.decimal "tax_amount", precision: 18, scale: 2, default: "0.0", null: false
+    t.decimal "total", precision: 18, scale: 2, null: false
+    t.string "status", limit: 20, default: "draft", null: false
+    t.string "source", limit: 20, default: "manual", null: false
+    t.datetime "posted_at"
+    t.datetime "cancelled_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "sat_status", limit: 30
+    t.string "sat_response_code", limit: 120
+    t.datetime "sat_verified_at"
+    t.index ["created_by_id"], name: "index_supplier_invoices_on_created_by_id"
+    t.index ["currency_id"], name: "index_supplier_invoices_on_currency_id"
+    t.index ["organization_id", "due_on", "status"], name: "idx_on_organization_id_due_on_status_b67ca610f8"
+    t.index ["organization_id", "uuid"], name: "idx_supplier_invoices_org_uuid", unique: true, where: "(uuid IS NOT NULL)"
+    t.index ["organization_id"], name: "index_supplier_invoices_on_organization_id"
+    t.index ["purchase_order_id"], name: "index_supplier_invoices_on_purchase_order_id"
+    t.index ["supplier_id", "issued_on"], name: "index_supplier_invoices_on_supplier_id_and_issued_on"
+    t.index ["supplier_id"], name: "index_supplier_invoices_on_supplier_id"
+    t.check_constraint "total >= 0::numeric AND subtotal >= 0::numeric AND discount >= 0::numeric AND tax_amount >= 0::numeric AND exchange_rate > 0::numeric", name: "chk_supplier_invoices_amounts"
+  end
+
+  create_table "supplier_payment_allocations", force: :cascade do |t|
+    t.datetime "deleted_at", precision: nil
+    t.bigint "organization_id", null: false
+    t.bigint "supplier_payment_id", null: false
+    t.bigint "account_payable_id", null: false
+    t.decimal "amount", precision: 18, scale: 2, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_payable_id"], name: "index_supplier_payment_allocations_on_account_payable_id"
+    t.index ["organization_id"], name: "index_supplier_payment_allocations_on_organization_id"
+    t.index ["supplier_payment_id", "account_payable_id"], name: "idx_supplier_payment_allocation_unique", unique: true
+    t.index ["supplier_payment_id"], name: "index_supplier_payment_allocations_on_supplier_payment_id"
+    t.check_constraint "amount > 0::numeric", name: "chk_supplier_payment_allocation_amount"
+  end
+
+  create_table "supplier_payments", force: :cascade do |t|
+    t.datetime "deleted_at", precision: nil
+    t.bigint "organization_id", null: false
+    t.bigint "supplier_id", null: false
+    t.bigint "currency_id", null: false
+    t.bigint "supplier_bank_account_id"
+    t.bigint "created_by_id", null: false
+    t.date "paid_on", null: false
+    t.decimal "amount", precision: 18, scale: 2, null: false
+    t.string "reference", limit: 120
+    t.string "status", limit: 20, default: "draft", null: false
+    t.datetime "posted_at"
+    t.datetime "reversed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_by_id"], name: "index_supplier_payments_on_created_by_id"
+    t.index ["currency_id"], name: "index_supplier_payments_on_currency_id"
+    t.index ["organization_id", "supplier_id", "paid_on"], name: "idx_on_organization_id_supplier_id_paid_on_892ea8c286"
+    t.index ["organization_id"], name: "index_supplier_payments_on_organization_id"
+    t.index ["supplier_bank_account_id"], name: "index_supplier_payments_on_supplier_bank_account_id"
+    t.index ["supplier_id"], name: "index_supplier_payments_on_supplier_id"
+    t.check_constraint "amount > 0::numeric", name: "chk_supplier_payment_amount"
+  end
+
+  create_table "supplier_product_prices", force: :cascade do |t|
+    t.bigint "supplier_product_id", null: false
+    t.bigint "currency_id", null: false
+    t.bigint "recorded_by_id"
+    t.decimal "purchase_price", precision: 14, scale: 4, null: false
+    t.string "presentation_name", limit: 80, null: false
+    t.decimal "units_per_package", precision: 14, scale: 4, null: false
+    t.decimal "discount_percent", precision: 6, scale: 3, default: "0.0", null: false
+    t.decimal "freight_amount", precision: 14, scale: 4, default: "0.0", null: false
+    t.decimal "nonrecoverable_tax", precision: 14, scale: 4, default: "0.0", null: false
+    t.date "effective_on", null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", precision: nil, null: false
+    t.index ["currency_id"], name: "index_supplier_product_prices_on_currency_id"
+    t.index ["recorded_by_id"], name: "index_supplier_product_prices_on_recorded_by_id"
+    t.index ["supplier_product_id", "effective_on", "created_at"], name: "idx_supplier_prices_history"
+    t.index ["supplier_product_id"], name: "index_supplier_product_prices_on_supplier_product_id"
+    t.check_constraint "units_per_package > 0::numeric AND purchase_price >= 0::numeric", name: "chk_supplier_history_values"
+  end
+
+  create_table "supplier_products", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.bigint "supplier_id", null: false
+    t.bigint "product_id", null: false
+    t.bigint "currency_id", null: false
+    t.string "supplier_sku", limit: 80
+    t.string "supplier_barcode", limit: 80
+    t.string "presentation_name", limit: 80, default: "Unit", null: false
+    t.decimal "units_per_package", precision: 14, scale: 4, default: "1.0", null: false
+    t.decimal "purchase_price", precision: 14, scale: 4, default: "0.0", null: false
+    t.decimal "discount_percent", precision: 6, scale: 3, default: "0.0", null: false
+    t.decimal "freight_amount", precision: 14, scale: 4, default: "0.0", null: false
+    t.decimal "nonrecoverable_tax", precision: 14, scale: 4, default: "0.0", null: false
+    t.decimal "minimum_quantity", precision: 14, scale: 4, default: "1.0", null: false
+    t.integer "lead_time_days", default: 0, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["currency_id"], name: "index_supplier_products_on_currency_id"
+    t.index ["organization_id", "supplier_id", "product_id", "presentation_name"], name: "idx_supplier_products_active_pair", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["organization_id"], name: "index_supplier_products_on_organization_id"
+    t.index ["product_id"], name: "index_supplier_products_on_product_id"
+    t.index ["supplier_id"], name: "index_supplier_products_on_supplier_id"
+    t.check_constraint "discount_percent >= 0::numeric AND discount_percent <= 100::numeric", name: "chk_supplier_product_discount"
+    t.check_constraint "purchase_price >= 0::numeric AND freight_amount >= 0::numeric AND nonrecoverable_tax >= 0::numeric", name: "chk_supplier_product_costs"
+    t.check_constraint "units_per_package > 0::numeric", name: "chk_supplier_product_factor"
+  end
+
+  create_table "supplier_schedule_exceptions", force: :cascade do |t|
+    t.bigint "supplier_id", null: false
+    t.bigint "branch_id"
+    t.bigint "supplier_schedule_id"
+    t.bigint "created_by_id"
+    t.date "starts_on", null: false
+    t.date "ends_on"
+    t.string "reason", null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["branch_id"], name: "index_supplier_schedule_exceptions_on_branch_id"
+    t.index ["created_by_id"], name: "index_supplier_schedule_exceptions_on_created_by_id"
+    t.index ["deleted_at"], name: "index_supplier_schedule_exceptions_on_deleted_at"
+    t.index ["supplier_id", "starts_on"], name: "idx_on_supplier_id_starts_on_0b80f77e34"
+    t.index ["supplier_id"], name: "index_supplier_schedule_exceptions_on_supplier_id"
+    t.index ["supplier_schedule_id"], name: "index_supplier_schedule_exceptions_on_supplier_schedule_id"
+  end
+
+  create_table "supplier_schedules", force: :cascade do |t|
+    t.bigint "supplier_id", null: false
+    t.bigint "branch_id", null: false
+    t.string "kind", null: false
+    t.integer "weekday", null: false
+    t.time "starts_at", null: false
+    t.time "ends_at"
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["branch_id"], name: "index_supplier_schedules_on_branch_id"
+    t.index ["deleted_at"], name: "index_supplier_schedules_on_deleted_at"
+    t.index ["supplier_id", "branch_id", "kind", "weekday", "starts_at"], name: "idx_supplier_schedules_unique_slot", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["supplier_id"], name: "index_supplier_schedules_on_supplier_id"
+    t.check_constraint "kind::text = ANY (ARRAY['visit'::character varying::text, 'order'::character varying::text, 'delivery'::character varying::text])", name: "chk_supplier_schedules_kind"
+    t.check_constraint "weekday >= 0 AND weekday <= 6", name: "chk_supplier_schedules_weekday"
+    t.exclusion_constraint "supplier_id WITH =, branch_id WITH =, kind WITH =, weekday WITH =, int4range((EXTRACT(epoch FROM starts_at))::integer, COALESCE((EXTRACT(epoch FROM ends_at))::integer, ((EXTRACT(epoch FROM starts_at))::integer + 60)), '[)'::text) WITH &&", where: "deleted_at IS NULL", using: :gist, name: "supplier_schedules_no_overlap"
+  end
+
+  create_table "suppliers", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.string "code", limit: 30, null: false
+    t.string "name", limit: 150, null: false
+    t.string "email", limit: 150
+    t.string "rfc", limit: 13
+    t.bigint "sat_fiscal_regime_id"
+    t.string "status", limit: 20, default: "active", null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "legal_name", limit: 150
+    t.string "trade_name", limit: 150
+    t.string "alias_name", limit: 100
+    t.string "classification", limit: 30
+    t.string "person_type", limit: 20
+    t.integer "credit_days", default: 0, null: false
+    t.decimal "credit_limit", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "discount_percent", precision: 5, scale: 2, default: "0.0", null: false
+    t.decimal "minimum_order_amount", precision: 15, scale: 2, default: "0.0", null: false
+    t.bigint "currency_id", null: false
+    t.bigint "responsible_user_id"
+    t.text "tags", default: [], null: false, array: true
+    t.string "foreign_tax_id", limit: 80
+    t.index ["currency_id"], name: "index_suppliers_on_currency_id"
+    t.index ["deleted_at"], name: "index_suppliers_on_deleted_at"
+    t.index ["email"], name: "index_suppliers_on_email"
+    t.index ["organization_id", "code"], name: "idx_suppliers_organization_code_active", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["organization_id", "name"], name: "idx_suppliers_org_name_active", where: "(deleted_at IS NULL)"
+    t.index ["organization_id", "rfc"], name: "idx_suppliers_organization_rfc_active", unique: true, where: "((rfc IS NOT NULL) AND ((rfc)::text <> ''::text) AND (deleted_at IS NULL))"
+    t.index ["organization_id", "status", "name"], name: "idx_suppliers_org_status_name_active", where: "(deleted_at IS NULL)"
+    t.index ["organization_id"], name: "index_suppliers_on_organization_id"
+    t.index ["responsible_user_id"], name: "index_suppliers_on_responsible_user_id"
+    t.index ["sat_fiscal_regime_id"], name: "index_suppliers_on_sat_fiscal_regime_id"
+    t.index ["status"], name: "index_suppliers_on_status"
+    t.check_constraint "code::text = btrim(code::text) AND code::text <> ''::text AND code::text ~ '^[A-Za-z0-9_-]+$'::text", name: "chk_suppliers_code_format"
+    t.check_constraint "credit_days >= 0 AND credit_days <= 365", name: "chk_supplier_credit_days"
+    t.check_constraint "credit_limit >= 0::numeric AND minimum_order_amount >= 0::numeric", name: "chk_supplier_amounts"
+    t.check_constraint "discount_percent >= 0::numeric AND discount_percent <= 100::numeric", name: "chk_supplier_discount"
+    t.check_constraint "name::text = btrim(name::text) AND name::text <> ''::text", name: "chk_suppliers_name_format"
+    t.check_constraint "rfc IS NULL OR rfc::text = ''::text OR rfc::text ~ '^[A-Z&Ñ]{3,4}[0-9]{6}[A-Z0-9]{3}$'::text", name: "chk_suppliers_rfc_format"
+    t.check_constraint "status::text = ANY (ARRAY['active'::character varying::text, 'inactive'::character varying::text])", name: "chk_suppliers_status"
+  end
+
+  create_table "system_role_permission_audit_events", force: :cascade do |t|
+    t.bigint "system_role_id", null: false
+    t.bigint "actor_id"
+    t.jsonb "added_permission_codes", default: [], null: false
+    t.jsonb "removed_permission_codes", default: [], null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "deleted_at", precision: nil
+    t.string "source", default: "user", null: false
+    t.index ["actor_id"], name: "index_system_role_permission_audit_events_on_actor_id"
+    t.index ["system_role_id", "created_at"], name: "idx_role_permission_audits_role_history"
+    t.index ["system_role_id"], name: "index_system_role_permission_audit_events_on_system_role_id"
+    t.check_constraint "source::text = 'user'::text AND actor_id IS NOT NULL OR source::text = 'system'::text AND actor_id IS NULL", name: "chk_role_permission_audit_source_actor"
+  end
+
+  create_table "system_role_permissions", force: :cascade do |t|
+    t.bigint "system_role_id", null: false
+    t.bigint "permission_id", null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["deleted_at"], name: "index_system_role_permissions_on_deleted_at"
+    t.index ["permission_id"], name: "index_system_role_permissions_on_permission_id"
+    t.index ["system_role_id", "permission_id"], name: "idx_system_role_permissions_unique", unique: true
+    t.index ["system_role_id"], name: "index_system_role_permissions_on_system_role_id"
+  end
+
+  create_table "system_role_status_events", force: :cascade do |t|
+    t.bigint "system_role_id", null: false
+    t.bigint "actor_id", null: false
+    t.string "from_status", null: false
+    t.string "to_status", null: false
+    t.text "reason", null: false
+    t.jsonb "impact", default: {}, null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "deleted_at", precision: nil
+    t.index ["actor_id"], name: "index_system_role_status_events_on_actor_id"
+    t.index ["system_role_id", "created_at"], name: "index_role_status_events_on_role_and_created_at"
+    t.index ["system_role_id"], name: "index_system_role_status_events_on_system_role_id"
+  end
+
+  create_table "system_roles", force: :cascade do |t|
+    t.string "name", limit: 50, null: false
+    t.string "description"
+    t.string "role_type", limit: 20, null: false
+    t.string "status", limit: 20, default: "inactive", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "deleted_at", precision: nil
+    t.string "code", limit: 50, null: false
+    t.index "lower(btrim((name)::text)), role_type", name: "idx_system_roles_normalized_name_type", unique: true
+    t.index ["code"], name: "index_system_roles_on_code", unique: true
+    t.index ["created_at"], name: "index_system_roles_on_created_at"
+    t.index ["deleted_at"], name: "index_system_roles_on_deleted_at"
+    t.index ["name", "role_type"], name: "index_system_roles_on_name_and_role_type", unique: true
+    t.index ["role_type", "status"], name: "index_system_roles_on_role_type_and_status"
+    t.check_constraint "deleted_at IS NULL AND status::text <> 'deprecated'::text OR deleted_at IS NOT NULL", name: "check_system_roles_deleted_status"
+    t.check_constraint "role_type::text = ANY (ARRAY['system'::character varying::text, 'branch'::character varying::text])", name: "check_system_roles_role_type"
+    t.check_constraint "status::text = ANY (ARRAY['active'::character varying::text, 'inactive'::character varying::text, 'deprecated'::character varying::text])", name: "check_system_roles_status"
+  end
+
+  create_table "table_page_preferences", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "organization_id", null: false
+    t.string "table_key", limit: 70, null: false
+    t.integer "per_page", null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["deleted_at"], name: "index_table_page_preferences_on_deleted_at"
+    t.index ["organization_id"], name: "index_table_page_preferences_on_organization_id"
+    t.index ["user_id", "organization_id", "table_key"], name: "idx_table_page_preferences_owner_and_table", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["user_id"], name: "index_table_page_preferences_on_user_id"
+    t.check_constraint "per_page = ANY (ARRAY[5, 10, 15, 25, 50])", name: "chk_table_page_preferences_per_page"
+  end
+
+  create_table "taxes", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.bigint "country_id", null: false
+    t.bigint "sat_tax_id"
+    t.bigint "sat_tax_rate_id"
+    t.string "code", limit: 50, null: false
+    t.string "name", limit: 100, null: false
+    t.text "description"
+    t.string "tax_type", default: "transfer", null: false
+    t.string "factor_type", default: "rate", null: false
+    t.decimal "rate", precision: 14, scale: 6
+    t.boolean "price_included", default: false, null: false
+    t.integer "priority", default: 1, null: false
+    t.date "valid_from"
+    t.date "valid_to"
+    t.boolean "status", default: true, null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "organization_id, lower((code)::text)", name: "idx_taxes_org_code", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["country_id"], name: "index_taxes_on_country_id"
+    t.index ["deleted_at"], name: "index_taxes_on_deleted_at"
+    t.index ["organization_id", "id"], name: "index_taxes_on_organization_id_and_id", unique: true
+    t.index ["organization_id"], name: "index_taxes_on_organization_id"
+    t.index ["sat_tax_id"], name: "index_taxes_on_sat_tax_id"
+    t.index ["sat_tax_rate_id"], name: "index_taxes_on_sat_tax_rate_id"
+    t.check_constraint "factor_type::text = ANY (ARRAY['rate'::character varying::text, 'quota'::character varying::text, 'exempt'::character varying::text])", name: "chk_taxes_factor"
+    t.check_constraint "priority >= 0", name: "chk_taxes_priority"
+    t.check_constraint "factor_type::text = 'exempt'::text AND rate IS NULL OR factor_type::text <> 'exempt'::text AND rate IS NOT NULL AND rate >= 0::numeric", name: "chk_taxes_rate"
+    t.check_constraint "tax_type::text = ANY (ARRAY['transfer'::character varying::text, 'withheld'::character varying::text])", name: "chk_taxes_type"
+    t.check_constraint "valid_to IS NULL OR valid_from IS NULL OR valid_to >= valid_from", name: "chk_taxes_validity"
+  end
+
+  create_table "terminals", force: :cascade do |t|
+    t.bigint "branch_id", null: false
+    t.string "name", limit: 80, null: false
+    t.string "code", limit: 40, null: false
+    t.string "status", limit: 20, default: "active", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "deleted_at", precision: nil
+    t.index "branch_id, lower((code)::text)", name: "idx_terminals_branch_code_active", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["branch_id"], name: "index_terminals_on_branch_id"
+    t.index ["deleted_at"], name: "index_terminals_on_deleted_at"
+    t.check_constraint "status::text = ANY (ARRAY['active'::character varying::text, 'inactive'::character varying::text])", name: "check_terminals_status"
+  end
+
+  create_table "translates", force: :cascade do |t|
+    t.string "key", limit: 255, null: false
+    t.text "value", null: false
+    t.string "locale", limit: 10
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "language_id"
+    t.text "yaml_value"
+    t.index ["deleted_at"], name: "index_translates_on_deleted_at"
+    t.index ["key", "locale"], name: "index_translates_on_key_and_locale", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["key"], name: "index_translates_on_key"
+    t.index ["language_id", "key"], name: "index_translates_on_language_id_and_key", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["language_id"], name: "index_translates_on_language_id"
+    t.index ["locale"], name: "index_translates_on_locale"
+  end
+
+  create_table "units_of_measure", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.bigint "sat_unit_key_id", null: false
+    t.string "code", limit: 20, null: false
+    t.string "name", limit: 100, null: false
+    t.string "abbreviation", limit: 12, null: false
+    t.string "description", limit: 500
+    t.integer "decimal_precision", default: 0, null: false
+    t.string "status", limit: 12, default: "active", null: false
+    t.datetime "deleted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "organization_id, lower((code)::text)", name: "idx_units_measure_org_code_active", unique: true, where: "(deleted_at IS NULL)"
+    t.index ["organization_id", "sat_unit_key_id"], name: "idx_units_measure_org_sat"
+    t.index ["organization_id", "status", "deleted_at"], name: "idx_units_measure_org_status"
+    t.index ["organization_id"], name: "index_units_of_measure_on_organization_id"
+    t.index ["sat_unit_key_id"], name: "index_units_of_measure_on_sat_unit_key_id"
+    t.check_constraint "code::text ~ '^[A-Z0-9_]+$'::text", name: "chk_units_measure_code_format"
+    t.check_constraint "decimal_precision >= 0 AND decimal_precision <= 6", name: "chk_units_measure_precision"
+    t.check_constraint "status::text = ANY (ARRAY['active'::character varying, 'inactive'::character varying]::text[])", name: "chk_units_measure_status"
+  end
+
+  create_table "user_invitations", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "organization_id", null: false
+    t.string "token_digest", null: false
+    t.datetime "expires_at", null: false
+    t.datetime "accepted_at"
+    t.datetime "revoked_at"
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "delivery_status", default: "pending", null: false
+    t.datetime "delivery_attempted_at"
+    t.datetime "sent_at"
+    t.index ["delivery_status", "created_at"], name: "idx_user_invitations_delivery_queue", where: "((accepted_at IS NULL) AND (revoked_at IS NULL) AND (deleted_at IS NULL))"
+    t.index ["expires_at"], name: "idx_user_invitations_pending_expiration", where: "((accepted_at IS NULL) AND (revoked_at IS NULL) AND (deleted_at IS NULL))"
+    t.index ["organization_id"], name: "index_user_invitations_on_organization_id"
+    t.index ["token_digest"], name: "index_user_invitations_on_token_digest", unique: true
+    t.index ["user_id", "created_at"], name: "idx_user_invitations_pending_user", where: "((accepted_at IS NULL) AND (revoked_at IS NULL) AND (deleted_at IS NULL))"
+    t.index ["user_id"], name: "index_user_invitations_on_user_id"
+    t.check_constraint "delivery_status::text = ANY (ARRAY['pending'::character varying::text, 'queued'::character varying::text, 'sent'::character varying::text, 'failed'::character varying::text])", name: "chk_user_invitations_delivery_status"
+  end
+
+  create_table "user_role_audit_events", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "organization_id", null: false
+    t.bigint "actor_id", null: false
+    t.bigint "system_role_id", null: false
+    t.bigint "branch_id"
+    t.string "action", limit: 16, null: false
+    t.datetime "deleted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["actor_id"], name: "index_user_role_audit_events_on_actor_id"
+    t.index ["branch_id"], name: "index_user_role_audit_events_on_branch_id"
+    t.index ["organization_id", "user_id", "created_at"], name: "idx_user_role_audits_tenant_history"
+    t.index ["organization_id"], name: "index_user_role_audit_events_on_organization_id"
+    t.index ["system_role_id"], name: "index_user_role_audit_events_on_system_role_id"
+    t.index ["user_id", "action", "created_at"], name: "idx_user_role_audits_action_history"
+    t.index ["user_id"], name: "index_user_role_audit_events_on_user_id"
+    t.check_constraint "action::text = ANY (ARRAY['granted'::character varying::text, 'revoked'::character varying::text])", name: "chk_user_role_audits_action"
+  end
+
+  create_table "user_roles", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "system_role_id", null: false
+    t.bigint "branch_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "deleted_at", precision: nil
+    t.bigint "organization_id"
+    t.index ["branch_id"], name: "index_user_roles_on_branch_id"
+    t.index ["deleted_at"], name: "index_user_roles_on_deleted_at"
+    t.index ["organization_id", "user_id"], name: "idx_user_roles_tenant_user", where: "(deleted_at IS NULL)"
+    t.index ["organization_id"], name: "index_user_roles_on_organization_id"
+    t.index ["system_role_id", "branch_id", "user_id"], name: "idx_user_roles_active_role_branch_user", where: "(deleted_at IS NULL)"
+    t.index ["system_role_id"], name: "index_user_roles_on_system_role_id"
+    t.index ["user_id", "system_role_id", "branch_id"], name: "idx_user_roles_branch_unique", unique: true, where: "((deleted_at IS NULL) AND (branch_id IS NOT NULL))"
+    t.index ["user_id", "system_role_id", "organization_id"], name: "idx_user_roles_organization_unique", unique: true, where: "((deleted_at IS NULL) AND (branch_id IS NULL) AND (organization_id IS NOT NULL))"
+    t.index ["user_id", "system_role_id"], name: "idx_user_roles_unassigned_unique", unique: true, where: "((deleted_at IS NULL) AND (branch_id IS NULL) AND (organization_id IS NULL))"
+    t.index ["user_id"], name: "index_user_roles_on_user_id"
+  end
+
+  create_table "user_security_incidents", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "organization_id", null: false
+    t.bigint "opened_by_id", null: false
+    t.bigint "resolved_by_id"
+    t.text "description", null: false
+    t.text "resolution"
+    t.datetime "resolved_at"
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["opened_by_id"], name: "index_user_security_incidents_on_opened_by_id"
+    t.index ["organization_id", "user_id", "resolved_at"], name: "idx_user_incidents_tenant_review"
+    t.index ["organization_id"], name: "index_user_security_incidents_on_organization_id"
+    t.index ["resolved_by_id"], name: "index_user_security_incidents_on_resolved_by_id"
+    t.index ["user_id"], name: "index_user_security_incidents_on_user_id"
+  end
+
+  create_table "user_status_events", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "organization_id", null: false
+    t.bigint "actor_id", null: false
+    t.string "from_status", null: false
+    t.string "to_status", null: false
+    t.text "reason", null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["actor_id"], name: "index_user_status_events_on_actor_id"
+    t.index ["organization_id"], name: "index_user_status_events_on_organization_id"
+    t.index ["user_id", "created_at"], name: "index_user_status_events_on_user_id_and_created_at"
+    t.index ["user_id"], name: "index_user_status_events_on_user_id"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "username"
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.integer "sign_in_count", default: 0, null: false
+    t.datetime "current_sign_in_at"
+    t.datetime "last_sign_in_at"
+    t.string "current_sign_in_ip"
+    t.string "last_sign_in_ip"
+    t.string "last_sign_in_ip_country", limit: 2
+    t.integer "failed_attempts", default: 0, null: false
+    t.string "unlock_token"
+    t.datetime "locked_at"
+    t.string "user_type", null: false
+    t.string "status", default: "active", null: false
+    t.text "locked_Reason"
+    t.string "unique_session_id"
+    t.string "current_session_token"
+    t.datetime "session_expires_at"
+    t.datetime "session_revoked_at"
+    t.datetime "login_attempts_window_start"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "deleted_at", precision: nil
+    t.bigint "language_id"
+    t.string "theme", limit: 50, default: "theme-delta-emerald", null: false
+    t.boolean "sidebar_collapsed", default: false, null: false
+    t.bigint "employee_id"
+    t.datetime "terms_accepted_at"
+    t.index "lower((email)::text)", name: "idx_users_email", unique: true
+    t.index ["deleted_at"], name: "index_users_on_deleted_at"
+    t.index ["email", "status"], name: "index_users_on_email_and_status"
+    t.index ["email"], name: "idx_users_email_trgm", opclass: :gin_trgm_ops, where: "(deleted_at IS NULL)", using: :gin
+    t.index ["employee_id"], name: "index_users_on_employee_id"
+    t.index ["language_id"], name: "index_users_on_language_id", where: "(language_id IS NOT NULL)"
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["session_expires_at"], name: "idx_users_session_active", where: "(session_expires_at IS NOT NULL)"
+    t.index ["status"], name: "idx_users_active", where: "((status)::text = 'active'::text)"
+    t.index ["status"], name: "index_users_on_status"
+    t.index ["user_type", "status"], name: "index_users_on_user_type_and_status"
+    t.index ["user_type"], name: "index_users_on_user_type"
+    t.index ["username"], name: "idx_users_username_trgm", opclass: :gin_trgm_ops, where: "(deleted_at IS NULL)", using: :gin
+    t.check_constraint "status::text = ANY (ARRAY['pending'::character varying::text, 'active'::character varying::text, 'suspended'::character varying::text, 'blocked'::character varying::text, 'deleted'::character varying::text])", name: "chk_users_status"
+    t.check_constraint "user_type::text = ANY (ARRAY['employee'::character varying::text, 'customer'::character varying::text, 'supplier'::character varying::text])", name: "chk_users_user_type"
+  end
+
+  create_table "versions", force: :cascade do |t|
+    t.string "item_type", null: false
+    t.bigint "item_id", null: false
+    t.string "event", null: false
+    t.string "whodunnit"
+    t.text "object"
+    t.text "object_changes"
+    t.datetime "created_at", precision: nil
+    t.index ["created_at"], name: "index_versions_on_created_at"
+    t.index ["item_type", "item_id"], name: "index_versions_on_item_type_and_item_id"
+  end
+
+  add_foreign_key "account_payables", "organizations"
+  add_foreign_key "account_payables", "supplier_invoices"
+  add_foreign_key "account_payables", "suppliers"
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "addresses", "countries"
+  add_foreign_key "branch_status_transitions", "branches"
+  add_foreign_key "branch_status_transitions", "users", column: "changed_by_id"
+  add_foreign_key "branches", "organizations"
+  add_foreign_key "categories", "organizations"
+  add_foreign_key "clients", "organizations"
+  add_foreign_key "clients", "sat_fiscal_regimes"
+  add_foreign_key "conversation_participants", "conversations"
+  add_foreign_key "conversation_participants", "users"
+  add_foreign_key "country_currencies", "countries"
+  add_foreign_key "country_currencies", "currencies"
+  add_foreign_key "dashboard_preferences", "users"
+  add_foreign_key "demo_request_activities", "demo_requests"
+  add_foreign_key "demo_request_activities", "users"
+  add_foreign_key "demo_requests", "users", column: "assigned_to_id"
+  add_foreign_key "email_branding_settings", "organizations"
+  add_foreign_key "email_sender_settings", "organizations"
+  add_foreign_key "email_setting_audits", "organizations"
+  add_foreign_key "email_setting_audits", "users", column: "actor_id"
+  add_foreign_key "email_template_audits", "email_template_versions"
+  add_foreign_key "email_template_audits", "email_templates"
+  add_foreign_key "email_template_audits", "organizations"
+  add_foreign_key "email_template_audits", "users", column: "actor_id"
+  add_foreign_key "email_template_versions", "email_templates"
+  add_foreign_key "email_template_versions", "users", column: "created_by_id"
+  add_foreign_key "email_template_versions", "users", column: "published_by_id"
+  add_foreign_key "email_templates", "email_template_versions", column: "published_version_id", on_delete: :nullify
+  add_foreign_key "email_templates", "email_templates", column: "source_template_id"
+  add_foreign_key "email_templates", "organizations"
+  add_foreign_key "email_templates", "users", column: "created_by_id"
+  add_foreign_key "email_templates", "users", column: "updated_by_id"
+  add_foreign_key "employees", "organizations"
+  add_foreign_key "financial_audit_events", "organizations"
+  add_foreign_key "financial_audit_events", "users", column: "actor_id"
+  add_foreign_key "financial_reminder_deliveries", "account_payables"
+  add_foreign_key "financial_reminder_deliveries", "organizations"
+  add_foreign_key "financial_reminder_deliveries", "users", column: "recipient_id"
+  add_foreign_key "general_setting_audit_events", "organizations"
+  add_foreign_key "general_setting_audit_events", "users", column: "actor_id"
+  add_foreign_key "goods_receipt_items", "goods_receipts"
+  add_foreign_key "goods_receipt_items", "purchase_order_items"
+  add_foreign_key "goods_receipts", "branches"
+  add_foreign_key "goods_receipts", "organizations"
+  add_foreign_key "goods_receipts", "purchase_orders"
+  add_foreign_key "goods_receipts", "users", column: "received_by_id"
+  add_foreign_key "incident_events", "incidents"
+  add_foreign_key "incident_events", "users", column: "actor_id"
+  add_foreign_key "incidents", "branches"
+  add_foreign_key "incidents", "incident_types", column: "category", primary_key: "code"
+  add_foreign_key "incidents", "incidents", column: "duplicate_of_id"
+  add_foreign_key "incidents", "organizations"
+  add_foreign_key "incidents", "users", column: "assignee_id"
+  add_foreign_key "incidents", "users", column: "reporter_id"
+  add_foreign_key "incidents", "users", column: "resolved_by_id"
+  add_foreign_key "inventories", "branches"
+  add_foreign_key "inventories", "organizations"
+  add_foreign_key "inventories", "products"
+  add_foreign_key "inventory_lots", "goods_receipt_items"
+  add_foreign_key "inventory_lots", "inventories"
+  add_foreign_key "inventory_lots", "organizations"
+  add_foreign_key "inventory_movements", "inventories"
+  add_foreign_key "inventory_movements", "inventory_lots"
+  add_foreign_key "inventory_movements", "organizations"
+  add_foreign_key "inventory_movements", "users"
+  add_foreign_key "inventory_serials", "inventory_lots"
+  add_foreign_key "inventory_serials", "organizations"
+  add_foreign_key "membership_plan_features", "membership_features"
+  add_foreign_key "membership_plan_features", "membership_plans"
+  add_foreign_key "messages", "conversations"
+  add_foreign_key "messages", "users"
+  add_foreign_key "notes", "organizations"
+  add_foreign_key "notes", "users", column: "created_by_id"
+  add_foreign_key "onboarding_audits", "organizations"
+  add_foreign_key "onboarding_audits", "users"
+  add_foreign_key "organization_memberships", "organizations"
+  add_foreign_key "organization_memberships", "users"
+  add_foreign_key "organization_migrations", "organizations"
+  add_foreign_key "organization_settings", "currencies", column: "base_currency_id"
+  add_foreign_key "organization_settings", "organizations"
+  add_foreign_key "organizations", "membership_plans"
+  add_foreign_key "payment_integrations", "organizations"
+  add_foreign_key "phones", "organizations"
+  add_foreign_key "price_change_events", "organizations"
+  add_foreign_key "price_change_events", "price_list_items"
+  add_foreign_key "price_change_events", "price_list_items", column: ["organization_id", "price_list_item_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "price_change_events", "price_list_items", column: ["organization_id", "product_id", "price_list_item_id"], primary_key: ["organization_id", "product_id", "id"]
+  add_foreign_key "price_change_events", "products"
+  add_foreign_key "price_change_events", "products", column: ["organization_id", "product_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "price_change_events", "users", column: "actor_id"
+  add_foreign_key "price_change_events", "users", column: "approved_by_id"
+  add_foreign_key "price_list_items", "organizations"
+  add_foreign_key "price_list_items", "price_lists"
+  add_foreign_key "price_list_items", "price_lists", column: ["organization_id", "price_list_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "price_list_items", "product_presentations"
+  add_foreign_key "price_list_items", "product_presentations", column: ["organization_id", "product_id", "product_presentation_id"], primary_key: ["organization_id", "product_id", "id"]
+  add_foreign_key "price_list_items", "product_variants"
+  add_foreign_key "price_list_items", "product_variants", column: ["organization_id", "product_id", "product_variant_id"], primary_key: ["organization_id", "product_id", "id"]
+  add_foreign_key "price_list_items", "products"
+  add_foreign_key "price_list_items", "products", column: ["organization_id", "product_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "price_lists", "organizations"
+  add_foreign_key "product_barcodes", "organizations"
+  add_foreign_key "product_barcodes", "product_presentations"
+  add_foreign_key "product_barcodes", "product_presentations", column: ["organization_id", "product_id", "product_presentation_id"], primary_key: ["organization_id", "product_id", "id"]
+  add_foreign_key "product_barcodes", "product_variants"
+  add_foreign_key "product_barcodes", "product_variants", column: ["organization_id", "product_id", "product_variant_id"], primary_key: ["organization_id", "product_id", "id"]
+  add_foreign_key "product_barcodes", "products"
+  add_foreign_key "product_barcodes", "products", column: ["organization_id", "product_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "product_presentations", "organizations"
+  add_foreign_key "product_presentations", "products"
+  add_foreign_key "product_presentations", "products", column: ["organization_id", "product_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "product_sku_claims", "organizations"
+  add_foreign_key "product_variants", "organizations"
+  add_foreign_key "product_variants", "products"
+  add_foreign_key "product_variants", "products", column: ["organization_id", "product_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "products", "categories"
+  add_foreign_key "products", "organizations"
+  add_foreign_key "products", "sat_unit_keys"
+  add_foreign_key "products", "taxes"
+  add_foreign_key "products", "taxes", column: ["organization_id", "tax_id"], primary_key: ["organization_id", "id"], name: "fk_products_tax_organization"
+  add_foreign_key "products", "suppliers", column: "preferred_supplier_id"
+  add_foreign_key "promotion_benefits", "organizations"
+  add_foreign_key "promotion_benefits", "promotions"
+  add_foreign_key "promotion_benefits", "promotions", column: ["organization_id", "promotion_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "promotion_conditions", "categories"
+  add_foreign_key "promotion_conditions", "organizations"
+  add_foreign_key "promotion_conditions", "products"
+  add_foreign_key "promotion_conditions", "products", column: ["organization_id", "product_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "promotion_conditions", "promotions"
+  add_foreign_key "promotion_conditions", "promotions", column: ["organization_id", "promotion_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "promotion_redemptions", "organizations"
+  add_foreign_key "promotion_redemptions", "products"
+  add_foreign_key "promotion_redemptions", "products", column: ["organization_id", "product_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "promotion_redemptions", "promotions"
+  add_foreign_key "promotion_redemptions", "promotions", column: ["organization_id", "promotion_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "promotions", "organizations"
+  add_foreign_key "promotions", "price_lists", column: ["organization_id", "price_list_id"], primary_key: ["organization_id", "id"]
+  add_foreign_key "purchase_approvals", "organizations"
+  add_foreign_key "purchase_approvals", "purchase_orders"
+  add_foreign_key "purchase_approvals", "users", column: "decided_by_id"
+  add_foreign_key "purchase_cost_allocations", "goods_receipt_items"
+  add_foreign_key "purchase_cost_allocations", "organizations"
+  add_foreign_key "purchase_event_deliveries", "organizations"
+  add_foreign_key "purchase_event_deliveries", "users", column: "recipient_id"
+  add_foreign_key "purchase_order_items", "products"
+  add_foreign_key "purchase_order_items", "purchase_orders"
+  add_foreign_key "purchase_order_items", "supplier_products"
+  add_foreign_key "purchase_orders", "branches"
+  add_foreign_key "purchase_orders", "currencies"
+  add_foreign_key "purchase_orders", "organizations"
+  add_foreign_key "purchase_orders", "purchase_quotations"
+  add_foreign_key "purchase_orders", "purchase_requests"
+  add_foreign_key "purchase_orders", "suppliers"
+  add_foreign_key "purchase_orders", "users", column: "approved_by_id"
+  add_foreign_key "purchase_orders", "users", column: "requested_by_id"
+  add_foreign_key "purchase_quotation_items", "products"
+  add_foreign_key "purchase_quotation_items", "purchase_quotations"
+  add_foreign_key "purchase_quotation_items", "supplier_products"
+  add_foreign_key "purchase_quotations", "currencies"
+  add_foreign_key "purchase_quotations", "organizations"
+  add_foreign_key "purchase_quotations", "purchase_requests"
+  add_foreign_key "purchase_quotations", "suppliers"
+  add_foreign_key "purchase_request_items", "products"
+  add_foreign_key "purchase_request_items", "purchase_requests"
+  add_foreign_key "purchase_requests", "branches"
+  add_foreign_key "purchase_requests", "organizations"
+  add_foreign_key "purchase_requests", "users", column: "requested_by_id"
+  add_foreign_key "purchase_return_items", "goods_receipt_items"
+  add_foreign_key "purchase_return_items", "purchase_returns"
+  add_foreign_key "purchase_returns", "goods_receipts"
+  add_foreign_key "purchase_returns", "organizations"
+  add_foreign_key "purchase_returns", "users", column: "requested_by_id"
+  add_foreign_key "supplier_bank_accounts", "organizations"
+  add_foreign_key "supplier_bank_accounts", "sat_banks", column: "sat_bank_code", primary_key: "code"
+  add_foreign_key "supplier_bank_accounts", "suppliers"
+  add_foreign_key "supplier_credit_allocations", "account_payables"
+  add_foreign_key "supplier_credit_allocations", "organizations"
+  add_foreign_key "supplier_credit_allocations", "supplier_credit_notes"
+  add_foreign_key "supplier_credit_notes", "currencies"
+  add_foreign_key "supplier_credit_notes", "organizations"
+  add_foreign_key "supplier_credit_notes", "purchase_returns"
+  add_foreign_key "supplier_credit_notes", "supplier_invoices"
+  add_foreign_key "supplier_credit_notes", "suppliers"
+  add_foreign_key "supplier_credit_notes", "users", column: "created_by_id"
+  add_foreign_key "supplier_documents", "active_storage_attachments", column: "attachment_id"
+  add_foreign_key "supplier_documents", "supplier_documents", column: "previous_version_id"
+  add_foreign_key "supplier_documents", "suppliers"
+  add_foreign_key "supplier_documents", "users", column: "deleted_by_id"
+  add_foreign_key "supplier_documents", "users", column: "updated_by_id"
+  add_foreign_key "supplier_documents", "users", column: "uploaded_by_id"
+  add_foreign_key "supplier_event_deliveries", "suppliers"
+  add_foreign_key "supplier_event_deliveries", "users", column: "recipient_id"
+  add_foreign_key "supplier_events", "branches"
+  add_foreign_key "supplier_events", "suppliers"
+  add_foreign_key "supplier_events", "users", column: "created_by_id"
+  add_foreign_key "supplier_invoice_lines", "supplier_invoices"
+  add_foreign_key "supplier_invoice_receipts", "goods_receipts"
+  add_foreign_key "supplier_invoice_receipts", "supplier_invoices"
+  add_foreign_key "supplier_invoices", "currencies"
+  add_foreign_key "supplier_invoices", "organizations"
+  add_foreign_key "supplier_invoices", "purchase_orders"
+  add_foreign_key "supplier_invoices", "suppliers"
+  add_foreign_key "supplier_invoices", "users", column: "created_by_id"
+  add_foreign_key "supplier_payment_allocations", "account_payables"
+  add_foreign_key "supplier_payment_allocations", "organizations"
+  add_foreign_key "supplier_payment_allocations", "supplier_payments"
+  add_foreign_key "supplier_payments", "currencies"
+  add_foreign_key "supplier_payments", "organizations"
+  add_foreign_key "supplier_payments", "supplier_bank_accounts"
+  add_foreign_key "supplier_payments", "suppliers"
+  add_foreign_key "supplier_payments", "users", column: "created_by_id"
+  add_foreign_key "supplier_product_prices", "currencies"
+  add_foreign_key "supplier_product_prices", "supplier_products"
+  add_foreign_key "supplier_product_prices", "users", column: "recorded_by_id"
+  add_foreign_key "supplier_products", "currencies"
+  add_foreign_key "supplier_products", "organizations"
+  add_foreign_key "supplier_products", "products"
+  add_foreign_key "supplier_products", "suppliers"
+  add_foreign_key "supplier_schedule_exceptions", "branches"
+  add_foreign_key "supplier_schedule_exceptions", "supplier_schedules"
+  add_foreign_key "supplier_schedule_exceptions", "suppliers"
+  add_foreign_key "supplier_schedule_exceptions", "users", column: "created_by_id"
+  add_foreign_key "supplier_schedules", "branches"
+  add_foreign_key "supplier_schedules", "suppliers"
+  add_foreign_key "suppliers", "currencies"
+  add_foreign_key "suppliers", "organizations"
+  add_foreign_key "suppliers", "sat_fiscal_regimes"
+  add_foreign_key "suppliers", "users", column: "responsible_user_id"
+  add_foreign_key "system_role_permission_audit_events", "system_roles"
+  add_foreign_key "system_role_permission_audit_events", "users", column: "actor_id"
+  add_foreign_key "system_role_permissions", "permissions"
+  add_foreign_key "system_role_permissions", "system_roles"
+  add_foreign_key "system_role_status_events", "system_roles"
+  add_foreign_key "system_role_status_events", "users", column: "actor_id"
+  add_foreign_key "table_page_preferences", "organizations"
+  add_foreign_key "table_page_preferences", "users"
+  add_foreign_key "taxes", "countries"
+  add_foreign_key "taxes", "organizations"
+  add_foreign_key "taxes", "sat_tax_rates"
+  add_foreign_key "taxes", "sat_taxes"
+  add_foreign_key "terminals", "branches"
+  add_foreign_key "translates", "languages"
+  add_foreign_key "units_of_measure", "organizations"
+  add_foreign_key "units_of_measure", "sat_unit_keys"
+  add_foreign_key "user_invitations", "organizations"
+  add_foreign_key "user_invitations", "users"
+  add_foreign_key "user_role_audit_events", "branches"
+  add_foreign_key "user_role_audit_events", "organizations"
+  add_foreign_key "user_role_audit_events", "system_roles"
+  add_foreign_key "user_role_audit_events", "users"
+  add_foreign_key "user_role_audit_events", "users", column: "actor_id"
+  add_foreign_key "user_roles", "branches"
+  add_foreign_key "user_roles", "organizations"
+  add_foreign_key "user_roles", "system_roles"
+  add_foreign_key "user_roles", "users"
+  add_foreign_key "user_security_incidents", "organizations"
+  add_foreign_key "user_security_incidents", "users"
+  add_foreign_key "user_security_incidents", "users", column: "opened_by_id"
+  add_foreign_key "user_security_incidents", "users", column: "resolved_by_id"
+  add_foreign_key "user_status_events", "organizations"
+  add_foreign_key "user_status_events", "users"
+  add_foreign_key "user_status_events", "users", column: "actor_id"
+  add_foreign_key "users", "employees"
+  add_foreign_key "users", "languages"
+end
+::text", name: "chk_sat_taxes_code_format"
+    t.check_constraint "valid_from IS NULL OR valid_to IS NULL OR valid_to >= valid_from", name: "chk_sat_taxes_validity"
   end
 
   create_table "sat_unit_keys", force: :cascade do |t|

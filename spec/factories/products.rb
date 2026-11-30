@@ -15,7 +15,7 @@ FactoryBot.define do
     view_count { 0 }
     category { nil }
     sat_unit_key { nil }
-    sat_tax { nil }
+    tax { nil }
     status { 'active' }
     deleted_at { nil }
   end

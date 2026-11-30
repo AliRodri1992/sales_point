@@ -451,3 +451,7 @@ a los cuatro encabezados ordenables. CI del SHA publicado pendiente de consulta.
 **Responsable:** módulo Productos. **Estado:** verificación parcial. La [ejecución sobre cc6813a](https://github.com/AliRodri1992/sales_point/actions/runs/46153065497) ejecutó los formularios Rails en Chrome con viewports de 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844 y 320×568. RSpec mide galería y posición horizontal de las tres tarjetas al inicio, al añadir una y tres filas, al retirar las filas y al mostrar errores de formulario. Los PNG se conservan en el artefacto del workflow. La comparación de tipografía, bordes, espaciado, ayudas y huecos con el original requiere revisión visual. El reconocimiento de la paridad integral sigue pendiente.
 
 El selector fiscal consulta configuraciones internas activas aplicables a productos. El importador admite sat_taxes.csv y las semillas de códigos de impuestos se mantienen separadas. El conteo efectivo de configuraciones del entorno inspeccionado requiere acceso a esa base de datos.
+
+## Integración con Impuestos — 2026-11-29
+
+Se sustituye la referencia directa a `SatTax` por `Tax` de la organización en el formulario y modelo de Productos. Se conserva el diseño y el desplegable existente. La asignación de impuestos de otros tenants se rechaza en el modelo y la base. Esta etapa presupone reconstrucción de la base; no es una actualización compatible con datos anteriores. Pendientes: ejecución de migraciones, semillas, RSpec, RuboCop, CI y navegador.
