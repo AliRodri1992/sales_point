@@ -18,7 +18,7 @@ module Admin
 
     def restrict_directory_filters
       assigned = UserRole.active.where(organization: current_organization,
-                                     branch_id: @visible_directory_branches).select(:system_role_id)
+                                       branch_id: @visible_directory_branches).select(:system_role_id)
       @filter_roles = @filter_roles.where(id: assigned)
       @filter_branches = @filter_branches.where(id: @visible_directory_branches)
     end
