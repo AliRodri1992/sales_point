@@ -21,7 +21,7 @@ class UsersQuery
     q = @params[:q].to_s.strip
     return scope if q.blank?
 
-    scope.where('users.email ILIKE :q OR users.username ILIKE :q', q: "%#{q}%")
+    scope.where('users.email ILIKE :q OR users.username ILIKE :q', q: "%#{ActiveRecord::Base.sanitize_sql_like(q)}%")
   end
 
   def by_user_type(scope)

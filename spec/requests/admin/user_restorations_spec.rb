@@ -161,4 +161,31 @@ RSpec.describe 'Admin archived user restoration', type: :request do
     expect(user.reload).to be_pending
     expect(user.user_invitations.sole.delivery_status).to eq('failed')
   end
+  it 'treats percent, underscore and backslash literally in archived accounts' do
+    archived = {
+      '%' => create(:user, username: 'shelf%match', status: :deleted, deleted_at: Time.current),
+      '_' => create(:user, username: 'shelf_match', status: :deleted, deleted_at: Time.current),
+      '\\' => create(:user, username: 'shelf\\match', status: :deleted, deleted_at: Time.current)
+    }
+    archived.each_value do |record|
+      create(:organization_membership, user: record, organization:, account_status: :deleted)
+    end
+    foreign = create(:user, username: 'shelf%foreign', status: :deleted, deleted_at: Time.current)
+    create(:organization_membership, user: foreign, account_status: :deleted)
+
+    returned_ids = lambda do
+      Nokogiri::HTML(response.body).css('form[action*="/restoration"]').filter_map do |form|
+        form['action'][%r{/users/(\\d+)/restoration}, 1]&.to_i
+      end
+    end
+    archived.each do |character, expected_record|
+      get admin_user_restorations_path, params: { q: character }
+      expect(response).to have_http_status(:ok)
+      expect(returned_ids.call).to eq([expected_record.id])
+    end
+    get admin_user_restorations_path, params: { q: 'SHELF' }
+    expect(returned_ids.call).to match_array(archived.values.map(&:id))
+    get admin_user_restorations_path, params: { q: '   ' }
+    expect(returned_ids.call).to match_array([user.id, *archived.values.map(&:id)])
+  end
 end

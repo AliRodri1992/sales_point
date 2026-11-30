@@ -87,4 +87,32 @@ RSpec.describe UsersQuery, type: :model do
     expect(matching_user).to be_active
     expect(result).to contain_exactly(matching_user)
   end
+  it 'treats percent, underscore and backslash as literal search terms' do
+    samples = {
+      '%' => create(:user, username: 'literal%promotion'),
+      '_' => create(:user, username: 'literal_promotion'),
+      '\\' => create(:user, username: 'literal\\promotion')
+    }
+    scope = User.where(id: [matching_user.id, other_user.id, *samples.values.map(&:id)])
+
+    samples.each do |character, expected|
+      expect(described_class.new(scope, { q: character }).call.pluck(:id)).to eq([expected.id])
+    end
+    expect(described_class.new(scope, { q: ' LITERAL ' }).call.pluck(:id))
+      .to match_array(samples.values.map(&:id))
+    expect(described_class.new(scope, { q: '   ' }).call.pluck(:id)).to match_array(scope.pluck(:id))
+  end
+
+  it 'preserves the role filter when searching for a literal percent sign' do
+    organization = create(:organization)
+    role = create(:system_role, :system, code: 'literal_directory_role')
+    selected = create(:user, username: 'literal%selected')
+    unassigned = create(:user, username: 'literal%unassigned')
+    [selected, unassigned].each { |user| create(:organization_membership, organization:, user:) }
+    create(:user_role, user: selected, system_role: role, organization:)
+    scope = User.where(id: [selected.id, unassigned.id])
+
+    result = described_class.new(scope, { q: '%', role: role.id }, organization:).call
+    expect(result.pluck(:id)).to eq([selected.id])
+  end
 end

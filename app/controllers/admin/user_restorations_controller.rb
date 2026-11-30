@@ -60,7 +60,7 @@ module Admin
       query = params[:q].to_s.strip
       return scope if query.blank?
 
-      scope.where('users.email ILIKE :q OR users.username ILIKE :q', q: "%#{query}%")
+      scope.where('users.email ILIKE :q OR users.username ILIKE :q', q: "%#{ActiveRecord::Base.sanitize_sql_like(query)}%")
     end
 
     def paginate_deleted_users(scope)
