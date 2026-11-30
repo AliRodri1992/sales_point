@@ -26,7 +26,7 @@ RSpec.describe Users::SessionsController, type: :request do
     get new_user_session_path
 
     expect(response).to have_http_status(:ok)
-    expect(response.cookies['terminal_theme']).to eq('theme-material-red')
+    expect(cookies[:terminal_theme]).to eq('theme-material-red')
   end
 
   it 'renders validation errors when credentials are incomplete' do
