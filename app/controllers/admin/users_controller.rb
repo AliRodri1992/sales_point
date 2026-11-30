@@ -116,10 +116,14 @@ module Admin
       scope = filtered_users
       @total_count = scope.count
       @per_page = table_page_size_for('users')
-      @total_pages = [(@total_count / @per_page.to_f).ceil, 1].max
-      @current_page = params[:page].to_i.clamp(1, @total_pages)
+      calculate_directory_page_bounds
       expose_effective_user_sort
       @users = apply_sorting(scope).limit(@per_page).offset((@current_page - 1) * @per_page)
+    end
+
+    def calculate_directory_page_bounds
+      @total_pages = [(@total_count / @per_page.to_f).ceil, 1].max
+      @current_page = params[:page].to_i.clamp(1, @total_pages)
     end
 
     def filtered_users
