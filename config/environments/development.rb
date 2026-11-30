@@ -36,7 +36,7 @@ Rails.application.configure do
     config.action_controller.perform_caching = false
   end
 
-  # Web and Sidekiq must share the i18n revision token across processes.
+  # Shared application cache for web and Sidekiq.
   config.cache_store = :redis_cache_store, {
     url: ENV.fetch('REDIS_URL', 'redis://localhost:6379/0'),
     namespace: 'delta-pos:development:cache'

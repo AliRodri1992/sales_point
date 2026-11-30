@@ -31,8 +31,8 @@ Rama: `feature/fixes` · Alcance: `/admin/languages`, selector y traducciones I1
 
 - `Language.selectable`: activo, no eliminado y permitido por Rails.
 - `PATCH /language`: conserva preferencia de sesión, cookie y usuario solo para idiomas seleccionables.
-- `Translate`: datos activos y únicos por idioma + clave; invalida caché tras el commit.
-- `I18n.backend`: BD antepone los overrides al YAML; YAML mantiene el sistema disponible si falla la BD.
+- `Translate`: respaldo de datos activos y únicos por idioma + clave; sin invalidación de caché de I18n.
+- `I18n.backend`: fuente exclusiva en ejecución: archivos YAML mediante el backend estándar de Rails. La BD es respaldo. (Contrato actualizado por decisión de negocio; sustituye IDI-002/003.)
 - Los códigos de idioma no pueden modificarse después del alta; `es` continúa siendo obligatorio mientras sea el idioma predeterminado.
 - Cambios circunscritos a Idiomas y sus dependencias directas.
 
@@ -414,3 +414,7 @@ conservando otros textos personalizados. CI del SHA publicado pendiente.
 - **Actualización Turbo:** los chips y resultados se actualizan dentro del frame; los contadores globales se refrescan explícitamente después de alta, edición o retiro, sin mostrar controles de paginación cuando la búsqueda queda vacía.
 - **Responsive:** ordenación disponible también en móvil (sustituye el antiguo menú móvil redundante); estilo de ayuda y controles conserva foco, ARIA y accesibilidad por teclado. Se mantienen las tarjetas móviles, el comportamiento de búsqueda con debounce y composición IME.
 - **Pruebas:** cobertura añadida para filtros avanzados, menú de ordenación, Deltin, ausencia de paginación sin resultados, flechas con una página, Turbo y breakpoints. **No marcar VERIFICADO hasta comprobar RSpec, RuboCop, I18n y revisión visual real del SHA definitivo.**
+
+## Cambio de contrato — YAML como fuente exclusiva de ejecución
+
+Decisión del usuario: al iniciar Rails, navegar o cambiar idioma, resolver traducciones desde YAML. La tabla `translates` es respaldo; no participa en el lookup de I18n. Se elimina el inicializador de backend de BD y su invalidación de revisión en Redis. Se conservan los modelos, datos, importación explícita `translations:load` y semillas existentes. La selección de idioma sigue consultando su catálogo para disponibilidad y preferencias. No se implementa todavía la futura acción administrativa de sincronización. Los hallazgos históricos IDI-002 e IDI-003 reflejan el contrato anterior, ahora sustituido. Pruebas de regresión: `translate_spec` y `application_locale_spec`, con instrumentación SQL. Estado: implementado, pendiente de ejecución y CI.

@@ -40,7 +40,6 @@ class Language < ApplicationRecord
   ACTIVATION_KEYS = %w[admin.languages.index.title admin.languages.form.name admin.languages.statuses.active].freeze
 
   after_initialize :set_default_status, if: :new_record?
-  after_commit :invalidate_translation_cache
 
   scope :available, lambda {
     where(status: :active, deleted_at: nil)
@@ -133,10 +132,6 @@ class Language < ApplicationRecord
     return if active? && deleted_at.nil?
 
     errors.add(:base, I18n.t('admin.languages.validation.default_required'))
-  end
-
-  def invalidate_translation_cache
-    Translate.invalidate_cache!
   end
 
   def set_default_status

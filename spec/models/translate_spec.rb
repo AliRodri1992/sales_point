@@ -269,57 +269,27 @@ RSpec.describe Translate, type: :model do
     end
   end
 
-  describe 'shared translation revision' do
-    it 'propagates the i18n revision between separate Redis cache clients' do
-      skip 'Requires REDIS_URL' if ENV['REDIS_URL'].blank?
-
-      options = { url: ENV.fetch('REDIS_URL'), namespace: "delta-pos:i18n:spec:#{SecureRandom.hex(6)}" }
-      first = ActiveSupport::Cache::RedisCacheStore.new(**options)
-      second = ActiveSupport::Cache::RedisCacheStore.new(**options)
-
-      allow(Rails).to receive(:cache).and_return(first)
-      described_class.invalidate_cache!
-      published = second.read(described_class::CACHE_KEY)
-      expect(published).to be_present
-
-      allow(Rails).to receive(:cache).and_return(second)
-      described_class.instance_variable_set(:@checked_at, nil)
-      expect(described_class.cache_revision.last).to eq(published)
-    ensure
-      first&.delete(described_class::CACHE_KEY)
-      described_class.instance_variable_set(:@checked_at, nil)
-      described_class.instance_variable_set(:@shared_revision, nil)
-    end
-
-    it 'checks a revision published by another process through the shared cache' do
-      shared_cache = ActiveSupport::Cache::MemoryStore.new
-      allow(Rails).to receive(:cache).and_return(shared_cache)
-      described_class.instance_variable_set(:@checked_at, nil)
-      described_class.cache_revision
-
-      shared_cache.write(described_class::CACHE_KEY, 'other-worker-revision')
-      described_class.instance_variable_set(:@checked_at, nil)
-
-      expect(described_class.cache_revision.last).to eq('other-worker-revision')
-    ensure
-      described_class.instance_variable_set(:@checked_at, nil)
-      described_class.instance_variable_set(:@shared_revision, nil)
-    end
-  end
-
-  describe 'database-backed I18n refresh' do
-    it 'applies overrides, updates them, and falls back after deletion' do
+  describe 'YAML-backed runtime translations' do
+    it 'keeps stored backups separate from runtime translations' do
       language = create(:language, code: 'es', name: 'Español', flag_iso: 'mx')
       key = 'admin.languages.index.title'
       original = I18n.t(key, locale: :es)
       translation = create(:translate, language:, key:, value: 'Idiomas personalizados')
 
-      expect(I18n.t(key, locale: :es)).to eq('Idiomas personalizados')
-      translation.update!(value: 'Idiomas actualizados')
-      expect(I18n.t(key, locale: :es)).to eq('Idiomas actualizados')
-
-      translation.destroy!
       expect(I18n.t(key, locale: :es)).to eq(original)
+      translation.update!(value: 'Idiomas actualizados')
+      expect(I18n.t(key, locale: :es)).to eq(original)
+      expect(described_class.value_for(key, 'es')).to eq('Idiomas actualizados')
+    end
+
+    it 'does not query the translation backup when resolving supported locales' do
+      statements = []
+      subscriber = ->(*args) { statements << args.last[:sql] }
+      ActiveSupport::Notifications.subscribed(subscriber, 'sql.active_record') do
+        %i[es en ko].each { |locale| I18n.t('admin.languages.index.title', locale:, raise: true) }
+      end
+
+      expect(statements.grep(/\btranslates\b/i)).to be_empty
     end
   end
 

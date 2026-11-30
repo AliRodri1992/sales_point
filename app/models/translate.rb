@@ -1,11 +1,7 @@
 # frozen_string_literal: true
 
 class Translate < ApplicationRecord
-  CACHE_KEY = 'delta_pos:i18n:translations:revision'
-
   belongs_to :language, optional: true
-
-  after_commit :invalidate_translation_backend
 
   validates :key, presence: true, length: { maximum: 255 }
   validates :value, presence: true
@@ -13,25 +9,6 @@ class Translate < ApplicationRecord
   validates :language, presence: true, if: -> { ActiveRecord::Base.connection.column_exists?(:translates, :language_id) }
 
   validate :validate_uniqueness
-
-  # Shared cache token + local generation: works with Redis/SolidCache and
-  # immediately invalidates the current process even with a null cache in tests.
-  def self.cache_revision
-    now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-    if @checked_at.nil? || now - @checked_at >= 1
-      @shared_revision = Rails.cache.read(CACHE_KEY)
-      @checked_at = now
-    end
-
-    [@local_revision || 0, @shared_revision]
-  end
-
-  def self.invalidate_cache!
-    @local_revision = (@local_revision || 0) + 1
-    @shared_revision = SecureRandom.hex(16)
-    Rails.cache.write(CACHE_KEY, @shared_revision)
-    @checked_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-  end
 
   scope :by_language, ->(language) { where(language: language) if Translate.column_exists?(:language_id) }
   scope :by_locale, ->(locale) { by_locale_code(locale) }
@@ -122,10 +99,6 @@ class Translate < ApplicationRecord
   end
 
   private
-
-  def invalidate_translation_backend
-    self.class.invalidate_cache!
-  end
 
   def validate_uniqueness
     return unless translation_duplicates.exists?

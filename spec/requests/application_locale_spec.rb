@@ -39,4 +39,19 @@ RSpec.describe 'Application locale selection', type: :request do
     expect(response).to have_http_status(:ok)
     expect(I18n.locale).to eq(:es)
   end
+
+  it 'does not read translation backups while switching languages and navigating' do
+    create(:language, code: 'es', name: 'Español', flag_iso: 'mx')
+    create(:language, :english)
+    statements = []
+    subscriber = ->(*args) { statements << args.last[:sql] }
+    ActiveSupport::Notifications.subscribed(subscriber, 'sql.active_record') do
+      patch '/language', params: { language: 'en' }
+      get root_path
+      get root_path
+    end
+
+    expect(response).to have_http_status(:ok)
+    expect(statements.grep(/\btranslates\b/i)).to be_empty
+  end
 end
