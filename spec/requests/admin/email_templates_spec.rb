@@ -37,7 +37,6 @@ RSpec.describe 'Admin email templates', type: :request do
     )
   end
 
-
   it 'matches the directory controls while preserving email-template terminology and filters' do
     template = create_template(organization:)
     template.update!(name: 'Zeta email')
