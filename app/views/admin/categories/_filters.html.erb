@@ -1,5 +1,5 @@
-<section class="categories-filter-panel catalog-list-filter-panel" aria-labelledby="categories-filter-title">
-    <div class="categories-filter-heading catalog-list-filter-heading">
+<section class="catalog-card promotion-directory-filters" aria-labelledby="categories-filter-title">
+    <div class="promotion-filter-heading">
       <h2 id="categories-filter-title"><%= t('admin.categories.index.search_label') %></h2>
       <p><%= t('admin.categories.index.filter_hint') %></p>
     </div>
@@ -20,17 +20,20 @@
     <% selected_direction = params[:direction] == 'desc' ? 'desc' : 'asc' %>
     <%= form_with url: admin_categories_path, method: :get,
                   data: { turbo_frame: 'categories_list', controller: 'categories-search' },
-                  class: 'categories-filter-form catalog-list-filter-form' do %>
+                  class: 'promotion-filter-grid' do %>
       <%= hidden_field_tag :sort, params[:sort].presence || 'name', id: 'category_sort' %>
       <%= hidden_field_tag :direction, params[:direction].presence || 'asc', id: 'category_direction' %>
-      <div class="categories-filter-field catalog-list-filter-field categories-search-field catalog-list-search-field">
+      <div class="catalog-field promotion-filter-search">
         <%= label_tag :category_search, t('admin.categories.index.search_label') %>
-        <%= search_field_tag :search, params[:search], id: 'category_search',
+        <div class="promotion-search-wrap">
+          <%= promotion_icon('search', class: 'size-4') %>
+          <%= search_field_tag :search, params[:search], id: 'category_search',
               maxlength: 100, autocomplete: 'off',
               placeholder: t('admin.categories.index.search_placeholder'),
               data: { action: 'input->categories-search#debouncedSubmit' } %>
+        </div>
       </div>
-      <div class="categories-filter-field catalog-list-filter-field categories-status-field catalog-list-status-field">
+      <div class="catalog-field promotion-filter-status">
         <%= label_tag :category_status, t('admin.categories.form.status') %>
         <div class="relative" data-controller="delta-select">
           <%= select_tag :status,
@@ -52,8 +55,8 @@
           </select>
         </div>
       </div>
-      <button type="submit" class="categories-apply-button catalog-list-apply-button">
-        <%= delta_icon('funnel', class: 'size-4', aria: { hidden: true }) %>
+      <button type="submit" class="catalog-button catalog-button-primary promotion-filter-submit">
+        <%= promotion_icon('search', class: 'size-4') %>
         <%= t('admin.categories.index.filters.apply') %>
       </button>
     <% end %>
