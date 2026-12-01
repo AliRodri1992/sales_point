@@ -79,6 +79,11 @@ module Admin
         scope = scope.where('name ILIKE :q OR code ILIKE :q', q:)
       end
 
+      if params[:code].present?
+        code = "%#{Category.sanitize_sql_like(params[:code].to_s.strip.first(20))}%"
+        scope = scope.where('code ILIKE ?', code)
+      end
+
       return scope unless Category.statuses.key?(params[:status].to_s)
 
       scope.where(status: params[:status])
