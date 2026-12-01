@@ -43,36 +43,39 @@
           <% end %>
           <%= form.fields_for :address do |address_form| %>
             <%= address_form.hidden_field :id if address_form.object.persisted? %>
+            <% country_code = address_form.object.country&.iso_alpha2.to_s %>
+            <% rules = Addresses::CountryRules.new(country_code) %>
             <div class="catalog-fields" data-controller="branch-address supplier-postal-assist supplier-country-fields"
                  data-action="input->supplier-country-fields#rememberDraft input->supplier-postal-assist#input change->supplier-postal-assist#input change->supplier-country-fields#update change->branch-address#update"
                  data-supplier-country-fields-state-required-codes-value="<%= Addresses::CountryRules::STATE_REQUIRED.to_json %>"
                  data-supplier-postal-assist-url-value="<%= postal_suggestions_admin_branches_path %>"
-                 data-supplier-postal-assist-choice-placeholder-value="<%= t('admin.supplier_details.postal_choose_neighborhood') %>"
-                 data-supplier-postal-assist-loading-value="<%= t('admin.supplier_details.address_form.postal_loading') %>"
-                 data-supplier-postal-assist-available-value="<%= t('admin.supplier_details.address_form.postal_available') %>"
-                 data-supplier-postal-assist-not-found-value="<%= t('admin.supplier_details.address_form.postal_not_found') %>"
-                 data-supplier-postal-assist-unavailable-value="<%= t('admin.supplier_details.address_form.postal_unavailable') %>">
+                 data-supplier-postal-assist-choice-placeholder-value="<%= t('admin.branch_workspace.address_form.choose_neighborhood') %>"
+                 data-supplier-postal-assist-loading-value="<%= t('admin.branch_workspace.address_form.postal_loading') %>"
+                 data-supplier-postal-assist-available-value="<%= t('admin.branch_workspace.address_form.postal_available') %>"
+                 data-supplier-postal-assist-not-found-value="<%= t('admin.branch_workspace.address_form.postal_not_found') %>"
+                 data-supplier-postal-assist-unavailable-value="<%= t('admin.branch_workspace.address_form.postal_unavailable') %>">
               <div class="catalog-field">
                 <%= address_form.label :country_id, branch_required_label(t('admin.branches.form.fields.country')) %>
                 <div data-controller="delta-select" data-country-flags="true" data-search-placeholder="<%= t('admin.country_select.search') %>">
                   <%= address_form.select :country_id, options_for_select(branch_country_options(address_form.object), address_form.object.country_id),
-                      { include_blank: t('admin.supplier_placeholders.country') },
+                      { include_blank: t('admin.branch_workspace.address_form.select_country') },
                       data: { branch_address_target: 'country', supplier_postal_field: 'country_id' },
                       aria: branch_country_aria(@branch, address_form.object) %>
                 </div>
                 <%= error_message_for(address_form.object, :country) %>
 
               </div>
-              <div class="catalog-field" data-country-postal-wrapper>
+              <div class="catalog-field <%= 'hidden' unless rules.postal_required? %>" data-country-postal-wrapper>
                 <%= address_form.label :postal_code do %>
                   <span data-country-label
-                        data-country-label-mx="<%= t('admin.supplier_details.address_form.country_labels.postal_code.mx') %>"
-                        data-country-label-other="<%= t('admin.supplier_details.address_form.country_labels.postal_code.other') %>"><%= t('admin.supplier_details.address_form.country_labels.postal_code.mx') %></span>
-                  <span data-required-when="postal" class="branch-required-mark" aria-hidden="true">*</span>
+                        data-country-label-mx="<%= t('admin.branch_workspace.address_form.country_labels.postal_code.mx') %>"
+                        data-country-label-other="<%= t('admin.branch_workspace.address_form.country_labels.postal_code.other') %>"><%= t("admin.branch_workspace.address_form.country_labels.postal_code.#{rules.mexico? ? 'mx' : 'other'}") %></span>
+                  <span data-required-when="postal" class="branch-required-mark <%= 'hidden' unless rules.postal_required? %>" aria-hidden="true">*</span>
                 <% end %>
                 <%= address_form.text_field :postal_code, maxlength: 10, autocomplete: 'postal-code', inputmode: 'text',
-                    aria: branch_field_aria(address_form.object, :postal_code),
+                    aria: branch_field_aria(address_form.object, :postal_code, required: rules.postal_required?),
                     data: { branch_address_target: 'field', branch_attribute: 'postal_code', supplier_postal_field: 'postal_code' } %>
+                <p class="catalog-hint"><%= t('admin.branch_workspace.address_form.postal_hint') %></p>
                 <%= error_message_for(address_form.object, :postal_code) %>
                 <p class="catalog-hint" data-supplier-postal-assist-target="status" aria-live="polite"></p>
               </div>
@@ -80,33 +83,33 @@
                 <div class="catalog-field">
                   <%= address_form.label attribute do %>
                     <span data-country-label
-                          data-country-label-mx="<%= t("admin.supplier_details.address_form.country_labels.#{attribute}.mx") %>"
-                          data-country-label-other="<%= t("admin.supplier_details.address_form.country_labels.#{attribute}.other") %>"><%= t("admin.supplier_details.address_form.country_labels.#{attribute}.mx") %></span>
-                    <span data-required-when="<%= attribute == :city ? 'always' : 'state' %>" class="branch-required-mark" aria-hidden="true">*</span>
+                          data-country-label-mx="<%= t("admin.branch_workspace.address_form.country_labels.#{attribute}.mx") %>"
+                          data-country-label-other="<%= t("admin.branch_workspace.address_form.country_labels.#{attribute}.other") %>"><%= t("admin.branch_workspace.address_form.country_labels.#{attribute}.#{rules.mexico? ? 'mx' : 'other'}") %></span>
+                    <span data-required-when="<%= attribute == :city ? 'always' : 'state' %>" class="branch-required-mark <%= 'hidden' if attribute == :state && !rules.state_required? %>" aria-hidden="true">*</span>
                   <% end %>
                   <%= address_form.text_field attribute, maxlength: 100, autocomplete: attribute == :state ? 'address-level1' : 'address-level2',
-                      aria: branch_field_aria(address_form.object, attribute),
+                      aria: branch_field_aria(address_form.object, attribute, required: attribute == :city || rules.required_fields.include?(attribute)),
                       data: { branch_address_target: 'field', branch_attribute: attribute, supplier_postal_field: attribute } %>
                   <%= error_message_for(address_form.object, attribute) %>
                 </div>
               <% end %>
-              <div class="catalog-field" data-address-field="neighborhood">
+              <div class="catalog-field <%= 'hidden' unless rules.neighborhood_applicable? %>" data-address-field="neighborhood">
                 <%= address_form.label :neighborhood do %>
                   <span data-country-label
-                        data-country-label-mx="<%= t('admin.supplier_details.address_form.country_labels.neighborhood.mx') %>"
-                        data-country-label-other="<%= t('admin.supplier_details.address_form.country_labels.neighborhood.other') %>"><%= t('admin.supplier_details.address_form.country_labels.neighborhood.mx') %></span>
-                  <span data-required-when="mx" class="branch-required-mark" aria-hidden="true">*</span>
+                        data-country-label-mx="<%= t('admin.branch_workspace.address_form.country_labels.neighborhood.mx') %>"
+                        data-country-label-other="<%= t('admin.branch_workspace.address_form.country_labels.neighborhood.other') %>"><%= t("admin.branch_workspace.address_form.country_labels.neighborhood.#{rules.mexico? ? 'mx' : 'other'}") %></span>
+                  <span data-required-when="mx" class="branch-required-mark <%= 'hidden' unless rules.mexico? %>" aria-hidden="true">*</span>
                 <% end %>
                 <%= address_form.text_field :neighborhood, maxlength: 100, list: 'branch-neighborhoods',
-                    aria: branch_field_aria(address_form.object, :neighborhood),
+                    aria: branch_field_aria(address_form.object, :neighborhood, required: rules.neighborhood_required?),
                     data: { branch_address_target: 'field', branch_attribute: 'neighborhood', supplier_postal_field: 'neighborhood' } %>
                 <datalist id="branch-neighborhoods" data-supplier-postal-assist-target="neighborhoods"></datalist>
                 <div class="mt-2 hidden" data-controller="delta-select" data-searchable="true"
-                     data-search-placeholder="<%= t('admin.supplier_details.postal_search_neighborhood') %>"
+                     data-search-placeholder="<%= t('admin.branch_workspace.address_form.search_neighborhood') %>"
                      data-supplier-postal-assist-target="choicesWrapper">
-                  <select aria-label="<%= t('admin.supplier_details.postal_choose_neighborhood') %>"
+                  <select aria-label="<%= t('admin.branch_workspace.address_form.choose_neighborhood') %>"
                           data-supplier-postal-assist-target="choices"
-                          data-action="change->supplier-postal-assist#chooseNeighborhood"></select>
+                          data-action="change->supplier-postal-assist#chooseNeighborhood"><option value=""><%= t('admin.branch_workspace.address_form.choose_neighborhood') %></option></select>
                 </div>
                 <%= error_message_for(address_form.object, :neighborhood) %>
               </div>
@@ -120,7 +123,13 @@
               <% %i[exterior_number interior_number].each do |attribute| %>
                 <div class="catalog-field">
                   <%= address_form.label attribute do %>
-                    <%= t("admin.branches.form.fields.#{attribute}") %>
+                    <% if attribute == :exterior_number %>
+                      <span data-country-label
+                            data-country-label-mx="<%= t('admin.branch_workspace.address_form.country_labels.exterior_number.mx') %>"
+                            data-country-label-other="<%= t('admin.branch_workspace.address_form.country_labels.exterior_number.other') %>"><%= t("admin.branch_workspace.address_form.country_labels.exterior_number.#{rules.mexico? ? 'mx' : 'other'}") %></span>
+                    <% else %>
+                      <%= t("admin.branches.form.fields.#{attribute}") %>
+                    <% end %>
                     <% if attribute == :exterior_number %><span data-required-when="mx" class="branch-required-mark" aria-hidden="true">*</span><% end %>
                   <% end %>
                   <%= address_form.text_field attribute, maxlength: 20, autocomplete: 'off',
@@ -141,7 +150,7 @@
         </div>
       </section>
       <section class="catalog-card branch-form-section" id="branch-notes"><%= render 'help_heading', section: 'notes', title: t('admin.branch_workspace.notes'), subtitle: t('admin.branch_workspace.notes_hint'), icon: 'document-text' %><div class="catalog-card-body"><%= form.label :notes, t('admin.branch_workspace.notes'), class: 'catalog-label' %><%= form.text_area :note_body, aria: { invalid: @branch.errors[:notes].any? }, name: "#{form.object_name}[notes]", id: form.field_id(:notes), maxlength: 2000, rows: 4, class: 'min-h-28 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-emerald-500 focus:ring-emerald-500' %><%= error_message_for(@branch, :notes) %></div></section>
-      <footer class="catalog-footer branch-form-footer"><%= link_to t('admin.catalog_design.cancel'), branch_directory_path, class: 'catalog-button' %><%= form.submit submit_label, class: 'catalog-button catalog-button-primary' %></footer>
+      <footer class="catalog-footer branch-form-footer"><p class="branch-required-legend"><span class="branch-required-mark" aria-hidden="true">*</span> <%= t('admin.branch_workspace.address_form.required_legend') %></p><%= link_to t('admin.catalog_design.cancel'), branch_directory_path, class: 'catalog-button' %><%= form.submit submit_label, class: 'catalog-button catalog-button-primary' %></footer>
     </div>
     <aside class="catalog-aside branch-form-aside" aria-label="<%= t('admin.branch_workspace.setup_title') %>"><section class="catalog-card catalog-card-body"><span class="branch-avatar"><%= delta_icon('building-storefront', class: 'size-6') %></span><div class="branch-inline-help-heading"><h2><%= t('admin.branch_workspace.setup_title') %></h2><%= render 'directory_help', section: 'setup', title: t('admin.branch_workspace.setup_title') %></div><p><%= t('admin.branch_workspace.setup_hint') %></p><ul class="branch-checklist"><li><%= t('admin.branch_workspace.setup_identity') %></li><li><%= t('admin.branch_workspace.setup_contact') %></li><li><%= t('admin.branch_workspace.setup_location') %></li></ul></section><div class="catalog-notice"><%= t('admin.branch_workspace.optional_hint') %></div><section class="catalog-card catalog-card-body"><div class="branch-inline-help-heading"><h2><%= t('admin.branch_workspace.history_title') %></h2><%= render 'directory_help', section: 'retention', title: t('admin.branch_workspace.history_title') %></div><p><%= t('admin.catalog_design.branch_status_hint') %></p></section></aside>
   <% end %>

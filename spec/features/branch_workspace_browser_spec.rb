@@ -284,4 +284,45 @@ RSpec.describe 'Branch workspace interactions', type: :feature, js: true do
       expect(page).to have_css("[aria-controls='branch-help-#{section}']")
     end
   end
+
+  scenario 'applies postal requirements and restores the address draft when changing country' do
+    mexico = central.address.country
+    emirates = create(:country, name: 'United Arab Emirates', iso_alpha2: 'AE', iso_alpha3: 'ARE', iso_numeric: '784')
+    visit new_admin_branch_path
+    choose_branch_filter('branch_address_attributes_country_id', mexico.localized_name)
+
+    expect(page).to have_css('#branch_address_attributes_postal_code[aria-required="true"]')
+    expect(page).to have_css('#branch_address_attributes_neighborhood[aria-required="true"]')
+    fill_in 'branch_address_attributes_postal_code', with: '54800'
+    fill_in 'branch_address_attributes_neighborhood', with: 'Centro'
+    choose_branch_filter('branch_address_attributes_country_id', emirates.localized_name)
+
+    expect(page).to have_no_css('#branch_address_attributes_postal_code', visible: true)
+    expect(page).to have_no_css('#branch_address_attributes_neighborhood', visible: true)
+    expect(page).to have_css('#branch_address_attributes_state[aria-required="false"]')
+    expect(page).to have_css('#branch_address_attributes_exterior_number[aria-required="false"]')
+    expect(find('#branch_address_attributes_postal_code', visible: :all).value).to eq('')
+    choose_branch_filter('branch_address_attributes_country_id', mexico.localized_name)
+    expect(page).to have_field('branch_address_attributes_postal_code', with: '54800')
+    expect(page).to have_field('branch_address_attributes_neighborhood', with: 'Centro')
+  end
+
+  scenario 'suggests Mexican municipality, state and neighborhoods without replacing manual edits' do
+    allow(Suppliers::MexicanPostalLookup).to receive(:new).with('54800').and_return(
+      instance_double(Suppliers::MexicanPostalLookup, call: {
+                        found: true, state: 'Estado de México', municipality: 'Cuautitlán', neighborhoods: ['Centro']
+                      })
+    )
+    visit new_admin_branch_path
+    choose_branch_filter('branch_address_attributes_country_id', central.address.country.localized_name)
+    fill_in 'branch_address_attributes_city', with: 'Manual municipality'
+    fill_in 'branch_address_attributes_postal_code', with: '54800'
+
+    expect(page).to have_field('branch_address_attributes_state', with: 'Estado de México')
+    expect(page).to have_field('branch_address_attributes_city', with: 'Manual municipality')
+    expect(page).to have_css('[data-supplier-postal-assist-target="choicesWrapper"]', visible: true)
+    within('[data-supplier-postal-assist-target="choicesWrapper"]') { find('button[aria-haspopup="listbox"]').click }
+    find('[role="option"]', text: 'Centro', exact_text: true, visible: true).click
+    expect(page).to have_field('branch_address_attributes_neighborhood', with: 'Centro')
+  end
 end

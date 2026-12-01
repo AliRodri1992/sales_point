@@ -37,7 +37,14 @@ export default class extends Controller {
   input(event) {
     if (event.target !== this.field("postal_code") && event.target !== this.field("country_id")) return
 
-    this.clearPreviousSuggestions()
+    // A country change must not erase the previous country's draft or restored values.
+    if (event.target === this.field("country_id")) {
+      this.lastFilled = {}
+    } else {
+      const key = this.lookupKey()
+      if (key === this.lastLookupKey) return
+      this.clearPreviousSuggestions()
+    }
     this.lookup()
   }
 
@@ -52,9 +59,16 @@ export default class extends Controller {
     }
   }
 
+  lookupKey() {
+    const country = this.field("country_id")?.selectedOptions[0]?.dataset.countryCode || ""
+    return country + ":" + (this.field("postal_code")?.value.trim() || "")
+  }
+
   lookup() {
+    this.lastLookupKey = this.lookupKey()
     clearTimeout(this.timer)
     this.request?.abort()
+    this.request = null
     this.neighborhoodsTarget.replaceChildren()
     if (this.hasChoicesTarget) {
       this.choicesTarget.replaceChildren()

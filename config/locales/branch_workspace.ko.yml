@@ -188,6 +188,39 @@
             "usage": "날짜, 변경 담당자, 이전 값과 새 값을 확인하세요.",
             "example": "주소가 언제 수정되었는지 확인하세요."
           }
+        },
+        "address_form": {
+          "select_country": "지점의 국가 선택",
+          "choose_neighborhood": "추천 지역 선택",
+          "search_neighborhood": "지역 검색",
+          "postal_loading": "지점 우편번호를 조회하는 중…",
+          "postal_available": "위치를 찾았습니다. 주와 지방자치단체를 확인하고 지역을 선택하세요.",
+          "postal_not_found": "우편번호를 찾지 못했습니다. 지점 주소를 직접 입력할 수 있습니다.",
+          "postal_unavailable": "우편번호를 조회할 수 없습니다. 주소를 직접 입력하거나 다시 시도하세요.",
+          "postal_hint": "멕시코의 경우 5자리 우편번호로 위치를 조회하세요.",
+          "required_legend": "필수 입력 항목",
+          "country_labels": {
+            "postal_code": {
+              "mx": "우편번호",
+              "other": "우편번호 / ZIP"
+            },
+            "state": {
+              "mx": "주",
+              "other": "주 / 도 / 지역"
+            },
+            "city": {
+              "mx": "지방자치단체 / 구",
+              "other": "도시 / 지역"
+            },
+            "neighborhood": {
+              "mx": "지역",
+              "other": "구역"
+            },
+            "exterior_number": {
+              "mx": "건물 외부 번호",
+              "other": "건물 번호"
+            }
+          }
         }
       }
     },

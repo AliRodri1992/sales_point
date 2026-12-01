@@ -188,6 +188,39 @@
             "usage": "Revisa la fecha, el responsable y los valores anteriores y nuevos.",
             "example": "Identifica cuándo se actualizó el domicilio."
           }
+        },
+        "address_form": {
+          "select_country": "Selecciona el país de la sucursal",
+          "choose_neighborhood": "Selecciona una colonia sugerida",
+          "search_neighborhood": "Buscar colonia",
+          "postal_loading": "Consultando el código postal de la sucursal…",
+          "postal_available": "Ubicación encontrada. Revisa el estado y municipio y selecciona una colonia.",
+          "postal_not_found": "No encontramos ese código postal. Puedes completar el domicilio manualmente.",
+          "postal_unavailable": "No pudimos consultar el código postal. Completa el domicilio manualmente o inténtalo de nuevo.",
+          "postal_hint": "Para México, escribe los cinco dígitos para consultar la ubicación.",
+          "required_legend": "Campo obligatorio",
+          "country_labels": {
+            "postal_code": {
+              "mx": "Código postal",
+              "other": "Código postal / ZIP"
+            },
+            "state": {
+              "mx": "Estado",
+              "other": "Estado / provincia / región"
+            },
+            "city": {
+              "mx": "Municipio / alcaldía",
+              "other": "Ciudad / localidad"
+            },
+            "neighborhood": {
+              "mx": "Colonia",
+              "other": "Barrio"
+            },
+            "exterior_number": {
+              "mx": "Número exterior",
+              "other": "Número del inmueble"
+            }
+          }
         }
       }
     },

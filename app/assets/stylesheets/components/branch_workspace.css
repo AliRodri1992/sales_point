@@ -320,3 +320,6 @@
 @media(max-width:639px) {
   .branch-workspace .branch-help-heading .catalog-icon { width:36px; height:36px; }
 }
+
+.branch-form-footer .branch-required-legend { margin-inline-end:auto; color:#64748b; font-size:.75rem; line-height:1.5; }
+@media (max-width:639px) { .branch-form-footer .branch-required-legend { flex-basis:100%; } }

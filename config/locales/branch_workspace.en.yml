@@ -188,6 +188,39 @@
             "usage": "Check the date, actor, previous values and new values.",
             "example": "Identify when the address was updated."
           }
+        },
+        "address_form": {
+          "select_country": "Select the branch country",
+          "choose_neighborhood": "Select a suggested neighborhood",
+          "search_neighborhood": "Search neighborhoods",
+          "postal_loading": "Looking up the branch postal code…",
+          "postal_available": "Location found. Review the state and municipality, then choose a neighborhood.",
+          "postal_not_found": "Postal code not found. You can enter the branch address manually.",
+          "postal_unavailable": "Postal lookup unavailable. Enter the address manually or try again.",
+          "postal_hint": "For Mexico, enter five digits to look up the location.",
+          "required_legend": "Required field",
+          "country_labels": {
+            "postal_code": {
+              "mx": "Postal code",
+              "other": "Postal / ZIP code"
+            },
+            "state": {
+              "mx": "State",
+              "other": "State / province / region"
+            },
+            "city": {
+              "mx": "Municipality / borough",
+              "other": "City / locality"
+            },
+            "neighborhood": {
+              "mx": "Neighborhood",
+              "other": "District"
+            },
+            "exterior_number": {
+              "mx": "Exterior number",
+              "other": "Building number"
+            }
+          }
         }
       }
     },
