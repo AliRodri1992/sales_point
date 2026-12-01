@@ -1,0 +1,8 @@
+<header class="catalog-card-heading branch-help-heading">
+  <span class="catalog-icon" aria-hidden="true"><%= delta_icon(icon, class: 'size-5') %></span>
+  <div class="branch-help-copy">
+    <%= tag.h2 title, id: local_assigns[:heading_id] %>
+    <p><%= subtitle %></p>
+  </div>
+  <%= render 'directory_help', section: section, title: title %>
+</header>

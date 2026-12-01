@@ -4,7 +4,7 @@
               data: { branch_directory_target: 'form', action: 'submit->branch-directory#submit' } do %>
   <div class="promotion-filter-heading">
     <h2><%= t('admin.branch_workspace.directory_filters') %></h2>
-    <%= render 'directory_help', section: 'filters', title: t('admin.branch_workspace.directory_filters'), description: t('admin.branch_workspace.automatic_hint') %>
+    <%= render 'directory_help', section: 'filters', title: t('admin.branch_workspace.directory_filters') %>
   </div>
   <% branch_directory_parameters.slice("sort", "direction", "per_page").each do |key, value| %>
     <%= hidden_field_tag key, value, id: nil %>

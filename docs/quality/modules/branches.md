@@ -393,3 +393,6 @@ En Branches CI [42565321011](https://github.com/AliRodri1992/sales_point/actions
 ## Directorio — paridad visual de componentes comerciales (2026-12-01)
 
 Estado: IMPLEMENTADO, NO CERRADO. Se reutilizan KPI, filtros, orden, contador de resultados, paginación y botones de acciones de Promociones sin trasladar textos ni lógica comercial. Se preservan el controlador branch-directory, filtros dependientes de ubicación, autorización, acciones de ciclo de vida y tarjetas móviles. Cinco KPI reflejan el ámbito autorizado global. Se añaden pruebas de navegador; verificación visual y CI PENDIENTE.
+
+### Ayudas contextuales Deltín (2026-12-01)
+Se detectó que el directorio utilizaba una ayuda abreviada y las pantallas de alta, edición y detalle no tenían ayudas por sección. Se extrae el panel completo de Idiomas a un parcial compartido sin cambiar su contenido ni IDs existentes. Sucursales utiliza el mismo SVG, controlador Stimulus, estilos y estructura con claves propias es/en/ko. Se cubren resumen, filtros, resultados, identificación, contacto, ubicación, notas, preparación, conservación, ciclo de vida, operaciones, terminales y cambios registrados (cuando visibles). No se modifican permisos ni acciones. Estado: IMPLEMENTADO, NO CERRADO; ejecución de pruebas y revisión visual pendientes.

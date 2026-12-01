@@ -121,7 +121,73 @@
         "help": {
           "label": "Help: %{title}",
           "close": "Close help",
-          "deltin_alt": "Deltín, Delta POS assistant"
+          "deltin_alt": "Deltín, Delta POS assistant",
+          "how_to": "How to use it",
+          "overview": {
+            "purpose": "These cards summarize the organization's branches you can access.",
+            "usage": "Select a status to filter the directory. Total clears the status filter.",
+            "example": "Select Active to review operating branches."
+          },
+          "filters": {
+            "purpose": "Find branches by their details and operational status.",
+            "usage": "Use search or expand advanced filters. Remove filters individually or clear them all.",
+            "example": "Filter by country and city to locate a branch."
+          },
+          "directory": {
+            "purpose": "Review each branch's information and available actions.",
+            "usage": "Sort the list or open a branch with the view icon. Actions depend on your permissions.",
+            "example": "Check the address and contact details before visiting a location."
+          },
+          "identity": {
+            "purpose": "Identify the branch by its name and internal code.",
+            "usage": "Enter a recognizable name. The code is assigned automatically; status is managed separately.",
+            "example": "Central branch."
+          },
+          "contact": {
+            "purpose": "Record the contact channels for this location.",
+            "usage": "Enter the mobile number and email when available, and check they belong to the branch.",
+            "example": "A branch customer service email address."
+          },
+          "location": {
+            "purpose": "Record the branch's physical address.",
+            "usage": "Choose the country and complete the corresponding fields. In Mexico, postal code lookup is available.",
+            "example": "Add access directions to make deliveries easier."
+          },
+          "notes": {
+            "purpose": "Keep useful operational information for the team.",
+            "usage": "Write relevant internal instructions and avoid unnecessary sensitive data.",
+            "example": "Goods receiving hours."
+          },
+          "setup": {
+            "purpose": "Prepare a clear branch record for your team.",
+            "usage": "Review identity, contact and address details before saving.",
+            "example": "Check that the name distinguishes the location."
+          },
+          "retention": {
+            "purpose": "Branch history is retained according to its lifecycle.",
+            "usage": "Manage status changes from branch details; suspension and closure are different.",
+            "example": "Suspension stops new operations without deleting history."
+          },
+          "lifecycle": {
+            "purpose": "Operational status determines which actions a branch can perform.",
+            "usage": "Review requirements and blockers before requesting a transition. Record the reason where required.",
+            "example": "Resolve pending operations and assignments before closing."
+          },
+          "operations": {
+            "purpose": "Review the operational resources recorded for this branch.",
+            "usage": "Check the counts and open inventory if authorized.",
+            "example": "Review products with stock at this location."
+          },
+          "terminals": {
+            "purpose": "Terminals are associated with this branch.",
+            "usage": "Review their status and use actions allowed by the branch's operational status.",
+            "example": "Register a terminal when the branch is preparing or active and you have permission."
+          },
+          "changes": {
+            "purpose": "Review recorded changes in the history.",
+            "usage": "Check the date, actor, previous values and new values.",
+            "example": "Identify when the address was updated."
+          }
         }
       }
     },

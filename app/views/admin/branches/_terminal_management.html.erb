@@ -1,8 +1,11 @@
 <% visible_terminals = @branch.terminals.not_deleted.order(:id).to_a %>
 <section class="mt-5 border-t border-slate-200 pt-4" aria-labelledby="branch-terminals-title">
-  <h3 id="branch-terminals-title" class="font-jakarta text-sm font-bold text-slate-800">
+  <div class="branch-inline-help-heading">
+    <h3 id="branch-terminals-title" class="font-jakarta text-sm font-bold text-slate-800">
     <%= t('admin.branch_lifecycle.terminals_title') %>
   </h3>
+    <%= render 'directory_help', section: 'terminals', title: t('admin.branch_lifecycle.terminals_title') %>
+  </div>
   <p class="mt-1 text-xs text-slate-600"><%= t('admin.branch_lifecycle.terminals_hint') %></p>
 
   <% if visible_terminals.any? %>

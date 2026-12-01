@@ -13,7 +13,7 @@
   <%= form_with model: @branch, url: @branch.persisted? ? admin_branch_path(@branch, branch_directory_parameters) : admin_branches_path(branch_directory_parameters), class: 'catalog-layout branch-form-layout', html: { novalidate: true }, data: { turbo: false } do |form| %>
     <div class="catalog-main branch-form-main">
       <nav class="catalog-nav branch-form-nav" aria-label="<%= t('admin.catalog_design.sections') %>"><% %w[identity contact location notes].each do |section| %><a href="#branch-<%= section %>"><%= t("admin.branch_workspace.#{section}") %></a><% end %></nav>
-      <section class="catalog-card branch-form-section" id="branch-identity"><%= catalog_heading(t('admin.branch_workspace.identity'), t('admin.branch_workspace.identity_hint'), icon: 'building-storefront') %><div class="catalog-card-body catalog-fields">
+      <section class="catalog-card branch-form-section" id="branch-identity"><%= render 'help_heading', section: 'identity', title: t('admin.branch_workspace.identity'), subtitle: t('admin.branch_workspace.identity_hint'), icon: 'building-storefront' %><div class="catalog-card-body catalog-fields">
         <div class="catalog-full"><%= catalog_field(form, :name, label: branch_required_label(t('admin.branches.form.fields.name')), maxlength: 150, autocomplete: 'organization', aria: branch_field_aria(@branch, :name, required: true)) %></div>
         <div class="catalog-field">
           <%= form.label :code, t('admin.branch_workspace.code'), class: 'catalog-label' %>
@@ -29,12 +29,12 @@
           <%= branch_operational_status(@branch) %>
         </div>
       </div></section>
-      <section class="catalog-card branch-form-section" id="branch-contact"><%= catalog_heading(t('admin.branch_workspace.contact'), t('admin.branch_workspace.contact_hint'), icon: 'phone') %><div class="catalog-card-body catalog-fields">
+      <section class="catalog-card branch-form-section" id="branch-contact"><%= render 'help_heading', section: 'contact', title: t('admin.branch_workspace.contact'), subtitle: t('admin.branch_workspace.contact_hint'), icon: 'phone' %><div class="catalog-card-body catalog-fields">
         <%= render 'phone_fields', form: form %>
         <div><%= catalog_field(form, :contact_email, type: :email_field, label: t('admin.branch_workspace.contact_email'), maxlength: 254, autocomplete: 'email') %><p class="catalog-hint"><%= t('admin.branch_workspace.email_hint') %></p></div>
       </div></section>
       <section class="catalog-card branch-form-section" id="branch-location">
-        <%= catalog_heading(t('admin.branch_workspace.location'), t('admin.branch_workspace.location_hint'), icon: 'map-pin') %>
+        <%= render 'help_heading', section: 'location', title: t('admin.branch_workspace.location'), subtitle: t('admin.branch_workspace.location_hint'), icon: 'map-pin' %>
         <div class="catalog-card-body">
           <% if @branch.errors[:address].any? && @branch.address&.errors&.empty? %>
             <p id="branch_address_error" class="mt-1 text-xs text-rose-700" role="alert">
@@ -140,9 +140,9 @@
           <% end %>
         </div>
       </section>
-      <section class="catalog-card branch-form-section" id="branch-notes"><%= catalog_heading(t('admin.branch_workspace.notes'), t('admin.branch_workspace.notes_hint'), icon: 'document-text') %><div class="catalog-card-body"><%= form.label :notes, t('admin.branch_workspace.notes'), class: 'catalog-label' %><%= form.text_area :note_body, aria: { invalid: @branch.errors[:notes].any? }, name: "#{form.object_name}[notes]", id: form.field_id(:notes), maxlength: 2000, rows: 4, class: 'min-h-28 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-emerald-500 focus:ring-emerald-500' %><%= error_message_for(@branch, :notes) %></div></section>
+      <section class="catalog-card branch-form-section" id="branch-notes"><%= render 'help_heading', section: 'notes', title: t('admin.branch_workspace.notes'), subtitle: t('admin.branch_workspace.notes_hint'), icon: 'document-text' %><div class="catalog-card-body"><%= form.label :notes, t('admin.branch_workspace.notes'), class: 'catalog-label' %><%= form.text_area :note_body, aria: { invalid: @branch.errors[:notes].any? }, name: "#{form.object_name}[notes]", id: form.field_id(:notes), maxlength: 2000, rows: 4, class: 'min-h-28 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-emerald-500 focus:ring-emerald-500' %><%= error_message_for(@branch, :notes) %></div></section>
       <footer class="catalog-footer branch-form-footer"><%= link_to t('admin.catalog_design.cancel'), branch_directory_path, class: 'catalog-button' %><%= form.submit submit_label, class: 'catalog-button catalog-button-primary' %></footer>
     </div>
-    <aside class="catalog-aside branch-form-aside" aria-label="<%= t('admin.branch_workspace.setup_title') %>"><section class="catalog-card catalog-card-body"><span class="branch-avatar"><%= delta_icon('building-storefront', class: 'size-6') %></span><h2><%= t('admin.branch_workspace.setup_title') %></h2><p><%= t('admin.branch_workspace.setup_hint') %></p><ul class="branch-checklist"><li><%= t('admin.branch_workspace.setup_identity') %></li><li><%= t('admin.branch_workspace.setup_contact') %></li><li><%= t('admin.branch_workspace.setup_location') %></li></ul></section><div class="catalog-notice"><%= t('admin.branch_workspace.optional_hint') %></div><section class="catalog-card catalog-card-body"><h2><%= t('admin.branch_workspace.history_title') %></h2><p><%= t('admin.catalog_design.branch_status_hint') %></p></section></aside>
+    <aside class="catalog-aside branch-form-aside" aria-label="<%= t('admin.branch_workspace.setup_title') %>"><section class="catalog-card catalog-card-body"><span class="branch-avatar"><%= delta_icon('building-storefront', class: 'size-6') %></span><div class="branch-inline-help-heading"><h2><%= t('admin.branch_workspace.setup_title') %></h2><%= render 'directory_help', section: 'setup', title: t('admin.branch_workspace.setup_title') %></div><p><%= t('admin.branch_workspace.setup_hint') %></p><ul class="branch-checklist"><li><%= t('admin.branch_workspace.setup_identity') %></li><li><%= t('admin.branch_workspace.setup_contact') %></li><li><%= t('admin.branch_workspace.setup_location') %></li></ul></section><div class="catalog-notice"><%= t('admin.branch_workspace.optional_hint') %></div><section class="catalog-card catalog-card-body"><div class="branch-inline-help-heading"><h2><%= t('admin.branch_workspace.history_title') %></h2><%= render 'directory_help', section: 'retention', title: t('admin.branch_workspace.history_title') %></div><p><%= t('admin.catalog_design.branch_status_hint') %></p></section></aside>
   <% end %>
 </div>

@@ -258,4 +258,30 @@ RSpec.describe 'Branch workspace interactions', type: :feature, js: true do
     expect(page).to have_no_css('.branch-pagination')
     expect(page).to have_css('.promotion-directory-empty')
   end
+
+  scenario 'displays the complete Deltin help on the directory, forms and branch detail' do
+    visit admin_branches_path
+    %w[overview filters directory].each do |section|
+      expect(page).to have_css("[aria-controls='branch-help-#{section}']")
+    end
+    find("[aria-controls='branch-help-filters']").click
+    within('#branch-help-filters') do
+      expect(page).to have_css('.languages-help-mascot')
+      expect(page).to have_css('.promotion-help-eyebrow')
+      expect(page).to have_css('.promotion-help-example')
+      find('.promotion-help-close').click
+    end
+    expect(page).to have_no_css('#branch-help-filters', visible: true)
+
+    [new_admin_branch_path, edit_admin_branch_path(central)].each do |path|
+      visit path
+      %w[identity contact location notes setup retention].each do |section|
+        expect(page).to have_css("[aria-controls='branch-help-#{section}']")
+      end
+    end
+    visit admin_branch_path(central)
+    %w[lifecycle identity contact location notes].each do |section|
+      expect(page).to have_css("[aria-controls='branch-help-#{section}']")
+    end
+  end
 end

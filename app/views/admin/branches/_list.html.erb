@@ -3,11 +3,13 @@
     <div class="promotion-directory-title">
       <h2 id="branches-result-title" tabindex="-1"><%= t('admin.branch_workspace.directory_title') %></h2>
       <span class="promotion-directory-count" aria-label="<%= t('admin.branch_workspace.results', count: total_count) %>"><%= number_with_delimiter(total_count) %></span>
-      <%= render 'directory_help', section: 'directory', title: t('admin.branch_workspace.directory_title'), description: t('admin.branch_workspace.directory_hint') %>
-    </div>
+      </div>
     <p><%= t('admin.branch_workspace.showing', shown: branches.size, total: total_count) %></p>
   </div>
-  <%= render 'directory_sort' if branches.any? %>
+  <div class="branch-directory-help-tools">
+    <%= render 'directory_sort' if branches.any? %>
+    <%= render 'directory_help', section: 'directory', title: t('admin.branch_workspace.directory_title') %>
+  </div>
 </header>
 <% if branches.any? %>
   <div class="branch-table-wrap"><table class="branch-table catalog-list-table"><thead><tr>

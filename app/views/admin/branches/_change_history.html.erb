@@ -1,9 +1,12 @@
 <% if @branch_change_events.present? %>
   <section class="catalog-card mt-5" aria-labelledby="branch-changes-title">
     <div class="catalog-card-body">
-      <h2 id="branch-changes-title" class="font-jakarta text-base font-bold">
+      <div class="branch-inline-help-heading">
+    <h2 id="branch-changes-title" class="font-jakarta text-base font-bold">
         <%= t('admin.branch_lifecycle.changes_title') %>
       </h2>
+    <%= render 'directory_help', section: 'changes', title: t('admin.branch_lifecycle.changes_title') %>
+  </div>
       <p class="mt-1 text-xs text-slate-600"><%= t('admin.branch_lifecycle.changes_hint') %></p>
       <ol class="mt-4 space-y-3">
         <% @branch_change_events.each do |item| %>

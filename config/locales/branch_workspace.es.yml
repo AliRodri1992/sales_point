@@ -121,7 +121,73 @@
         "help": {
           "label": "Ayuda: %{title}",
           "close": "Cerrar ayuda",
-          "deltin_alt": "Deltín, asistente de Delta POS"
+          "deltin_alt": "Deltín, asistente de Delta POS",
+          "how_to": "Cómo utilizarlo",
+          "overview": {
+            "purpose": "Las tarjetas resumen las sucursales de la organización a las que tienes acceso.",
+            "usage": "Selecciona un estado para filtrar el directorio. El total quita el filtro de estado.",
+            "example": "Selecciona Activas para consultar las sucursales que operan."
+          },
+          "filters": {
+            "purpose": "Encuentra sucursales por sus datos y estado operativo.",
+            "usage": "Usa la búsqueda o despliega los filtros avanzados. Puedes quitar cada filtro o limpiar todos.",
+            "example": "Filtra por país y ciudad para localizar una sucursal."
+          },
+          "directory": {
+            "purpose": "Consulta la información y las acciones disponibles de cada sucursal.",
+            "usage": "Ordena el listado o abre una sucursal mediante el icono de ver. Las acciones dependen de tus permisos.",
+            "example": "Consulta el domicilio y contacto antes de visitar una ubicación."
+          },
+          "identity": {
+            "purpose": "Identifica la sucursal mediante su nombre y clave interna.",
+            "usage": "Registra un nombre reconocible. La clave se asigna automáticamente; el estado se gestiona por separado.",
+            "example": "Sucursal Centro."
+          },
+          "contact": {
+            "purpose": "Registra los canales de contacto de esta ubicación.",
+            "usage": "Indica el celular y correo cuando estén disponibles; verifica que correspondan a la sucursal.",
+            "example": "Un correo de atención de la sucursal."
+          },
+          "location": {
+            "purpose": "Registra el domicilio físico de la sucursal.",
+            "usage": "Selecciona el país y completa los campos correspondientes. En México puedes consultar el código postal.",
+            "example": "Agrega referencias de acceso para facilitar las entregas."
+          },
+          "notes": {
+            "purpose": "Conserva información operativa útil para el equipo.",
+            "usage": "Escribe indicaciones internas pertinentes; evita datos sensibles innecesarios.",
+            "example": "Horario de recepción de mercancías."
+          },
+          "setup": {
+            "purpose": "Prepara una ficha clara para tu equipo.",
+            "usage": "Revisa la identificación, contacto y domicilio antes de guardar.",
+            "example": "Comprueba que el nombre permita distinguir la ubicación."
+          },
+          "retention": {
+            "purpose": "El historial de la sucursal se conserva según su ciclo de vida.",
+            "usage": "Gestiona los cambios de estado desde el detalle de la sucursal; no confundas suspensión con cierre.",
+            "example": "Una suspensión detiene nuevas operaciones sin borrar el historial."
+          },
+          "lifecycle": {
+            "purpose": "El estado operativo determina las acciones que puede realizar la sucursal.",
+            "usage": "Revisa los requisitos y bloqueos antes de solicitar una transición. Registra el motivo cuando corresponda.",
+            "example": "Antes de cerrar, resuelve operaciones y asignaciones pendientes."
+          },
+          "operations": {
+            "purpose": "Consulta los recursos operativos registrados para esta sucursal.",
+            "usage": "Revisa los contadores y accede al inventario cuando tengas permiso.",
+            "example": "Consulta los productos con existencias en esta ubicación."
+          },
+          "terminals": {
+            "purpose": "Las terminales están asociadas a esta sucursal.",
+            "usage": "Consulta su estado y utiliza las acciones habilitadas según el estado operativo de la sucursal.",
+            "example": "Registra una terminal si la sucursal está en preparación o activa y tienes permiso."
+          },
+          "changes": {
+            "purpose": "Consulta los cambios registrados en el historial.",
+            "usage": "Revisa la fecha, el responsable y los valores anteriores y nuevos.",
+            "example": "Identifica cuándo se actualizó el domicilio."
+          }
         }
       }
     },

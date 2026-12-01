@@ -55,7 +55,10 @@
   <section class="catalog-card branch-lifecycle-panel" id="branch-detail-lifecycle"
            aria-labelledby="branch-lifecycle-title">
     <div class="catalog-card-body branch-lifecycle-body">
-      <h2 id="branch-lifecycle-title" class="branch-lifecycle-heading font-jakarta text-base font-bold"><%= t('admin.branch_lifecycle.title') %></h2>
+      <div class="branch-inline-help-heading">
+        <h2 id="branch-lifecycle-title" class="branch-lifecycle-heading font-jakarta text-base font-bold"><%= t('admin.branch_lifecycle.title') %></h2>
+        <%= render 'directory_help', section: 'lifecycle', title: t('admin.branch_lifecycle.title') %>
+      </div>
       <p class="catalog-hint branch-lifecycle-description"><%= t("admin.branch_lifecycle.descriptions.#{@branch.operational_status}") %></p>
 
       <% if @branch.preparing? || @branch.suspended? %>
@@ -189,8 +192,8 @@
     <div class="catalog-main branch-detail-main">
       <section class="catalog-card branch-detail-card" id="branch-detail-identity"
                aria-labelledby="branch-detail-identity-title">
-        <%= catalog_heading(t('admin.branch_workspace.identity'), t('admin.branch_workspace.detail_hint'),
-                            icon: 'building-storefront', id: 'branch-detail-identity-title') %>
+        <%= render 'help_heading', section: 'identity', title: t('admin.branch_workspace.identity'),
+                            subtitle: t('admin.branch_workspace.detail_hint'), icon: 'building-storefront', heading_id: 'branch-detail-identity-title' %>
         <dl class="catalog-card-body catalog-definition branch-detail-definition">
           <div>
             <dt><%= t('admin.branch_workspace.code') %></dt>
@@ -213,8 +216,8 @@
 
       <section class="catalog-card branch-detail-card" id="branch-detail-contact"
                aria-labelledby="branch-detail-contact-title">
-        <%= catalog_heading(t('admin.branch_workspace.contact'), t('admin.branch_workspace.contact_hint'),
-                            icon: 'phone', id: 'branch-detail-contact-title') %>
+        <%= render 'help_heading', section: 'contact', title: t('admin.branch_workspace.contact'),
+                            subtitle: t('admin.branch_workspace.contact_hint'), icon: 'phone', heading_id: 'branch-detail-contact-title' %>
         <dl class="catalog-card-body catalog-definition branch-detail-definition">
           <div>
             <dt><%= t('admin.phones.primary_mobile') %></dt>
@@ -244,8 +247,8 @@
 
       <section class="catalog-card branch-detail-card" id="branch-detail-location"
                aria-labelledby="branch-detail-location-title">
-        <%= catalog_heading(t('admin.branch_workspace.location'), t('admin.branch_workspace.location_hint'),
-                            icon: 'map-pin', id: 'branch-detail-location-title') %>
+        <%= render 'help_heading', section: 'location', title: t('admin.branch_workspace.location'),
+                            subtitle: t('admin.branch_workspace.location_hint'), icon: 'map-pin', heading_id: 'branch-detail-location-title' %>
         <div class="catalog-card-body">
           <% if address %>
             <div class="branch-detail-address-summary">
@@ -285,8 +288,8 @@
 
       <section class="catalog-card branch-detail-card" id="branch-detail-notes"
                aria-labelledby="branch-detail-notes-title">
-        <%= catalog_heading(t('admin.branch_workspace.notes'), t('admin.branch_workspace.notes_hint'),
-                            icon: 'document-text', id: 'branch-detail-notes-title') %>
+        <%= render 'help_heading', section: 'notes', title: t('admin.branch_workspace.notes'),
+                            subtitle: t('admin.branch_workspace.notes_hint'), icon: 'document-text', heading_id: 'branch-detail-notes-title' %>
         <div class="catalog-card-body">
           <% if note_body.present? %>
             <p class="branch-notes"><%= note_body %></p>
@@ -301,8 +304,8 @@
       <aside class="catalog-aside branch-detail-aside">
         <section class="catalog-card" id="branch-detail-operations"
                  aria-labelledby="branch-detail-operations-title">
-          <%= catalog_heading(t('admin.branch_workspace.operations'), t('admin.branch_workspace.operations_hint'),
-                              icon: 'cube', id: 'branch-detail-operations-title') %>
+          <%= render 'help_heading', section: 'operations', title: t('admin.branch_workspace.operations'),
+                            subtitle: t('admin.branch_workspace.operations_hint'), icon: 'cube', heading_id: 'branch-detail-operations-title' %>
           <div class="catalog-card-body">
             <dl class="branch-operation-stats">
               <% @branch_operation_counts.each do |key, value| %>

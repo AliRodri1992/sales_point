@@ -297,3 +297,26 @@
 .branch-directory-workspace .branch-clear-filters { text-decoration:underline; text-underline-offset:2px; }
 @media(max-width:1099px) { .branch-directory-workspace .branch-mobile-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; padding:0 1rem 1rem; } .branch-directory-workspace .branch-mobile-card { min-width:0; border:1px solid #e2e8f0; border-radius:.75rem; padding:1rem; overflow-wrap:anywhere; } }
 @media(max-width:740px) { .branch-directory-workspace .branch-mobile-list { grid-template-columns:minmax(0,1fr); padding-inline:.75rem; } }
+
+/* Contextual help follows the shared Deltín panel and aligns with section headings. */
+.branch-workspace .branch-help-heading { align-items:flex-start; }
+.branch-help-copy { flex:1; min-width:0; overflow-wrap:anywhere; }
+.branch-workspace .branch-help-heading > .promotion-help,
+.branch-inline-help-heading > .promotion-help { flex:none; margin-inline-start:auto; }
+.branch-inline-help-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:.75rem; }
+.branch-inline-help-heading > :is(h2,h3) { flex:1; min-width:0; overflow-wrap:anywhere; }
+.branch-overview-heading { margin-bottom:.5rem; }
+.branch-overview-heading h2 { font:700 .875rem var(--font-jakarta); color:#0f172a; margin-bottom:.25rem; }
+.branch-overview-heading .branch-overview-caption { margin-bottom:0; }
+.branch-directory-help-tools { display:flex; align-items:center; justify-content:flex-end; gap:.75rem; min-width:0; }
+.branch-workspace .languages-help-intro { display:flex; align-items:center; gap:.5rem; }
+.branch-workspace .languages-help-intro p { flex:1; min-width:0; }
+.branch-workspace .languages-help-mascot { width:64px; height:64px; object-fit:contain; flex:none; }
+.branch-workspace :is(.branch-form-section,.branch-detail-card,.branch-lifecycle-panel,.branch-form-aside .catalog-card,.branch-detail-aside .catalog-card,.catalog-card:has(#branch-changes-title)) { overflow:visible; }
+@container promotion-index (max-width:760px) {
+  .branch-directory-help-tools { width:100%; justify-content:space-between; }
+  .branch-directory-help-tools .promotion-directory-sort { flex:1; min-width:0; }
+}
+@media(max-width:639px) {
+  .branch-workspace .branch-help-heading .catalog-icon { width:36px; height:36px; }
+}

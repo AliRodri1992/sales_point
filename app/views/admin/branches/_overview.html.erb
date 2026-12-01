@@ -1,5 +1,11 @@
 <div id="branch-overview">
-  <p class="branch-overview-caption"><%= t('admin.branch_lifecycle.global_summary') %></p>
+  <div class="branch-inline-help-heading branch-overview-heading">
+    <div class="branch-help-copy">
+      <h2><%= t('admin.branch_workspace.overview') %></h2>
+      <p class="branch-overview-caption"><%= t('admin.branch_lifecycle.global_summary') %></p>
+    </div>
+    <%= render 'directory_help', section: 'overview', title: t('admin.branch_workspace.overview') %>
+  </div>
   <div class="promotion-metrics branch-kpi-grid" aria-label="<%= t('admin.branch_workspace.overview') %>">
     <% { 'total' => 'building-storefront', 'preparing' => 'clock', 'active' => 'check-circle', 'suspended' => 'pause-circle', 'closed' => 'lock-closed' }.each do |state, icon| %>
       <% query = branch_directory_parameters.except('status', 'page') %>
