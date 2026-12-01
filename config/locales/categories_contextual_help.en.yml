@@ -1,0 +1,24 @@
+en:
+  admin:
+    categories:
+      contextual_help:
+        label: "Help: %{title}"
+        close: "Close help"
+        deltin_alt: "Deltin"
+        how_to: "How to use it"
+        filters:
+          purpose: "Find categories by name, code or status."
+          usage: "Use search or open advanced filters to search by code."
+          example: "Example: search using an internal category code."
+        directory:
+          purpose: "View and manage your organization's categories."
+          usage: "Sort results and use the actions available to your role."
+          example: "Example: open a category to view its details."
+        form:
+          purpose: "Create or update a category."
+          usage: "Complete required fields and save your changes."
+          example: "Example: use a unique code and a descriptive name."
+        detail:
+          purpose: "View the information recorded for this category."
+          usage: "Review its code, name, description and status."
+          example: "You can edit it if you have permission."
