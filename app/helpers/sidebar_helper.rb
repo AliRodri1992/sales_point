@@ -27,7 +27,7 @@ module SidebarHelper
     branches: 'building-storefront',
     users: 'user-group',
     email_templates: 'envelope',
-    taxes: 'tax-receipt',
+    taxes: 'tax-document',
     suppliers: 'truck'
   }.freeze
 

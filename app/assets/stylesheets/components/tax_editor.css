@@ -11,27 +11,13 @@
 @container (max-width: 38rem) {
   .tax-editor .catalog-fields { grid-template-columns: minmax(0, 1fr); }
 }
-.tax-status-switch {
-  appearance: none;
-  flex: none;
-  width: 2.75rem;
-  height: 1.625rem;
-  padding: 2px;
-  border: 1px solid #64748b;
-  border-radius: 999px;
-  background: #64748b;
-  cursor: pointer;
-}
-.tax-status-switch::before {
-  content: "";
-  display: block;
-  width: 1.25rem;
-  height: 1.25rem;
-  background: white;
-  border-radius: 50%;
-}
-.tax-status-switch:checked { background: var(--brand-on-white); border-color: var(--brand-on-white); }
-.tax-status-switch:checked::before { margin-inline-start: auto; }
+.tax-status-control, .tax-status-indicator { display: flex; align-items: center; gap: .625rem; }
+.tax-status-control { justify-content: space-between; min-height: 44px; cursor: pointer; }
+.tax-status-caption { font-size: .8125rem; font-weight: 600; color: #475569; }
+.tax-state-on, .tax-status-control:has(:checked) .tax-state-off { display: none; }
+.tax-status-control:has(:checked) .tax-state-on { display: inline; color: var(--brand-on-white, #047857); }
+.tax-status-control input:focus-visible ~ .role-switch-track { outline: 2px solid var(--brand-on-white, #047857); outline-offset: 3px; }
 @media (forced-colors: active) {
-  .tax-status-switch { appearance: auto; }
+  .tax-status-control .role-switch-track { border: 1px solid ButtonText; }
+  .tax-status-control .role-switch-thumb { background: ButtonText; }
 }

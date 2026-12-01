@@ -41,10 +41,20 @@
         <%= render 'section_heading', section: 'validity', icon: 'calendar' %>
         <div class="catalog-card-body catalog-fields">
           <div class="catalog-full rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <div class="flex items-center justify-between gap-4">
-              <%= form.label :status, tax_text('enable'), class: 'font-semibold text-sm text-slate-800' %>
-              <%= form.check_box :status, { role: 'switch', class: 'tax-status-switch', aria: { describedby: 'tax-status-hint' } }, 'true', 'false' %>
-            </div>
+            <label for="<%= form.field_id(:status) %>" class="tax-status-control">
+              <span class="font-semibold text-sm text-slate-800"><%= tax_text('enable') %></span>
+              <span class="tax-status-indicator">
+                <span class="tax-status-caption" aria-hidden="true">
+                  <span class="tax-state-on"><%= tax_text('states.active') %></span>
+                  <span class="tax-state-off"><%= tax_text('states.inactive') %></span>
+                </span>
+                <span class="relative inline-flex shrink-0 items-center">
+                  <%= form.check_box :status, { role: 'switch', class: 'sr-only', aria: { describedby: 'tax-status-hint' } }, 'true', 'false' %>
+                  <span class="role-switch-track" aria-hidden="true"></span>
+                  <span class="role-switch-thumb" aria-hidden="true"></span>
+                </span>
+              </span>
+            </label>
             <p id="tax-status-hint" class="catalog-hint"><%= tax_text('availability_hint') %></p>
           </div>
           <% %i[valid_from valid_to].each do |key| %>
