@@ -868,7 +868,9 @@ RSpec.describe 'Admin email templates', type: :request do
     get admin_email_templates_path, params: { q: 'Mail notice', locale: 'en', status: 'draft' }
 
     document = Nokogiri::HTML(response.body)
-    next_link = document.css('a').find { |link| link.text.include?(I18n.t('admin.pagination.next')) }
+    next_link = document.css('a.promotion-pagination-arrow').find do |link|
+      link['aria-label'] == I18n.t('admin.pagination.next')
+    end
     expect(next_link).to be_present
     query = Rack::Utils.parse_query(URI.parse(next_link['href']).query)
     expect(query).to include('page' => '2', 'q' => 'Mail notice', 'locale' => 'en', 'status' => 'draft')
@@ -1175,7 +1177,7 @@ RSpec.describe 'Admin email templates', type: :request do
     )
   end
 
-  it 'uses the users-style selectable page size and numbered navigation' do
+  it 'uses promotion-style selectable page size and numbered navigation' do
     12.times do |index|
       EmailTemplate.create!(
         organization:, key: "page_notice_#{index}", name: "Page notice #{index}",
@@ -1187,9 +1189,10 @@ RSpec.describe 'Admin email templates', type: :request do
 
     doc = Nokogiri::HTML(response.body)
     expect(doc.css('tbody tr').size).to eq(5)
-    expect(doc.at_css('select#email-templates-per-page')['data-table-page-size-key-value']).to eq('email_templates')
+    expect(doc.at_css('select#email_templates_per_page')['data-table-page-size-key-value']).to eq('email_templates')
     expect(doc.css('nav[aria-label] [aria-current="page"]').map(&:text)).to include('2')
-    expect(doc.text).to include(I18n.t('admin.email_templates.range', first: 6, last: 10, total: 12))
+    expect(doc.text).to include(I18n.t('admin.email_templates.showing', shown: 5, total: 12))
+    expect(doc.text).to include(I18n.t('admin.catalog_directory.page', page: 2, total: 3))
     expect(doc.at_css('turbo-frame#email_templates_list')).to be_present
   end
 
