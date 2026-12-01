@@ -71,6 +71,37 @@ RSpec.describe 'Admin email templates', type: :request do
     expect(document.at_css('.promotion-directory-empty')).to be_present
   end
 
+  it 'renders Deltín help in the email catalog and creation sections with accessible controls' do
+    get admin_email_templates_path
+    catalog = Nokogiri::HTML(response.body)
+    %w[directory_filters directory_list].each do |section|
+      trigger = catalog.at_css("button[aria-controls='email-template-help-#{section}']")
+      panel = catalog.at_css("#email-template-help-#{section}[role='dialog'][hidden]")
+      expect(trigger['aria-expanded']).to eq('false')
+      expect(panel).to be_present
+      expect(panel.at_css("img[src*='deltin/waving']")).to be_present
+    end
+
+    get new_admin_email_template_path
+    creation = Nokogiri::HTML(response.body)
+    %w[new_identity new_delivery new_scope new_review].each do |section|
+      expect(creation.at_css("button[aria-controls='email-template-help-#{section}']")).to be_present
+      expect(creation.at_css("#email-template-help-#{section} .promotion-help-example")).to be_present
+    end
+  end
+
+  it 'provides dedicated translated guidance for email templates in all supported locales' do
+    %w[es en ko].each do |locale|
+      %w[directory_filters new_identity editor_content detail_versions sender_verification branding_colors].each do |section|
+        %w[purpose usage example].each do |field|
+          key = "admin.email_templates.help.#{section}.#{field}"
+          expect(I18n.t(key, locale:)).not_to match(/Translation missing/i)
+          expect(I18n.t(key, locale:)).to be_present
+        end
+      end
+    end
+  end
+
   it 'lists the catalog and allows its tenant to create a draft' do
     get admin_email_templates_path
     expect(response).to have_http_status(:ok)

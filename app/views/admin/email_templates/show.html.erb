@@ -78,7 +78,10 @@
         <%= delta_icon('document-text', class: 'size-5') %>
       </span>
       <div class="min-w-0">
-        <h2 id="email-template-overview-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.detail_overview_title') %></h2>
+        <div class="flex w-full min-w-0 items-start justify-between gap-3">
+          <h2 id="email-template-overview-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.detail_overview_title') %></h2>
+          <%= render 'admin/email_templates/section_help', section: 'detail_overview', title: t('admin.email_templates.detail_overview_title') %>
+        </div>
         <p class="mt-0.5 text-xs leading-5 text-slate-500"><%= t('admin.email_templates.detail_overview_hint') %></p>
       </div>
     </header>
@@ -116,7 +119,10 @@
     <section class="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="email-template-content-title">
         <header class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div class="min-w-0">
-            <h2 id="email-template-content-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.detail_content_title') %></h2>
+            <div class="flex w-full min-w-0 items-start justify-between gap-3">
+              <h2 id="email-template-content-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.detail_content_title') %></h2>
+              <%= render 'admin/email_templates/section_help', section: 'detail_content', title: t('admin.email_templates.detail_content_title') %>
+            </div>
             <p class="mt-1 text-xs leading-5 text-slate-500"><%= t('admin.email_templates.detail_content_hint') %></p>
           </div>
           <% if current_version %>
@@ -184,7 +190,10 @@
         <section class="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="email-template-versions-title">
           <header class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div class="min-w-0">
-              <h2 id="email-template-versions-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.versions') %></h2>
+              <div class="flex w-full min-w-0 items-start justify-between gap-3">
+                <h2 id="email-template-versions-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.versions') %></h2>
+                <%= render 'admin/email_templates/section_help', section: 'detail_versions', title: t('admin.email_templates.versions') %>
+              </div>
               <p class="mt-1 text-xs leading-5 text-slate-500"><%= t('admin.email_templates.detail_versions_count', count: @versions.size) %></p>
             </div>
             <% if @versions.size >= 2 %>
@@ -255,7 +264,10 @@
       <% if policy(@template).send_test? %>
         <section class="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="email-test-title">
           <header class="border-b border-slate-100 px-5 py-4">
-            <h2 id="email-test-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.send_test') %></h2>
+            <div class="flex w-full min-w-0 items-start justify-between gap-3">
+              <h2 id="email-test-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.send_test') %></h2>
+              <%= render 'admin/email_templates/section_help', section: 'detail_test', title: t('admin.email_templates.send_test') %>
+            </div>
             <p class="mt-1 text-xs leading-5 text-slate-500"><%= t('admin.email_templates.send_test_hint') %></p>
           </header>
           <% if test_available %>
@@ -284,7 +296,10 @@
       <% if policy(@template).archive? && @template.status != 'archived' %>
         <section class="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="email-template-management-title">
           <header class="border-b border-slate-100 px-5 py-4">
-            <h2 id="email-template-management-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.detail_management_title') %></h2>
+            <div class="flex w-full min-w-0 items-start justify-between gap-3">
+              <h2 id="email-template-management-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.detail_management_title') %></h2>
+              <%= render 'admin/email_templates/section_help', section: 'detail_management', title: t('admin.email_templates.detail_management_title') %>
+            </div>
             <p class="mt-1 text-xs leading-5 text-slate-500"><%= t('admin.email_templates.detail_management_hint') %></p>
           </header>
           <div class="space-y-4 p-5">
@@ -299,7 +314,10 @@
       <% if @can_view_audits %>
         <section class="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="email-audit-title">
           <header class="border-b border-slate-100 px-5 py-4">
-            <h2 id="email-audit-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.audit') %></h2>
+            <div class="flex w-full min-w-0 items-start justify-between gap-3">
+              <h2 id="email-audit-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.audit') %></h2>
+              <%= render 'admin/email_templates/section_help', section: 'detail_audit', title: t('admin.email_templates.audit') %>
+            </div>
             <p class="mt-1 text-xs leading-5 text-slate-500"><%= t('admin.email_templates.detail_activity_hint') %></p>
           </header>
           <% if @audits.any? %>

@@ -259,3 +259,11 @@
 - Se mantiene el control de permisos Pundit, el aislamiento por organización y la lógica existente de borradores, personalización, activación y archivo.
 - Se añaden traducciones propias para es/en/ko y specs para ordenamiento, estado vacío y controles del catálogo.
 - **Estado: IMPLEMENTADO EN CÓDIGO; pruebas RSpec, RuboCop, CI y revisión responsive pendientes de evidencia del SHA final.**
+
+## Ayudas contextuales con Deltín — 2026-12-01
+
+- Se reutilizó el componente visual de ayuda de Promociones y el controlador Stimulus existente para abrir/cerrar, Escape, clic fuera y reposicionamiento responsive.
+- Se añadió una única parcial de ayuda para el catálogo, alta, editor, detalle, vista previa, comparación, remitentes e identidad visual; los mensajes pertenecen al módulo de correo, sin reutilizar textos de Promociones.
+- La ayuda muestra a Deltín en cada panel, con contenido específico y paridad de traducciones español/inglés/coreano.
+- Se añadieron pruebas de render de accesibilidad y presencia del asistente, así como cobertura de las traducciones.
+- **Estado: IMPLEMENTADO EN CÓDIGO.** Validación RSpec, RuboCop, i18n, navegador y CI del SHA de aceptación pendientes hasta disponer de resultados verificables.

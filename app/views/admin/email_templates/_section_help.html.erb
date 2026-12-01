@@ -1,0 +1,33 @@
+<%# Contextual Deltín guidance; uses the same UI and Stimulus controls as Promociones. %>
+<% i18n = "admin.email_templates.help" %>
+<div class="promotion-help" data-controller="promotion-help"
+     data-action="keydown.esc->promotion-help#escape click@document->promotion-help#outside">
+  <button type="button" class="promotion-help-trigger" data-section-help-trigger
+          data-promotion-help-target="trigger" data-action="promotion-help#toggle"
+          aria-label="<%= t("#{i18n}.label", title: title) %>" aria-expanded="false"
+          aria-controls="email-template-help-<%= section %>" aria-haspopup="dialog">
+    <%= promotion_icon('help', class: 'size-5') %>
+  </button>
+  <div id="email-template-help-<%= section %>" class="promotion-help-panel" data-section-help-panel
+       data-promotion-help-target="panel" role="dialog" aria-modal="false"
+       aria-labelledby="email-template-help-title-<%= section %>" hidden>
+    <div class="promotion-help-header">
+      <%= promotion_icon('help', class: 'size-5 shrink-0') %>
+      <strong id="email-template-help-title-<%= section %>"><%= title %></strong>
+      <button type="button" class="promotion-help-close" data-action="promotion-help#closeAndFocus"
+              aria-label="<%= t("#{i18n}.close") %>"><%= promotion_icon('x', class: 'size-4') %></button>
+    </div>
+    <div class="promotion-help-body">
+      <div class="flex items-center gap-2">
+        <p class="min-w-0 flex-1 font-semibold text-slate-800"><%= t("#{i18n}.#{section}.purpose") %></p>
+        <%= image_tag 'deltin/waving.svg', alt: t("#{i18n}.deltin_alt"),
+                      class: 'size-16 shrink-0 object-contain', width: 64, height: 64, loading: 'lazy' %>
+      </div>
+      <div>
+        <p class="promotion-help-eyebrow"><%= t("#{i18n}.how_to") %></p>
+        <p><%= t("#{i18n}.#{section}.usage") %></p>
+      </div>
+      <p class="promotion-help-example"><%= t("#{i18n}.#{section}.example") %></p>
+    </div>
+  </div>
+</div>

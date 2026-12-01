@@ -13,7 +13,11 @@
     <%= render 'admin/email_templates/back_button', path: admin_email_template_path(@template) %>
   </header>
 
-  <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="email-template-compare-help-heading">
+    <div class="mb-3 flex items-center justify-between gap-3">
+      <h2 id="email-template-compare-help-heading" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.compare') %></h2>
+      <%= render 'admin/email_templates/section_help', section: 'compare_versions', title: t('admin.email_templates.compare') %>
+    </div>
     <%= render 'compare_selector', left_id: @left.id, right_id: @right.id %>
   </section>
 

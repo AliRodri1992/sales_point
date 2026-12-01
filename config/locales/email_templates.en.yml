@@ -22,6 +22,115 @@ en:
           deactivated: "Template deactivated: %{name}"
           test_queued: "Test delivery for %{name} queued"
     email_templates:
+      help:
+        label: "Help for %{title}"
+        close: "Close help"
+        how_to: "How to use this section"
+        deltin_alt: "Deltín, Delta POS assistant"
+        directory_filters:
+          purpose: "Find email templates without changing their content."
+          usage: "Search by name or key, filter by status, and use advanced filters to narrow the results."
+          example: "Example: show only Spanish drafts updated this month."
+        directory_list:
+          purpose: "Review available templates and their publication status."
+          usage: "Sort, change rows per page, and use View or Edit as permitted; the menu contains more actions."
+          example: "Example: sort by last update before reviewing a template."
+        new_identity:
+          purpose: "Define how this template will be identified in the catalog."
+          usage: "Enter a descriptive name and unique key, then review any validation messages."
+          example: "Example: name “Order confirmation” and key “order_confirmation”."
+        new_delivery:
+          purpose: "Classify the email and choose the recipients' language."
+          usage: "Select the appropriate category and template language; the draft content can be edited next."
+          example: "Example: Security category and English for a sign-in notice."
+        new_scope:
+          purpose: "Control which organization can use the template."
+          usage: "Review whether it is global or organization-specific; available options depend on your permissions."
+          example: "Example: a branch template should not be made global without authorization."
+        new_review:
+          purpose: "Check the template identity before creating it."
+          usage: "Verify the name, key, category, and language. Saving creates a draft; no email is sent."
+          example: "Example: correct the language before opening the editor."
+        editor_content:
+          purpose: "Write the draft subject and HTML and plain-text bodies."
+          usage: "Use permitted variables and review the live preview before saving; publishing is separate."
+          example: "Example: “Hello {{recipient_name}}” when that variable is allowed."
+        editor_preview:
+          purpose: "Check how the email looks as you edit it."
+          usage: "Switch between desktop and mobile views and review the subject; previewing does not send an email."
+          example: "Example: confirm the content remains readable on small screens."
+        detail_overview:
+          purpose: "Review the data identifying this template."
+          usage: "Check its key, category, scope, last update, and subject before taking action."
+          example: "Example: confirm that it belongs to your organization."
+        detail_content:
+          purpose: "Review the published version's content."
+          usage: "Use the preview when available and remember that it uses sample data."
+          example: "Example: check links and layout before sending real emails."
+        detail_versions:
+          purpose: "Review the template's version history."
+          usage: "Open a version to preview it or compare two versions when permitted."
+          example: "Example: compare a draft with the latest published version."
+        detail_test:
+          purpose: "Send a test email without republishing the template."
+          usage: "Confirm the allowed recipient and make sure the template is active and published before sending."
+          example: "Example: send a test to your own address first."
+        detail_management:
+          purpose: "Manage whether the template remains available."
+          usage: "Archive only when it should no longer be used; versions and audit history are retained."
+          example: "Example: archive a notice replaced by a newer template."
+        detail_audit:
+          purpose: "Review actions taken on this template."
+          usage: "Inspect creation, edits, publication, and status changes according to your permissions."
+          example: "Example: find when a new version was published."
+        saved_subject:
+          purpose: "Check the text recipients see before opening the email."
+          usage: "Review the subject and preheader of this saved version."
+          example: "Example: use a clear subject that describes the message."
+        saved_preview:
+          purpose: "Inspect a saved version's appearance."
+          usage: "Switch between mobile and desktop and review the plain-text version; the data is illustrative."
+          example: "Example: verify the message can be read without images."
+        compare_versions:
+          purpose: "Compare two versions before restoring or publishing."
+          usage: "Select versions and review differences in subject, HTML, and plain text."
+          example: "Example: identify changes between the published version and a draft."
+        sender_delivery:
+          purpose: "Check whether the current configuration is ready to send emails."
+          usage: "The status reflects sender readiness; domain verification must be checked with your provider."
+          example: "Example: review SPF, DKIM, and DMARC before enabling real delivery."
+        sender_identity:
+          purpose: "Define the sender name and addresses shown in emails."
+          usage: "Configure the from and reply-to addresses using real addresses from your domain."
+          example: "Example: notifications@your-domain.com for automated messages."
+        sender_preferences:
+          purpose: "Set the default language and review the detected domain."
+          usage: "Choose the language appropriate for your email communications and verify the domain."
+          example: "Example: Spanish for messages primarily sent to Spanish-speaking customers."
+        sender_preview:
+          purpose: "Check the visible sender identity before saving."
+          usage: "Verify the name, addresses, and language in this sample preview."
+          example: "Example: confirm that the reply-to address is correct."
+        sender_verification:
+          purpose: "Learn the sender domain setup requirements."
+          usage: "Follow the DNS instructions and verify with your provider; Delta POS does not automatically validate the domain."
+          example: "Example: configure SPF, DKIM, and DMARC records in your DNS provider."
+        branding_identity:
+          purpose: "Configure the visual identity used by emails."
+          usage: "Set the display name and upload an allowed logo; review validation messages."
+          example: "Example: use your organization's official logo."
+        branding_colors:
+          purpose: "Customize email colors without sacrificing readability."
+          usage: "Adjust the colors and check that text and buttons remain readable with sufficient contrast."
+          example: "Example: choose a button color that contrasts adequately with white text."
+        branding_contact:
+          purpose: "Provide contact links and email footer information."
+          usage: "Add valid public support and privacy URLs before using templates in production."
+          example: "Example: include the official support site and privacy notice."
+        branding_preview:
+          purpose: "See how branding will appear in the email."
+          usage: "Review the name, logo, and colors in the preview; it is not a real email delivery."
+          example: "Example: check that the header and buttons remain consistent with Delta Emerald."
       showing: "Showing %{shown} of %{total} templates"
       sort_label: "Sort by"
       change_order: "Reverse order"

@@ -31,6 +31,7 @@
     <section class="catalog-card promotion-directory-filters" aria-labelledby="email-template-filter-title">
       <div class="promotion-filter-heading">
         <h2 id="email-template-filter-title"><%= t('admin.email_templates.filters_title') %></h2>
+        <%= render 'admin/email_templates/section_help', section: 'directory_filters', title: t('admin.email_templates.filters_title') %>
       </div>
       <%= form_with url: admin_email_templates_path, method: :get,
                     data: { controller: 'email-template-filters', turbo_frame: 'email_templates_list',

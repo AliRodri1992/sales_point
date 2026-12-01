@@ -22,6 +22,115 @@ es:
           deactivated: "Plantilla desactivada: %{name}"
           test_queued: "Prueba de %{name} enviada a la cola"
     email_templates:
+      help:
+        label: "Ayuda sobre %{title}"
+        close: "Cerrar ayuda"
+        how_to: "Cómo utilizar esta sección"
+        deltin_alt: "Deltín, asistente de Delta POS"
+        directory_filters:
+          purpose: "Encuentra plantillas de correo sin modificar su contenido."
+          usage: "Busca por nombre o código, filtra por estado y abre los filtros avanzados para precisar la búsqueda."
+          example: "Ejemplo: mostrar solo borradores en español actualizados este mes."
+        directory_list:
+          purpose: "Consulta las plantillas disponibles y su estado de publicación."
+          usage: "Ordena, cambia las filas por página y usa Ver o Editar según tus permisos; el menú ofrece más acciones."
+          example: "Ejemplo: ordenar por última actualización antes de revisar una plantilla."
+        new_identity:
+          purpose: "Define cómo identificarás esta plantilla en el catálogo."
+          usage: "Escribe un nombre descriptivo y un código único; comprueba las validaciones antes de continuar."
+          example: "Ejemplo: nombre «Confirmación de pedido» y código «order_confirmation»."
+        new_delivery:
+          purpose: "Clasifica el correo y elige el idioma de sus destinatarios."
+          usage: "Selecciona la categoría correspondiente y el idioma que utilizará la plantilla; podrás editar el contenido del borrador después."
+          example: "Ejemplo: categoría Seguridad e idioma Inglés para una notificación de acceso."
+        new_scope:
+          purpose: "Controla qué organización puede utilizar la plantilla."
+          usage: "Revisa si la plantilla será global o exclusiva de tu organización; las opciones dependen de tus permisos."
+          example: "Ejemplo: una plantilla de una sucursal no debe publicarse como global sin autorización."
+        new_review:
+          purpose: "Comprueba la identidad de la plantilla antes de crearla."
+          usage: "Verifica nombre, código, categoría e idioma. Al guardar se creará un borrador, no se enviará ningún correo."
+          example: "Ejemplo: corrige el idioma aquí antes de pasar al editor."
+        editor_content:
+          purpose: "Redacta el asunto y los cuerpos HTML y de texto del borrador."
+          usage: "Usa las variables permitidas y revisa la vista previa antes de guardar; publicar requiere una acción separada."
+          example: "Ejemplo: escribe «Hola {{recipient_name}}» si esa variable está autorizada."
+        editor_preview:
+          purpose: "Comprueba cómo se verá el correo mientras lo editas."
+          usage: "Alterna entre escritorio y móvil y revisa el asunto; la previsualización no envía mensajes."
+          example: "Ejemplo: verifica que el contenido sea legible en una pantalla pequeña."
+        detail_overview:
+          purpose: "Consulta los datos que identifican esta plantilla."
+          usage: "Revisa su código, categoría, alcance, fecha de actualización y asunto antes de actuar."
+          example: "Ejemplo: confirma que sea una plantilla de tu organización."
+        detail_content:
+          purpose: "Consulta el contenido de la versión publicada."
+          usage: "Usa la previsualización cuando esté disponible y recuerda que los datos mostrados son de ejemplo."
+          example: "Ejemplo: comprueba los enlaces y el diseño antes de enviar correos reales."
+        detail_versions:
+          purpose: "Revisa el historial de versiones de la plantilla."
+          usage: "Abre una versión para previsualizarla o compara dos versiones si tienes permiso."
+          example: "Ejemplo: compara un borrador con la última versión publicada."
+        detail_test:
+          purpose: "Envía un correo de prueba sin publicarlo de nuevo."
+          usage: "Confirma el destinatario permitido y verifica que la plantilla esté publicada y activa antes del envío."
+          example: "Ejemplo: envía primero una prueba a tu propia dirección."
+        detail_management:
+          purpose: "Administra el estado de disponibilidad de la plantilla."
+          usage: "Archiva únicamente cuando ya no deba usarse; las versiones y la auditoría se conservan."
+          example: "Ejemplo: archiva una notificación sustituida por otra plantilla."
+        detail_audit:
+          purpose: "Consulta las operaciones realizadas sobre la plantilla."
+          usage: "Revisa los eventos de creación, edición, publicación y cambios de estado según tus permisos."
+          example: "Ejemplo: identifica cuándo se publicó una nueva versión."
+        saved_subject:
+          purpose: "Comprueba los textos que verá el destinatario antes de abrir el correo."
+          usage: "Revisa el asunto y el preencabezado de esta versión guardada."
+          example: "Ejemplo: utiliza un asunto claro que describa el propósito del mensaje."
+        saved_preview:
+          purpose: "Examina el diseño de una versión guardada."
+          usage: "Alterna entre móvil y escritorio y revisa la versión de texto plano; los datos son ilustrativos."
+          example: "Ejemplo: confirma que se puede leer el mensaje sin imágenes."
+        compare_versions:
+          purpose: "Compara dos versiones antes de restaurar o publicar."
+          usage: "Selecciona las versiones y revisa los cambios en asunto, contenido HTML y texto plano."
+          example: "Ejemplo: identifica qué cambió entre la versión publicada y el borrador."
+        sender_delivery:
+          purpose: "Consulta si la configuración actual permite enviar correos."
+          usage: "El estado indica la preparación del remitente; la verificación externa del dominio requiere comprobarla con el proveedor."
+          example: "Ejemplo: revisa SPF, DKIM y DMARC antes de activar el envío real."
+        sender_identity:
+          purpose: "Define el nombre y las direcciones que aparecerán en los mensajes."
+          usage: "Configura el remitente y la dirección de respuesta con datos reales de tu dominio."
+          example: "Ejemplo: notificaciones@tu-dominio.com para mensajes automáticos."
+        sender_preferences:
+          purpose: "Establece el idioma predeterminado y consulta el dominio."
+          usage: "Selecciona el idioma que corresponde a tus comunicaciones y verifica el dominio detectado."
+          example: "Ejemplo: español para mensajes dirigidos principalmente a clientes hispanohablantes."
+        sender_preview:
+          purpose: "Verifica la identidad visible del remitente antes de guardar."
+          usage: "Comprueba el nombre, las direcciones y el idioma en esta simulación."
+          example: "Ejemplo: revisa que la dirección de respuesta sea la esperada."
+        sender_verification:
+          purpose: "Conoce los requisitos de configuración del dominio remitente."
+          usage: "Sigue las indicaciones de DNS y confirma la verificación con el proveedor; Delta POS no la valida automáticamente."
+          example: "Ejemplo: publica los registros SPF, DKIM y DMARC en tu proveedor DNS."
+        branding_identity:
+          purpose: "Configura la identidad gráfica que usarán los correos."
+          usage: "Define el nombre mostrado y carga el logotipo permitido; revisa los mensajes de validación."
+          example: "Ejemplo: utiliza el logotipo oficial de tu organización."
+        branding_colors:
+          purpose: "Personaliza los colores del correo sin perder legibilidad."
+          usage: "Ajusta los colores y comprueba que el contraste permita leer el contenido y los botones."
+          example: "Ejemplo: utiliza un botón con contraste suficiente sobre texto blanco."
+        branding_contact:
+          purpose: "Proporciona enlaces de contacto y textos del pie del correo."
+          usage: "Añade URLs públicas válidas para soporte y privacidad antes de utilizar la plantilla en producción."
+          example: "Ejemplo: incluye la página oficial de soporte y el aviso de privacidad."
+        branding_preview:
+          purpose: "Observa cómo se aplicará la identidad visual al correo."
+          usage: "Revisa nombre, logotipo y colores en la vista previa; no representa un envío real."
+          example: "Ejemplo: comprueba que el encabezado y los botones mantengan la identidad Delta Emerald."
       showing: "Mostrando %{shown} de %{total} plantillas"
       sort_label: "Ordenar por"
       change_order: "Invertir orden"
