@@ -68,9 +68,11 @@ RSpec.describe 'Email template creation workflow', type: :feature, js: true do
     expect(page.evaluate_script(<<~JS)).to be(true)
       (() => {
         const table = document.querySelector('table')
-        const headers = Array.from(table.querySelectorAll('thead th'))
-        const hidden = headers.filter(cell => getComputedStyle(cell).display === 'none')
-        return hidden.length === 5 && document.documentElement.scrollWidth <= window.innerWidth + 2
+        const labels = Array.from(table.querySelectorAll('.promotion-directory-mobile-label'))
+        const visibleLabels = labels.filter(label => getComputedStyle(label).display !== 'none')
+        return getComputedStyle(table).display === 'block' &&
+          visibleLabels.length >= 5 &&
+          document.documentElement.scrollWidth <= window.innerWidth + 2
       })()
     JS
   end
