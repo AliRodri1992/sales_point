@@ -2,6 +2,7 @@
   "admin":
     "taxes":
       "title": "Taxes"
+      "generated_code": "Assigned when saved"
       "editor_intro": "Define how the tax is calculated and when it can be assigned to products."
       "enable": "Enable tax"
       "availability_hint": "When enabled, this tax can be assigned to products during its validity period. Disabling it preserves existing product assignments."
@@ -106,8 +107,8 @@
         "identity":
           "title": "Identification"
           "purpose": "Define the tax name, code and country."
-          "usage": "Use a unique internal code and a clear name."
-          "example": "VAT16 — Standard VAT."
+          "usage": "The code is assigned when you save. Enter a recognizable tax name."
+          "example": "IMP-000001 — Standard VAT."
         "calculation":
           "title": "Tax configuration"
           "purpose": "Define the factor, rate and application."

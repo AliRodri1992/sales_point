@@ -30,3 +30,7 @@ Regresión en `spec/requests/admin/taxes_spec.rb`. Pendiente de verificación vi
 ### TAXES-004 · Segunda revisión del editor
 
 Base `be1877b2`. El formulario separa identificación y cálculo de disponibilidad y referencia fiscal. El interruptor reemplaza el desplegable de estado. Nuevo hereda el valor activo del modelo y Editar refleja el estado persistido. Productos valida organización, estado y fechas al cambiar el impuesto asignado. Pendiente de prueba visual en navegador.
+
+### TAXES-004 · Distribución y código automático
+
+Base `b7ad6dad`. Identificación y Cálculo ocupan filas completas. Vigencia y Referencia fiscal comparten la última fila en escritorio y se apilan en pantallas estrechas. El icono común representa un recibo con porcentaje. El alta asigna un consecutivo IMP por organización dentro de la transacción de inserción, contando también los registros retirados. Editar mantiene el código histórico.

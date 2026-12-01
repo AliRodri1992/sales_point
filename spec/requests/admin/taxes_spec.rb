@@ -41,6 +41,13 @@ RSpec.describe 'Admin::Taxes', type: :request do
       post admin_taxes_path, params: { tax: attributes }
     end.to change(organization.taxes, :count).by(1)
     expect(response).to have_http_status(:see_other)
+    expect(organization.taxes.sole.code).to eq('IMP-000001')
+  end
+
+  it 'preserves a historical code when an edit submits another code' do
+    tax = organization.taxes.create!(attributes)
+    patch admin_tax_path(tax), params: { tax: { name: 'Updated', code: 'replacement' } }
+    expect(tax.reload.attributes.slice('name', 'code')).to eq('name' => 'Updated', 'code' => 'IVA16')
   end
 
   it 'keeps filters available after a literal search returns no matches' do

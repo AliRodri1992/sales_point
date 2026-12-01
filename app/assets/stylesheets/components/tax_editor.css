@@ -1,7 +1,12 @@
 .tax-editor { container-type: inline-size; }
 .tax-editor-layout { display: grid; align-items: start; gap: 1.25rem; }
 @container (min-width: 62rem) {
-  .tax-editor-layout { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .tax-editor .tax-identity-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.25fr); }
+  .tax-editor .tax-calculation-fields { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tax-editor .tax-calculation-fields { align-items: start; }
+  .tax-editor-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .tax-editor-layout > section:has(.tax-identity-fields),
+  .tax-editor-layout > section:has(.tax-calculation-fields) { grid-column: 1 / -1; }
 }
 @container (max-width: 38rem) {
   .tax-editor .catalog-fields { grid-template-columns: minmax(0, 1fr); }

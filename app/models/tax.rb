@@ -2,6 +2,11 @@
 
 class Tax < ApplicationRecord
   include SatCatalogValidity
+  include CatalogCodeAllocation
+
+  CODE_PREFIX = 'IMP'
+
+  attr_readonly :code
 
   belongs_to :organization
   belongs_to :country
@@ -12,7 +17,7 @@ class Tax < ApplicationRecord
   enum :tax_type, { transfer: 'transfer', withheld: 'withheld' }, validate: true
   enum :factor_type, { rate: 'rate', quota: 'quota', exempt: 'exempt' }, prefix: true, validate: true
 
-  validates :code, presence: true, length: { maximum: 50 },
+  validates :code, allow_blank: true, length: { maximum: 50 },
                    uniqueness: { scope: :organization_id, case_sensitive: false,
                                  conditions: -> { where(deleted_at: nil) } }
   validates :name, presence: true, length: { maximum: 100 }
@@ -79,8 +84,10 @@ class Tax < ApplicationRecord
     return if rate.nil?
     return validate_fixed_rate if sat_tax_rate.fixed_rate?
 
-    errors.add(:rate, :invalid) if sat_tax_rate.minimum_rate && rate < sat_tax_rate.minimum_rate
-    errors.add(:rate, :invalid) if sat_tax_rate.maximum_rate && rate > sat_tax_rate.maximum_rate
+    minimum = sat_tax_rate.minimum_rate
+    maximum = sat_tax_rate.maximum_rate
+    errors.add(:rate, :invalid) if minimum && rate < minimum
+    errors.add(:rate, :invalid) if maximum && rate > maximum
   end
 
   def validate_fixed_rate

@@ -2,6 +2,7 @@
 
 module CommercialLifecycle
   extend ActiveSupport::Concern
+  include CatalogCodeAllocation
 
   ACTIVATION_FROM = { 'activate' => 'draft', 'resume' => 'paused' }.freeze
 
@@ -12,7 +13,6 @@ module CommercialLifecycle
     validates :code, length: { maximum: 50 }, uniqueness: { scope: :organization_id }, allow_blank: true
     validates :priority, numericality: { only_integer: true, in: -2_147_483_648..2_147_483_647 }
     validate :preserve_commercial_identity, on: :update
-    before_create :allocate_commercial_code, if: -> { code.blank? }
   end
 
   def effective_status(at: Time.current)
@@ -48,14 +48,5 @@ module CommercialLifecycle
   def preserve_commercial_identity
     errors.add(:code, :invalid) if will_save_change_to_code?
     errors.add(:organization_id, :invalid) if will_save_change_to_organization_id?
-  end
-
-  # Allocate inside the insertion transaction. Form validation alone never reserves a number.
-  def allocate_commercial_code
-    Organization.lock.find(organization_id)
-    prefix = self.class::CODE_PREFIX
-    reserved = self.class.with_deleted.where(organization_id:).where('code ~ ?', "^#{prefix}-[0-9]+$")
-    previous = reserved.maximum(Arel.sql("CAST(split_part(code, '-', 2) AS numeric)")).to_i
-    self.code = "#{prefix}-#{format('%06d', previous + 1)}"
   end
 end

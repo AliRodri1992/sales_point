@@ -2,6 +2,7 @@
   "admin":
     "taxes":
       "title": "Impuestos"
+      "generated_code": "Se asigna al guardar"
       "editor_intro": "Define cómo se calcula el impuesto y cuándo se puede asignar a productos."
       "enable": "Habilitar impuesto"
       "availability_hint": "Al activarlo, podrás asignarlo a productos durante su vigencia. Al desactivarlo, los productos que ya lo usan conservan la asignación."
@@ -106,8 +107,8 @@
         "identity":
           "title": "Identificación"
           "purpose": "Define el nombre, código y país del impuesto."
-          "usage": "Utiliza un código interno único y un nombre claro."
-          "example": "IVA16 — IVA general."
+          "usage": "El código se asigna al guardar. Escribe un nombre que permita reconocer el impuesto."
+          "example": "IMP-000001 — IVA general."
         "calculation":
           "title": "Configuración del impuesto"
           "purpose": "Define el factor, la tasa y la forma de aplicación."

@@ -70,7 +70,7 @@ module Admin
     end
 
     def tax_params
-      params.expect(tax: %i[code name description country_id sat_tax_id sat_tax_rate_id tax_type factor_type
+      params.expect(tax: %i[name description country_id sat_tax_id sat_tax_rate_id tax_type factor_type
                             rate price_included priority valid_from valid_to status])
     end
 
