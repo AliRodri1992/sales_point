@@ -19,6 +19,15 @@ RSpec.describe CountryFlagsHelper, type: :helper do
     expect(helper.country_flag_asset_path(country)).to include('/assets/flags/mx')
   end
 
+  it 'builds country dropdown options with a local SVG and preserves country rules' do
+    country = instance_double(Country, iso_alpha2: 'MX', localized_name: 'México', id: 1)
+    option = helper.country_flag_option(country, extra_data: { required_fields: 'state' })
+
+    expect(option.first(2)).to eq(['México', 1])
+    expect(option.last[:data]).to include(country_code: 'MX', required_fields: 'state')
+    expect(option.last[:data][:flag_url]).to include('/assets/flags/mx')
+  end
+
   it 'keeps unknown test country codes usable without an image' do
     country = instance_double(Country, iso_alpha2: 'HH')
 
