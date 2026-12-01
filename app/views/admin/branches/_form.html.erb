@@ -130,10 +130,10 @@
                     <% else %>
                       <%= t("admin.branches.form.fields.#{attribute}") %>
                     <% end %>
-                    <% if attribute == :exterior_number %><span data-required-when="mx" class="branch-required-mark" aria-hidden="true">*</span><% end %>
+                    <% if attribute == :exterior_number %><span data-required-when="mx" class="branch-required-mark <%= 'hidden' unless rules.exterior_required? %>" aria-hidden="true">*</span><% end %>
                   <% end %>
                   <%= address_form.text_field attribute, maxlength: 20, autocomplete: 'off',
-                      aria: branch_field_aria(address_form.object, attribute),
+                      aria: branch_field_aria(address_form.object, attribute, required: rules.required_fields.include?(attribute)),
                       data: { branch_address_target: 'field', branch_attribute: attribute } %>
                   <%= error_message_for(address_form.object, attribute) %>
                 </div>
