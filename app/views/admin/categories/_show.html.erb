@@ -17,6 +17,7 @@
         <%= t('admin.categories.show.subtitle') %>
       </p>
     </div>
+    <%= render 'admin/shared/deltin_section_help', section: 'detail', title: t('admin.categories.show.title'), translation_scope: 'admin.categories.contextual_help', dom_prefix: 'categories' %>
     <% unless local_assigns[:standalone] %>
     <button
       type="button"
