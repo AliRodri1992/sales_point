@@ -73,9 +73,8 @@ module Admin
         rules = Addresses::CountryRules.new(country.iso_alpha2)
         pattern = Addresses::CountryRules::POSTAL_FORMATS.fetch(country.iso_alpha2,
                                                                 Addresses::CountryRules::DEFAULT_POSTAL_FORMAT)
-        [country.localized_name, country.id, { data: { country_code: country.iso_alpha2,
-                                                       required_fields: rules.required_fields.join(','),
-                                                       postal_pattern: onboarding_pattern(pattern) } }]
+        country_flag_option(country, extra_data: { required_fields: rules.required_fields.join(','),
+                                                   postal_pattern: onboarding_pattern(pattern) })
       end
     end
 

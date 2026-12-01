@@ -7,7 +7,7 @@
   <%= form.label attribute, for: options[:id] do %><% if local_assigns[:country_labels] %><span data-country-label data-country-label-mx="<%= country_labels[:mx] %>" data-country-label-other="<%= country_labels[:other] %>"><%= label %></span><% else %><%= label %><% end %><span class="onboarding-required text-rose-600" aria-hidden="true" data-onboarding-required><%= '*' if required %></span><% end %>
   <% options[:list] = 'onboarding-neighborhoods' if attribute == :neighborhood && local_assigns[:postal_assist] %>
   <% if local_assigns[:collection] %>
-    <div class="relative" data-controller="delta-select" data-country-flags="<%= attribute == :country_id %>">
+    <div class="relative" data-controller="delta-select" data-country-flags="<%= attribute == :country_id %>" <% if attribute == :country_id %>data-search-placeholder="<%= t('admin.country_select.search') %>"<% end %>>
       <%= form.select attribute, collection, { include_blank: local_assigns.fetch(:prompt, t('admin.onboarding_ui.select_option')), selected: local_assigns.fetch(:selected, form.object.respond_to?(attribute) ? form.object.public_send(attribute) : nil) }, options %>
     </div>
   <% else %>

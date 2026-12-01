@@ -17,15 +17,14 @@ module TaxesHelper
   end
 
   def tax_country_options
-    Country.active.order(:name).map { |country| [country.localized_name, country.id] }
+    Country.active.order(:name).map { |country| country_flag_option(country) }
   end
 
   def tax_editor_country_options(selected_country)
     countries = Country.active
     countries = countries.or(Country.where(id: selected_country.id)) if selected_country
     countries.order(:name).map do |country|
-      flag = { country_code: country.iso_alpha2, flag_url: country_flag_asset_path(country) }
-      [country.localized_name, country.id, { data: flag }]
+      country_flag_option(country)
     end
   end
 

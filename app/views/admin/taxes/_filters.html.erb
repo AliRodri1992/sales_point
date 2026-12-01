@@ -31,7 +31,7 @@
       <% %i[country_id tax_type factor_type validity price_included].each do |key| %>
         <div class="catalog-field">
           <%= label_tag "tax_filter_#{key}", tax_text("fields.#{key}") %>
-          <div data-controller="delta-select" data-searchable="<%= key == :country_id %>">
+          <div data-controller="delta-select" data-searchable="<%= key == :country_id %>" data-country-flags="<%= key == :country_id %>">
             <%= select_tag key, options_for_select(key == :country_id ? tax_country_options : tax_options(key), filters[key]),
                            id: "tax_filter_#{key}", include_blank: tax_text('all') %>
           </div>

@@ -105,7 +105,7 @@ module BranchesHelper
     countries << retained if retained && countries.none? { |country| country.id == retained.id }
     countries.map do |country|
       required = Addresses::CountryRules.new(country.iso_alpha2).required_fields.join(' ')
-      [country.localized_name, country.id, { data: { country_code: country.iso_alpha2, required_fields: required } }]
+      country_flag_option(country, extra_data: { required_fields: required })
     end
   end
 

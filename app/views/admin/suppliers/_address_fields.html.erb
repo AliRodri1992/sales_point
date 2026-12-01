@@ -61,7 +61,7 @@
         <%= t('admin.supplier_details.address_fields.country') %> <span class="text-rose-600" aria-hidden="true">*</span>
       <% end %>
       <div class="relative" data-controller="delta-select" data-country-flags="true" data-search-placeholder="<%= t('admin.country_select.search') %>">
-        <%= form.select :country_id, options_for_select((@countries || Country.active.ordered).map { |country| [country.localized_name, country.id, { data: { country_code: country.iso_alpha2, flag_url: country_flag_asset_path(country) } }] }, form.object.country_id), { include_blank: t('admin.supplier_placeholders.country') },
+        <%= form.select :country_id, options_for_select((@countries || Country.active.ordered).map { |country| country_flag_option(country) }, form.object.country_id), { include_blank: t('admin.supplier_placeholders.country') },
                           data: { supplier_postal_field: 'country_id' }, class: "block min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 #{form_state_classes(form.object, :country)}" %>
       </div>
       <p data-supplier-address-model-error="country_id" role="alert"
