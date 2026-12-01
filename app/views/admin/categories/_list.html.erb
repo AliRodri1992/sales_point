@@ -7,7 +7,8 @@
 <% sort_filter = %w[name code status created_at updated_at].include?(params[:sort].to_s) ? params[:sort].to_s : nil %>
 <% sort_direction = params[:direction].to_s == 'desc' ? 'desc' : 'asc' %>
 <% sort_is_custom = (sort_filter.present? && sort_filter != 'name') || sort_direction == 'desc' %>
-<% has_filters = search_filter.present? || status_filter.present? || sort_is_custom %>
+<% code_filter = params[:code].to_s.strip %>
+<% has_filters = code_filter.present? || search_filter.present? || status_filter.present? || sort_is_custom %>
 
 <% if has_filters && unfiltered_count.positive? %>
   <nav class="categories-filter-chips catalog-list-filter-chips" aria-label="<%= t('admin.categories.index.active_filters') %>">
@@ -26,6 +27,11 @@
                   aria: { label: t('admin.categories.index.clear_status') } do %>
         <span><%= t('admin.categories.form.status') %>: <%= t("admin.categories.statuses.#{status_filter}") %></span>
         <span aria-hidden="true">×</span>
+      <% end %>
+    <% end %>
+    <% if code_filter.present? %>
+      <%= link_to admin_categories_path(request.query_parameters.except('code', 'page')), class: 'categories-filter-chip catalog-list-filter-chip', data: { turbo_frame: '_top' }, aria: { label: "#{t('admin.categories.index.clear_filters')}: #{t('admin.categories.form.code')}" } do %>
+        <span><%= t('admin.categories.form.code') %>: <%= code_filter %></span><%= promotion_icon('x', class: 'size-3') %>
       <% end %>
     <% end %>
     <% if sort_is_custom %>
@@ -57,7 +63,7 @@
     </div>
     <% if categories.any? %>
       <%= form_with url: admin_categories_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: 'categories_list' } do %>
-        <% request.query_parameters.except('sort', 'direction', 'page').slice('search', 'status', 'per_page').each do |field, value| %>
+        <% request.query_parameters.except('sort', 'direction', 'page').slice('search', 'status', 'code', 'per_page').each do |field, value| %>
           <%= hidden_field_tag field, value, id: nil %>
         <% end %>
         <%= hidden_field_tag :direction, sort_direction, id: nil %>
@@ -65,7 +71,7 @@
         <div class="min-w-0" data-controller="delta-select">
           <%= select_tag :sort, options_for_select(%w[name code status created_at updated_at].map { |field| [t(field == 'name' ? 'admin.categories.index.columns.name' : "admin.categories.index.filters.sort_#{field}"), field] }, sort_filter || 'name'), id: 'categories_directory_sort', data: { action: 'change->promotion-directory#sort' } %>
         </div>
-        <%= link_to admin_categories_path(request.query_parameters.except('page').merge(sort: sort_filter || 'name', direction: sort_direction == 'asc' ? 'desc' : 'asc')), class: 'promotion-sort-direction', title: t('admin.categories.index.clear_sort'), aria: { label: t("admin.categories.index.filters.#{sort_direction == 'asc' ? 'descending' : 'ascending'}") }, data: { turbo_frame: 'categories_list' } do %>
+        <%= link_to admin_categories_path(request.query_parameters.except('page').merge(sort: sort_filter || 'name', direction: sort_direction == 'asc' ? 'desc' : 'asc')), class: 'promotion-sort-direction', title: t("admin.categories.index.filters.#{sort_direction == 'asc' ? 'descending' : 'ascending'}"), aria: { label: t("admin.categories.index.filters.#{sort_direction == 'asc' ? 'descending' : 'ascending'}") }, data: { turbo_frame: 'categories_list' } do %>
           <%= promotion_icon('sort', class: 'size-4') %>
         <% end %>
         <noscript><%= button_tag t('admin.categories.index.filters.apply'), name: nil, class: 'catalog-button' %></noscript>
