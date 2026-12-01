@@ -72,6 +72,7 @@ RSpec.describe 'Admin email templates', type: :request do
   end
 
   it 'renders Deltín help in the email catalog and creation sections with accessible controls' do
+    create_template(organization:)
     get admin_email_templates_path
     catalog = Nokogiri::HTML(response.body)
     %w[directory_filters directory_list].each do |section|
