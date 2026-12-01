@@ -6,6 +6,7 @@ module Admin
     before_action :authenticate_user!
     include CatalogAuthorization
     include CatalogNavigation
+
     before_action :require_organization
     before_action :set_tax, only: %i[show edit update destroy]
     helper_method :tax_filters
@@ -16,18 +17,17 @@ module Admin
       query = TaxesQuery.new(scope, tax_filters)
       filtered = query.call
       @total_count = filtered.count
-      @per_page = table_page_size_for('taxes')
-      @total_pages = [(@total_count.to_f / @per_page).ceil, 1].max
-      @current_page = params[:page].to_s.to_i.clamp(1, @total_pages)
+      set_pagination
       @records = query.sorted(filtered).includes(:country, :sat_tax)
                       .limit(@per_page).offset((@current_page - 1) * @per_page)
     end
 
+    def show; end
+
     def new
-      @tax = current_organization.taxes.build
+      @tax = current_organization.taxes.build(tax_type: nil, factor_type: nil, price_included: nil, status: nil)
     end
 
-    def show; end
     def edit; end
 
     def create
@@ -45,10 +45,16 @@ module Admin
       redirect_to catalog_back_path(Tax), status: :see_other, flash: { swal_message: t('admin.taxes.deleted') }
     rescue ActiveRecord::DeleteRestrictionError, ActiveRecord::RecordNotDestroyed
       redirect_to catalog_back_path(Tax), status: :see_other,
-                                         flash: { swal_message: t('admin.taxes.in_use'), swal_icon: 'warning' }
+                                          flash: { swal_message: t('admin.taxes.in_use'), swal_icon: 'warning' }
     end
 
     private
+
+    def set_pagination
+      @per_page = table_page_size_for('taxes')
+      @total_pages = [(@total_count.to_f / @per_page).ceil, 1].max
+      @current_page = params[:page].to_s.to_i.clamp(1, @total_pages)
+    end
 
     def require_organization
       head :forbidden unless current_organization

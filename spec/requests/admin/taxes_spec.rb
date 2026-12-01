@@ -66,6 +66,29 @@ RSpec.describe 'Admin::Taxes', type: :request do
       expect(Nokogiri::HTML(response.body).at_css('.catalog-footer .text-rose-600')).to be_present
     end
   end
+
+  it 'labels empty choices and supplies SVG flags to the country picker' do
+    country
+    get new_admin_tax_path
+    document = Nokogiri::HTML(response.body)
+    document.css('form select[name^="tax["]').each do |select|
+      field = select['name'][/tax\[(\w+)\]/, 1]
+      expect(select.at_css('option[value=""]').text).to eq(I18n.t!("admin.taxes.prompts.#{field}"))
+      expect(select.css('option[selected]').map { |option| option['value'] } - ['']).to be_empty
+    end
+    flag = document.at_css('[data-country-flags="true"] option[data-country-code="MX"]')
+    expect(flag['data-flag-url']).to match(%r{/flags/mx[^/]*\.svg})
+  end
+
+  it 'preserves the saved country, type and false values when editing' do
+    tax = organization.taxes.create!(attributes.merge(status: false, price_included: false))
+    get edit_admin_tax_path(tax)
+    document = Nokogiri::HTML(response.body)
+    %i[country_id tax_type status price_included].each do |key|
+      expect(document.at_css("#tax_#{key} option[selected]")['value']).to eq(tax.public_send(key).to_s)
+    end
+  end
+
   it 'places contextual help inside the section headings in new, edit and detail views' do
     tax = organization.taxes.create!(attributes)
     [new_admin_tax_path, edit_admin_tax_path(tax), admin_tax_path(tax)].each do |path|

@@ -38,6 +38,14 @@
       "example": "Example"
       "rate_hint": "Enter a decimal rate (0.16 = 16%). For a quota, enter the amount per unit. Leave blank for exempt taxes."
       "fiscal_hint": "For Mexico, select the SAT tax. The official rate is optional at this stage; verify the mapping before invoicing."
+      "prompts":
+        "country_id": "Select a country"
+        "tax_type": "Select a tax type"
+        "factor_type": "Select a factor type"
+        "price_included": "Select whether the price includes tax"
+        "status": "Select a status"
+        "sat_tax_id": "Select a SAT tax"
+        "sat_tax_rate_id": "Select a SAT rate or quota"
       "fields":
         "name": "Name"
         "code": "Code"

@@ -38,6 +38,14 @@
       "example": "Ejemplo"
       "rate_hint": "Ingresa la tasa como decimal (0.16 = 16%). Para cuota, ingresa el importe por unidad. Si es exento, deja el campo vacío."
       "fiscal_hint": "Para México, selecciona el impuesto SAT. La tasa oficial es opcional en esta etapa; verifica su correspondencia antes de facturar."
+      "prompts":
+        "country_id": "Seleccione un país"
+        "tax_type": "Seleccione un tipo de impuesto"
+        "factor_type": "Seleccione un tipo de factor"
+        "price_included": "Seleccione si está incluido en el precio"
+        "status": "Seleccione un estado"
+        "sat_tax_id": "Seleccione un impuesto SAT"
+        "sat_tax_rate_id": "Seleccione una tasa o cuota SAT"
       "fields":
         "name": "Nombre"
         "code": "Código"

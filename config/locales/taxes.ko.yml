@@ -38,6 +38,14 @@
       "example": "예시"
       "rate_hint": "세율을 소수로 입력하세요(0.16 = 16%). 정액세는 단위당 금액을 입력하세요. 면세는 비워 두세요."
       "fiscal_hint": "멕시코의 경우 SAT 세금을 선택하세요. 이 단계에서 공식 세율은 선택 사항이며 청구 전에 확인하세요."
+      "prompts":
+        "country_id": "국가를 선택하세요"
+        "tax_type": "세금 유형을 선택하세요"
+        "factor_type": "계수 유형을 선택하세요"
+        "price_included": "가격에 세금이 포함되는지 선택하세요"
+        "status": "상태를 선택하세요"
+        "sat_tax_id": "SAT 세금을 선택하세요"
+        "sat_tax_rate_id": "SAT 세율 또는 정액을 선택하세요"
       "fields":
         "name": "이름"
         "code": "코드"

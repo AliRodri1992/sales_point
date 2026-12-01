@@ -20,3 +20,9 @@ Fuera de alcance: cálculo de ventas, emisión CFDI, múltiples impuestos y camb
 
 - TAXES-005 · P2 · Pie de Nuevo/Editar: la leyenda de obligatorios y las acciones heredaban una alineación al extremo derecho. Se separan con un pie flexible y se apilan en móvil.
 - TAXES-006 · P2 · Componente transversal de fecha: identidad visual común, calendario localizado, edición directa, límites min/max y compatibilidad Turbo. No se cambian parámetros, tipos de columna ni reglas fiscales. Pendiente de ejecución de RSpec, CI y navegador en desktop/móvil.
+
+## Rediseño de Nuevo, Editar y Ver impuesto
+
+TAXES-004 · Base `82566a0f`. Las cuatro secciones comparten distribución adaptable, encabezados y ayuda de Deltín. Nuevo solicita una elección explícita en los siete desplegables. Editar recupera el país y los valores guardados, incluidos los booleanos falsos. El selector usa las banderas SVG locales y las indicaciones se traducen en es/en/ko.
+
+Regresión en `spec/requests/admin/taxes_spec.rb`. Pendiente de verificación visual en móvil y escritorio.
