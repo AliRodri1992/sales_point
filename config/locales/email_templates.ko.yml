@@ -22,6 +22,17 @@ ko:
           deactivated: "템플릿 비활성화: %{name}"
           test_queued: "%{name} 테스트 발송이 대기열에 추가되었습니다"
     email_templates:
+      showing: "템플릿 %{total}개 중 %{shown}개 표시"
+      sort_label: "정렬 기준"
+      change_order: "정렬 방향 전환"
+      sort_direction_asc: "오름차순; 내림차순으로 변경"
+      sort_direction_desc: "내림차순; 오름차순으로 변경"
+      sort_options:
+        name: "템플릿 이름"
+        key: "템플릿 코드"
+        locale: "언어"
+        status: "상태"
+        updated_at: "최근 수정일"
       date_filter_invalid: "유효한 날짜여야 합니다"
       date_filter_before_start: "시작일보다 빠를 수 없습니다"
       current_published: "현재 게시된 버전"

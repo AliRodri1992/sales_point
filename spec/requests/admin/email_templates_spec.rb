@@ -37,6 +37,41 @@ RSpec.describe 'Admin email templates', type: :request do
     )
   end
 
+
+  it 'matches the directory controls while preserving email-template terminology and filters' do
+    template = create_template(organization:)
+    template.update!(name: 'Zeta email')
+    other = EmailTemplate.create!(
+      organization:, key: 'another_email', name: 'Alpha email',
+      locale: 'es', category: 'transactions', status: 'draft',
+      subject: 'Test', html_body: '<p>Test</p>', text_body: 'Test', enabled: false
+    )
+
+    get admin_email_templates_path, params: { locale: 'es', sort: 'name', direction: 'asc' }
+
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('.promotion-directory-filters')).to be_present
+    expect(document.at_css('.promotion-directory-sort select[name="sort"]')).to be_present
+    expect(document.at_css('.catalog-list-pagination')).to be_present
+    expect(document.at_css('.promotion-directory-table')).to be_present
+    expect(document.css('.promotion-directory-row td:first-child a').map { |link| link.text.strip })
+      .to eq([other.name, template.name])
+    expect(document.at_css('.promotion-directory-sort select[name="sort"] option[selected]')['value']).to eq('name')
+    expect(document.at_css('.promotion-directory-filters select[name="locale"] option[selected]')['value']).to eq('es')
+    expect(document.text).not_to include('Campañas')
+  end
+
+  it 'hides sorting and pagination when no email templates match the filters' do
+    create_template(organization:)
+
+    get admin_email_templates_path, params: { q: 'unmatched_template_123' }
+
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('.promotion-directory-sort')).to be_nil
+    expect(document.at_css('.catalog-list-pagination')).to be_nil
+    expect(document.at_css('.promotion-directory-empty')).to be_present
+  end
+
   it 'lists the catalog and allows its tenant to create a draft' do
     get admin_email_templates_path
     expect(response).to have_http_status(:ok)

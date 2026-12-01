@@ -251,3 +251,11 @@
 - **No verificados externamente:** EM-003 (SPF/DKIM/DMARC en dominio real), EM-004 (idempotencia garantizada por el proveedor de salida), EM-008 (recepción visual en Gmail/Outlook) y EM-009 (teclado/lector de pantalla/zoom 200 % manual). Sin un entorno o proveedor accesible, no es correcto marcar estos criterios como aprobados. Se mantienen pendientes de evidencia de aceptación.
 
 **Dictamen específico:** EM-016 y EM-020 superan código, regresiones y CI especializado. **Módulo completo no cerrado** mientras falten las validaciones externas y el CI global de aceptación. Sin merge.
+
+## Adecuación visual del catálogo — 2026-12-01
+
+- Se reutilizan los patrones visuales de Promociones para filtros, tabla, ordenamiento, controles de resultados, acciones y paginación, manteniendo textos, campos y estados propios de Plantillas de correo.
+- Se añade ordenación determinista con lista blanca por nombre, clave, idioma, estado y fecha de actualización; se conservan parámetros de filtros y cantidad por página.
+- Se mantiene el control de permisos Pundit, el aislamiento por organización y la lógica existente de borradores, personalización, activación y archivo.
+- Se añaden traducciones propias para es/en/ko y specs para ordenamiento, estado vacío y controles del catálogo.
+- **Estado: IMPLEMENTADO EN CÓDIGO; pruebas RSpec, RuboCop, CI y revisión responsive pendientes de evidencia del SHA final.**

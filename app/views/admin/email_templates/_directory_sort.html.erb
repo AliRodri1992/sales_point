@@ -1,0 +1,23 @@
+<% direction = params[:direction] == 'asc' ? 'asc' : 'desc' %>
+<%= form_with url: admin_email_templates_path, method: :get, class: 'promotion-directory-sort',
+              data: { controller: 'email-template-filters', turbo_frame: 'email_templates_list',
+                      turbo_action: 'advance', action: 'change->email-template-filters#change' } do %>
+  <% request.query_parameters.except('page', 'sort', 'direction').each do |key, value| %>
+    <%= hidden_field_tag key, value, id: nil %>
+  <% end %>
+  <%= hidden_field_tag :direction, direction, id: nil %>
+  <%= label_tag :email_template_sort, t('admin.email_templates.sort_label') %>
+  <div class="min-w-0" data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(
+          %w[name key locale status updated_at].map { |field| [t("admin.email_templates.sort_options.#{field}"), field] },
+          params[:sort].presence_in(%w[name key locale status updated_at]) || 'updated_at'
+        ), id: 'email_template_sort' %>
+  </div>
+  <%= link_to admin_email_templates_path(request.query_parameters.except('page').merge(direction: direction == 'asc' ? 'desc' : 'asc')),
+              class: 'promotion-sort-direction', title: t('admin.email_templates.change_order'),
+              aria: { label: t("admin.email_templates.sort_direction_#{direction}") },
+              data: { turbo_frame: 'email_templates_list' } do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag t('admin.email_templates.sort_label'), name: nil, class: 'catalog-button' %></noscript>
+<% end %>

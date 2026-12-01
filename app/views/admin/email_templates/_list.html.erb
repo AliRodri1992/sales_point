@@ -1,31 +1,35 @@
-<section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="email-templates-list-title">
-  <header class="flex flex-col gap-3 border-b border-slate-100 px-4 py-4 sm:px-5">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h2 id="email-templates-list-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.email_templates.list_title') %></h2>
-        <p class="mt-1 text-xs text-slate-500"><%= t('admin.email_templates.result_count', count: @total) %></p>
+<section class="catalog-list-directory promotion-directory email-template-directory" aria-labelledby="email-templates-list-title">
+  <header class="promotion-directory-titlebar">
+    <div class="min-w-0">
+      <div class="promotion-directory-title">
+        <h2 id="email-templates-list-title"><%= t('admin.email_templates.list_title') %></h2>
+        <span class="promotion-directory-count" aria-label="<%= t('admin.email_templates.result_count', count: @total) %>"><%= number_with_delimiter(@total) %></span>
       </div>
-      <% if @unfiltered_count.to_i.positive? %>
-      <nav class="flex flex-wrap items-center gap-1.5" aria-label="<%= t('admin.email_templates.status_summary') %>">
-        <% EmailTemplate::STATUSES.each do |state| %>
-          <% selected = params[:status] == state %>
-          <% preserved = request.query_parameters.except('page', 'status') %>
-          <%= link_to admin_email_templates_path(selected ? preserved : preserved.merge('status' => state)),
-                      data: { turbo_frame: '_top' },
-                      class: "inline-flex min-h-9 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition #{selected ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}" do %>
-            <%= t("admin.email_templates.states.#{state}") %>
-            <span class="tabular-nums"><%= @counts.fetch(state, 0) %></span>
-          <% end %>
-        <% end %>
-      </nav>
-      <% end %>
+      <p><%= t('admin.email_templates.showing', shown: @templates.size, total: @total) %></p>
     </div>
+    <%= render 'directory_sort' if @templates.any? %>
+  </header>
+  <% if @unfiltered_count.to_i.positive? %>
+    <nav class="flex flex-wrap gap-2 px-5 pb-3" aria-label="<%= t('admin.email_templates.status_summary') %>">
+      <% EmailTemplate::STATUSES.each do |state| %>
+        <% selected = params[:status] == state %>
+        <% preserved = request.query_parameters.except('page', 'status') %>
+        <%= link_to admin_email_templates_path(selected ? preserved : preserved.merge('status' => state)),
+                    data: { turbo_frame: '_top' },
+                    class: "inline-flex min-h-9 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition #{selected ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}" do %>
+          <%= t("admin.email_templates.states.#{state}") %>
+          <span class="tabular-nums"><%= @counts.fetch(state, 0) %></span>
+        <% end %>
+      <% end %>
+    </nav>
+  <% end %>
+  <div class="px-5 pb-3">
     <% active = { 'q' => params[:q], 'locale' => params[:locale], 'status' => params[:status],
                   'category' => params[:category], 'scope' => params[:scope],
                   'origin' => params[:origin], 'updated_from' => params[:updated_from],
                   'updated_to' => params[:updated_to] }.compact_blank %>
     <% if @unfiltered_count.to_i.positive? && active.any? %>
-      <div class="flex flex-wrap items-center gap-2" aria-label="<%= t('admin.email_templates.active_filters') %>">
+      <nav class="promotion-filter-chips !mt-0 !border-0 !pt-0" aria-label="<%= t('admin.email_templates.active_filters') %>">
         <span class="text-xs font-semibold text-slate-500"><%= t('admin.email_templates.active_filters') %>:</span>
         <% active.each do |field, value| %>
           <% value_label = case field
@@ -39,24 +43,24 @@
           <%= link_to admin_email_templates_path(request.query_parameters.except('page', field)),
                       data: { turbo_frame: '_top' },
                       aria: { label: t('admin.email_templates.remove_filter', name: t("admin.email_templates.filter_names.#{field}")) },
-                      class: 'inline-flex min-h-9 items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 text-xs font-semibold text-emerald-800 hover:bg-emerald-100' do %>
+                      class: 'promotion-filter-chip' do %>
             <span><%= t("admin.email_templates.filter_names.#{field}") %>: <%= value_label %></span>
             <%= delta_icon('x-mark', class: 'size-3.5') %>
           <% end %>
         <% end %>
         <%= link_to t('admin.email_templates.clear_filters'), admin_email_templates_path,
-                    data: { turbo_frame: '_top' }, class: 'inline-flex min-h-9 items-center px-2 text-xs font-semibold text-slate-600 hover:underline' %>
-      </div>
+                    data: { turbo_frame: '_top' }, class: 'promotion-filter-clear' %>
+      </nav>
     <% end %>
-  </header>
+  </div>
 
   <% if @templates.any? %>
     <div class="overflow-x-auto">
-      <table class="w-full min-w-0 table-fixed text-left text-sm lg:min-w-[940px] lg:table-auto">
+      <table class="promotion-directory-table">
         <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
           <tr>
             <% %w[name key locale scope state version updated actions].each do |column| %>
-              <th scope="col" class="px-2 py-3.5 sm:px-4 <%= 'hidden lg:table-cell' if column.in?(%w[key locale scope version updated]) %> <%= 'sticky right-0 z-10 bg-slate-50' if column == 'actions' %>"><%= t("admin.email_templates.columns.#{column}") %></th>
+              <th scope="col" class="px-2 py-3.5 sm:px-4 <%= 'sticky right-0 z-10 bg-slate-50' if column == 'actions' %>"><%= t("admin.email_templates.columns.#{column}") %></th>
             <% end %>
           </tr>
         </thead>
@@ -66,8 +70,8 @@
                         'draft' => 'bg-amber-50 text-amber-800 ring-amber-200',
                         'inactive' => 'bg-slate-100 text-slate-700 ring-slate-200',
                         'archived' => 'bg-rose-50 text-rose-700 ring-rose-200' }.fetch(template.status, 'bg-slate-100 text-slate-700 ring-slate-200') %>
-            <tr class="transition hover:bg-slate-50/80" data-skeleton-record>
-              <td class="min-w-0 max-w-64 px-2 py-3 sm:px-4 sm:py-4 sm:pl-5">
+            <tr class="promotion-directory-row transition hover:bg-slate-50/80" data-skeleton-record>
+              <td class="promotion-directory-identity min-w-0 max-w-64">
                 <%= link_to template.name, admin_email_template_path(template), data: { turbo_frame: '_top' },
                             class: 'block break-words font-semibold text-slate-900 hover:text-emerald-700 hover:underline' %>
                 <span class="mt-1 block text-xs text-slate-500"><%= t("admin.email_templates.categories.#{template.category}", default: template.category) %></span>
@@ -80,16 +84,16 @@
                             end %>
                 <span class="mt-2 inline-flex rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600"><%= t("admin.email_templates.origins.#{origin}") %></span>
               </td>
-              <td class="hidden max-w-44 break-all px-4 py-4 font-mono text-xs text-slate-600 lg:table-cell"><%= template.key %></td>
-              <td class="hidden px-4 py-4 lg:table-cell"><%= t("admin.email_templates.languages.#{template.locale}") %></td>
-              <td class="hidden px-4 py-4 text-slate-600 lg:table-cell"><%= template.organization&.name || t('admin.email_templates.global') %></td>
-              <td class="px-1 py-3 sm:px-4 sm:py-4">
+              <td class="max-w-44 break-all font-mono text-xs text-slate-600"><span class="promotion-directory-mobile-label"><%= t('admin.email_templates.columns.key') %></span><%= template.key %></td>
+              <td class=""><span class="promotion-directory-mobile-label"><%= t('admin.email_templates.columns.locale') %></span><%= t("admin.email_templates.languages.#{template.locale}") %></td>
+              <td class="text-slate-600"><span class="promotion-directory-mobile-label"><%= t('admin.email_templates.columns.scope') %></span><%= template.organization&.name || t('admin.email_templates.global') %></td>
+              <td class="promotion-directory-status">
                 <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset <%= tone %>"><%= t("admin.email_templates.status_labels.#{template.status}") %></span>
               </td>
-              <td class="hidden px-4 py-4 font-medium tabular-nums text-slate-700 lg:table-cell"><%= template.published_version&.version_number ? "v#{template.published_version.version_number}" : '—' %></td>
-              <td class="hidden whitespace-nowrap px-4 py-4 text-xs text-slate-500 lg:table-cell"><%= l(template.updated_at, format: :short) %></td>
-              <td class="sticky right-0 z-10 bg-white px-1.5 py-3 align-top sm:px-3 sm:pr-5">
-                <div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.email_templates.columns.actions') %>">
+              <td class="font-medium tabular-nums text-slate-700"><span class="promotion-directory-mobile-label"><%= t('admin.email_templates.columns.version') %></span><%= template.published_version&.version_number ? "v#{template.published_version.version_number}" : '—' %></td>
+              <td class="whitespace-nowrap text-xs text-slate-500"><span class="promotion-directory-mobile-label"><%= t('admin.email_templates.columns.updated') %></span><%= l(template.updated_at, format: :short) %></td>
+              <td class="promotion-directory-actions">
+                <div class="catalog-list-row-actions promotion-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.email_templates.columns.actions') %>">
                   <%= link_to admin_email_template_path(template), data: { turbo_frame: '_top', tooltip: t('admin.email_templates.view') },
                               aria: { label: t('admin.email_templates.view_named', name: template.name) },
                               class: 'catalog-list-icon-button delta-table-action' do %>
@@ -178,30 +182,14 @@
         </tbody>
       </table>
     </div>
-    <footer class="flex flex-col gap-3 border-t border-slate-100 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-      <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-        <label for="email-templates-per-page" class="font-semibold"><%= t('admin.email_templates.per_page_label') %></label>
-        <div class="relative w-24" data-controller="delta-select" data-searchable="false">
-          <%= select_tag :per_page, options_for_select(TablePagePreference::OPTIONS, @per_page),
-                         id: 'email-templates-per-page',
-                         data: { controller: 'table-page-size', table_page_size_key_value: 'email_templates',
-                                 action: 'change->table-page-size#apply' },
-                         class: 'w-full rounded-xl border border-slate-300 bg-white px-2 py-2 text-sm text-slate-700' %>
-        </div>
-        <span aria-live="polite"><%= t('admin.email_templates.range', first: (@page - 1) * @per_page + 1,
-                                      last: [@page * @per_page, @total].min, total: @total) %></span>
-      </div>
-      <% if @total_pages > 1 %>
-        <nav class="flex flex-wrap items-center gap-1" aria-label="<%= t('admin.email_templates.pagination_label') %>">
-          <%= pagination_links(@total_pages, frame: 'email_templates_list', window: 2) %>
-        </nav>
-      <% end %>
-    </footer>
+    <%= render 'admin/shared/catalog_pagination', key: 'email_templates', total_pages: @total_pages,
+               current_page: @page, total_count: @total, per_page_label: t('admin.email_templates.per_page_label'),
+               frame: 'email_templates_list' %>
   <% else %>
-    <div class="flex flex-col items-center px-5 py-12 text-center">
-      <span class="mb-4 inline-flex size-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"><%= sidebar_empty_state_icon(:email_templates, class_name: 'size-6') %></span>
-      <h3 class="font-jakarta text-base font-bold text-slate-900"><%= t(@unfiltered_count.to_i.positive? ? 'admin.catalog_design.no_results' : 'admin.email_templates.empty_title') %></h3>
-      <p class="mt-2 max-w-md text-sm leading-6 text-slate-500"><%= t('admin.email_templates.empty') %></p>
+    <div class="promotion-directory-empty">
+      <span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:email_templates, class_name: 'size-6') %></span>
+      <h3 class=""><%= t(@unfiltered_count.to_i.positive? ? 'admin.catalog_design.no_results' : 'admin.email_templates.empty_title') %></h3>
+      <p class=""><%= t('admin.email_templates.empty') %></p>
       <% if @unfiltered_count.to_i.positive? && active.any? %>
         <%= link_to t('admin.email_templates.clear_filters'), admin_email_templates_path, data: { turbo_frame: '_top' },
                     class: 'mt-4 inline-flex min-h-11 items-center rounded-xl border border-emerald-200 px-4 text-sm font-semibold text-emerald-700 hover:bg-emerald-50' %>

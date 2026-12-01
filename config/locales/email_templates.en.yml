@@ -22,6 +22,17 @@ en:
           deactivated: "Template deactivated: %{name}"
           test_queued: "Test delivery for %{name} queued"
     email_templates:
+      showing: "Showing %{shown} of %{total} templates"
+      sort_label: "Sort by"
+      change_order: "Reverse order"
+      sort_direction_asc: "Ascending order; switch to descending"
+      sort_direction_desc: "Descending order; switch to ascending"
+      sort_options:
+        name: "Template name"
+        key: "Template key"
+        locale: "Language"
+        status: "Status"
+        updated_at: "Last updated"
       date_filter_invalid: "must contain a valid date"
       date_filter_before_start: "must be on or after the start date"
       current_published: "Currently published version"

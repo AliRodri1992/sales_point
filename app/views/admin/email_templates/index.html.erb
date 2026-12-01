@@ -1,4 +1,4 @@
-<main class="mx-auto max-w-7xl space-y-5 px-4 pb-8 pt-4 sm:px-6 sm:pt-6" data-loading-scope="true">
+<main class="promotion-directory-workspace mx-auto max-w-7xl space-y-5 px-4 pb-8 pt-4 sm:px-6 sm:pt-6" data-loading-scope="true">
   <header class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
     <div class="min-w-0">
       <p class="text-xs font-bold uppercase tracking-widest text-emerald-700"><%= t('admin.email_templates.section') %></p>
@@ -26,109 +26,111 @@
 
 
   <% if @unfiltered_count.positive? || @filter_errors.present? %>
-<section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" aria-labelledby="email-template-filter-title">
-    <header class="mb-4 flex items-center justify-between gap-3">
-      <h2 id="email-template-filter-title" class="flex items-center gap-2 font-jakarta text-sm font-bold text-slate-800">
-        <%= delta_icon('funnel', class: 'size-5 text-emerald-700') %><%= t('admin.email_templates.filters_title') %>
-      </h2>
-      <%= link_to t('admin.email_templates.clear_filters'), admin_email_templates_path,
-                  data: { turbo_frame: '_top' }, class: 'text-xs font-semibold text-emerald-800 hover:underline' %>
-    </header>
-    <%= form_with url: admin_email_templates_path, method: :get,
-                  data: { controller: 'email-template-filters', turbo_frame: 'email_templates_list', turbo_action: 'advance',
-                          action: 'input->email-template-filters#search change->email-template-filters#change' },
-                  class: 'space-y-4' do |f| %>
-      <div class="grid items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(15rem,2fr)_repeat(2,minmax(10rem,1fr))]">
-        <div class="min-w-0 sm:col-span-2 xl:col-span-1">
-          <%= f.label :q, t('admin.email_templates.search_label'), class: 'mb-1.5 block text-xs font-semibold text-slate-600' %>
-          <div class="relative">
-            <%= delta_icon('magnifying-glass', class: 'pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-slate-400') %>
-            <%= f.search_field :q, value: params[:q], maxlength: 150, autocomplete: 'off',
-                               placeholder: t('admin.email_templates.search'),
-                               class: 'min-h-11 w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100' %>
-          </div>
-        </div>
-        <div>
-          <%= f.label :locale, t('admin.email_templates.columns.locale'), class: 'mb-1.5 block text-xs font-semibold text-slate-600' %>
-          <div data-controller="delta-select" data-searchable="false">
-            <%= f.select :locale, [[t('admin.email_templates.all_languages'), ''], *%w[es en ko].map { |code| [t("admin.email_templates.languages.#{code}"), code] }],
-                         { selected: params[:locale] }, class: 'min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm' %>
-          </div>
-        </div>
-        <div>
-          <%= f.label :status, t('admin.email_templates.columns.state'), class: 'mb-1.5 block text-xs font-semibold text-slate-600' %>
-          <div data-controller="delta-select" data-searchable="false">
-            <%= f.select :status, [[t('admin.email_templates.all_states'), ''], *EmailTemplate::STATUSES.map { |s| [t("admin.email_templates.states.#{s}"), s] }],
-                         { selected: params[:status] }, class: 'min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm' %>
-          </div>
-        </div>
+    <% advanced_keys = %w[category scope origin updated_from updated_to] %>
+    <% advanced_count = advanced_keys.count { |key| params[key].present? } %>
+    <section class="catalog-card promotion-directory-filters" aria-labelledby="email-template-filter-title">
+      <div class="promotion-filter-heading">
+        <h2 id="email-template-filter-title"><%= t('admin.email_templates.filters_title') %></h2>
       </div>
-      <details class="group rounded-xl border border-slate-200 bg-slate-50/70" <%= 'open' if %w[category scope origin updated_from updated_to].any? { |key| params[key].present? } %>>
-        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 text-sm font-semibold text-slate-700 focus-visible:outline-2 focus-visible:outline-2 focus-visible:outline-emerald-600">
-          <span class="inline-flex items-center gap-2"><%= delta_icon('adjustments-horizontal', class: 'size-4 text-emerald-700') %><%= t('admin.email_templates.advanced_filters') %></span>
-          <%= delta_icon('chevron-down', class: 'size-4 transition group-open:rotate-180') %>
-        </summary>
-        <div class="grid gap-3 border-t border-slate-200 p-4 sm:grid-cols-2 xl:grid-cols-5">
-          <div>
-            <%= f.label :category, t('admin.email_templates.columns.category'), class: 'mb-1.5 block text-xs font-semibold text-slate-600' %>
-            <div data-controller="delta-select" data-searchable="false">
-              <%= f.select :category, [[t('admin.email_templates.all_categories'), ''], *@categories.map { |c| [t("admin.email_templates.categories.#{c}", default: c), c] }],
-                           { selected: params[:category] }, class: 'min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm' %>
+      <%= form_with url: admin_email_templates_path, method: :get,
+                    data: { controller: 'email-template-filters', turbo_frame: 'email_templates_list',
+                            turbo_action: 'advance',
+                            action: 'input->email-template-filters#search change->email-template-filters#change' },
+                    role: 'search', aria: { label: t('admin.email_templates.filters_title') } do |f| %>
+        <%= hidden_field_tag :sort, params[:sort] if params[:sort].present? %>
+        <%= hidden_field_tag :direction, params[:direction] if params[:direction].present? %>
+        <%= hidden_field_tag :per_page, params[:per_page] if params[:per_page].present? %>
+        <div class="promotion-filter-grid">
+          <div class="catalog-field promotion-filter-search">
+            <%= f.label :q, t('admin.email_templates.search_label') %>
+            <div class="promotion-search-wrap">
+              <%= promotion_icon('search', class: 'size-4') %>
+              <%= f.search_field :q, value: params[:q], maxlength: 150, autocomplete: 'off',
+                                 placeholder: t('admin.email_templates.search') %>
             </div>
           </div>
-          <div>
-            <%= f.label :scope, t('admin.email_templates.columns.scope'), class: 'mb-1.5 block text-xs font-semibold text-slate-600' %>
+          <div class="catalog-field promotion-filter-status">
+            <%= f.label :status, t('admin.email_templates.columns.state') %>
             <div data-controller="delta-select" data-searchable="false">
-              <%= f.select :scope, [[t('admin.email_templates.all_scopes'), ''],
-                                   [t('admin.email_templates.global'), 'global'],
-                                   [t('admin.email_templates.organization_scope'), 'organization']],
-                           { selected: params[:scope] }, class: 'min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm' %>
+              <%= f.select :status, [[t('admin.email_templates.all_states'), ''],
+                                     *EmailTemplate::STATUSES.map { |value| [t("admin.email_templates.states.#{value}"), value] }],
+                           { selected: params[:status] } %>
             </div>
           </div>
-          <div>
-            <%= f.label :origin, t('admin.email_templates.origin_label'), class: 'mb-1.5 block text-xs font-semibold text-slate-600' %>
-            <div data-controller="delta-select" data-searchable="false">
-              <%= f.select :origin, [[t('admin.email_templates.all_origins'), ''],
-                                     *%w[system customized organization].map { |kind| [t("admin.email_templates.origins.#{kind}"), kind] }],
-                           { selected: params[:origin] }, class: 'min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm' %>
+          <details class="promotion-directory-advanced" <%= 'open' if advanced_count.positive? || @filter_errors.present? %>>
+            <summary class="promotion-advanced-summary catalog-button" aria-controls="email-template-advanced-fields">
+              <%= promotion_icon('filter', class: 'size-4') %>
+              <%= t('admin.email_templates.advanced_filters') %>
+              <% if advanced_count.positive? %><span class="promotion-advanced-count"><%= advanced_count %></span><% end %>
+            </summary>
+          </details>
+          <%= button_tag type: 'submit', class: 'catalog-button catalog-button-primary promotion-filter-submit',
+                         data: { turbo_frame: '_top', email_template_filters_target: 'fullPageSubmit' } do %>
+            <%= promotion_icon('search', class: 'size-4') %><%= t('admin.email_templates.filter') %>
+          <% end %>
+          <div id="email-template-advanced-fields" class="promotion-advanced-fields">
+            <div class="catalog-field">
+              <%= f.label :locale, t('admin.email_templates.columns.locale') %>
+              <div data-controller="delta-select" data-searchable="false">
+                <%= f.select :locale, [[t('admin.email_templates.all_languages'), ''],
+                                       *%w[es en ko].map { |code| [t("admin.email_templates.languages.#{code}"), code] }],
+                             { selected: params[:locale] } %>
+              </div>
             </div>
-          </div>
-          <div>
-            <%= f.label :updated_from, t('admin.email_templates.updated_from'), class: 'mb-1.5 block text-xs font-semibold text-slate-600' %>
-            <%= f.date_field :updated_from, value: params[:updated_from],
-                             aria: { invalid: @filter_errors&.key?(:updated_from), describedby: 'email-updated-from-error' },
-                             class: 'min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm' %>
-            <% if @filter_errors&.key?(:updated_from) %>
-              <p id="email-updated-from-error" role="alert" class="mt-1.5 text-xs text-rose-700">
-                <%= t('admin.email_templates.updated_from') %> <%= t('admin.email_templates.date_filter_invalid') %>
-              </p>
-            <% end %>
-          </div>
-          <div>
-            <%= f.label :updated_to, t('admin.email_templates.updated_to'), class: 'mb-1.5 block text-xs font-semibold text-slate-600' %>
-            <%= f.date_field :updated_to, value: params[:updated_to],
-                             aria: { invalid: @filter_errors&.key?(:updated_to), describedby: 'email-updated-to-error' },
-                             class: 'min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm' %>
-            <% if @filter_errors&.key?(:updated_to) %>
-              <p id="email-updated-to-error" role="alert" class="mt-1.5 text-xs text-rose-700">
-                <%= t('admin.email_templates.updated_to') %>
-                <%= t(@filter_errors[:updated_to] == :before_start ? 'admin.email_templates.date_filter_before_start' :
-                      'admin.email_templates.date_filter_invalid') %>
-              </p>
-            <% end %>
+            <div class="catalog-field">
+              <%= f.label :category, t('admin.email_templates.columns.category') %>
+              <div data-controller="delta-select" data-searchable="false">
+                <%= f.select :category, [[t('admin.email_templates.all_categories'), ''],
+                                         *@categories.map { |category| [t("admin.email_templates.categories.#{category}", default: category), category] }],
+                             { selected: params[:category] } %>
+              </div>
+            </div>
+            <div class="catalog-field">
+              <%= f.label :scope, t('admin.email_templates.columns.scope') %>
+              <div data-controller="delta-select" data-searchable="false">
+                <%= f.select :scope, [[t('admin.email_templates.all_scopes'), ''],
+                                      [t('admin.email_templates.global'), 'global'],
+                                      [t('admin.email_templates.organization_scope'), 'organization']],
+                             { selected: params[:scope] } %>
+              </div>
+            </div>
+            <div class="catalog-field">
+              <%= f.label :origin, t('admin.email_templates.origin_label') %>
+              <div data-controller="delta-select" data-searchable="false">
+                <%= f.select :origin, [[t('admin.email_templates.all_origins'), ''],
+                                       *%w[system customized organization].map { |kind| [t("admin.email_templates.origins.#{kind}"), kind] }],
+                             { selected: params[:origin] } %>
+              </div>
+            </div>
+            <div class="catalog-field">
+              <%= f.label :updated_from, t('admin.email_templates.updated_from') %>
+              <%= f.date_field :updated_from, value: params[:updated_from],
+                               aria: { invalid: @filter_errors&.key?(:updated_from),
+                                       describedby: ('email-updated-from-error' if @filter_errors&.key?(:updated_from)) } %>
+              <% if @filter_errors&.key?(:updated_from) %>
+                <p id="email-updated-from-error" role="alert" class="mt-1.5 text-xs text-rose-700">
+                  <%= t('admin.email_templates.updated_from') %> <%= t('admin.email_templates.date_filter_invalid') %>
+                </p>
+              <% end %>
+            </div>
+            <div class="catalog-field">
+              <%= f.label :updated_to, t('admin.email_templates.updated_to') %>
+              <%= f.date_field :updated_to, value: params[:updated_to],
+                               aria: { invalid: @filter_errors&.key?(:updated_to),
+                                       describedby: ('email-updated-to-error' if @filter_errors&.key?(:updated_to)) } %>
+              <% if @filter_errors&.key?(:updated_to) %>
+                <p id="email-updated-to-error" role="alert" class="mt-1.5 text-xs text-rose-700">
+                  <%= t('admin.email_templates.updated_to') %>
+                  <%= t(@filter_errors[:updated_to] == :before_start ? 'admin.email_templates.date_filter_before_start' :
+                        'admin.email_templates.date_filter_invalid') %>
+                </p>
+              <% end %>
+            </div>
           </div>
         </div>
-      </details>
-      <%= hidden_field_tag :per_page, params[:per_page] if params[:per_page].present? %>
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <p class="text-xs text-slate-500"><%= t('admin.email_templates.search_automatic_hint') %></p>
-        <%= f.submit t('admin.email_templates.filter'),
-                     data: { turbo_frame: '_top', email_template_filters_target: 'fullPageSubmit' },
-                     class: 'min-h-10 cursor-pointer rounded-xl border border-slate-200 px-4 text-xs font-semibold text-emerald-800 hover:bg-emerald-50' %>
-      </div>
-    <% end %>
-  </section>
-<% end %>
+      <% end %>
+    </section>
+  <% end %>
 
   <div class="delta-skeleton-region" data-controller="skeleton-loading"
        data-skeleton-loading-region-value="email_templates_list" aria-busy="false"

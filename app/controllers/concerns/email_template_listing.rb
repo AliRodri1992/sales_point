@@ -2,6 +2,9 @@
 
 # Email template catalog pagination and filtering.
 module EmailTemplateListing
+  SORT_COLUMNS = { 'name' => :name, 'key' => :key, 'locale' => :locale,
+                   'status' => :status, 'updated_at' => :updated_at }.freeze
+
   private
 
   def load_template_catalog
@@ -47,7 +50,11 @@ module EmailTemplateListing
   end
 
   def paginated_templates(scope)
+    field = SORT_COLUMNS.fetch(params[:sort].to_s, :updated_at)
+    direction = params[:direction] == 'asc' ? :asc : :desc
+    template = EmailTemplate.arel_table
     scope.includes(:organization, :published_version)
-         .order(updated_at: :desc, id: :desc).limit(@per_page).offset((@page - 1) * @per_page)
+         .order(template[field].public_send(direction), template[:id].public_send(direction))
+         .limit(@per_page).offset((@page - 1) * @per_page)
   end
 end
