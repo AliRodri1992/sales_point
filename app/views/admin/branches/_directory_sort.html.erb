@@ -1,0 +1,18 @@
+<% sort = Admin::BranchesController::SORTABLE_COLUMNS.include?(params[:sort]) ? params[:sort] : 'branches.name' %>
+<% direction = params[:direction] == 'desc' ? 'desc' : 'asc' %>
+<%= form_with url: admin_branches_path, method: :get, class: 'promotion-directory-sort', data: { turbo_frame: '_top' } do %>
+  <% branch_directory_parameters.except('page', 'sort', 'direction').each do |key, value| %>
+    <%= hidden_field_tag key, value, id: nil %>
+  <% end %>
+  <%= hidden_field_tag :direction, direction, id: nil %>
+  <%= label_tag :branch_sort, t('admin.catalog_directory.sort_by') %>
+  <div class="min-w-0" data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(Admin::BranchesController::SORTABLE_COLUMNS.map { |column| [t("admin.branch_workspace.sort.#{column.tr('.', '_')}"), column] }, sort),
+                   id: 'branch_sort', data: { action: 'change->branch-directory#sort' } %>
+  </div>
+  <%= link_to admin_branches_path(branch_directory_parameters.except('page').merge('sort' => sort, 'direction' => direction == 'asc' ? 'desc' : 'asc')),
+              class: 'promotion-sort-direction', aria: { label: t('admin.branch_workspace.reverse_sort') }, title: t('admin.branch_workspace.reverse_sort') do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag t('admin.catalog_design.filter'), name: nil, class: 'catalog-button' %></noscript>
+<% end %>

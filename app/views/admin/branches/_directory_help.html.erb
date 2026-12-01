@@ -1,0 +1,13 @@
+<div class="promotion-help" data-controller="promotion-help" data-action="keydown.esc->promotion-help#escape click@document->promotion-help#outside">
+  <button type="button" class="promotion-help-trigger" data-section-help-trigger data-promotion-help-target="trigger" data-action="promotion-help#toggle"
+          aria-label="<%= t('admin.branch_workspace.help.label', title: title) %>" aria-expanded="false" aria-controls="branch-help-<%= section %>" aria-haspopup="dialog">
+    <%= promotion_icon('help', class: 'size-5') %>
+  </button>
+  <div id="branch-help-<%= section %>" class="promotion-help-panel" data-section-help-panel data-promotion-help-target="panel" role="dialog" aria-modal="false" aria-labelledby="branch-help-title-<%= section %>" hidden>
+    <div class="promotion-help-header">
+      <%= promotion_icon('help', class: 'size-5') %><strong id="branch-help-title-<%= section %>"><%= title %></strong>
+      <button type="button" class="promotion-help-close" data-action="promotion-help#closeAndFocus" aria-label="<%= t('admin.branch_workspace.help.close') %>"><%= promotion_icon('x', class: 'size-4') %></button>
+    </div>
+    <div class="promotion-help-body"><div class="languages-help-intro"><p><%= description %></p><%= image_tag 'deltin/waving.svg', alt: t('admin.branch_workspace.help.deltin_alt'), class: 'languages-help-mascot', width: 64, height: 64 %></div></div>
+  </div>
+</div>

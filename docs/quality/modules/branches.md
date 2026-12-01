@@ -389,3 +389,7 @@ En Branches CI [42565321011](https://github.com/AliRodri1992/sales_point/actions
 - **Base de datos:** no se modificó el esquema, no se recreó una base persistente ni se borraron datos. Solo se usó la base efímera propia del runner CI. **Sin merge**.
 
 **Dictamen:** `BR-009` y `BR-010` cerrados a nivel de **implementación y regresión automatizada**. La aceptación integral del módulo depende de `BR-005` y de la inspección manual pendiente. Las auditorías posteriores deben conservar estos IDs y distinguir las limitaciones de aceptación de nuevos defectos reales.
+
+## Directorio — paridad visual de componentes comerciales (2026-12-01)
+
+Estado: IMPLEMENTADO, NO CERRADO. Se reutilizan KPI, filtros, orden, contador de resultados, paginación y botones de acciones de Promociones sin trasladar textos ni lógica comercial. Se preservan el controlador branch-directory, filtros dependientes de ubicación, autorización, acciones de ciclo de vida y tarjetas móviles. Cinco KPI reflejan el ámbito autorizado global. Se añaden pruebas de navegador; verificación visual y CI PENDIENTE.

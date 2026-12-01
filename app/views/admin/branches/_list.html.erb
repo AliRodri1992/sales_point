@@ -1,9 +1,19 @@
-<div class="branch-results-heading"><h2 id="branches-result-title" tabindex="-1"><%= t('admin.branch_workspace.results', count: total_count) %></h2><span class="branch-muted"><%= t('admin.branch_workspace.page', current: current_page, total: total_pages) %></span></div>
+<header class="promotion-directory-titlebar branch-results-titlebar">
+  <div class="min-w-0">
+    <div class="promotion-directory-title">
+      <h2 id="branches-result-title" tabindex="-1"><%= t('admin.branch_workspace.directory_title') %></h2>
+      <span class="promotion-directory-count" aria-label="<%= t('admin.branch_workspace.results', count: total_count) %>"><%= number_with_delimiter(total_count) %></span>
+      <%= render 'directory_help', section: 'directory', title: t('admin.branch_workspace.directory_title'), description: t('admin.branch_workspace.directory_hint') %>
+    </div>
+    <p><%= t('admin.branch_workspace.showing', shown: branches.size, total: total_count) %></p>
+  </div>
+  <%= render 'directory_sort' if branches.any? %>
+</header>
 <% if branches.any? %>
-  <div class="branch-table-wrap"><table class="branch-table"><thead><tr>
-    <th><%= sort_link('branches.name', t('admin.branches.index.columns.branch'), frame: 'branches_list') %></th>
-    <th><%= t('admin.branch_workspace.contact') %></th><th><%= sort_link('addresses.street', t('admin.branches.index.columns.address'), frame: 'branches_list') %></th>
-    <th><%= sort_link('branches.operational_status', t('admin.branches.index.columns.status'), frame: 'branches_list') %></th><th class="branch-actions-heading"><%= t('admin.branches.index.columns.actions') %></th>
+  <div class="branch-table-wrap"><table class="branch-table catalog-list-table"><thead><tr>
+    <th scope="col"><%= sort_link('branches.name', t('admin.branches.index.columns.branch'), frame: 'branches_list') %></th>
+    <th scope="col"><%= t('admin.branch_workspace.contact') %></th><th scope="col"><%= sort_link('addresses.street', t('admin.branches.index.columns.address'), frame: 'branches_list') %></th>
+    <th scope="col"><%= sort_link('branches.operational_status', t('admin.branches.index.columns.status'), frame: 'branches_list') %></th><th scope="col" class="branch-actions-heading"><%= t('admin.branches.index.columns.actions') %></th>
   </tr></thead><tbody>
     <% branches.each do |branch| %><tr>
       <td><div class="branch-identity"><span class="branch-avatar"><%= delta_icon('building-storefront', class: 'size-5') %></span><div><%= link_to branch.name, admin_branch_path(branch, branch_directory_parameters), class: 'branch-name', data: { turbo_frame: '_top' } %><p class="branch-secondary"><span class="branch-code"><%= branch_code(branch) %></span> · <%= t('admin.branch_workspace.assigned_people', count: @branch_team_counts.fetch(branch.id, 0)) %></p></div></div></td>
@@ -13,8 +23,10 @@
     </tr><% end %>
   </tbody></table></div>
   <div class="branch-mobile-list"><% branches.each do |branch| %><article class="branch-mobile-card"><div class="branch-mobile-heading"><div><%= link_to branch.name, admin_branch_path(branch, branch_directory_parameters), class: 'branch-name', data: { turbo_frame: '_top' } %><p class="branch-secondary"><%= branch_code(branch) %></p></div><%= branch_operational_status(branch) %></div><p class="branch-mobile-location"><%= delta_icon('map-pin', class: 'size-4') %><%= branch_location(branch) %></p><%= branch_contact_link(branch) %><% if branch.contact_email.present? %><p class="branch-secondary"><%= mail_to branch.contact_email %></p><% end %><div class="branch-mobile-footer"><span class="branch-muted"><%= t('admin.branch_workspace.assigned_people', count: @branch_team_counts.fetch(branch.id, 0)) %></span><%= render 'actions', branch: branch, can_manage_branches: can_manage_branches %></div></article><% end %></div>
-  <div class="branch-pagination"><%= render 'admin/shared/table_pagination', table_key: 'branches' %></div>
+  <%= render 'admin/shared/catalog_pagination', key: 'branches', total_pages: total_pages,
+             current_page: current_page, per_page_label: t('admin.branch_workspace.rows_per_page'), frame: 'branches_list',
+             legacy_class: 'branch-pagination', total_count: total_count %>
 <% else %>
-  <div class="branch-empty"><span class="branch-avatar"><%= sidebar_empty_state_icon(:branches, class_name: 'size-6') %></span><h3><%= t(@unfiltered_count.to_i.positive? && @branch_filters.values.any?(&:present?) ? 'admin.branch_workspace.no_matches' : 'admin.branches.empty.title') %></h3><p><%= t(@unfiltered_count.to_i.positive? && @branch_filters.values.any?(&:present?) ? 'admin.branch_workspace.no_matches_hint' : 'admin.branches.empty.subtitle') %></p>
-  <% if @unfiltered_count.to_i.positive? && @branch_filters.values.any?(&:present?) %><%= link_to t('admin.branch_workspace.clear_all'), admin_branches_path, class: 'catalog-button', data: { action: 'click->branch-directory#clear', turbo_frame: '_top' } %><% elsif can_manage_branches %><%= link_to t('admin.branches.index.new'), new_admin_branch_path, class: 'catalog-button catalog-button-primary', data: { turbo_frame: '_top' } %><% end %></div>
+  <div class="promotion-directory-empty"><span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:branches, class_name: 'size-6') %></span><h3><%= t(@unfiltered_count.to_i.positive? && @branch_filters.values.any?(&:present?) ? 'admin.branch_workspace.no_matches' : 'admin.branches.empty.title') %></h3><p><%= t(@unfiltered_count.to_i.positive? && @branch_filters.values.any?(&:present?) ? 'admin.branch_workspace.no_matches_hint' : 'admin.branches.empty.subtitle') %></p>
+  <% if @unfiltered_count.to_i.positive? && @branch_filters.values.any?(&:present?) %><%= link_to t('admin.branch_workspace.clear_all'), admin_branches_path(branch_directory_parameters.except(*Admin::BranchesListing::FILTER_KEYS, 'page')), class: 'catalog-button', data: { action: 'click->branch-directory#clear', turbo_frame: '_top' } %><% elsif can_manage_branches %><%= link_to t('admin.branches.index.new'), new_admin_branch_path, class: 'catalog-button catalog-button-primary', data: { turbo_frame: '_top' } %><% end %></div>
 <% end %>

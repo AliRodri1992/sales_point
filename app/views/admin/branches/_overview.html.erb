@@ -1,15 +1,19 @@
-<p class="catalog-hint"><%= t('admin.branch_lifecycle.global_summary') %></p>
-<dl id="branch-overview" class="branch-overview"
-    aria-label="<%= t('admin.branch_workspace.overview') %>">
-  <div class="branch-overview-item">
-    <dt class="text-sm font-medium text-slate-600"><%= t('admin.catalog_design.total') %></dt>
-    <dd class="font-jakarta text-base font-bold tabular-nums text-slate-900"><%= @branch_counts.values.sum %></dd>
+<div id="branch-overview">
+  <p class="branch-overview-caption"><%= t('admin.branch_lifecycle.global_summary') %></p>
+  <div class="promotion-metrics branch-kpi-grid" aria-label="<%= t('admin.branch_workspace.overview') %>">
+    <% { 'total' => 'building-storefront', 'preparing' => 'clock', 'active' => 'check-circle', 'suspended' => 'pause-circle', 'closed' => 'lock-closed' }.each do |state, icon| %>
+      <% query = branch_directory_parameters.except('status', 'page') %>
+      <% query['status'] = state unless state == 'total' %>
+      <% selected = state != 'total' && @branch_filters['status'] == state %>
+      <%= link_to admin_branches_path(query), class: "promotion-metric branch-kpi branch-kpi--#{state}",
+                  data: { action: 'click->branch-directory#metric', branch_metric: state },
+                  aria: { current: selected ? 'true' : nil } do %>
+        <span class="min-w-0">
+          <span class="promotion-metric-label"><%= state == 'total' ? t('admin.catalog_design.total') : t("admin.branch_lifecycle.statuses.#{state}") %></span>
+          <strong><%= number_with_delimiter(state == 'total' ? @branch_counts.values.sum : @branch_counts.fetch(state, 0)) %></strong>
+        </span>
+        <span class="promotion-metric-icon"><%= delta_icon(icon, class: 'size-5', aria: { hidden: true }) %></span>
+      <% end %>
+    <% end %>
   </div>
-  <% %w[preparing active suspended closed].each do |state| %>
-    <div class="branch-overview-divider" aria-hidden="true"></div>
-    <div class="branch-overview-item">
-      <dt class="branch-overview-label"><%= t("admin.branch_lifecycle.statuses.#{state}") %></dt>
-      <dd class="font-jakarta text-sm font-bold tabular-nums"><%= @branch_counts.fetch(state, 0) %></dd>
-    </div>
-  <% end %>
-</dl>
+</div>

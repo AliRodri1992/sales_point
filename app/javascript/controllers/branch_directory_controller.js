@@ -60,6 +60,7 @@ export default class extends Controller {
     const url = new URL(window.location.href)
     url.pathname = new URL(this.formTarget.action).pathname
     for (const [key, value] of new FormData(this.formTarget)) {
+      if (["sort", "direction", "per_page"].includes(key)) continue
       if (String(value).trim()) url.searchParams.set(key, String(value).trim())
       else url.searchParams.delete(key)
     }
@@ -82,14 +83,31 @@ export default class extends Controller {
   clear(event) {
     event.preventDefault()
     for (const field of this.formTarget.elements) {
-      if (field.name) this.resetField(field.name)
+      if (field.name && !["sort", "direction", "per_page"].includes(field.name)) this.resetField(field.name)
     }
     this.apply(undefined, true)
     this.field("search").focus()
   }
 
+  metric(event) {
+    if (!this.hasFormTarget || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const state = event.currentTarget.dataset.branchMetric
+    this.resetField("status", state === "total" ? "" : state)
+    this.apply()
+  }
+
+  sort(event) {
+    event.preventDefault()
+    const url = new URL(window.location.href)
+    url.searchParams.set("sort", event.target.value)
+    url.searchParams.delete("page")
+    clearTimeout(this.timer)
+    this.fetchResults(url, { history: "push", focus: true })
+  }
+
   navigate(event) {
-    const link = event.target.closest("#branches_list th a, #branches_list nav a")
+    const link = event.target.closest("#branches_list th a, #branches_list nav a, #branches_list .promotion-sort-direction")
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     clearTimeout(this.timer)
@@ -111,6 +129,7 @@ export default class extends Controller {
   }
 
   restore() {
+    if (!this.hasFormTarget) return
     const url = new URL(window.location.href)
     if (url.pathname !== new URL(this.formTarget.action).pathname) return
     for (const field of this.formTarget.elements) {
@@ -143,6 +162,9 @@ export default class extends Controller {
       const html = await response.text()
       if (request.signal.aborted || sequence !== this.sequence) return
       Turbo.renderStreamMessage(html)
+      if (this.hasFormTarget) {
+        for (const key of ["sort", "direction", "per_page"]) this.resetField(key, url.searchParams.get(key) || "")
+      }
       if (options.history !== false) window.history[options.history === "push" ? "pushState" : "replaceState"](window.history.state, "", url)
       if (options.focus) requestAnimationFrame(() => this.element.querySelector("#branches-result-title")?.focus({ preventScroll: true }))
     } catch (error) {

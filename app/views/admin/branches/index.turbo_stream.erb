@@ -6,3 +6,10 @@
 <% end %>
 
 <%= turbo_stream.update 'branch-results-announcement' do %><%= t('admin.branch_workspace.results', count: @total_count) %><% end %>
+
+<%= turbo_stream.replace 'branch-overview' do %><%= render 'overview' %><% end %>
+
+<%= turbo_stream.replace 'branch-advanced-count' do %>
+  <% count = @branch_filters.except('search', 'status').values.count(&:present?) %>
+  <span id="branch-advanced-count" class="promotion-advanced-count" <%= 'hidden' if count.zero? %>><%= count %></span>
+<% end %>

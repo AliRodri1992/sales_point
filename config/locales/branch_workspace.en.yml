@@ -104,7 +104,25 @@
         "remove_confirmation": "Removing this branch hides it from the active directory and preserves its history. Branches with operations or assigned users cannot be removed.",
         "remove_title": "Remove branch?",
         "status_transition_hint": "Reassign users, transfer stock, and close pending orders and terminals. At least one active branch must remain.",
-        "history_hint": "Closure is permanent and preserves history; suspension pauses new operations."
+        "history_hint": "Closure is permanent and preserves history; suspension pauses new operations.",
+        "directory_title": "Branch directory",
+        "directory_filters": "Branch filters",
+        "showing": "Showing %{shown} of %{total} branches",
+        "rows_per_page": "Rows per page",
+        "reverse_sort": "Reverse order",
+        "directory_hint": "Review branch locations and status; open a branch to review its operations.",
+        "sort": {
+          "branches_name": "Name",
+          "addresses_street": "Address",
+          "branches_operational_status": "Operational status",
+          "branches_code": "Internal code",
+          "branches_created_at": "Created date"
+        },
+        "help": {
+          "label": "Help: %{title}",
+          "close": "Close help",
+          "deltin_alt": "Deltín, Delta POS assistant"
+        }
       }
     },
     "activerecord": {

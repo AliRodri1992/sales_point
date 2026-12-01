@@ -104,7 +104,25 @@
         "remove_confirmation": "이 지점을 제외하면 활성 목록에서 숨겨지지만 기록은 보존됩니다. 운영 이력이나 배정된 사용자가 있는 지점은 제외할 수 없습니다.",
         "remove_title": "지점을 제외할까요?",
         "status_transition_hint": "사용자를 재배정하고 재고를 이전한 뒤 남은 주문과 단말기를 종료하세요. 적어도 하나의 활성 지점을 유지해야 합니다.",
-        "history_hint": "폐쇄는 영구적이며 이력은 보존됩니다. 일시 중지는 새로운 운영을 중단합니다."
+        "history_hint": "폐쇄는 영구적이며 이력은 보존됩니다. 일시 중지는 새로운 운영을 중단합니다.",
+        "directory_title": "지점 목록",
+        "directory_filters": "지점 필터",
+        "showing": "전체 %{total}개 중 %{shown}개 표시",
+        "rows_per_page": "페이지당 행 수",
+        "reverse_sort": "정렬 방향 전환",
+        "directory_hint": "지점 위치와 상태를 확인하고 지점을 열어 운영 정보를 확인하세요.",
+        "sort": {
+          "branches_name": "이름",
+          "addresses_street": "주소",
+          "branches_operational_status": "운영 상태",
+          "branches_code": "내부 코드",
+          "branches_created_at": "등록일"
+        },
+        "help": {
+          "label": "도움말: %{title}",
+          "close": "도움말 닫기",
+          "deltin_alt": "Delta POS 도우미 델틴"
+        }
       }
     },
     "activerecord": {

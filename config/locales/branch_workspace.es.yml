@@ -104,7 +104,25 @@
         "remove_confirmation": "Retirar esta sucursal la ocultará del catálogo activo, pero conservará su historial. No se permite retirarla si tiene operaciones o usuarios asignados.",
         "remove_title": "¿Retirar sucursal?",
         "status_transition_hint": "Reasigna a los usuarios, transfiere el inventario y finaliza los pedidos y terminales pendientes. Debe quedar al menos una sucursal activa.",
-        "history_hint": "El cierre es definitivo y conserva el historial; la suspensión detiene operaciones nuevas."
+        "history_hint": "El cierre es definitivo y conserva el historial; la suspensión detiene operaciones nuevas.",
+        "directory_title": "Directorio de sucursales",
+        "directory_filters": "Filtros de sucursales",
+        "showing": "Mostrando %{shown} de %{total} sucursales",
+        "rows_per_page": "Filas por página",
+        "reverse_sort": "Invertir orden",
+        "directory_hint": "Consulta las ubicaciones y su estado; abre una sucursal para consultar su operación.",
+        "sort": {
+          "branches_name": "Nombre",
+          "addresses_street": "Domicilio",
+          "branches_operational_status": "Estado operativo",
+          "branches_code": "Clave interna",
+          "branches_created_at": "Fecha de alta"
+        },
+        "help": {
+          "label": "Ayuda: %{title}",
+          "close": "Cerrar ayuda",
+          "deltin_alt": "Deltín, asistente de Delta POS"
+        }
       }
     },
     "activerecord": {

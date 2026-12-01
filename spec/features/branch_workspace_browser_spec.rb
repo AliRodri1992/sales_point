@@ -238,4 +238,24 @@ RSpec.describe 'Branch workspace interactions', type: :feature, js: true do
     within('.branch-detail-actions') { click_link I18n.t('admin.branches.form.buttons.back', locale: :en) }
     expect(page).to have_field('branch-search', with: 'Central')
   end
+
+  scenario 'uses catalog KPIs, sorting and pagination without changing branch filters' do
+    visit admin_branches_path
+
+    expect(page).to have_css('.branch-kpi-grid .branch-kpi', count: 5)
+    expect(page).to have_css('.promotion-directory-titlebar')
+    expect(page).to have_css('.promotion-directory-sort')
+    expect(page).to have_css('.branch-pagination .promotion-pagination-arrow')
+    expect(page).to have_css('.promotion-directory-filters')
+    find('[data-branch-metric="suspended"]').click
+    expect(page).to have_css('[data-branch-metric="suspended"][aria-current="true"]')
+    choose_branch_filter('branch_sort', 'Internal code')
+    expect(page).to have_current_path(/sort=branches.code/)
+    find('.promotion-sort-direction').click
+    expect(page).to have_current_path(/direction=desc/)
+    fill_in 'branch-search', with: 'No matching branch 00000'
+    expect(page).to have_no_css('.promotion-directory-sort')
+    expect(page).to have_no_css('.branch-pagination')
+    expect(page).to have_css('.promotion-directory-empty')
+  end
 end
