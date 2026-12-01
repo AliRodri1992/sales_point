@@ -92,9 +92,12 @@ RSpec.describe 'Admin email templates', type: :request do
   end
 
   it 'provides dedicated translated guidance for email templates in all supported locales' do
+    sections = %w[directory_filters new_identity editor_content detail_versions
+                  sender_verification branding_colors]
+    fields = %w[purpose usage example]
     %w[es en ko].each do |locale|
-      %w[directory_filters new_identity editor_content detail_versions sender_verification branding_colors].each do |section|
-        %w[purpose usage example].each do |field|
+      sections.each do |section|
+        fields.each do |field|
           key = "admin.email_templates.help.#{section}.#{field}"
           expect(I18n.t(key, locale:)).not_to match(/Translation missing/i)
           expect(I18n.t(key, locale:)).to be_present
