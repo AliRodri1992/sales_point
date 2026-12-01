@@ -1,0 +1,24 @@
+es:
+  admin:
+    categories:
+      contextual_help:
+        label: "Ayuda: %{title}"
+        close: "Cerrar ayuda"
+        deltin_alt: "Deltin"
+        how_to: "Cómo utilizarlo"
+        filters:
+          purpose: "Localiza categorías por nombre, código o estado."
+          usage: "Usa la búsqueda o abre los filtros avanzados para buscar por código."
+          example: "Ejemplo: busca una categoría por su código interno."
+        directory:
+          purpose: "Consulta y administra las categorías de tu organización."
+          usage: "Ordena los resultados y utiliza las acciones disponibles según tus permisos."
+          example: "Ejemplo: abre una categoría para consultar sus detalles."
+        form:
+          purpose: "Registra o actualiza los datos de una categoría."
+          usage: "Completa los campos obligatorios y guarda los cambios."
+          example: "Ejemplo: utiliza un código único y un nombre descriptivo."
+        detail:
+          purpose: "Consulta la información registrada de esta categoría."
+          usage: "Revisa su código, nombre, descripción y estado."
+          example: "Puedes editarla si tienes permiso."
