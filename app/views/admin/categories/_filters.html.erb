@@ -3,26 +3,12 @@
       <h2 id="categories-filter-title"><%= t('admin.categories.index.search_label') %></h2>
       <p><%= t('admin.categories.index.filter_hint') %></p>
     </div>
-    <% sort_labels = {
-      'name' => t('admin.categories.index.columns.name'),
-      'code' => t('admin.categories.index.columns.code'),
-      'status' => t('admin.categories.index.columns.status'),
-      'created_at' => t('admin.categories.index.filters.sort_created_at'),
-      'updated_at' => t('admin.categories.index.filters.sort_updated_at')
-    } %>
-    <% mobile_sort_options = sort_labels.flat_map do |column, label|
-      %w[asc desc].map do |direction|
-        direction_label = t("admin.categories.index.filters.#{direction == 'asc' ? 'ascending' : 'descending'}")
-        ["#{label} · #{direction_label}", "#{column}:#{direction}"]
-      end
-    end %>
-    <% selected_sort = sort_labels.key?(params[:sort]) ? params[:sort] : 'name' %>
-    <% selected_direction = params[:direction] == 'desc' ? 'desc' : 'asc' %>
     <%= form_with url: admin_categories_path, method: :get,
                   data: { turbo_frame: 'categories_list', controller: 'categories-search' },
                   class: 'promotion-filter-grid' do %>
       <%= hidden_field_tag :sort, params[:sort].presence || 'name', id: 'category_sort' %>
       <%= hidden_field_tag :direction, params[:direction].presence || 'asc', id: 'category_direction' %>
+      <%= hidden_field_tag :per_page, params[:per_page] if params[:per_page].present? %>
       <div class="catalog-field promotion-filter-search">
         <%= label_tag :category_search, t('admin.categories.index.search_label') %>
         <div class="promotion-search-wrap">
@@ -46,18 +32,21 @@
                 data: { action: 'change->categories-search#submitNow' } %>
         </div>
       </div>
-      <div class="categories-filter-field catalog-list-filter-field categories-mobile-sort-field<%= ' hidden' if @categories.empty? %>"
-           data-categories-sort-control <%= 'hidden' if @categories.empty? %>>
-        <%= label_tag :category_mobile_sort, t('admin.categories.index.filters.sort_by') %>
-        <div class="relative" data-controller="delta-select">
-          <select id="category_mobile_sort" data-action="change->categories-search#changeSort">
-            <%= options_for_select(mobile_sort_options, "#{selected_sort}:#{selected_direction}") %>
-          </select>
-        </div>
-      </div>
+      <details class="promotion-directory-advanced" <%= 'open' if params[:code].present? %>>
+        <summary class="promotion-advanced-summary catalog-button" aria-controls="categories-advanced-fields">
+          <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.catalog_design.advanced_filters') %>
+          <% if params[:code].present? %><span class="promotion-advanced-count">1</span><% end %>
+        </summary>
+      </details>
       <button type="submit" class="catalog-button catalog-button-primary promotion-filter-submit">
         <%= promotion_icon('search', class: 'size-4') %>
         <%= t('admin.categories.index.filters.apply') %>
       </button>
+      <div class="promotion-advanced-fields" id="categories-advanced-fields">
+        <div class="catalog-field">
+          <%= label_tag :category_filter_code, t('admin.categories.form.code') %>
+          <%= text_field_tag :code, params[:code], id: 'category_filter_code', maxlength: 20, autocomplete: 'off', placeholder: t('admin.categories.form.code_placeholder') %>
+        </div>
+      </div>
     <% end %>
   </section>
