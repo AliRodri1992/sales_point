@@ -1,0 +1,32 @@
+.tax-editor { container-type: inline-size; }
+.tax-editor-layout { display: grid; align-items: start; gap: 1.25rem; }
+@container (min-width: 62rem) {
+  .tax-editor-layout { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+@container (max-width: 38rem) {
+  .tax-editor .catalog-fields { grid-template-columns: minmax(0, 1fr); }
+}
+.tax-status-switch {
+  appearance: none;
+  flex: none;
+  width: 2.75rem;
+  height: 1.625rem;
+  padding: 2px;
+  border: 1px solid #64748b;
+  border-radius: 999px;
+  background: #64748b;
+  cursor: pointer;
+}
+.tax-status-switch::before {
+  content: "";
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: white;
+  border-radius: 50%;
+}
+.tax-status-switch:checked { background: var(--brand-on-white); border-color: var(--brand-on-white); }
+.tax-status-switch:checked::before { margin-inline-start: auto; }
+@media (forced-colors: active) {
+  .tax-status-switch { appearance: auto; }
+}

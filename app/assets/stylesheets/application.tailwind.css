@@ -30,6 +30,7 @@
 @import "./components/promotions_directory.css";
 @import "./components/promotions_detail.css";
 @import "./components/promotions_editor.css";
+@import "./components/tax_editor.css";
 @import "./components/role_permissions_workspace.css";
 @import "./components/role_directory_workspace.css";
 @import "./components/table_actions.css";

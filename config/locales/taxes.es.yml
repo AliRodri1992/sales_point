@@ -2,6 +2,9 @@
   "admin":
     "taxes":
       "title": "Impuestos"
+      "editor_intro": "Define cómo se calcula el impuesto y cuándo se puede asignar a productos."
+      "enable": "Habilitar impuesto"
+      "availability_hint": "Al activarlo, podrás asignarlo a productos durante su vigencia. Al desactivarlo, los productos que ya lo usan conservan la asignación."
       "intro": "Configura los impuestos operativos de tu organización."
       "directory": "Directorio de impuestos"
       "new": "Nuevo impuesto"

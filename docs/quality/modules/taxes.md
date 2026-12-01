@@ -26,3 +26,7 @@ Fuera de alcance: cálculo de ventas, emisión CFDI, múltiples impuestos y camb
 TAXES-004 · Base `82566a0f`. Las cuatro secciones comparten distribución adaptable, encabezados y ayuda de Deltín. Nuevo solicita una elección explícita en los siete desplegables. Editar recupera el país y los valores guardados, incluidos los booleanos falsos. El selector usa las banderas SVG locales y las indicaciones se traducen en es/en/ko.
 
 Regresión en `spec/requests/admin/taxes_spec.rb`. Pendiente de verificación visual en móvil y escritorio.
+
+### TAXES-004 · Segunda revisión del editor
+
+Base `be1877b2`. El formulario separa identificación y cálculo de disponibilidad y referencia fiscal. El interruptor reemplaza el desplegable de estado. Nuevo hereda el valor activo del modelo y Editar refleja el estado persistido. Productos valida organización, estado y fechas al cambiar el impuesto asignado. Pendiente de prueba visual en navegador.

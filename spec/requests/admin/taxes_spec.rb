@@ -76,6 +76,7 @@ RSpec.describe 'Admin::Taxes', type: :request do
       expect(select.at_css('option[value=""]').text).to eq(I18n.t!("admin.taxes.prompts.#{field}"))
       expect(select.css('option[selected]').map { |option| option['value'] } - ['']).to be_empty
     end
+    expect(document.at_css('#tax_status[role="switch"][checked]')).to be_present
     flag = document.at_css('[data-country-flags="true"] option[data-country-code="MX"]')
     expect(flag['data-flag-url']).to match(%r{/flags/mx[^/]*\.svg})
   end
@@ -84,7 +85,8 @@ RSpec.describe 'Admin::Taxes', type: :request do
     tax = organization.taxes.create!(attributes.merge(status: false, price_included: false))
     get edit_admin_tax_path(tax)
     document = Nokogiri::HTML(response.body)
-    %i[country_id tax_type status price_included].each do |key|
+    expect(document.at_css('#tax_status[role="switch"]').attribute('checked')).to be_nil
+    %i[country_id tax_type price_included].each do |key|
       expect(document.at_css("#tax_#{key} option[selected]")['value']).to eq(tax.public_send(key).to_s)
     end
   end

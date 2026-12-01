@@ -2,6 +2,9 @@
   "admin":
     "taxes":
       "title": "Taxes"
+      "editor_intro": "Define how the tax is calculated and when it can be assigned to products."
+      "enable": "Enable tax"
+      "availability_hint": "When enabled, this tax can be assigned to products during its validity period. Disabling it preserves existing product assignments."
       "intro": "Configure operational taxes for your organization."
       "directory": "Tax directory"
       "new": "New tax"

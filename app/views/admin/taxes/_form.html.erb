@@ -1,61 +1,73 @@
 <% title = tax_text(tax.persisted? ? 'edit' : 'new') %>
 <% content_for :title, title %>
-<div class="catalog-workspace">
+<div class="catalog-workspace tax-editor">
   <header class="catalog-header">
     <div class="promotion-module-heading flex min-w-0 items-start gap-4">
       <span class="promotion-module-icon"><%= sidebar_navigation_icon(:taxes, class_name: 'size-7') %></span>
-      <div><h1><%= title %></h1><p><%= tax_text('intro') %></p></div>
+      <div><h1><%= title %></h1><p><%= tax.persisted? ? safe_join([tax.code, tax.name], ' · ') : tax_text('editor_intro') %></p></div>
     </div>
     <%= link_to tax_text('back'), catalog_back_path(Tax), class: 'catalog-button' %>
   </header>
   <%= form_with model: [:admin, tax], html: { novalidate: true }, class: 'catalog-main promotion-form' do |form| %>
     <%= catalog_errors(tax) %>
-    <div class="grid min-w-0 gap-5 xl:grid-cols-2">
-      <section class="catalog-card products-e-section !overflow-visible">
-        <%= render 'section_heading', section: 'identity', icon: 'tag' %>
-        <div class="catalog-card-body catalog-fields">
-          <% %i[code name].each do |key| %>
-            <%= catalog_field(form, key, label: required_field_label(tax_text("fields.#{key}")), maxlength: key == :code ? 50 : 100, aria: { required: true }) %>
-          <% end %>
-          <div data-controller="delta-select" data-searchable="true" data-country-flags="true" data-search-placeholder="<%= tax_text('fields.search') %>">
-            <%= catalog_select(form, :country_id, tax_editor_country_options(tax.country), label: required_field_label(tax_text('fields.country_id')), include_blank: tax_text('prompts.country_id')) %>
+    <div class="tax-editor-layout">
+      <div class="grid min-w-0 content-start gap-5">
+        <section class="catalog-card products-e-section !overflow-visible">
+          <%= render 'section_heading', section: 'identity', icon: 'tag' %>
+          <div class="catalog-card-body catalog-fields">
+            <% %i[code name].each do |key| %>
+              <%= catalog_field(form, key, label: required_field_label(tax_text("fields.#{key}")), maxlength: key == :code ? 50 : 100, aria: { required: true }) %>
+            <% end %>
+            <div class="catalog-full" data-controller="delta-select" data-searchable="true" data-country-flags="true" data-search-placeholder="<%= tax_text('fields.search') %>">
+              <%= catalog_select(form, :country_id, tax_editor_country_options(tax.country), label: required_field_label(tax_text('fields.country_id')), include_blank: tax_text('prompts.country_id')) %>
+            </div>
+            <div class="catalog-full"><%= catalog_field(form, :description, type: :text_area, label: tax_text('fields.description'), rows: 3) %></div>
           </div>
-          <div class="catalog-full"><%= catalog_field(form, :description, type: :text_area, label: tax_text('fields.description'), rows: 3) %></div>
-        </div>
-      </section>
-      <section class="catalog-card products-e-section !overflow-visible">
-        <%= render 'section_heading', section: 'calculation', icon: 'calculator' %>
-        <div class="catalog-card-body catalog-fields">
-          <% %i[tax_type factor_type].each do |key| %>
-            <div data-controller="delta-select"><%= catalog_select(form, key, tax_options(key), label: required_field_label(tax_text("fields.#{key}")), include_blank: tax_text("prompts.#{key}")) %></div>
-          <% end %>
-          <%= catalog_field(form, :rate, type: :number_field, label: tax_text('fields.rate'), min: 0, step: '0.000001', inputmode: 'decimal') %>
-          <p class="catalog-hint self-center"><%= tax_text('rate_hint') %></p>
-          <div data-controller="delta-select"><%= catalog_select(form, :price_included, tax_options(:price_included), label: required_field_label(tax_text('fields.price_included')), include_blank: tax_text('prompts.price_included')) %></div>
-          <%= catalog_field(form, :priority, type: :number_field, label: required_field_label(tax_text('fields.priority')), step: 1, min: 0) %>
-        </div>
-      </section>
-      <section class="catalog-card products-e-section !overflow-visible">
-        <%= render 'section_heading', section: 'fiscal', icon: 'document-text' %>
-        <div class="catalog-card-body catalog-fields">
-          <div data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= tax_text('fields.search') %>">
-            <%= catalog_select(form, :sat_tax_id, catalog_reference_choices(SatTax.current.order(:code), tax.sat_tax_id, label: :description), label: tax_text('fields.sat_tax_id'), include_blank: tax_text('prompts.sat_tax_id')) %>
+        </section>
+        <section class="catalog-card products-e-section !overflow-visible">
+          <%= render 'section_heading', section: 'calculation', icon: 'calculator' %>
+          <div class="catalog-card-body catalog-fields">
+            <% %i[tax_type factor_type].each do |key| %>
+              <div data-controller="delta-select"><%= catalog_select(form, key, tax_options(key), label: required_field_label(tax_text("fields.#{key}")), include_blank: tax_text("prompts.#{key}")) %></div>
+            <% end %>
+            <div>
+              <%= catalog_field(form, :rate, type: :number_field, label: tax_text('fields.rate'), min: 0, step: '0.000001', inputmode: 'decimal', aria: { describedby: 'tax-rate-hint' }) %>
+              <p id="tax-rate-hint" class="catalog-hint"><%= tax_text('rate_hint') %></p>
+            </div>
+            <%= catalog_field(form, :priority, type: :number_field, label: required_field_label(tax_text('fields.priority')), step: 1, min: 0) %>
+            <div data-controller="delta-select"><%= catalog_select(form, :price_included, tax_options(:price_included), label: required_field_label(tax_text('fields.price_included')), include_blank: tax_text('prompts.price_included')) %></div>
           </div>
-          <div data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= tax_text('fields.search') %>">
-            <%= catalog_select(form, :sat_tax_rate_id, catalog_reference_choices(SatTaxRate.current.order(:catalog_key), tax.sat_tax_rate_id, label: :catalog_key), label: tax_text('fields.sat_tax_rate_id'), include_blank: tax_text('prompts.sat_tax_rate_id')) %>
+        </section>
+      </div>
+      <div class="grid min-w-0 content-start gap-5">
+        <section class="catalog-card products-e-section !overflow-visible">
+          <%= render 'section_heading', section: 'validity', icon: 'calendar' %>
+          <div class="catalog-card-body catalog-fields">
+            <div class="catalog-full rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div class="flex items-center justify-between gap-4">
+                <%= form.label :status, tax_text('enable'), class: 'font-semibold text-sm text-slate-800' %>
+                <%= form.check_box :status, { role: 'switch', class: 'tax-status-switch', aria: { describedby: 'tax-status-hint' } }, 'true', 'false' %>
+              </div>
+              <p id="tax-status-hint" class="catalog-hint"><%= tax_text('availability_hint') %></p>
+            </div>
+            <% %i[valid_from valid_to].each do |key| %>
+              <%= catalog_field(form, key, type: :date_field, label: tax_text("fields.#{key}")) %>
+            <% end %>
           </div>
-          <p class="catalog-hint catalog-full"><%= tax_text('fiscal_hint') %></p>
-        </div>
-      </section>
-      <section class="catalog-card products-e-section !overflow-visible">
-        <%= render 'section_heading', section: 'validity', icon: 'calendar' %>
-        <div class="catalog-card-body catalog-fields">
-          <% %i[valid_from valid_to].each do |key| %>
-            <%= catalog_field(form, key, type: :date_field, label: tax_text("fields.#{key}")) %>
-          <% end %>
-          <div data-controller="delta-select"><%= catalog_select(form, :status, tax_options(:status), label: required_field_label(tax_text('fields.status')), include_blank: tax_text('prompts.status')) %></div>
-        </div>
-      </section>
+        </section>
+        <section class="catalog-card products-e-section !overflow-visible">
+          <%= render 'section_heading', section: 'fiscal', icon: 'document-text' %>
+          <div class="catalog-card-body catalog-fields">
+            <div data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= tax_text('fields.search') %>">
+              <%= catalog_select(form, :sat_tax_id, catalog_reference_choices(SatTax.current.order(:code), tax.sat_tax_id, label: :description), label: tax_text('fields.sat_tax_id'), include_blank: tax_text('prompts.sat_tax_id')) %>
+            </div>
+            <div data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= tax_text('fields.search') %>">
+              <%= catalog_select(form, :sat_tax_rate_id, catalog_reference_choices(SatTaxRate.current.order(:catalog_key), tax.sat_tax_rate_id, label: :catalog_key), label: tax_text('fields.sat_tax_rate_id'), include_blank: tax_text('prompts.sat_tax_rate_id')) %>
+            </div>
+            <p class="catalog-hint catalog-full"><%= tax_text('fiscal_hint') %></p>
+          </div>
+        </section>
+      </div>
     </div>
     <footer class="catalog-footer delta-required-footer">
       <p><span class="text-rose-600" aria-hidden="true">*</span> <%= tax_text('required_hint') %></p>

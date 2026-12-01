@@ -25,7 +25,7 @@ module Admin
     def show; end
 
     def new
-      @tax = current_organization.taxes.build(tax_type: nil, factor_type: nil, price_included: nil, status: nil)
+      @tax = current_organization.taxes.build(tax_type: nil, factor_type: nil, price_included: nil)
     end
 
     def edit; end
