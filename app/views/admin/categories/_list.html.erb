@@ -42,18 +42,34 @@
   </nav>
 <% end %>
 
-<section class="categories-directory catalog-list-directory" aria-labelledby="categories-directory-title"
+<section class="categories-directory catalog-list-directory promotion-directory" aria-labelledby="categories-directory-title"
          data-categories-current-sort="<%= sort_filter || 'name' %>"
          data-categories-current-direction="<%= sort_direction %>"
          data-categories-current-page="<%= @current_page || 1 %>"
          data-categories-has-records="<%= categories.any? %>">
-  <header class="categories-directory-heading catalog-list-directory-heading">
-    <div>
-      <h2 id="categories-directory-title"><%= t('admin.categories.index.card_title') %></h2>
-      <p><%= t('admin.categories.index.total_count', count: total_count) %></p>
+  <header class="promotion-directory-titlebar">
+    <div class="min-w-0">
+      <div class="promotion-directory-title">
+        <h2 id="categories-directory-title"><%= t('admin.categories.index.card_title') %></h2>
+        <span class="promotion-directory-count" aria-label="<%= t('admin.categories.index.total_count', count: total_count) %>"><%= number_with_delimiter(total_count) %></span>
+      </div>
+      <p><%= t('admin.categories.index.showing', count: categories.size) %> · <%= t('admin.categories.index.total_count', count: total_count) %></p>
     </div>
     <% if categories.any? %>
-      <span class="categories-page-count catalog-list-page-count"><%= t('admin.categories.index.showing', count: categories.size) %></span>
+      <%= form_with url: admin_categories_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: 'categories_list' } do %>
+        <% request.query_parameters.except('sort', 'direction', 'page').slice('search', 'status', 'per_page').each do |field, value| %>
+          <%= hidden_field_tag field, value, id: nil %>
+        <% end %>
+        <%= hidden_field_tag :direction, sort_direction, id: nil %>
+        <%= label_tag :categories_directory_sort, t('admin.categories.index.filters.sort_by') %>
+        <div class="min-w-0" data-controller="delta-select">
+          <%= select_tag :sort, options_for_select(%w[name code status created_at updated_at].map { |field| [t(field == 'name' ? 'admin.categories.index.columns.name' : "admin.categories.index.filters.sort_#{field}"), field] }, sort_filter || 'name'), id: 'categories_directory_sort', data: { action: 'change->promotion-directory#sort' } %>
+        </div>
+        <%= link_to admin_categories_path(request.query_parameters.except('page').merge(sort: sort_filter || 'name', direction: sort_direction == 'asc' ? 'desc' : 'asc')), class: 'promotion-sort-direction', title: t('admin.categories.index.clear_sort'), aria: { label: t("admin.categories.index.filters.#{sort_direction == 'asc' ? 'descending' : 'ascending'}") }, data: { turbo_frame: 'categories_list' } do %>
+          <%= promotion_icon('sort', class: 'size-4') %>
+        <% end %>
+        <noscript><%= button_tag t('admin.categories.index.filters.apply'), name: nil, class: 'catalog-button' %></noscript>
+      <% end %>
     <% end %>
   </header>
 
