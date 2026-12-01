@@ -1,0 +1,24 @@
+ko:
+  admin:
+    categories:
+      contextual_help:
+        label: "도움말: %{title}"
+        close: "도움말 닫기"
+        deltin_alt: "델틴"
+        how_to: "사용 방법"
+        filters:
+          purpose: "이름, 코드 또는 상태로 카테고리를 찾습니다."
+          usage: "검색 또는 고급 필터를 사용하여 코드로 검색합니다."
+          example: "예: 내부 카테고리 코드로 검색합니다."
+        directory:
+          purpose: "조직의 카테고리를 조회하고 관리합니다."
+          usage: "결과를 정렬하고 권한에 따라 작업을 수행합니다."
+          example: "예: 카테고리를 열어 상세 정보를 확인합니다."
+        form:
+          purpose: "카테고리를 등록하거나 수정합니다."
+          usage: "필수 항목을 입력하고 변경 사항을 저장합니다."
+          example: "예: 고유 코드와 설명적인 이름을 사용합니다."
+        detail:
+          purpose: "이 카테고리에 등록된 정보를 확인합니다."
+          usage: "코드, 이름, 설명 및 상태를 확인합니다."
+          example: "권한이 있는 경우 수정할 수 있습니다."
