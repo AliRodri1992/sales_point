@@ -54,7 +54,7 @@ export default class extends Controller {
   filterEntries() {
     const data = new FormData(this.element)
     const state = {}
-    for (const key of ["search", "status", "sort", "direction"]) {
+    for (const key of ["search", "status", "code", "sort", "direction"]) {
       const value = String(data.get(key) || "")
       state[key] = value
     }
