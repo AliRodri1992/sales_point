@@ -5,7 +5,7 @@
               class: 'categories-form space-y-6',
               data: { categories_filter_mutation: true, turbo_frame: (local_assigns[:standalone] ? '_top' : 'category_modal'),
                       turbo: !local_assigns[:standalone] } do |form| %>
-  <p class="categories-form-note text-xs text-slate-500"><%= t('admin.categories.form.instructions') %></p>
+  <div class="flex justify-between items-center gap-2"><p class="categories-form-note text-xs text-slate-500"><%= t('admin.categories.form.instructions') %></p> <%= render 'admin/shared/deltin_section_help', section: 'form', title: t('admin.categories.index.card_title'), translation_scope: 'admin.categories.contextual_help', dom_prefix: 'categories' %></div>
   <div class="categories-form-fields space-y-5">
     <div class="categories-field--code">
       <%= form.label :code, required_field_label(t('admin.categories.form.code')),
