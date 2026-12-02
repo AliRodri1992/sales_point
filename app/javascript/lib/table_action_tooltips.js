@@ -3,6 +3,9 @@
 const ACTION_SELECTOR = [
   ".delta-table-action",
   ".catalog-list-icon-button",
+  ".delta-table-actions :is(a, button, summary)[aria-label]",
+  ".catalog-list-row-actions :is(a, button, summary)[aria-label]",
+  ".promotion-row-actions :is(a, button, summary)[aria-label]",
   "main a[data-tooltip]",
   "main button[data-tooltip]",
   "main summary[data-tooltip]"
