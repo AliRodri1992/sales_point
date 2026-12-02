@@ -2,6 +2,7 @@ en:
   admin:
     catalog_directory:
       page: "Page %{page} of %{total}"
+      per_page_label: Show
       pagination: Catalog pagination
       showing: "Showing %{count}"
       sort_by: Sort by
