@@ -86,7 +86,7 @@
             <% if advanced_user_filters.positive? %><span class="promotion-advanced-count"><%= advanced_user_filters %></span><% end %>
           </summary>
         <% end %>
-        <%= button_tag name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
+        <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
           <%= delta_icon('magnifying-glass', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
         <% end %>
         <div class="promotion-advanced-fields" id="users-advanced-fields">

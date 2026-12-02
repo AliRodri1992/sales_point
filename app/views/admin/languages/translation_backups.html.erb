@@ -7,7 +7,7 @@
       <div class="translations-section-copy"><h2><%= t('admin.translation_manager.history') %></h2><p><%= t('admin.translation_manager.restore_hint') %></p></div>
       <%= render 'section_help', section: 'translation_history', title: t('admin.translation_manager.history') %>
     </header>
-    <% if @backups.any? %>
+    <% if catalog_results_visible? %>
       <div class="translations-table-scroll">
         <table class="catalog-list-table translations-table translations-history-table">
           <caption class="sr-only"><%= t('admin.translation_manager.history') %></caption><thead><tr>
@@ -54,7 +54,8 @@
       </div>
       <%= render 'translation_pagination', key: 'translation_backups' %>
     <% else %>
-      <div class="catalog-list-empty-state"><span class="catalog-list-empty-icon"><%= delta_icon('language', class: 'size-8') %></span><p><%= t('admin.translation_manager.no_history') %></p></div>
+      <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :languages,
+                 empty_title: t('admin.translation_manager.no_history') %>
     <% end %>
   </section>
 </div>

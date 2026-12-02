@@ -23,7 +23,7 @@ RSpec.describe 'Empty catalog directories', type: :request do
       [admin_units_of_measure_path(search: missing), '.catalog-list-empty-state', :units_of_measure,
        '.catalog-list-mobile-sort'],
       [admin_price_lists_path(search: missing), '.catalog-list-empty-state', :price_lists,
-       '.catalog-list-mobile-sort']
+       '.promotion-directory-sort']
     ]
 
     cases.each do |url, empty_selector, icon, sort_selector|
@@ -32,6 +32,7 @@ RSpec.describe 'Empty catalog directories', type: :request do
       document = Nokogiri::HTML(response.body)
       empty = document.at_css(empty_selector)
       expect(empty).to be_present, "Missing empty state at #{url}"
+      expect(empty['data-directory-state']).to be_in(%w[initial_empty no_matches])
       icon_id = icon.to_s.dasherize
       empty_svg = empty.at_css("svg[data-sidebar-icon='#{icon_id}']")
       sidebar_svg = document.at_css("#adminSidebar svg[data-sidebar-icon='#{icon_id}']")
@@ -63,7 +64,7 @@ RSpec.describe 'Empty catalog directories', type: :request do
       [admin_products_path, '.products-filter-panel', '.catalog-list-empty-state'],
       [admin_units_of_measure_path, '.catalog-list-filter-panel', '.catalog-list-empty-state'],
       [admin_promotions_path, '.promotion-directory-filters', '.promotion-directory-empty'],
-      [admin_price_lists_path, '.products-filter-panel', '.catalog-list-empty-state']
+      [admin_price_lists_path, '.promotion-directory-filters', '.catalog-list-empty-state']
     ]
 
     cases.each do |url, filter_selector, empty_selector|
@@ -82,7 +83,8 @@ RSpec.describe 'Empty catalog directories', type: :request do
 
     document = Nokogiri::HTML(response.body)
     expect(document.at_css('.categories-filter-panel')).to be_present
-    expect(document.at_css('.categories-empty-state')).to be_present
+    expect(document.at_css('.categories-empty-state[data-directory-state="no_matches"]')).to be_present
+    expect(document.at_css('.categories-filter-panel [data-turbo-submits-with]')).to be_present
     expect(document.at_css('[data-categories-sort-control][hidden]')).to be_present
     expect(document.at_css('.catalog-list-pagination')).to be_nil
   end
@@ -101,6 +103,25 @@ RSpec.describe 'Empty catalog directories', type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('target="categories_filters"')
     expect(response.body).not_to include('categories-filter-panel')
+  end
+
+  it 'distinguishes initial inventory from an unsuccessful search' do
+    get admin_inventory_overview_path
+    expect(response).to have_http_status(:ok)
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('[data-directory-state="initial_empty"]')).to be_present
+    expect(document.at_css('.promotion-directory-filters')).to be_nil
+
+    branch = create(:branch, organization:)
+    create(:inventory, organization:, branch:)
+    get admin_inventory_overview_path, params: { search: missing }
+
+    expect(response).to have_http_status(:ok)
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('[data-directory-state="no_matches"] a')).to be_present
+    expect(document.at_css('.promotion-directory-filters')).to be_present
+    expect(document.at_css('.promotion-directory-sort')).to be_nil
+    expect(document.at_css('.catalog-list-pagination')).to be_nil
   end
 
   it 'restores sorting when product rows are available' do

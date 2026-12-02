@@ -1,9 +1,5 @@
-<div class="flex flex-col items-center gap-3 px-6 py-10 text-center" role="status">
-  <span class="inline-flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"
-        aria-hidden="true"><%= sidebar_empty_state_icon(icon) %></span>
-  <p class="max-w-md text-sm leading-6 text-slate-600"><%= local_assigns[:filtered] ? t('admin.catalog_design.no_results') : message %></p>
-  <% if local_assigns[:filtered] && local_assigns[:clear_path].present? %>
-    <%= link_to t('admin.catalog_design.product_clear_all'), clear_path,
-                class: 'catalog-button' %>
-  <% end %>
-</div>
+<% directory_state = local_assigns[:state] || CatalogDirectoryState.new(unfiltered_count: local_assigns[:filtered] ? 1 : 0, total_count: 0) %>
+<%= render 'admin/shared/catalog_directory_empty', state: directory_state, icon: icon,
+           container_class: 'flex flex-col items-center gap-3 px-6 py-10 text-center',
+           icon_class: 'inline-flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700',
+           empty_title: message, clear_path: local_assigns[:clear_path] %>

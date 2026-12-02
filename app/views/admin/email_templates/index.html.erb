@@ -65,7 +65,7 @@
               <% if advanced_count.positive? %><span class="promotion-advanced-count"><%= advanced_count %></span><% end %>
             </summary>
           </details>
-          <%= button_tag type: 'submit', class: 'catalog-button catalog-button-primary promotion-filter-submit',
+          <%= catalog_filter_button type: 'submit', class: 'catalog-button catalog-button-primary promotion-filter-submit',
                          data: { turbo_frame: '_top', email_template_filters_target: 'fullPageSubmit' } do %>
             <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
           <% end %>

@@ -1,7 +1,7 @@
-<% if @total_count.positive? %>
+<% if catalog_results_visible? %>
   <footer class="catalog-list-pagination languages-pagination translations-pagination">
     <div class="catalog-list-pagination-size languages-page-size">
-      <%= label_tag "#{key}_per_page", t('admin.translation_manager.per_page') %>
+      <%= label_tag "#{key}_per_page", t('admin.catalog_directory.per_page_label') %>
       <div class="relative" data-controller="delta-select">
         <%= select_tag :per_page, options_for_select(TablePagePreference::OPTIONS, @per_page),
                        id: "#{key}_per_page", data: { controller: 'table-page-size', table_page_size_key_value: key,
