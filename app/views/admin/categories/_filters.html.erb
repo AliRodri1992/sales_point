@@ -39,7 +39,7 @@
           <% if params[:code].present? %><span class="promotion-advanced-count">1</span><% end %>
         </summary>
       </details>
-      <button type="submit" class="catalog-button catalog-button-primary promotion-filter-submit">
+      <button type="submit" class="catalog-button catalog-button-primary promotion-filter-submit" data-turbo-submits-with="<%= t('admin.catalog_directory.filtering') %>">
         <%= promotion_icon('search', class: 'size-4') %>
         <%= t('admin.catalog_design.filter') %>
       </button>

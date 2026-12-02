@@ -30,7 +30,7 @@
         <span id="branch-advanced-count" class="promotion-advanced-count" <%= "hidden" if advanced_count.zero? %>><%= advanced_count %></span>
       </summary>
     <% end %>
-    <%= button_tag type: :submit, name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
+    <%= catalog_filter_button type: :submit, name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
       <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
     <% end %>
     <div class="promotion-advanced-fields" id="branch-advanced-fields">

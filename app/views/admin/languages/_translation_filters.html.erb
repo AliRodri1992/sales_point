@@ -30,7 +30,7 @@
         <%= delta_icon('funnel', class: 'size-4') %><%= t('admin.catalog_design.advanced_filters') %>
       </summary>
     </details>
-    <%= button_tag t('admin.catalog_design.filter'), type: :submit, name: nil, class: 'catalog-button catalog-button-primary languages-filter-submit' %>
+    <%= catalog_filter_button t('admin.catalog_design.filter'), type: :submit, name: nil, class: 'catalog-button catalog-button-primary languages-filter-submit' %>
     <div id="translation-advanced-fields" class="languages-advanced-fields">
       <div class="catalog-field">
         <%= label_tag :prefix, t('admin.translation_manager.prefix') %>

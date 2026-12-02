@@ -39,6 +39,14 @@ module CatalogDesignHelper
     catalog_directory_state(unfiltered_count: total_count, total_count:).results?
   end
 
+  # Turbo disables the submitter and restores its label after a GET finishes.
+  # Preserve module-specific data attributes (including Turbo Frame targets).
+  def catalog_filter_button(content = nil, **options, &block)
+    data = options.delete(:data) || {}
+    button_tag(content || t('admin.catalog_design.filter'),
+               options.merge(data: data.merge(turbo_submits_with: t('admin.catalog_directory.filtering'))), &block)
+  end
+
   def catalog_module_page_title
     key = CATALOG_TITLE_KEYS[controller_path] || SECTION_TITLE_KEYS[controller_path]
     "Delta POS | #{t(key)}" if key
