@@ -3,6 +3,7 @@ es:
   admin:
     shared:
       sidebar:
+        preference_error: No se pudo guardar la preferencia del menú. Inténtalo de nuevo.
         business_os: Sistema Operativo Comercial
         section_main: Principal
         dashboard: Panel de control

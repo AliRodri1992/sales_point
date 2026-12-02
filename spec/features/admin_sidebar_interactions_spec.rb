@@ -69,6 +69,21 @@ RSpec.describe 'Admin sidebar interactions', type: :feature, js: true do
     expect(page).to have_no_css('#adminSidebarFlyout', wait: 1)
   end
 
+  scenario 'opens catalog links in the mobile drawer after collapsing the desktop sidebar' do
+    page.driver.browser.manage.window.resize_to(1400, 900)
+    visit admin_dashboard_path
+    expect(page).to have_css('#sidebarToggle[data-sidebar-ready="true"]')
+    find('#sidebarToggle').click
+    expect_sidebar_collapsed
+
+    page.driver.browser.manage.window.resize_to(390, 844)
+    find('#sidebarToggle').click
+    expect(page).to have_css('#adminSidebar.sidebar-open')
+    find('#adminSidebar summary', text: I18n.t('admin.shared.sidebar.catalogs', locale: :en)).click
+    expect(page).to have_css("#adminSidebar details[open] a[href='#{admin_products_path}']")
+    expect(page).to have_no_css('#adminSidebarFlyout', visible: :all)
+  end
+
   scenario 'closes the mobile drawer from its overlay and restores focus' do
     page.driver.browser.manage.window.resize_to(390, 844)
     visit admin_dashboard_path

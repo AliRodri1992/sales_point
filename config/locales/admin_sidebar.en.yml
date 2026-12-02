@@ -3,6 +3,7 @@ en:
   admin:
     shared:
       sidebar:
+        preference_error: Could not save your menu preference. Try again.
         business_os: Business Operating System
         section_main: Main
         dashboard: Dashboard

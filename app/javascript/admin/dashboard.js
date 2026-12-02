@@ -593,7 +593,7 @@ document.addEventListener("turbo:load", () => {
                 toast: true,
                 position: "top-end",
                 icon: "error",
-                title: "No se pudo guardar la preferencia del menú",
+                title: sidebar.dataset.preferenceError,
                 showConfirmButton: false,
                 timer: 3500
             })

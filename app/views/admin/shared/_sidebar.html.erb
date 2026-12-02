@@ -1,5 +1,6 @@
 <aside
   id="adminSidebar"
+  data-preference-error="<%= t('admin.shared.sidebar.preference_error') %>"
   aria-label="<%= t('admin.shared.sidebar.navigation') %>"
   aria-labelledby="adminSidebarNavigationLabel"
   class="flex w-64 shrink-0 flex-col border-r border-slate-200 bg-white transition-all duration-300<%= current_user.sidebar_collapsed? ? " sidebar-collapsed" : "" %>"
@@ -169,7 +170,8 @@
       </p>
 
       <div class="space-y-1">
-        <details class="sidebar-catalog" data-section-active="<%= sidebar_section_open?('languages', 'categories', 'products', 'units_of_measure', 'taxes') %>"<%= ' open' if sidebar_section_open?('languages', 'categories', 'products', 'units_of_measure', 'taxes') %>>
+        <% catalogs_active = sidebar_section_open?('languages', 'categories', 'products', 'units_of_measure') %>
+        <details class="sidebar-catalog" data-section-active="<%= catalogs_active %>"<%= ' open' if catalogs_active %>>
           <summary
             class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
             aria-label="<%= t('admin.shared.sidebar.catalogs') %>"
@@ -284,8 +286,10 @@
           <span class="sidebar-badge ml-auto rounded bg-slate-100 px-1.5 py-1 text-[10px] leading-tight"><%= t('admin.shared.sidebar.coming_soon') %></span>
         </span>
 
-        <% if current_user.admin? || policy(SystemRole).index? || policy(Branch).index? || policy(User).index? %>
-        <details class="sidebar-catalog" data-section-active="<%= sidebar_section_open?('general_settings', 'system_roles', 'branches', 'users', 'email_templates') %>"<%= ' open' if sidebar_section_open?('general_settings', 'system_roles', 'branches', 'users') %>>
+        <% settings_destinations = sidebar_settings_destinations %>
+        <% if settings_destinations.any? %>
+        <% settings_active = sidebar_section_open?(*settings_destinations) %>
+        <details class="sidebar-catalog" data-section-active="<%= settings_active %>"<%= ' open' if settings_active %>>
           <summary
             class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
             aria-label="<%= t('admin.shared.sidebar.settings') %>"
@@ -297,7 +301,7 @@
           </summary>
 
           <div class="sidebar-submenu ml-3 mt-1 space-y-1 border-l border-slate-200 pl-3">
-            <% if current_user.admin? && current_organization %>
+            <% if settings_destinations.include?('general_settings') %>
               <%= link_to admin_general_settings_path,
                           data: { tooltip: t('admin.shared.sidebar.general') },
                           aria: { current: sidebar_item_active?('general_settings') ? 'page' : 'false',
@@ -308,7 +312,7 @@
               <% end %>
             <% end %>
 
-            <% if policy(SystemRole).index? %>
+            <% if settings_destinations.include?('system_roles') %>
             <a
               href="<%= system_roles_path %>"
               data-tooltip="<%= t('admin.shared.sidebar.roles_permissions') %>" aria-label="<%= t('admin.shared.sidebar.roles_permissions') %>"
@@ -320,7 +324,7 @@
             </a>
             <% end %>
 
-            <% if policy(Branch).index? %>
+            <% if settings_destinations.include?('branches') %>
             <a
               href="<%= admin_branches_path %>"
               data-tooltip="<%= t('admin.shared.sidebar.branches') %>" aria-label="<%= t('admin.shared.sidebar.branches') %>"
@@ -332,17 +336,17 @@
             </a>
             <% end %>
 
-            <% if policy(EmailTemplate).index? %>
+            <% if settings_destinations.include?('email_templates') %>
               <%= link_to admin_email_templates_path,
                           data: { tooltip: t('admin.email_templates.title') },
-                          aria: { label: t('admin.email_templates.title') },
+                          aria: { label: t('admin.email_templates.title'), current: sidebar_item_active?('email_templates') ? 'page' : 'false' },
                           class: sidebar_link_classes('email_templates', variant: :submenu) do %>
                 <%= sidebar_navigation_icon(:email_templates, class_name: 'size-4') %>
                 <span class="sidebar-label"><%= t('admin.email_templates.title') %></span>
               <% end %>
             <% end %>
 
-            <% if policy(User).index? %>
+            <% if settings_destinations.include?('users') %>
             <a
               href="<%= admin_users_path %>"
               data-tooltip="<%= t('admin.shared.sidebar.users') %>" aria-label="<%= t('admin.shared.sidebar.users') %>"
@@ -354,7 +358,7 @@
             </a>
             <% end %>
 
-            <% if policy(Tax).index? %>
+            <% if settings_destinations.include?('taxes') %>
               <%= link_to admin_taxes_path, class: sidebar_link_classes('taxes', variant: :submenu),
                           data: { tooltip: t('admin.shared.sidebar.taxes') },
                           aria: { label: t('admin.shared.sidebar.taxes'), current: sidebar_item_active?('taxes') ? 'page' : 'false' } do %>

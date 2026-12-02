@@ -37,6 +37,15 @@ RSpec.describe 'Admin email templates', type: :request do
     )
   end
 
+  it 'opens Settings and identifies Email templates as the current page' do
+    get admin_email_templates_path
+
+    sidebar = Nokogiri::HTML(response.body).at_css('#adminSidebar')
+    group = sidebar.at_css('details[open][data-section-active="true"]')
+    expect(group.at_css('summary [data-sidebar-icon="settings"]')).to be_present
+    expect(group.css('a[aria-current="page"]').pluck('href')).to eq([admin_email_templates_path])
+  end
+
   it 'matches the directory controls while preserving email-template terminology and filters' do
     template = create_template(organization:)
     template.update!(name: 'Zeta email')

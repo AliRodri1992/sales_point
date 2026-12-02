@@ -30,7 +30,7 @@ const removeSidebarFlyout = () => {
     cancelFlyoutClose()
     sidebarFlyout()?.remove()
     flyoutPinned = false
-    activeFlyoutTarget?.setAttribute("aria-expanded", "false")
+    activeFlyoutTarget?.removeAttribute("aria-expanded")
     activeFlyoutTarget?.removeAttribute("aria-controls")
     activeFlyoutTarget = null
 }
@@ -252,16 +252,8 @@ document.addEventListener("focusout", (event) => {
 })
 
 document.addEventListener("click", (event) => {
-    const sidebar = document.getElementById("adminSidebar")
-    const target = event.target instanceof Element
-        ? event.target.closest(".sidebar-catalog > summary")
-        : null
-
-    if (
-        target &&
-        sidebar?.contains(target) &&
-        sidebar.classList.contains("sidebar-collapsed")
-    ) {
+    const target = sidebarSummaryAtEvent(event)
+    if (target) {
         event.preventDefault()
         showSidebarFlyout(target, { pinned: true })
         return

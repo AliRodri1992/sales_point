@@ -39,6 +39,11 @@ No se han trasladado ni inventado hallazgos en esta apertura. **Esto no signific
 | — | — | — | Registro inicial; pendiente de auditoría | NO EJECUTADA | PENDIENTE |
 | **NAVIGATION_PREFERENCES-001** | P2 | PROPIO | `ApplicationHelper::SIDEBAR_CONTROLLER_GROUPS` conservaba `price_lists` y `promotions` como hijos de Productos después de separar Comercial. Dos enlaces tenían `aria-current="page"` y se abrían ambas secciones. | `spec/requests/admin/sidebar_spec.rb` y navegación Turbo en `spec/features/admin_sidebar_navigation_spec.rb` | IMPLEMENTADO · pendiente CI |
 | **NAVIGATION_PREFERENCES-002** | P1 | PROPIO | [Commercial CI #45091397702](https://github.com/AliRodri1992/sales_point/actions/runs/45091397702): dos intentos perdieron el foco al cerrar el cajón móvil. `dashboard.js` ocultaba o volvía inerte la región con el elemento enfocado antes de transferir el foco; además había restauraciones temporizadas y dos manejadores de resize. | Cierre por botón, Escape y overlay, transferencia de foco entre regiones y restauración de interacción; specs de navegación y de interacciones del sidebar. | IMPLEMENTADO · pendiente CI |
+| **NAVIGATION_PREFERENCES-003** | P1 | PROPIO | Al reducir el ancho con el menú contraído, el clic cancelaba la apertura nativa en móvil. El manejador ahora comprueba el ancho y el modo. | Interacciones del sidebar y comprobación JS a 390, 768, 1023, 1024 y 1440 px. | IMPLEMENTADO |
+| **NAVIGATION_PREFERENCES-004** | P2 | PROPIO | Impuestos activaba Catálogos. Configuración calcula el grupo activo a partir de sus destinos visibles. | Request del sidebar para Impuestos. | IMPLEMENTADO |
+| **NAVIGATION_PREFERENCES-005** | P1 | PROPIO | La condición del grupo omitía el permiso de Impuestos. El grupo y sus enlaces comparten el cálculo de visibilidad. | Request con acceso exclusivo a Impuestos. | IMPLEMENTADO |
+| **NAVIGATION_PREFERENCES-006** | P2 | PROPIO | Plantillas de correo carecía de página actual accesible y su grupo aparecía cerrado. | Request de plantillas de correo. | IMPLEMENTADO |
+| **NAVIGATION_PREFERENCES-007** | P3 | PROPIO | El aviso de error al guardar la preferencia tenía texto fijo en español. Se obtiene del idioma de la vista. | Carga de los tres archivos de idioma. | IMPLEMENTADO |
 
 ## Verificaciones y dictamen
 

@@ -31,6 +31,17 @@ module SidebarHelper
     suppliers: 'truck'
   }.freeze
 
+  def sidebar_settings_destinations
+    {
+      'general_settings' => current_user.admin? && current_organization,
+      'system_roles' => policy(SystemRole).index?,
+      'branches' => policy(Branch).index?,
+      'email_templates' => policy(EmailTemplate).index?,
+      'users' => policy(User).index?,
+      'taxes' => current_organization && policy(Tax).index?
+    }.select { |_controller, visible| visible }.keys
+  end
+
   def sidebar_navigation_icon(name, class_name: 'size-5', identifier: nil)
     delta_icon(SIDEBAR_NAVIGATION_ICONS.fetch(name.to_sym),
                class: class_name,

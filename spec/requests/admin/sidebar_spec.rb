@@ -6,14 +6,32 @@ RSpec.describe 'Admin sidebar', type: :request do
   let(:user) { create(:user) }
   let(:role) { create(:system_role, :system, name: 'ZZZ Catalog reader', code: 'catalog_reader') }
 
+  let(:permission_codes) { %w[products.access products.index] }
+
   before do
     create(:organization_membership, user:)
     create(:user_role, user:, system_role: role)
-    %w[products.access products.index].each do |code|
+    permission_codes.each do |code|
       permission = create(:permission, code:)
       create(:system_role_permission, system_role: role, permission:)
     end
     sign_in user
+  end
+
+  context 'with access only to taxes' do
+    let(:permission_codes) { %w[taxes.access taxes.index] }
+
+    it 'opens Settings with Taxes as the current destination' do
+      get admin_taxes_path
+
+      expect(response).to have_http_status(:ok)
+      sidebar = Nokogiri::HTML(response.body).at_css('#adminSidebar')
+      active_groups = sidebar.css('details[open][data-section-active="true"]')
+      expect(active_groups.length).to eq(1)
+      expect(active_groups.first.at_css('summary [data-sidebar-icon="settings"]')).to be_present
+      expect(active_groups.first.css('a').pluck('href')).to eq([admin_taxes_path])
+      expect(sidebar.css('a[aria-current="page"]').pluck('href')).to eq([admin_taxes_path])
+    end
   end
 
   describe 'sidebar navigation accessibility' do

@@ -3,6 +3,7 @@ ko:
   admin:
     shared:
       sidebar:
+        preference_error: 메뉴 설정을 저장할 수 없습니다. 다시 시도해 주세요.
         business_os: 비즈니스 운영 시스템
         section_main: 주요 메뉴
         dashboard: 대시보드
