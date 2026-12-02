@@ -31,11 +31,11 @@
 .promotion-advanced-summary { list-style: none; }
 .promotion-advanced-summary::-webkit-details-marker { display: none; }
 .promotion-offer-box { padding: 1rem; border: 1px solid #a7f3d0; border-radius: .75rem; background: #ecfdf5; color: var(--brand-on-white); }
-.promotion-row-actions { flex-wrap: wrap; justify-content: flex-start; }
-.promotion-row-actions .catalog-list-icon-button { width: 40px; height: 40px; border: 1px solid #e2e8f0; border-radius: .5rem; background: #fff; }
-.promotion-row-actions .catalog-list-icon-button--danger { color: #be123c; }
-.promotion-row-actions .catalog-list-icon-button:hover { border-color: var(--brand); background: var(--brand-light); }
-.promotion-row-actions .catalog-list-icon-button--danger:hover { border-color: #fecdd3; background: #fff1f2; color: #be123c; }
+.promotion-row-actions:not(.delta-table-actions) { flex-wrap: wrap; justify-content: flex-start; }
+.promotion-row-actions:not(.delta-table-actions) .catalog-list-icon-button { width: 40px; height: 40px; border: 1px solid #e2e8f0; border-radius: .5rem; background: #fff; }
+.promotion-row-actions:not(.delta-table-actions) .catalog-list-icon-button--danger { color: #be123c; }
+.promotion-row-actions:not(.delta-table-actions) .catalog-list-icon-button:hover { border-color: var(--brand); background: var(--brand-light); }
+.promotion-row-actions:not(.delta-table-actions) .catalog-list-icon-button--danger:hover { border-color: #fecdd3; background: #fff1f2; color: #be123c; }
 .promotion-detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; align-items: stretch; }
 .promotion-full { grid-column: 1 / -1; min-width: 0; }
 .promotion-detail-grid > section { min-width: 0; }

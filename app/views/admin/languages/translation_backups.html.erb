@@ -23,11 +23,13 @@
                 <td><span class="translations-status translations-status--<%= backup.status %>"><%= t("admin.translation_manager.jobs.#{backup.status}") %></span></td>
                 <td><%= %w[new changed removed].sum { |key| backup.counts.fetch(key, 0) } %></td>
                 <td>
+                  <div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.catalog_design.actions') %>">
                   <% if backup.completed? && policy(@language).restore_translation_backup? %>
                     <%= link_to restore_translation_backup_admin_language_path(@language, backup_id: backup.id), class: 'catalog-list-icon-button delta-table-action', aria: { label: t('admin.translation_manager.restore') }, data: { turbo: false, tooltip: t('admin.translation_manager.restore') } do %>
                       <%= delta_icon('arrow-down-tray', class: 'size-4') %>
                     <% end %>
                   <% end %>
+                  </div>
                 </td>
               </tr>
             <% end %>
@@ -47,7 +49,13 @@
               <div><dt><%= t('admin.translation_manager.changes') %></dt><dd><%= %w[new changed removed].sum { |key| backup.counts.fetch(key, 0) } %></dd></div>
             </dl>
             <% if backup.completed? && policy(@language).restore_translation_backup? %>
-              <div class="translations-summary-actions"><%= link_to t('admin.translation_manager.restore'), restore_translation_backup_admin_language_path(@language, backup_id: backup.id), class: 'catalog-list-secondary-button', data: { turbo: false } %></div>
+              <div class="translations-summary-actions catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.catalog_design.actions') %>">
+                 <%= link_to restore_translation_backup_admin_language_path(@language, backup_id: backup.id),
+                             class: 'catalog-list-icon-button delta-table-action', aria: { label: t('admin.translation_manager.restore') },
+                             data: { turbo: false, tooltip: t('admin.translation_manager.restore') } do %>
+                   <%= delta_icon('arrow-down-tray', class: 'size-4') %>
+                 <% end %>
+               </div>
             <% end %>
           </article>
         <% end %>

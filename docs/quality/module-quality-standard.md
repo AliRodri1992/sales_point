@@ -43,6 +43,10 @@ Usar `CatalogDirectoryState` con el conteo de la relación autorizada antes de f
 
 No marcar como verificado ningún escenario que no se haya ejecutado realmente.
 
+### Acciones de directorio
+
+Las acciones por registro utilizan `catalog-list-row-actions delta-table-actions` y controles `catalog-list-icon-button delta-table-action`. La fuente visual es `components/table_actions.css`, derivada de Promociones: 44 × 44 px, SVG de 16 px, borde neutro, separación de 6 px, foco visible y hover semántico. Las operaciones destructivas usan `delta-table-action--danger`. Mantener etiquetas accesibles y tooltips traducidos; no introducir tamaños, colores ni estilos de botones propios del módulo. Conservar políticas, métodos HTTP, confirmaciones y destinos Turbo. Las opciones de menús complejos y botones de formulario mantienen sus textos y semántica.
+
 ## 4. Registro único y clasificación
 
 Cada módulo dispone de `docs/quality/modules/<slug>.md`, creado a partir de la [plantilla](module-audit-template.md).

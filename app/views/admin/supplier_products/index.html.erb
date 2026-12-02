@@ -101,9 +101,10 @@
                     <span class="text-slate-400">—</span>
                   <% end %>
                 </td>
-                <td class="px-4 py-3 text-center">
-                  <details class="group relative inline-block text-left delta-table-actions">
-                    <summary aria-label="<%= t('admin.procurement.actions') %>" class="catalog-list-icon-button delta-table-action list-none cursor-pointer [&::-webkit-details-marker]:hidden">
+                <td class="px-4 py-3 text-right">
+                  <div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.procurement.actions') %>">
+                  <details class="group relative inline-block text-left">
+                    <summary aria-label="<%= t('admin.procurement.actions') %>" data-tooltip="<%= t('admin.procurement.actions') %>" class="catalog-list-icon-button delta-table-action list-none cursor-pointer [&::-webkit-details-marker]:hidden">
                       <%= delta_icon('ellipsis-vertical', class: 'size-5') %>
                     </summary>
                     <div class="absolute right-0 z-30 mt-1 w-44 rounded-xl border border-slate-200 bg-white p-1 shadow-lg">
@@ -144,6 +145,7 @@
                       <% end %>
                     </div>
                   </details>
+                  </div>
                 </td>
               </tr>
             <% end %>
