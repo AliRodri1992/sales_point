@@ -38,7 +38,7 @@
           <% %w[supplier invoice due_on original_amount paid credit balance status].each do |key| %>
             <th class="px-4 py-3"><%= t("admin.accounts_payable.#{key}") %></th>
           <% end %>
-        <th scope="col" class="p-3 text-right"><%= t('admin.catalog_design.actions') %></th></tr>
+        <th scope="col" class="delta-table-actions-heading p-3 "><%= t('admin.catalog_design.actions') %></th></tr>
       </thead>
       <tbody>
         <% @payables.each do |payable| %>
