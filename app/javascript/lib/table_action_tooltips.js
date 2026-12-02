@@ -8,7 +8,7 @@ const ACTION_SELECTOR = [
   "main summary[data-tooltip]"
 ].join(", ")
 
-const ROLE_PAGE = /^\\/(?:system_roles|role_permissions)(?:\\/|$)/
+const ROLE_PAGE = new RegExp("^/(?:system_roles|role_permissions)(?:/|$)")
 const ROLE_SCOPE = [
   ".role-directory-workspace",
   ".role-editor-catalog",
@@ -37,7 +37,7 @@ export function installTableActionTooltips() {
       control.getAttribute("title")?.trim() ||
       control.getAttribute("aria-label")?.trim()
     // Accessible names commonly include the record after the first colon.
-    return label?.split(/\\s*:\\s*/, 1)[0]?.trim()
+    return label?.split(":", 1)[0]?.trim()
   }
 
   const hide = () => {
