@@ -1,12 +1,12 @@
 <% labels = { 'search' => t('admin.catalog_design.search'), 'status' => t('admin.catalog_design.status'),
               'currency' => t('admin.catalog_design.currency'), 'customer_segment' => t('admin.catalog_design.customer_segment'),
               'validity' => t('admin.price_lists_ui.period'), 'product_id' => t('admin.catalog_design.product_id') } %>
-<section class="catalog-card promotion-directory-filters" aria-label="<%= t('admin.catalog_design.filter') %>">
-  <div class="promotion-filter-heading">
+<section class="catalog-card promotion-directory-filters pl-filter-panel" aria-label="<%= t('admin.catalog_design.filter') %>">
+  <div class="promotion-filter-heading pl-filter-header">
     <h2><%= t('admin.price_lists_ui.filters_title') %></h2>
     <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.price_lists_ui.filters_title'), translation_scope: 'admin.price_lists_ui.help', dom_prefix: 'price-lists' %>
   </div>
-  <%= form_with url: admin_price_lists_path, method: :get, class: 'promotion-filter-grid' do %>
+  <%= form_with url: admin_price_lists_path, method: :get, class: 'promotion-filter-grid pl-filter-grid' do %>
     <% %w[per_page sort direction].each do |key| %>
       <%= hidden_field_tag key, params[key] if params[key].is_a?(String) && params[key].present? %>
     <% end %>
@@ -34,7 +34,7 @@
     <%= catalog_filter_button type: :submit, name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
       <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
     <% end %>
-    <div class="promotion-advanced-fields" id="price-lists-advanced-fields">
+    <div class="promotion-advanced-fields pl-advanced-fields" id="price-lists-advanced-fields">
         <div class="catalog-field">
           <%= label_tag :price_lists_currency, labels['currency'] %>
           <div class="relative" data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= t('admin.catalog_design.search') %>">

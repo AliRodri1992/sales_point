@@ -34,6 +34,7 @@
 @import "./components/role_permissions_workspace.css";
 @import "./components/role_directory_workspace.css";
 @import "./components/table_actions.css";
+@import "./components/price_lists_workspace.css";
 @import "./components/delta_date_fields.css";
 
 @theme {

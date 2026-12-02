@@ -3,32 +3,47 @@
 <% columns = { 'name' => t('admin.catalog_design.name'), 'code' => t('admin.catalog_design.code'),
                'currency' => t('admin.catalog_design.currency'), 'starts_at' => t('admin.catalog_design.starts_at'),
                'ends_at' => t('admin.catalog_design.ends_at'), 'created_at' => t('admin.price_lists_ui.created_at') } %>
-<div class="catalog-workspace catalog-list-workspace promotion-directory-workspace">
-  <header class="catalog-header promotion-directory-heading">
-    <div><p class="catalog-eyebrow"><%= t('admin.catalog_design.commercial') %></p>
-      <h1><%= t('admin.catalog_design.price_lists') %></h1>
-      <p><%= t('admin.catalog_design.price_lists_intro') %></p>
+<div class="catalog-workspace catalog-list-workspace promotion-directory-workspace pl-workspace pl-index">
+  <header class="pl-hero">
+    <div class="pl-hero-copy">
+      <span class="pl-hero-icon" aria-hidden="true"><%= delta_icon('currency-dollar', class: 'size-7') %></span>
+      <div class="min-w-0">
+        <p class="pl-eyebrow"><%= t('admin.catalog_design.commercial') %></p>
+        <h1><%= t('admin.catalog_design.price_lists') %></h1>
+        <p class="pl-hero-description"><%= t('admin.catalog_design.price_lists_intro') %></p>
+      </div>
     </div>
     <% if policy(PriceList).create? %>
-      <%= link_to new_admin_price_list_path, class: 'catalog-button catalog-button-primary' do %>
-        <%= delta_icon('plus', class: 'size-4') %><%= t('admin.price_lists_ui.create') %>
+      <%= link_to new_admin_price_list_path, class: 'catalog-button catalog-button-primary pl-create-action' do %>
+        <%= delta_icon('plus', class: 'size-4', aria: { hidden: true }) %>
+        <%= t('admin.price_lists_ui.create') %>
       <% end %>
     <% end %>
   </header>
-  <%= render 'admin/price_lists/filters', filters: filters if catalog_filters_visible? %>
-  <section class="catalog-list-directory promotion-directory" aria-labelledby="price-list-directory">
-    <dl class="grid grid-cols-1 gap-4 border-b border-slate-100 px-4 py-4 sm:grid-cols-3 sm:px-6">
-      <% [[t('admin.price_lists_ui.matching'), @total_count], [t('admin.price_lists_ui.products_covered'), @coverage_metrics.fetch(:products)],
-          [t('admin.price_lists_ui.currencies'), @coverage_metrics.fetch(:currencies)]].each do |label, count| %>
-        <div class="flex items-baseline justify-between gap-3 sm:block">
-          <dt class="text-xs font-semibold text-slate-600"><%= label %></dt>
-          <dd class="font-jakarta text-2xl font-bold tabular-nums"><%= number_with_delimiter(count) %></dd>
+
+  <section class="pl-kpi-grid" aria-label="<%= t('admin.price_lists_ui.directory') %>">
+    <% [
+      [t('admin.price_lists_ui.matching'), @total_count, 'document-text', 'total'],
+      [t('admin.price_lists_ui.products_covered'), @coverage_metrics.fetch(:products), 'cube', 'products'],
+      [t('admin.price_lists_ui.currencies'), @coverage_metrics.fetch(:currencies), 'currency-dollar', 'currencies']
+    ].each do |label, count, icon, tone| %>
+      <div class="pl-kpi pl-kpi--<%= tone %>">
+        <div class="pl-kpi-copy">
+          <span><%= label %></span>
+          <strong><%= number_with_delimiter(count) %></strong>
         </div>
-      <% end %>
-    </dl>
-    <header class="promotion-directory-titlebar">
+        <span class="pl-kpi-icon" aria-hidden="true"><%= delta_icon(icon, class: 'size-5') %></span>
+      </div>
+    <% end %>
+  </section>
+
+  <%= render 'admin/price_lists/filters', filters: filters if catalog_filters_visible? %>
+
+  <section class="catalog-list-directory promotion-directory pl-directory" aria-labelledby="price-list-directory">
+    <header class="promotion-directory-titlebar pl-directory-header">
       <div class="min-w-0">
         <div class="promotion-directory-title">
+          <span class="pl-directory-heading-icon" aria-hidden="true"><%= delta_icon('rectangle-stack', class: 'size-5') %></span>
           <h2 id="price-list-directory"><%= t('admin.price_lists_ui.directory') %></h2>
           <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
           <%= render 'admin/shared/deltin_section_help', section: 'directory', title: t('admin.price_lists_ui.directory'), translation_scope: 'admin.price_lists_ui.help', dom_prefix: 'price-lists' %>
@@ -38,28 +53,30 @@
       <%= render 'directory_sort', columns: columns if catalog_results_visible? %>
     </header>
     <% if catalog_results_visible? %>
-      <div class="catalog-list-desktop-table">
-        <table class="catalog-list-table">
+      <div class="catalog-list-desktop-table pl-table-scroll">
+        <table class="catalog-list-table pl-table">
           <caption class="sr-only"><%= t('admin.price_lists_ui.directory') %></caption>
-          <thead><tr>
-            <% %w[name code currency].each do |key| %>
-              <th scope="col"><%= sort_link(key, columns.fetch(key)) %></th>
-            <% end %>
-            <th scope="col"><%= t('admin.catalog_design.products') %></th>
-            <th scope="col"><%= t('admin.catalog_design.customer_segment') %></th>
-            <th scope="col"><%= sort_link('starts_at', columns.fetch('starts_at')) %> / <%= sort_link('ends_at', columns.fetch('ends_at')) %></th>
-            <th scope="col"><%= t('admin.catalog_design.status') %></th>
-            <th scope="col" class="delta-table-actions-heading catalog-list-actions-heading"><%= t('admin.catalog_design.actions') %></th>
-          </tr></thead>
+          <thead>
+            <tr>
+              <% %w[name code currency].each do |key| %>
+                <th scope="col"><%= sort_link(key, columns.fetch(key)) %></th>
+              <% end %>
+              <th scope="col"><%= t('admin.catalog_design.products') %></th>
+              <th scope="col"><%= t('admin.catalog_design.customer_segment') %></th>
+              <th scope="col"><%= sort_link('starts_at', columns.fetch('starts_at')) %> / <%= sort_link('ends_at', columns.fetch('ends_at')) %></th>
+              <th scope="col"><%= t('admin.catalog_design.status') %></th>
+              <th scope="col" class="delta-table-actions-heading catalog-list-actions-heading"><%= t('admin.catalog_design.actions') %></th>
+            </tr>
+          </thead>
           <tbody>
             <% @records.each do |record| %>
               <tr>
-                <th scope="row" class="text-left"><%= render 'admin/price_lists/identity', record: record %></th>
-                <td class="font-mono text-xs"><%= record.code %></td>
-                <td><%= record.currency %></td>
-                <td class="tabular-nums"><%= @product_counts.fetch(record.id, 0) %></td>
-                <td><%= record.customer_segment.presence || t('admin.price_lists_ui.all_segments') %></td>
-                <td><%= price_list_period(record) %></td>
+                <th scope="row" class="pl-table-name"><%= render 'admin/price_lists/identity', record: record %></th>
+                <td><span class="pl-code"><%= record.code %></span></td>
+                <td><span class="pl-currency"><%= record.currency %></span></td>
+                <td class="tabular-nums pl-table-number"><%= @product_counts.fetch(record.id, 0) %></td>
+                <td><span class="pl-cell-text"><%= record.customer_segment.presence || t('admin.price_lists_ui.all_segments') %></span></td>
+                <td class="pl-period-cell"><%= price_list_period(record) %></td>
                 <td><%= price_list_status(record) %></td>
                 <td><%= render 'row_actions', record: record %></td>
               </tr>
@@ -67,34 +84,35 @@
           </tbody>
         </table>
       </div>
-      <ul class="catalog-list-mobile-list" aria-label="<%= t('admin.price_lists_ui.directory') %>">
+      <ul class="catalog-list-mobile-list pl-mobile-list" aria-label="<%= t('admin.price_lists_ui.directory') %>">
         <% @records.each do |record| %>
-          <li class="catalog-list-mobile-card">
+          <li class="catalog-list-mobile-card pl-mobile-card">
             <div class="catalog-list-mobile-card-heading">
-              <div class="min-w-0"><%= render 'admin/price_lists/identity', record: record %>
-                <p class="catalog-hint font-mono"><%= record.code %></p>
+              <div class="min-w-0">
+                <%= render 'admin/price_lists/identity', record: record %>
+                <p class="pl-code mt-1"><%= record.code %></p>
               </div>
               <%= price_list_status(record) %>
             </div>
             <dl class="catalog-list-mobile-facts">
               <div><dt><%= t('admin.catalog_design.currency') %></dt><dd><%= record.currency %></dd></div>
-              <div><dt><%= t('admin.catalog_design.products') %></dt><dd><%= @product_counts.fetch(record.id, 0) %></dd></div>
+              <div><dt><%= t('admin.catalog_design.products') %></dt><dd class="tabular-nums"><%= @product_counts.fetch(record.id, 0) %></dd></div>
               <div><dt><%= t('admin.catalog_design.customer_segment') %></dt><dd><%= record.customer_segment.presence || t('admin.price_lists_ui.all_segments') %></dd></div>
               <div><dt><%= t('admin.price_lists_ui.period') %></dt><dd><%= price_list_period(record) %></dd></div>
             </dl>
-            <div class="mt-3 border-t border-slate-100 pt-3">
-              <%= render 'row_actions', record: record %>
-            </div>
+            <div class="pl-mobile-actions"><%= render 'row_actions', record: record %></div>
           </li>
         <% end %>
       </ul>
       <%= render 'admin/shared/catalog_pagination', key: 'price_lists', total_pages: @total_pages,
                  current_page: @current_page, per_page_label: t('admin.price_lists_ui.rows_per_page'), frame: '_top' %>
     <% else %>
-      <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :price_lists,
-                 empty_title: t('admin.price_lists_ui.empty_directory'), filtered_title: t('admin.price_lists_ui.no_results'),
-                 clear_label: t('admin.price_lists_ui.clear_filters'), clear_path: admin_price_lists_path,
-                 create_label: t('admin.price_lists_ui.create'), create_path: (new_admin_price_list_path if policy(PriceList).create?) %>
+      <div class="pl-empty-wrap">
+        <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :price_lists,
+                   empty_title: t('admin.price_lists_ui.empty_directory'), filtered_title: t('admin.price_lists_ui.no_results'),
+                   clear_label: t('admin.price_lists_ui.clear_filters'), clear_path: admin_price_lists_path,
+                   create_label: t('admin.price_lists_ui.create'), create_path: (new_admin_price_list_path if policy(PriceList).create?) %>
+      </div>
     <% end %>
   </section>
 </div>
