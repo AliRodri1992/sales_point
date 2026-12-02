@@ -5,16 +5,16 @@ require 'rails_helper'
 RSpec.describe 'Shared KPI hover parity' do
   let(:kpi_views) do
     {
-    'app/views/admin/languages/_metrics.html.erb' => 1,
-    'app/views/admin/branches/_overview.html.erb' => 1,
-    'app/views/system_roles/index.html.erb' => 1,
-    'app/views/admin/suppliers/index.html.erb' => 4,
-    'app/views/admin/demo_requests/index.html.erb' => 1,
-    'app/views/admin/clients/_stats.html.erb' => 3,
-    'app/views/admin/account_payables/index.html.erb' => 2,
-    'app/views/admin/inventory_overview/index.html.erb' => 1,
-    'app/views/admin/promotions/_metrics.html.erb' => 1,
-    'app/views/admin/units_of_measure/_stats.html.erb' => 4
+      'app/views/admin/languages/_metrics.html.erb' => 1,
+      'app/views/admin/branches/_overview.html.erb' => 1,
+      'app/views/system_roles/index.html.erb' => 1,
+      'app/views/admin/suppliers/index.html.erb' => 4,
+      'app/views/admin/demo_requests/index.html.erb' => 1,
+      'app/views/admin/clients/_stats.html.erb' => 3,
+      'app/views/admin/account_payables/index.html.erb' => 2,
+      'app/views/admin/inventory_overview/index.html.erb' => 1,
+      'app/views/admin/promotions/_metrics.html.erb' => 1,
+      'app/views/admin/units_of_measure/_stats.html.erb' => 4
     }
   end
 
