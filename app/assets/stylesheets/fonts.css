@@ -1,12 +1,12 @@
 @import "intl-tel-input/styles";
 
-/*
- * Local intl-tel-input assets.
- * Propshaft resolves these logical URLs and adds digests during precompilation.
- */
-.iti {
-  --iti-path-flags-1x: url("/intl-tel-input/flags.webp");
-  --iti-path-flags-2x: url("/intl-tel-input/flags@2x.webp");
+@plugin "../../../script/phone_country_flags.mjs";
+
+/* The picker uses the same local SVG for the selected prefix and each list entry. */
+.iti__flag:not(.iti__globe, .iti__loading) {
+  background-image: var(--delta-phone-flag);
+  background-position: center;
+  background-size: contain;
 }
 
 /* Delta POS typography: only the variable weights used by the UI are loaded. */
