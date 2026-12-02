@@ -28,7 +28,7 @@
         <caption class="sr-only"><%= campaign_text('directory.caption') %></caption>
         <thead role="rowgroup">
           <tr role="row"><% %w[campaign benefit audience validity usage status actions].each do |key| %>
-            <th scope="col" role="columnheader"><%= campaign_text("directory.columns.#{key}") %></th>
+            <th class="<%= 'delta-table-actions-heading' if key == 'actions' %>" scope="col" role="columnheader"><%= campaign_text("directory.columns.#{key}") %></th>
           <% end %></tr>
         </thead>
         <tbody role="rowgroup">

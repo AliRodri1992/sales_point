@@ -57,7 +57,7 @@
           <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
             <tr>
               <% %w[product branch stock min_stock max_stock status actions].each do |key| %>
-                <th scope="col" class="px-5 py-3 font-bold"><%= t("admin.inventory.columns.#{key}") %></th>
+                <th scope="col" class="<%= 'delta-table-actions-heading' if key == 'actions' %> px-5 py-3 font-bold"><%= t("admin.inventory.columns.#{key}") %></th>
               <% end %>
             </tr>
           </thead>

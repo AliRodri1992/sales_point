@@ -54,3 +54,11 @@
 @media (prefers-reduced-motion: reduce) {
   .delta-table-actions .delta-table-action { transition: none; }
 }
+
+/* Center the column label independently of the position of row controls. */
+table thead th.delta-table-actions-heading,
+table thead th.catalog-list-actions-heading,
+table thead th.categories-actions-heading,
+table thead th.branch-actions-heading {
+  text-align: center !important;
+}

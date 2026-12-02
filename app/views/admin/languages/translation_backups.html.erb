@@ -11,7 +11,7 @@
       <div class="translations-table-scroll">
         <table class="catalog-list-table translations-table translations-history-table">
           <caption class="sr-only"><%= t('admin.translation_manager.history') %></caption><thead><tr>
-            <% %w[version date user kind status changes actions].each do |field| %><th scope="col"><%= t("admin.translation_manager.#{field}") %></th><% end %>
+            <% %w[version date user kind status changes actions].each do |field| %><th class="<%= 'delta-table-actions-heading' if field == 'actions' %>" scope="col"><%= t("admin.translation_manager.#{field}") %></th><% end %>
           </tr></thead>
           <tbody>
             <% @backups.each do |backup| %>

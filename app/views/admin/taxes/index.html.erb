@@ -29,7 +29,7 @@
         <caption class="sr-only"><%= tax_text('directory') %></caption>
         <thead role="rowgroup"><tr role="row">
           <% %w[name country_id tax_type factor_type rate validity status actions].each do |key| %>
-            <th scope="col" role="columnheader"><%= tax_text("fields.#{key}") %></th>
+            <th class="<%= 'delta-table-actions-heading' if key == 'actions' %>" scope="col" role="columnheader"><%= tax_text("fields.#{key}") %></th>
           <% end %>
         </tr></thead>
         <tbody role="rowgroup">

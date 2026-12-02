@@ -61,7 +61,7 @@
         <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
           <tr>
             <% %w[name key locale scope state version updated actions].each do |column| %>
-              <th scope="col" class="px-2 py-3.5 sm:px-4 <%= 'sticky right-0 z-10 bg-slate-50' if column == 'actions' %>"><%= t("admin.email_templates.columns.#{column}") %></th>
+              <th scope="col" class="<%= 'delta-table-actions-heading' if column == 'actions' %> px-2 py-3.5 sm:px-4 <%= 'sticky right-0 z-10 bg-slate-50' if column == 'actions' %>"><%= t("admin.email_templates.columns.#{column}") %></th>
             <% end %>
           </tr>
         </thead>

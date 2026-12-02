@@ -100,7 +100,7 @@
         <table class="min-w-[850px] w-full text-left text-sm inventory-directory-table">
           <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr>
             <% %w[product stock min_stock max_stock status actions].each do |key| %>
-              <th scope="col" class="px-5 py-3 font-bold"><%= t("admin.inventory.columns.#{key}") %></th>
+              <th scope="col" class="<%= 'delta-table-actions-heading' if key == 'actions' %> px-5 py-3 font-bold"><%= t("admin.inventory.columns.#{key}") %></th>
             <% end %>
           </tr></thead>
           <tbody class="divide-y divide-slate-100">
