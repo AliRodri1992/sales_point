@@ -22,7 +22,10 @@ RSpec.describe 'System roles directory redesign', type: :request do
     expect(response).to have_http_status(:ok)
     expect(page.at_css('#role-directory-filters-heading')).to be_present
     expect(page.at_css('#role-directory-results-heading')).to be_present
-    expect(page.at_css("[data-role-card][href='#{system_role_path(cashier)}']")).to be_present
+    card = page.at_css("[data-role-card][href='#{system_role_path(cashier)}']")
+    expect(card).to be_present
+    expect(card.text).to include(I18n.t('admin.system_roles.index.manage_permissions'))
+    expect(card.at_css('.delta-table-action')).to be_nil
     expect(page.css('.role-directory-help .promotion-help-trigger').size).to eq(4)
     expect(page.at_css('#new-role-dialog[data-controller="system-role-create"]')).to be_present
     expect(page.at_css('#system_roles_per_page')).to be_present

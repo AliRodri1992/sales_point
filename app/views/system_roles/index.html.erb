@@ -91,9 +91,8 @@
             <%= system_role.system? ? t('admin.system_roles.types.system') : t('admin.system_roles.types.branch') %>
           </span>
 
-          <span class="inline-flex items-center justify-center gap-2 text-center text-xs font-semibold text-emerald-700">
+          <span class="text-center text-xs font-semibold text-emerald-700 group-hover:underline">
             <%= t(policy(system_role).update_permissions? ? 'admin.system_roles.index.manage_permissions' : 'admin.system_roles.catalog.view_permissions') %>
-            <span class="catalog-list-row-actions promotion-row-actions delta-table-actions"><span class="catalog-list-icon-button delta-table-action" aria-hidden="true"><%= promotion_icon(policy(system_role).update_permissions? ? 'edit' : 'eye', class: 'size-4') %></span></span>
           </span>
         </div>
       <% end %>

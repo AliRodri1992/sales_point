@@ -384,3 +384,7 @@ Política: [Estándar modular](../module-quality-standard.md) · [Plantilla ampl
 - **SYSTEM_ROLES-015 · IMPLEMENTADO:** reutilización de filtros, ordenación reversible, iconos, contador de resultados y ayuda Deltín compartidos; filtro por estado validado en servidor. Se conservan las tarjetas y las rutas, políticas y flujos de edición de permisos existentes.
 - **SYSTEM_ROLES-014 · IMPLEMENTADO:** ayuda contextual y buscador homologado en la matriz sin alterar los switches, la selección local ni la confirmación de cambios.
 - Regresión añadida en `spec/requests/system_roles_directory_spec.rb`. RSpec, RuboCop y navegador real no ejecutados desde esta sesión; CI y aceptación pendientes.
+
+### Ajuste puntual de tarjetas
+
+- **IMPLEMENTADO, PENDIENTE DE CI:** la acción de las tarjetas del directorio conserva únicamente el texto traducido «Administrar permisos» o «Ver permisos» según Pundit, sin botón SVG adicional. Se mantiene la tarjeta como enlace único, su destino y el foco accesible. Regresión incorporada en el spec del directorio. No se cambia el estándar visual de las acciones de tablas de otros módulos.
