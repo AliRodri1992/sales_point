@@ -74,7 +74,7 @@
     <div class="flex items-center gap-2 xl:col-span-2">
       <%= button_tag type: :submit, class: 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100' do %>
         <%= delta_icon('funnel', class: 'size-4') %>
-        <%= t('admin.clients.index.filters.apply') %>
+        <%= t('admin.catalog_design.filter') %>
       <% end %>
       <%= link_to t('admin.clients.workspace.clear'), admin_clients_path, data: { turbo_frame: '_top' },
                   class: 'inline-flex min-h-11 items-center justify-center rounded-xl px-3 text-sm font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-slate-800' %>
