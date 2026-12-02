@@ -26,8 +26,7 @@ RSpec.describe 'Supplier responsive dossier navigation', type: :feature, js: tru
     create(:supplier, organization:, name: 'Inactive Filter Supplier', status: :inactive)
     visit admin_suppliers_path
 
-    find('[data-advanced-filters] > summary').click
-    status = find('[data-advanced-filters] details[data-controller="supplier-dropdown"]', match: :first)
+    status = find('.promotion-filter-status details[data-controller="supplier-dropdown"]')
     expect(status).to have_no_css('input[type="radio"]', visible: :all)
 
     status.find('summary').click
@@ -49,13 +48,13 @@ RSpec.describe 'Supplier responsive dossier navigation', type: :feature, js: tru
     create_list(:supplier, 26, organization:)
     visit admin_suppliers_path
 
-    selector = find('#supplier-pagination-form [data-controller="delta-select"]')
+    selector = find('#suppliers_per_page', visible: :all).find(:xpath, '..')
     selector.find('button[aria-haspopup="listbox"]').click
     selector.find('[role="option"]', text: '25').click
 
     expect(page).to have_current_path(/per_page=25/)
     expect(page).to have_css('tbody tr', count: 25)
-    expect(page).to have_no_css('#supplier-pagination-form button[type="submit"]')
+    expect(page).to have_no_css('.catalog-list-pagination button[type="submit"]')
   end
 
   scenario 'keeps direct supplier actions accessible without a clipped floating menu' do
@@ -70,9 +69,29 @@ RSpec.describe 'Supplier responsive dossier navigation', type: :feature, js: tru
   end
 
   scenario 'labels the supplier catalog search for screen-reader users' do
+    supplier
     visit admin_suppliers_path
     expect(page).to have_css('label[for="search"]')
     expect(page).to have_css('input#search[type="search"]')
+  end
+
+  scenario 'keeps filters and Deltin help accessible when a search has no matches' do
+    supplier
+    visit admin_suppliers_path
+    find('[data-advanced-filters] > summary').click
+    expect(page).to have_css('#supplier-advanced-fields', visible: true)
+    find('button[aria-controls="supplier-help-filters"]').click
+    expect(page).to have_css('#supplier-help-filters img[src*="deltin/waving"]')
+    find('#supplier-help-filters .promotion-help-close').click
+
+    find('#search').set('unmatched supplier zzz')
+    expect(page).to have_css('[data-directory-state="no_matches"]')
+    expect(page).to have_css('.promotion-directory-filters')
+    expect(page).to have_no_css('.promotion-directory-sort')
+    expect(page).to have_no_css('.catalog-list-pagination')
+    find('#supplier_active_filters .promotion-filter-clear').click
+    expect(page).to have_css('.promotion-directory-sort')
+    expect(page).to have_css('#suppliers_per_page', visible: :all)
   end
 
   scenario 'keeps the active section accessible on a narrow screen' do

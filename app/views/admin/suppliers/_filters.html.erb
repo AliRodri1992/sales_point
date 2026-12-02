@@ -33,13 +33,15 @@
     <%= tag.details class: 'promotion-directory-advanced', open: advanced_keys.any? { |key| params[key].present? && params[key] != 'all' }, data: { advanced_filters: true } do %>
       <summary class="promotion-advanced-summary catalog-button" aria-controls="supplier-advanced-fields">
         <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.suppliers.index.advanced.title') %>
+        <span class="promotion-advanced-count" data-supplier-search-target="advancedCount" hidden></span>
       </summary>
     <% end %>
     <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit',
                               data: { supplier_search_target: 'submitButton' } do %>
-      <%= promotion_icon('search', class: 'size-4') %><span data-supplier-search-target="submitLabel"><%= t('admin.catalog_design.filter') %></span>
+      <%= promotion_icon('search', class: 'size-4') %><span data-supplier-search-target="submitLabel" data-idle-label="<%= t('admin.catalog_design.filter') %>" data-filtering-label="<%= t('admin.catalog_directory.filtering') %>"><%= t('admin.catalog_design.filter') %></span>
     <% end %>
     <div class="promotion-advanced-fields" id="supplier-advanced-fields">
+      <% if current_user.admin? || %w[suppliers.view suppliers.update suppliers.fiscal.view suppliers.fiscal.manage].any? { |permission| current_user.permission?(permission) } %>
       <fieldset class="col-span-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/40 p-4">
         <legend class="px-2 font-jakarta text-sm font-bold text-slate-800"><%= t('admin.suppliers.index.advanced.groups.identity') %></legend>
         <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -57,6 +59,7 @@
           <% end %>
         </div>
       </fieldset>
+      <% end %>
       <% if current_user.admin? || current_user.permission?('suppliers.fiscal.view') ||
             current_user.permission?('suppliers.fiscal.manage') %>
       <fieldset class="col-span-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/40 p-4">

@@ -10,7 +10,7 @@
                     minimum_order_amount_min minimum_order_amount_max discount_percent_min discount_percent_max] unless can_view_commercial_filters %>
 <% active_filters = filter_keys.filter_map do |key|
      value = params[key].to_s
-     next if value.blank? || value == 'all'
+     next if value.blank? || (key != 'search' && value == 'all')
      allowed = { 'status' => %w[active inactive], 'classification' => %w[manufacturer distributor wholesaler service other], 'person_type' => %w[individual company], 'currency' => Array(@supplier_currencies).map(&:code), 'credit' => %w[yes no] }
      next if allowed.key?(key) && !allowed.fetch(key).include?(value)
      next if key == 'sat_fiscal_regime_id' && @supplier_regimes.none? { |regime| regime.id.to_s == value }

@@ -1,12 +1,34 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["error"]
+  static targets = ["error", "submitButton", "submitLabel", "advancedCount", "chips"]
 
   connect() {
     this.pending = null
     this.request = null
     this.requestNumber = 0
+    this.updateAdvancedCount()
+  }
+
+  chipsTargetConnected() {
+    this.updateAdvancedCount()
+  }
+
+  updateAdvancedCount() {
+    if (!this.hasAdvancedCountTarget || !this.hasChipsTarget) return
+
+    const count = Array.from(this.chipsTarget.querySelectorAll("[data-filter-key]"))
+      .filter(chip => !["search", "status"].includes(chip.dataset.filterKey)).length
+    this.advancedCountTarget.textContent = count
+    this.advancedCountTarget.hidden = count === 0
+  }
+
+  setFiltering(filtering) {
+    if (!this.hasSubmitButtonTarget || !this.hasSubmitLabelTarget) return
+
+    const label = this.submitLabelTarget
+    this.submitButtonTarget.disabled = filtering
+    label.textContent = filtering ? label.dataset.filteringLabel : label.dataset.idleLabel
   }
 
   disconnect() {
@@ -29,6 +51,7 @@ export default class extends Controller {
   submit(event) {
     event.preventDefault()
     window.clearTimeout(this.pending)
+    if (this.request) return
     this.refresh()
   }
 
@@ -77,6 +100,7 @@ export default class extends Controller {
     const request = new AbortController()
     this.request = request
     const requestId = ++this.requestNumber
+    this.setFiltering(true)
     document.dispatchEvent(new CustomEvent('skeleton:begin', {
       detail: { region: 'suppliers', requestId }
     }))
@@ -104,6 +128,8 @@ export default class extends Controller {
       }
     } finally {
       if (this.request === request) {
+        this.request = null
+        this.setFiltering(false)
         document.dispatchEvent(new CustomEvent('skeleton:end', {
           detail: { region: 'suppliers', requestId }
         }))

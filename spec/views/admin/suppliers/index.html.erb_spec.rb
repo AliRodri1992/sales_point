@@ -19,6 +19,7 @@ RSpec.describe 'admin/suppliers/index', type: :view do
     allow(view).to receive(:pundit_user).and_return(user)
 
     assign(:suppliers, Supplier.none)
+    assign(:unfiltered_count, 0)
     assign(:total_count, 0)
     assign(:total_pages, 1)
     assign(:supplier_stats, { total: 0, active: 0, inactive: 0, credit: 0 })
@@ -30,8 +31,12 @@ RSpec.describe 'admin/suppliers/index', type: :view do
     render
 
     expect(rendered).to include('No suppliers yet')
-    expect(rendered).to include('Identity', 'Tax information', 'Commercial terms', 'Dates')
-    expect(rendered.scan('<fieldset').size).to eq(4)
+    document = Nokogiri::HTML(rendered)
+    expect(document.at_css('[data-directory-state="initial_empty"]')).to be_present
+    expect(document.at_css('.promotion-directory-filters')).to be_nil
+    expect(document.at_css('.promotion-directory-sort')).to be_nil
+    expect(document.at_css('.catalog-list-pagination')).to be_nil
+    expect(document.at_css('#supplier-help-directory')).to be_present
     expect(rendered).to include('Add your first supplier')
   end
 end

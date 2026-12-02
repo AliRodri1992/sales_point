@@ -56,3 +56,8 @@ Política: [Estándar modular](../module-quality-standard.md) · [Plantilla ampl
 - **Tratamiento:** reutiliza `delta-kpi-hover`, patrón de Idiomas, con `border-color: #34d399` y `background-color: #f7fefb` al hover/focus visible; conserva sus estados seleccionados y sus permisos/navegación existentes.
 - **Accesibilidad y UI:** las tarjetas que antes no eran interactivas no se convierten en enlaces; respeta `prefers-reduced-motion`. Incluido en `spec/views/shared/delta_kpi_hover_spec.rb`.
 - **Estado:** IMPLEMENTADO EN CÓDIGO; validación en CI y comprobación visual responsive pendientes del SHA definitivo.
+
+## Homologación del catálogo — 2026-12-02
+
+- **IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN:** en `/admin/suppliers` se reutilizan la ayuda Deltín, la disposición de filtros y filtros avanzados, chips, selector de orden reversible y paginación de Promociones. Se mantienen textos es/en/ko, campos, búsqueda en vivo, permisos fiscal/comercial, acciones y navegación al expediente. La paginación usa el componente global existente.
+- Vacío inicial o archivo vacío: sin filtros ni orden/paginación; no coincidencias: conservar filtros y limpieza, ocultar orden/paginación. La ayuda del directorio permanece disponible. Pruebas de vista y navegador actualizadas. RSpec, RuboCop y verificación visual pendientes; no se cuenta con checkout ejecutable en esta sesión.
