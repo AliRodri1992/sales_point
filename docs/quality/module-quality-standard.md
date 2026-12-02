@@ -29,13 +29,17 @@
 | Dimensión | Comprobación |
 |---|---|
 | Estado y navegación | Carga, vacío, error de red/401/403/404/422, éxito, reintento, atrás/adelante, paginación y filtros cuando existan |
-| Paginación sin datos | Con cero resultados en la tabla o directorio filtrado, no renderizar paginación, contador de páginas ni selector «Filas por página»; conservar el estado vacío y los filtros disponibles |
+| Estados del directorio | Aplicar el contrato compartido: vacío inicial sin filtros, ordenación ni paginación; cero coincidencias conserva filtros y limpieza, sin ordenación ni paginación; con resultados muestra controles disponibles. |
 | Formularios | Reglas **del modelo/servidor**, campos obligatorios con asterisco rojo, mensajes individuales debajo del campo con formato «nombreCampo mensajeValidación», sin `required` HTML5 como sustituto y sin resumen duplicado de errores |
 | Acceso e integridad | Autenticación, Pundit, aislamiento por organización, cambios concurrentes, estados prohibidos, soft delete y auditoría si aplican |
 | Componentes | Identidad visual Delta POS, dropdowns propios sin radios internos, consistencia en botones, tooltips y confirmaciones SweetAlert2 según uso actual |
 | Accesibilidad | Etiquetas, `aria-invalid` / `aria-describedby`, teclado/foco visible, lectores de pantalla, zoom 200 %, contraste y `prefers-reduced-motion` |
 | Adaptabilidad e i18n | Anchuras móviles y escritorio, textos largos, locales `es`/`en`/`ko` y formatos correctos |
 | Calidad y rendimiento | N+1, consultas, fallos de JavaScript, acciones repetidas/idempotencia, specs del módulo y límites de integración |
+
+### Contrato obligatorio de directorios
+
+Usar `CatalogDirectoryState` con el conteo de la relación autorizada antes de filtros y el conteo filtrado. No deducir el estado a partir de parámetros URL ni del tamaño de una página. Renderizar filtros con `catalog_filters_visible?`, ordenamiento y paginación con `catalog_results_visible?`, y estados vacíos con `admin/shared/catalog_directory_empty`, pasando mensajes y SVG del módulo, rutas autorizadas y etiquetas traducidas. Conservar el helper Deltín fuera del bloque condicionado por resultados. En formularios GET Turbo, marcar el botón Filtrar con `data-turbo-submits-with` y la traducción `admin.catalog_directory.filtering`. Las consultas sin coincidencias son respuestas exitosas, no errores SweetAlert2. Todo directorio nuevo debe incluir regresiones de los tres estados, incluyendo aislamiento y conservación de filtros. No introducir acciones de alta si la política no las autoriza.
 
 No marcar como verificado ningún escenario que no se haya ejecutado realmente.
 

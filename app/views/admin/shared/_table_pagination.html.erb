@@ -1,6 +1,6 @@
 <% if %w[inventories inventory_lots purchase_orders].include?(table_key) %>
   <%= render 'admin/shared/catalog_pagination', key: table_key, total_pages: @total_pages, current_page: @current_page, per_page_label: t('admin.general_settings.unit'), frame: '_top' %>
-<% elsif @total_count.positive? %>
+<% elsif catalog_results_visible? %>
   <nav class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 text-sm text-slate-600"
        aria-label="<%= t('admin.general_settings.table_section') %>">
     <div class="flex flex-wrap items-center gap-3">

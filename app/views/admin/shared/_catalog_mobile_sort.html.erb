@@ -1,3 +1,4 @@
+<% if catalog_results_visible?(local_assigns.fetch(:total_count, @total_count)) %>
 <details class="catalog-list-mobile-sort">
   <summary><%= delta_icon('adjustments-horizontal', class: 'size-4', aria: { hidden: true }) %><%= t('admin.catalog_directory.sort_by') %></summary>
   <nav aria-label="<%= t('admin.catalog_directory.sort_by') %>">
@@ -11,3 +12,4 @@
     <% end %>
   </nav>
 </details>
+<% end %>

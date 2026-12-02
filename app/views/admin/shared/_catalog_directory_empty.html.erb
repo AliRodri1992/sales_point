@@ -1,0 +1,20 @@
+<% if state.empty? %>
+  <div class="<%= local_assigns.fetch(:container_class, 'catalog-list-empty-state') %>"
+       role="status" data-directory-state="<%= state.state %>">
+    <span class="<%= local_assigns.fetch(:icon_class, 'catalog-list-empty-icon') %>" aria-hidden="true">
+      <%= sidebar_empty_state_icon(icon) %>
+    </span>
+    <h3 class="font-jakarta text-base font-bold text-slate-900">
+      <%= state.no_matches? ? local_assigns.fetch(:filtered_title, t('admin.catalog_directory.no_matches_title')) : empty_title %>
+    </h3>
+    <% hint = state.no_matches? ? local_assigns.fetch(:filtered_hint, t('admin.catalog_directory.no_matches_hint')) : local_assigns[:empty_hint] %>
+    <% if hint.present? %><p class="max-w-md text-sm text-slate-600"><%= hint %></p><% end %>
+    <% if state.no_matches? && local_assigns[:clear_path].present? %>
+      <%= link_to local_assigns.fetch(:clear_label, t('admin.catalog_directory.clear_filters')), clear_path,
+                  class: 'catalog-button', data: local_assigns.fetch(:clear_data, { turbo_frame: '_top' }) %>
+    <% elsif state.initial_empty? && local_assigns[:create_path].present? %>
+      <%= link_to create_label, create_path, class: 'catalog-button catalog-button-primary',
+                  data: local_assigns.fetch(:create_data, { turbo_frame: '_top' }) %>
+    <% end %>
+  </div>
+<% end %>

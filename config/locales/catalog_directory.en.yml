@@ -10,3 +10,7 @@ en:
       desc: Descending
       filters_title: Explore catalog
       filters_hint: Find records by name, code and status.
+      no_matches_title: "No matches found"
+      no_matches_hint: "Change the criteria or clear filters to view other records."
+      clear_filters: "Clear filters"
+      filtering: "Filtering…"

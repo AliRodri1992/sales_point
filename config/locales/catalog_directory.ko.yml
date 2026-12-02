@@ -10,3 +10,7 @@ ko:
       desc: 내림차순
       filters_title: 카탈로그 탐색
       filters_hint: 이름, 코드 및 상태로 항목을 찾으세요.
+      no_matches_title: "일치하는 결과가 없습니다"
+      no_matches_hint: "검색 조건을 변경하거나 필터를 초기화하여 다른 항목을 확인하세요."
+      clear_filters: "필터 초기화"
+      filtering: "필터 적용 중…"

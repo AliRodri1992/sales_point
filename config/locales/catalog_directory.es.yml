@@ -10,3 +10,7 @@ es:
       desc: Descendente
       filters_title: Explorar catálogo
       filters_hint: Encuentra registros por nombre, código y estado.
+      no_matches_title: "No se encontraron coincidencias"
+      no_matches_hint: "Modifica los criterios o limpia los filtros para consultar otros registros."
+      clear_filters: "Limpiar filtros"
+      filtering: "Filtrando…"

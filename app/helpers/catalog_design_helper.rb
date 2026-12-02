@@ -27,6 +27,18 @@ module CatalogDesignHelper
     'admin/email_sender_settings' => 'admin.email_templates.title'
   }.freeze
 
+  def catalog_directory_state(unfiltered_count: @unfiltered_count, total_count: @total_count)
+    CatalogDirectoryState.new(unfiltered_count:, total_count:)
+  end
+
+  def catalog_filters_visible?(unfiltered_count = @unfiltered_count)
+    catalog_directory_state(unfiltered_count:, total_count: 0).filters_visible?
+  end
+
+  def catalog_results_visible?(total_count = @total_count)
+    catalog_directory_state(unfiltered_count: total_count, total_count:).results?
+  end
+
   def catalog_module_page_title
     key = CATALOG_TITLE_KEYS[controller_path] || SECTION_TITLE_KEYS[controller_path]
     "Delta POS | #{t(key)}" if key
