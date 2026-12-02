@@ -451,3 +451,10 @@ Verificación inicial `57e8b2f`: I18n de paridad aprobado, seguridad global apro
 ## Traducciones — adecuación visual del submódulo
 
 Reporte del usuario: la pantalla de traducciones carecía de la presentación esperada. Causa estática: el wrapper no activaba `.languages-directory-workspace` y se utilizaron clases genéricas en vez de contratos reales del catálogo. Se reaprovechan encabezado, métricas, filtros, orden, ayudas, tabla y paginación de Idiomas; CSS específico importado para pestañas, distribución, tarjetas móviles y estados. Se añaden pruebas de estilos computados y desbordamiento. Lectura de la pestaña local disponible; captura y comprobación visual real PENDIENTES. Estado IMPLEMENTADO, NO CERRADO.
+
+## Homologación del hover de indicadores KPI — 2026-12-01
+
+- **Alcance:** tarjetas KPI del módulo Idiomas en su pantalla de catálogo/resumen; los textos y métricas conservan sus contratos originales.
+- **Tratamiento:** reutiliza `delta-kpi-hover`, patrón de Idiomas, con `border-color: #34d399` y `background-color: #f7fefb` al hover/focus visible; conserva sus estados seleccionados y sus permisos/navegación existentes.
+- **Accesibilidad y UI:** las tarjetas que antes no eran interactivas no se convierten en enlaces; respeta `prefers-reduced-motion`. Incluido en `spec/views/shared/delta_kpi_hover_spec.rb`.
+- **Estado:** IMPLEMENTADO EN CÓDIGO; validación en CI y comprobación visual responsive pendientes del SHA definitivo.

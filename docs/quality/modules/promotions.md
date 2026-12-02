@@ -110,3 +110,10 @@ Este registro incorpora **PROMOTIONS-001** como defecto de frontera observado de
 - **Cierre pendiente:** verificar todos los jobs de CI para el mismo SHA de `feature/fixes`, revisar el foco móvil del sidebar cuando hay pruebas intermitentes y completar benchmarks/QA manual de accesibilidad. No marcar el módulo como concluido sin dichas evidencias.
 
 Evidencias de referencia: [Commercial CI #45122063844](https://github.com/AliRodri1992/sales_point/actions/runs/45122063844) y [Products CI #45122063853](https://github.com/AliRodri1992/sales_point/actions/runs/45122063853) aprobaron para `2f6eca3`; la migración y los cambios posteriores requieren nuevas verificaciones.
+
+## Homologación del hover de indicadores KPI — 2026-12-01
+
+- **Alcance:** tarjetas KPI del módulo Promociones en su pantalla de catálogo/resumen; los textos y métricas conservan sus contratos originales.
+- **Tratamiento:** reutiliza `delta-kpi-hover`, patrón de Idiomas, con `border-color: #34d399` y `background-color: #f7fefb` al hover/focus visible; conserva sus estados seleccionados y sus permisos/navegación existentes.
+- **Accesibilidad y UI:** las tarjetas que antes no eran interactivas no se convierten en enlaces; respeta `prefers-reduced-motion`. Incluido en `spec/views/shared/delta_kpi_hover_spec.rb`.
+- **Estado:** IMPLEMENTADO EN CÓDIGO; validación en CI y comprobación visual responsive pendientes del SHA definitivo.

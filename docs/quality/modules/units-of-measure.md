@@ -237,3 +237,10 @@ manual de href se sustituyó por opciones explícitas de `url_for`; Brakeman fin
 8.0.6: 0 errores y 0 advertencias (`tmp/catalog-list-security-final.log`). RuboCop:
 8 archivos, 0 ofensas. Revisión independiente final sin hallazgos. El workflow de
 Categorías ejecuta también los contratos compartidos y helpers de navegación.
+
+## Homologación del hover de indicadores KPI — 2026-12-01
+
+- **Alcance:** tarjetas KPI del módulo Unidades de medida en su pantalla de catálogo/resumen; los textos y métricas conservan sus contratos originales.
+- **Tratamiento:** reutiliza `delta-kpi-hover`, patrón de Idiomas, con `border-color: #34d399` y `background-color: #f7fefb` al hover/focus visible; conserva sus estados seleccionados y sus permisos/navegación existentes.
+- **Accesibilidad y UI:** las tarjetas que antes no eran interactivas no se convierten en enlaces; respeta `prefers-reduced-motion`. Incluido en `spec/views/shared/delta_kpi_hover_spec.rb`.
+- **Estado:** IMPLEMENTADO EN CÓDIGO; validación en CI y comprobación visual responsive pendientes del SHA definitivo.

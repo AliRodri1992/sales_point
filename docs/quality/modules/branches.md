@@ -399,3 +399,10 @@ Se detectó que el directorio utilizaba una ayuda abreviada y las pantallas de a
 
 ### Domicilio por país y sugerencias postales (2026-12-01)
 Se conserva el servicio de consulta postal y la política de país compartidos con Proveedores. Se corrigen los textos ajenos en el formulario de sucursales, la presentación inicial y dinámica de asteriscos y campos no aplicables, y la pérdida de valores autocompletados al cambiar de país. El controlador compartido evita consultar de nuevo el mismo CP al perder el foco y cancela resultados obsoletos. Nueva/Editar comparten el formulario. Sin cambios a reglas del modelo, rutas, permisos o esquema. Se añaden escenarios de navegador; RSpec/RuboCop y aceptación visual PENDIENTES.
+
+## Homologación del hover de indicadores KPI — 2026-12-01
+
+- **Alcance:** tarjetas KPI del módulo Sucursales en su pantalla de catálogo/resumen; los textos y métricas conservan sus contratos originales.
+- **Tratamiento:** reutiliza `delta-kpi-hover`, patrón de Idiomas, con `border-color: #34d399` y `background-color: #f7fefb` al hover/focus visible; conserva sus estados seleccionados y sus permisos/navegación existentes.
+- **Accesibilidad y UI:** las tarjetas que antes no eran interactivas no se convierten en enlaces; respeta `prefers-reduced-motion`. Incluido en `spec/views/shared/delta_kpi_hover_spec.rb`.
+- **Estado:** IMPLEMENTADO EN CÓDIGO; validación en CI y comprobación visual responsive pendientes del SHA definitivo.
