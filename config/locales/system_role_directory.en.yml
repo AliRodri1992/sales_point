@@ -18,8 +18,8 @@ en:
           system: "System role"
           branch: "Branch role"
           sort: "Sort by"
-          sort_name: "Name (A–Z)"
-          sort_code: "Code (A–Z)"
+          sort_name: "Name"
+          sort_code: "Code"
           sort_recent: "Last updated"
           apply: "Search"
           clear: "Clear filters"
@@ -33,8 +33,15 @@ en:
           type_chip: "Type"
           archived_hint: "Archived roles are read-only and cannot grant new permissions."
         pagination:
-          rows: "Rows per page"
+          rows: "Show"
         help:
+          label: "Help: %{title}"
+          close: "Close help"
+          deltin_alt: "Deltín, the Delta POS assistant"
+          permissions:
+            purpose: "Review permissions grouped by module."
+            usage: "Search by name or filter by assignment. Changes are saved only after confirmation."
+            example: "Example: find the Inventory view permission."
           how_to: "How to use"
           example: "Practical example"
           mascot_alt: "Deltín, the Delta POS assistant"

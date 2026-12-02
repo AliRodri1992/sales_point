@@ -16,6 +16,8 @@ module SystemRoles
       @role_search = params[:search].to_s.strip.slice(0, 100)
       @role_type = params[:role_type].presence_in(%w[system branch])
       @role_sort = params[:sort].presence_in(%w[name code recent]) || 'name'
+      @role_direction = params[:direction].presence_in(%w[asc desc]) || (@role_sort == 'recent' ? 'desc' : 'asc')
+      @role_status = params[:status].presence_in(@archived ? %w[deprecated] : %w[active inactive])
     end
 
     def load_directory_records
@@ -35,6 +37,7 @@ module SystemRoles
 
     def filter_directory(scope)
       scope = scope.where(role_type: @role_type) if @role_type
+      scope = scope.where(status: @role_status) if @role_status
       return scope if @role_search.blank?
 
       pattern = "%#{ActiveRecord::Base.sanitize_sql_like(@role_search)}%"
@@ -45,11 +48,9 @@ module SystemRoles
     end
 
     def sort_directory(scope)
-      case @role_sort
-      when 'code' then scope.order(:code, :id)
-      when 'recent' then scope.order(updated_at: :desc, id: :desc)
-      else scope.order(:name, :id)
-      end
+      column = { 'code' => :code, 'recent' => :updated_at }.fetch(@role_sort, :name)
+      direction = @role_direction == 'desc' ? :desc : :asc
+      scope.order(column => direction, id: direction)
     end
   end
 end

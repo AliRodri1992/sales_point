@@ -1,6 +1,6 @@
 <% content_for :title, t('admin.system_roles.index.page_title') %>
 <% d = 'admin.system_roles.directory' %>
-<div class="role-directory-workspace catalog-workspace mx-auto max-w-[92rem]" data-controller="system-role-directory">
+<div class="role-directory-workspace catalog-workspace promotion-directory-workspace mx-auto max-w-[92rem]" data-controller="system-role-directory">
   <header class="catalog-header role-directory-heading">
     <div class="min-w-0">
       <p class="catalog-eyebrow"><%= t("#{d}.eyebrow") %></p>
@@ -32,87 +32,24 @@
     <% end %>
   </section>
 
-  <% if @unfiltered_count.positive? %>
-<section class="catalog-card role-directory-filters" aria-labelledby="role-directory-filters-heading">
-    <div class="role-directory-panel-heading">
-      <div class="flex min-w-0 items-center gap-2">
-        <span class="text-emerald-700"><%= delta_icon('magnifying-glass', class: 'size-4') %></span>
-        <h2 id="role-directory-filters-heading" class="font-jakarta text-sm font-bold text-slate-900"><%= t("#{d}.filters.title") %></h2>
-        <%= render 'system_roles/directory_help', section: 'filters', title: t("#{d}.filters.title") %>
-      </div>
-    </div>
-    <%= form_with url: system_roles_path, method: :get, class: 'role-directory-filter-form', role: 'search',
-                  data: { system_role_directory_target: 'filterForm' } do %>
-      <%= hidden_field_tag :filter, 'archived' if @archived %>
-      <div class="role-directory-search role-directory-field">
-        <%= label_tag :role_search, t("#{d}.filters.search") %>
-        <div class="role-directory-search-wrap">
-          <%= delta_icon('magnifying-glass', class: 'size-4') %>
-          <%= search_field_tag :search, @role_search, id: 'role_search', maxlength: 100,
-                               placeholder: t("#{d}.filters.placeholder"), autocomplete: 'off' %>
-        </div>
-      </div>
-      <div class="role-directory-field">
-        <%= label_tag :role_type, t("#{d}.filters.type") %>
-        <div class="relative" data-controller="delta-select">
-          <%= select_tag :role_type, options_for_select([
-            [t("#{d}.filters.all_types"), ''],
-            [t("#{d}.filters.system"), 'system'],
-            [t("#{d}.filters.branch"), 'branch']
-          ], @role_type), id: 'role_type', data: { action: 'change->system-role-directory#submitFilters' } %>
-        </div>
-      </div>
-      <% if @system_roles.any? %>
-      <div class="role-directory-field">
-        <%= label_tag :role_sort, t("#{d}.filters.sort") %>
-        <div class="relative" data-controller="delta-select">
-          <%= select_tag :sort, options_for_select([
-            [t("#{d}.filters.sort_name"), 'name'],
-            [t("#{d}.filters.sort_code"), 'code'],
-            [t("#{d}.filters.sort_recent"), 'recent']
-          ], @role_sort), id: 'role_sort', data: { action: 'change->system-role-directory#submitFilters' } %>
-        </div>
-      </div>
-      <% end %>
-      <%= button_tag type: :submit, class: 'catalog-button catalog-button-primary role-directory-search-button' do %>
-        <%= delta_icon('magnifying-glass', class: 'size-4') %><%= t("#{d}.filters.apply") %>
-      <% end %>
-    <% end %>
+  <%= render 'system_roles/directory_filters' if @unfiltered_count.positive? %>
 
-    <% if @role_search.present? || @role_type.present? %>
-      <div class="role-directory-chips" aria-label="<%= t("#{d}.filters.title") %>">
-        <% if @role_search.present? %>
-          <%= link_to system_roles_path(request.query_parameters.except('search', 'page')),
-                      class: 'role-directory-chip', aria: { label: t("#{d}.filters.remove", name: t("#{d}.roles.search_chip")) } do %>
-            <span><%= t("#{d}.roles.search_chip") %>: <%= @role_search %></span><%= delta_icon('x-mark', class: 'size-3') %>
-          <% end %>
-        <% end %>
-        <% if @role_type.present? %>
-          <%= link_to system_roles_path(request.query_parameters.except('role_type', 'page')),
-                      class: 'role-directory-chip', aria: { label: t("#{d}.filters.remove", name: t("#{d}.roles.type_chip")) } do %>
-            <span><%= t("#{d}.roles.type_chip") %>: <%= t("#{d}.filters.#{@role_type}") %></span><%= delta_icon('x-mark', class: 'size-3') %>
-          <% end %>
-        <% end %>
-        <%= link_to t("#{d}.filters.clear"), system_roles_path(request.query_parameters.except('search', 'role_type', 'page')),
-                    class: 'text-xs font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-900' %>
-      </div>
-    <% end %>
-  </section>
-<% end %>
-
-  <section class="role-directory-results" aria-labelledby="role-directory-results-heading">
-    <div class="role-directory-results-heading">
+  <section class="role-directory-results promotion-directory" aria-labelledby="role-directory-results-heading">
+    <div class="promotion-directory-titlebar">
       <div class="min-w-0">
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="promotion-directory-title">
           <h2 id="role-directory-results-heading" class="font-jakarta text-lg font-bold text-slate-900"><%= t("#{d}.roles.title") %></h2>
-          <span class="role-directory-count"><%= number_with_delimiter(@total_count) %></span>
+          <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
           <%= render 'system_roles/directory_help', section: 'roles', title: t("#{d}.roles.title") %>
         </div>
         <p class="mt-1 text-xs text-slate-500"><%= t("#{d}.roles.shown", shown: @system_roles.size, total: @total_count) %></p>
       </div>
+      <%= render 'system_roles/directory_sort' if @system_roles.any? %>
+    </div>
+    <div class="px-5 pb-4">
       <nav class="role-directory-tabs" aria-label="<%= t('admin.system_roles.lifecycle.filter_label') %>">
         <% [false, true].each do |archived| %>
-          <% target = request.query_parameters.except('page', 'filter') %>
+          <% target = request.query_parameters.except('page', 'filter', 'status') %>
           <% target['filter'] = 'archived' if archived %>
           <%= link_to system_roles_path(target), aria: { current: @archived == archived ? 'page' : nil },
                       class: "role-directory-tab #{@archived == archived ? 'role-directory-tab--active' : ''}" do %>
@@ -154,9 +91,9 @@
             <%= system_role.system? ? t('admin.system_roles.types.system') : t('admin.system_roles.types.branch') %>
           </span>
 
-          <span class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700">
             <%= t(policy(system_role).update_permissions? ? 'admin.system_roles.index.manage_permissions' : 'admin.system_roles.catalog.view_permissions') %>
-            <%= delta_icon('arrow-right', class: 'size-4') %>
+            <span class="catalog-list-row-actions promotion-row-actions delta-table-actions"><span class="catalog-list-icon-button delta-table-action" aria-hidden="true"><%= promotion_icon(policy(system_role).update_permissions? ? 'edit' : 'eye', class: 'size-4') %></span></span>
           </span>
         </div>
       <% end %>

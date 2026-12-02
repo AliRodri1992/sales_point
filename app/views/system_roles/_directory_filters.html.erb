@@ -1,0 +1,59 @@
+<% d = 'admin.system_roles.directory' %>
+<% criteria = { 'search' => @role_search.presence, 'role_type' => @role_type, 'status' => @role_status }.compact %>
+<%= form_with url: system_roles_path, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search',
+              aria: { label: t("#{d}.filters.title") }, data: { system_role_directory_target: 'filterForm' } do %>
+  <div class="promotion-filter-heading">
+    <h2 id="role-directory-filters-heading"><%= t("#{d}.filters.title") %></h2>
+    <%= render 'system_roles/directory_help', section: 'filters', title: t("#{d}.filters.title") %>
+  </div>
+  <%= hidden_field_tag :filter, 'archived' if @archived %>
+  <%= hidden_field_tag :sort, @role_sort, id: nil %>
+  <%= hidden_field_tag :direction, @role_direction, id: nil %>
+  <%= hidden_field_tag :per_page, @per_page, id: nil %>
+  <div class="promotion-filter-grid">
+    <div class="catalog-field promotion-filter-search">
+      <%= label_tag :role_search, t("#{d}.filters.search") %>
+      <div class="promotion-search-wrap">
+        <%= promotion_icon('search', class: 'size-4') %>
+        <%= search_field_tag :search, @role_search, id: 'role_search', maxlength: 100, autocomplete: 'off', placeholder: t("#{d}.filters.placeholder") %>
+      </div>
+    </div>
+    <div class="catalog-field promotion-filter-status">
+      <%= label_tag :role_type, t("#{d}.filters.type") %>
+      <div data-controller="delta-select">
+        <%= select_tag :role_type, options_for_select([[t("#{d}.filters.all_types"), ''], *%w[system branch].map { |type| [t("#{d}.filters.#{type}"), type] }], @role_type),
+                       id: 'role_type', data: { action: 'change->system-role-directory#submitFilters' } %>
+      </div>
+    </div>
+    <%= tag.details class: 'promotion-directory-advanced', open: @role_status.present? do %>
+      <summary class="promotion-advanced-summary catalog-button" aria-controls="role-advanced-fields">
+        <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.catalog_design.advanced_filters') %>
+        <% if @role_status.present? %><span class="promotion-advanced-count">1</span><% end %>
+      </summary>
+    <% end %>
+    <%= button_tag type: :submit, name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
+      <%= promotion_icon('search', class: 'size-4') %><%= t("#{d}.filters.apply") %>
+    <% end %>
+    <div class="promotion-advanced-fields" id="role-advanced-fields">
+      <div class="catalog-field">
+        <%= label_tag :role_status, t('admin.system_roles.new.fields.status') %>
+        <div data-controller="delta-select">
+          <%= select_tag :status, options_for_select([[t('admin.catalog_design.all_statuses'), ''], *(@archived ? %w[deprecated] : %w[active inactive]).map { |status| [t("admin.system_roles.statuses.#{status}"), status] }], @role_status),
+                         id: 'role_status' %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% if criteria.any? %>
+    <nav class="promotion-filter-chips" aria-label="<%= t("#{d}.filters.title") %>">
+      <% criteria.each do |key, value| %>
+        <% label = key == 'status' ? t('admin.system_roles.new.fields.status') : t("#{d}.roles.#{key == 'search' ? 'search_chip' : 'type_chip'}") %>
+        <% display = key == 'status' ? t("admin.system_roles.statuses.#{value}") : key == 'role_type' ? t("#{d}.filters.#{value}") : value %>
+        <%= link_to system_roles_path(request.query_parameters.except(key, 'page')), class: 'promotion-filter-chip', aria: { label: t("#{d}.filters.remove", name: label) } do %>
+          <span><%= label %>: <%= display %></span><%= promotion_icon('x', class: 'size-3') %>
+        <% end %>
+      <% end %>
+      <%= link_to t("#{d}.filters.clear"), system_roles_path(request.query_parameters.except('search', 'role_type', 'status', 'page')), class: 'promotion-filter-clear' %>
+    </nav>
+  <% end %>
+<% end %>

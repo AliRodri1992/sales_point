@@ -1,0 +1,17 @@
+<% d = 'admin.system_roles.directory' %>
+<% filters = request.query_parameters.slice('filter', 'search', 'role_type', 'status', 'per_page') %>
+<%= form_with url: system_roles_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory' } do %>
+  <% filters.each do |key, value| %><%= hidden_field_tag key, value, id: nil %><% end %>
+  <%= hidden_field_tag :direction, @role_direction, id: nil %>
+  <%= label_tag :role_sort, t("#{d}.filters.sort") %>
+  <div class="min-w-0" data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(%w[name code recent].map { |key| [t("#{d}.filters.sort_#{key}"), key] }, @role_sort),
+                   id: 'role_sort', data: { action: 'change->promotion-directory#sort' } %>
+  </div>
+  <%= link_to system_roles_path(filters.merge('sort' => @role_sort, 'direction' => @role_direction == 'asc' ? 'desc' : 'asc')),
+              class: 'promotion-sort-direction', title: t("admin.catalog_directory.#{@role_direction == 'asc' ? 'desc' : 'asc'}"),
+              aria: { label: t("admin.catalog_directory.#{@role_direction == 'asc' ? 'desc' : 'asc'}") } do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag t("#{d}.filters.apply"), name: nil, class: 'catalog-button' %></noscript>
+<% end %>

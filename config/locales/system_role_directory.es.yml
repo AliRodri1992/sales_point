@@ -18,8 +18,8 @@ es:
           system: "Rol del sistema"
           branch: "Rol de sucursal"
           sort: "Ordenar por"
-          sort_name: "Nombre (A–Z)"
-          sort_code: "Código (A–Z)"
+          sort_name: "Nombre"
+          sort_code: "Código"
           sort_recent: "Última actualización"
           apply: "Buscar"
           clear: "Limpiar filtros"
@@ -33,8 +33,15 @@ es:
           type_chip: "Tipo"
           archived_hint: "Los roles archivados son de consulta y no pueden conceder permisos nuevos."
         pagination:
-          rows: "Filas por página"
+          rows: "Mostrar"
         help:
+          label: "Ayuda: %{title}"
+          close: "Cerrar ayuda"
+          deltin_alt: "Deltín, asistente de Delta POS"
+          permissions:
+            purpose: "Consulta los permisos agrupados por módulo."
+            usage: "Busca por nombre o filtra por asignación. Los cambios solo se guardan al confirmar."
+            example: "Ejemplo: localiza el permiso de consulta de Inventarios."
           how_to: "Cómo utilizarlo"
           example: "Ejemplo práctico"
           mascot_alt: "Deltín, asistente de Delta POS"

@@ -18,8 +18,8 @@ ko:
           system: "시스템 역할"
           branch: "지점 역할"
           sort: "정렬 기준"
-          sort_name: "이름 (가나다)"
-          sort_code: "코드 (오름차순)"
+          sort_name: "이름"
+          sort_code: "코드"
           sort_recent: "최근 수정"
           apply: "검색"
           clear: "필터 지우기"
@@ -33,8 +33,15 @@ ko:
           type_chip: "유형"
           archived_hint: "보관된 역할은 읽기 전용이며 새로운 권한을 부여할 수 없습니다."
         pagination:
-          rows: "페이지당 행 수"
+          rows: "표시"
         help:
+          label: "도움말: %{title}"
+          close: "도움말 닫기"
+          deltin_alt: "Delta POS 도우미 델틴"
+          permissions:
+            purpose: "모듈별로 그룹화된 권한을 확인합니다."
+            usage: "이름으로 검색하거나 할당 여부로 필터링합니다. 확인 후 변경 사항이 저장됩니다."
+            example: "예: 재고 조회 권한을 찾습니다."
           how_to: "사용 방법"
           example: "사용 예시"
           mascot_alt: "Delta POS 도우미 델틴"
