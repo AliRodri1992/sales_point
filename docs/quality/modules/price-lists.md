@@ -74,3 +74,10 @@ Política: [Estándar modular](../module-quality-standard.md) · [Plantilla ampl
 - **Implementación visual:** `app/assets/stylesheets/components/price_lists_workspace.css` importado de forma aislada; ERB y SVG nativos, estados responsivos, foco visible y respeto a `prefers-reduced-motion`.
 - **Pruebas agregadas:** `spec/requests/admin/commercial_catalog_spec.rb` y `spec/features/price_lists_workspace_browser_spec.rb` verifican elementos conservados, render de secciones y composición a 1440/768/390/320 px.
 - **Estado:** IMPLEMENTADO. Compilación de CSS, prueba focalizada, RSpec de navegador, CI global y revisión visual manual pendientes de evidencia en SHA final; no cerrar el expediente sin esos resultados.
+
+### Compactación de la tabla de directorio — 2026-12-02
+
+- Se redujo el directorio de ocho a seis columnas: Lista de precios (nombre, código y moneda agrupados), Segmento, Productos, Vigencia, Estado y Acciones. La información completa sigue disponible en la vista de detalle.
+- La vigencia conserva año y límites precisos en un resumen de fecha `DD/MM/AAAA`; el atributo `title` y la etiqueta accesible ofrecen el periodo con horario completo mediante `price_list_period`.
+- Se mantuvieron el selector de ordenamiento (incluidas sus opciones de código, moneda y fechas), paginación, estados vacíos, ayudas de Deltín, permisos y acciones existentes. La vista móvil usa la misma agrupación de datos.
+- Cobertura solicitada: contrato de seis columnas, vigencia entre fechas y abierta, metadatos, paginación, ordenamiento y Deltín en `spec/requests/admin/commercial_catalog_spec.rb`. Verificación RSpec y navegador pendiente de evidencia en el SHA publicado.

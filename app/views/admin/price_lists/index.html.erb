@@ -58,12 +58,10 @@
           <caption class="sr-only"><%= t('admin.price_lists_ui.directory') %></caption>
           <thead>
             <tr>
-              <% %w[name code currency].each do |key| %>
-                <th scope="col"><%= sort_link(key, columns.fetch(key)) %></th>
-              <% end %>
-              <th scope="col"><%= t('admin.catalog_design.products') %></th>
+              <th scope="col"><%= sort_link('name', columns.fetch('name')) %></th>
               <th scope="col"><%= t('admin.catalog_design.customer_segment') %></th>
-              <th scope="col"><%= sort_link('starts_at', columns.fetch('starts_at')) %> / <%= sort_link('ends_at', columns.fetch('ends_at')) %></th>
+              <th scope="col"><%= t('admin.catalog_design.products') %></th>
+              <th scope="col"><%= t('admin.price_lists_ui.period') %></th>
               <th scope="col"><%= t('admin.catalog_design.status') %></th>
               <th scope="col" class="delta-table-actions-heading catalog-list-actions-heading"><%= t('admin.catalog_design.actions') %></th>
             </tr>
@@ -71,12 +69,19 @@
           <tbody>
             <% @records.each do |record| %>
               <tr>
-                <th scope="row" class="pl-table-name"><%= render 'admin/price_lists/identity', record: record %></th>
-                <td><span class="pl-code"><%= record.code %></span></td>
-                <td><span class="pl-currency"><%= record.currency %></span></td>
-                <td class="tabular-nums pl-table-number"><%= @product_counts.fetch(record.id, 0) %></td>
+                <th scope="row" class="pl-table-name">
+                  <%= render 'admin/price_lists/identity', record: record %>
+                  <span class="pl-identity-meta">
+                    <span class="pl-code"><%= record.code %></span>
+                    <span aria-hidden="true">·</span>
+                    <span class="pl-identity-currency"><%= record.currency %></span>
+                  </span>
+                </th>
                 <td><span class="pl-cell-text"><%= record.customer_segment.presence || t('admin.price_lists_ui.all_segments') %></span></td>
-                <td class="pl-period-cell"><%= price_list_period(record) %></td>
+                <td class="tabular-nums pl-table-number"><%= @product_counts.fetch(record.id, 0) %></td>
+                <td class="pl-period-cell" title="<%= price_list_period(record) %>">
+                  <span aria-label="<%= price_list_period(record) %>"><%= price_list_directory_period(record) %></span>
+                </td>
                 <td><%= price_list_status(record) %></td>
                 <td><%= render 'row_actions', record: record %></td>
               </tr>
@@ -90,15 +95,20 @@
             <div class="catalog-list-mobile-card-heading">
               <div class="min-w-0">
                 <%= render 'admin/price_lists/identity', record: record %>
-                <p class="pl-code mt-1"><%= record.code %></p>
+                <p class="pl-identity-meta">
+                  <span class="pl-code"><%= record.code %></span>
+                  <span aria-hidden="true">·</span>
+                  <span class="pl-identity-currency"><%= record.currency %></span>
+                </p>
               </div>
               <%= price_list_status(record) %>
             </div>
             <dl class="catalog-list-mobile-facts">
-              <div><dt><%= t('admin.catalog_design.currency') %></dt><dd><%= record.currency %></dd></div>
-              <div><dt><%= t('admin.catalog_design.products') %></dt><dd class="tabular-nums"><%= @product_counts.fetch(record.id, 0) %></dd></div>
               <div><dt><%= t('admin.catalog_design.customer_segment') %></dt><dd><%= record.customer_segment.presence || t('admin.price_lists_ui.all_segments') %></dd></div>
-              <div><dt><%= t('admin.price_lists_ui.period') %></dt><dd><%= price_list_period(record) %></dd></div>
+              <div><dt><%= t('admin.catalog_design.products') %></dt><dd class="tabular-nums"><%= @product_counts.fetch(record.id, 0) %></dd></div>
+              <div class="catalog-list-fact-wide"><dt><%= t('admin.price_lists_ui.period') %></dt>
+                <dd title="<%= price_list_period(record) %>" aria-label="<%= price_list_period(record) %>"><%= price_list_directory_period(record) %></dd>
+              </div>
             </dl>
             <div class="pl-mobile-actions"><%= render 'row_actions', record: record %></div>
           </li>

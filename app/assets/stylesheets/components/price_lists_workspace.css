@@ -32,20 +32,20 @@
 .pl-directory .promotion-directory-title h2 { font:750 .98rem var(--font-jakarta); color:var(--pl-ink); }
 .pl-directory .promotion-directory-count { border-radius:999px; font-variant-numeric:tabular-nums; }
 .pl-directory .pl-table-scroll { overflow-x:auto; }
-.pl-directory .pl-table { border-collapse:separate; border-spacing:0; width:100%; min-width:1050px; }
+.pl-directory .pl-table { border-collapse:separate; border-spacing:0; width:100%; min-width:780px; }
 .pl-directory .pl-table thead { background:#f5faf7; }
 .pl-directory .pl-table th[scope="col"] { color:#47635c; letter-spacing:.055em; font-size:.7rem; text-transform:uppercase; padding:1rem .9rem; border-bottom:1px solid #deebe4; }
 .pl-directory .pl-table tbody tr { transition:background-color .16s ease; }
 .pl-directory .pl-table tbody tr:hover { background:#f4fbf7; }
 .pl-directory .pl-table tbody :is(th,td) { padding:1rem .9rem; border-bottom:1px solid #edf2ef; vertical-align:middle; font-size:.8125rem; }
 .pl-directory .pl-table tbody tr:last-child :is(th,td) { border-bottom:0; }
-.pl-directory .pl-table-name { min-width:180px; text-align:left; }
+.pl-directory .pl-table-name { min-width:210px; text-align:left; }
 .pl-directory .pl-table-name a { color:#08694d; font-weight:750; }
 .pl-code { display:inline-block; max-width:100%; font:650 .72rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; color:#4d6862; overflow-wrap:anywhere; }
 .pl-currency { display:inline-flex; align-items:center; padding:.33rem .52rem; border:1px solid #cceadc; border-radius:.5rem; background:#edfdf5; color:#065f46; font-size:.73rem; font-weight:750; }
 .pl-directory .pl-table-number { font-weight:750; color:#1e4337; }
 .pl-cell-text { display:inline-block; max-width:180px; overflow-wrap:anywhere; }
-.pl-period-cell { max-width:210px; line-height:1.55; color:#607870; }
+.pl-period-cell { max-width:215px; line-height:1.55; color:#607870; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .pl-directory .catalog-status, .pl-detail-hero .catalog-status { border:1px solid #a7f3d0; background:#e9fcf2; color:#065f46; font-weight:750; }
 .pl-directory [data-price-list-status="draft"], .pl-detail-hero [data-price-list-status="draft"] { color:#475569; border-color:#dbe2e9; background:#f1f5f9; }
 .pl-directory [data-price-list-status="paused"], .pl-detail-hero [data-price-list-status="paused"] { color:#92400e; border-color:#fde68a; background:#fffbeb; }
@@ -229,3 +229,12 @@
 @media(prefers-reduced-motion:reduce) {
   .pl-filter-chevron { transition:none; }
 }
+
+/* Compact directory: code and currency are secondary metadata, not separate columns. */
+.pl-identity-meta { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin-top:.2rem; color:#70857e; font-size:.73rem; line-height:1.5; font-weight:500; }
+.pl-identity-meta .pl-code { color:#688077; font-size:.69rem; font-weight:550; }
+.pl-identity-currency { font-weight:700; letter-spacing:.025em; color:#487161; }
+.pl-directory .pl-table tbody .pl-table-name { vertical-align:middle; }
+.pl-directory .pl-table .pl-table-name > a { min-height:0; }
+.pl-directory .pl-table .pl-table-number { text-align:center; }
+.pl-mobile-card .pl-identity-meta { margin-top:.35rem; }

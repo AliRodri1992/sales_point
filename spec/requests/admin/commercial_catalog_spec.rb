@@ -72,6 +72,39 @@ RSpec.describe 'Commercial catalog administration', type: :request do
     expect(detail.at_css('button[aria-controls="price-lists-help-history"]')).to be_present
   end
 
+  it 'keeps six compact columns and exposes full vigency while retaining sorting and pagination' do
+    list = organization.price_lists.create!(name: 'Trade season', currency: 'MXN',
+                                            customer_segment: 'Wholesale',
+                                            starts_at: Time.zone.parse('2026-12-20 15:20'),
+                                            ends_at: Time.zone.parse('2027-01-05 10:00'))
+    list.price_list_items.create!(product:, price: 89)
+
+    get admin_price_lists_path
+    expect(response).to have_http_status(:ok)
+    document = Nokogiri::HTML(response.body)
+    table = document.at_css('.pl-directory .pl-table')
+    expect(table.css('thead th').size).to eq(6)
+    row = table.at_css('tbody tr')
+    expect(row.css(':scope > th, :scope > td').size).to eq(6)
+    identity = row.at_css('th.pl-table-name')
+    expect(identity.at_css('.pl-identity-meta').text).to include(list.code, 'MXN')
+    expect(row.at_css('td.pl-period-cell').text.strip).to eq('20/12/2026 – 05/01/2027')
+    expect(row.at_css('td.pl-period-cell')['title']).to include('2026').or include('dic')
+    expect(document.at_css('.pl-mobile-card .pl-identity-meta').text).to include(list.code, 'MXN')
+    expect(document.at_css('form.promotion-directory-sort')).to be_present
+    expect(document.at_css('footer.catalog-list-pagination')).to be_present
+    expect(document.at_css('button[aria-controls="price-lists-help-directory"]')).to be_present
+  end
+
+  it 'renders open-ended validity correctly in the compact directory' do
+    organization.price_lists.create!(name: 'Ongoing price list', currency: 'MXN',
+                                     starts_at: Time.zone.parse('2027-01-05 09:00'))
+    get admin_price_lists_path
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('.pl-table .pl-period-cell').text.strip)
+      .to eq(I18n.t('admin.price_lists_ui.from', date: '05/01/2027'))
+  end
+
   it 'creates a price list, renders every screen and records price changes with their reason' do
     post admin_price_lists_path, params: { price_list: {
       name: 'Retail', code: 'RETAIL', currency: 'MXN', status: 'active',

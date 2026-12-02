@@ -24,6 +24,19 @@ module PriceListsHelper
     days.join(' – ')
   end
 
+  # Compact in the directory; the full date and time remain available in the cell's title.
+  # Use numeric dates with a year to avoid ambiguity across fiscal periods.
+  def price_list_directory_period(record)
+    dates = [record.starts_at, record.ends_at].map do |time|
+      time&.in_time_zone&.strftime('%d/%m/%Y')
+    end
+    return t('admin.price_lists_ui.open_period') if dates.all?(&:nil?)
+    return t('admin.price_lists_ui.from', date: dates.first) unless dates.last
+    return t('admin.price_lists_ui.until', date: dates.last) unless dates.first
+
+    dates.join(' – ')
+  end
+
   def price_list_currency_places
     @price_list_currency_places ||= Currency.with_deleted.pluck(:code, :decimal_places).to_h
   end
