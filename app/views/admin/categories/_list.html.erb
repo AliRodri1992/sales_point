@@ -10,7 +10,7 @@
 <% code_filter = params[:code].to_s.strip %>
 <% has_filters = code_filter.present? || search_filter.present? || status_filter.present? || sort_is_custom %>
 
-<% if has_filters && unfiltered_count.positive? %>
+<% if has_filters && catalog_filters_visible?(unfiltered_count) %>
   <nav class="categories-filter-chips catalog-list-filter-chips" aria-label="<%= t('admin.categories.index.active_filters') %>">
     <span class="categories-filter-chips-label catalog-list-filter-chips-label"><%= t('admin.categories.index.active_filters') %></span>
     <% if search_filter.present? %>
@@ -150,24 +150,17 @@
       <% end %>
     </ul>
 
-    <% if total_count.positive? %>
-      <%= render 'admin/shared/catalog_pagination', key: 'categories', total_pages: total_pages,
+    <% if catalog_results_visible?(total_count) %>
+      <%= render 'admin/shared/catalog_pagination', key: 'categories', total_pages: total_pages, total_count: total_count,
                  current_page: @current_page || 1, per_page_label: t('admin.categories.index.pagination.per_page_label'),
                  frame: 'categories_list', legacy_class: 'categories-pagination',
                  size_class: 'categories-pagination-size', links_class: 'categories-pagination-links' %>
     <% end %>
   <% else %>
-    <div class="categories-empty-state catalog-list-empty-state">
-      <div class="categories-empty-icon catalog-list-empty-icon" aria-hidden="true"><%= sidebar_empty_state_icon(:categories) %></div>
-      <% if unfiltered_count.positive? %>
-        <h3><%= t('admin.categories.index.no_results') %></h3>
-        <p><%= t('admin.categories.index.no_results_hint') %></p>
-        <%= link_to t('admin.categories.index.clear_filters'), admin_categories_path,
-                    data: { turbo_frame: '_top' }, class: 'categories-secondary-button catalog-list-secondary-button' %>
-      <% else %>
-        <h3><%= t('admin.categories.index.empty_title') %></h3>
-        <p><%= t('admin.categories.index.empty_subtitle') %></p>
-      <% end %>
-    </div>
+    <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state(unfiltered_count: unfiltered_count, total_count: total_count), icon: :categories,
+               container_class: 'categories-empty-state catalog-list-empty-state', icon_class: 'categories-empty-icon catalog-list-empty-icon',
+               empty_title: t('admin.categories.index.empty_title'), empty_hint: t('admin.categories.index.empty_subtitle'),
+               filtered_title: t('admin.categories.index.no_results'), filtered_hint: t('admin.categories.index.no_results_hint'),
+               clear_path: admin_categories_path, clear_label: t('admin.categories.index.clear_filters') %>
   <% end %>
 </section>

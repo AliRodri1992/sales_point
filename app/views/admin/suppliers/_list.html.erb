@@ -108,29 +108,14 @@ end %>
 
     <%= render 'admin/shared/catalog_pagination', key: 'suppliers', total_pages: total_pages, current_page: @current_page || 1, total_count: total_count, per_page_label: t('admin.suppliers.index.pagination.per_page_label'), frame: '_top' %>
   <% else %>
-    <% filter_keys = %w[search status classification person_type currency credit sat_fiscal_regime_id
-                        responsible_user_id credit_days_min credit_days_max credit_limit_min credit_limit_max
-                        minimum_order_amount_min minimum_order_amount_max discount_percent_min discount_percent_max
-                        created_at_from created_at_to updated_at_from updated_at_to] %>
-    <% has_filters = @unfiltered_count.to_i.positive? && filter_keys.any? { |key| params[key].present? && params[key] != 'all' } %>
-    <div class="flex flex-col items-center gap-3 px-6 py-12 text-center sm:px-12">
-      <span class="mb-1 inline-flex size-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700" aria-hidden="true"><%= sidebar_empty_state_icon(:suppliers, class_name: 'size-8') %></span>
-      <h3 class="font-jakarta text-base font-bold text-slate-800">
-        <%= t("admin.suppliers.index.#{has_filters ? 'no_results_title' : params[:archived] == '1' ? 'no_archived_title' : 'empty_title'}") %>
-      </h3>
-      <p class="max-w-md text-sm text-slate-500">
-        <%= t("admin.suppliers.index.#{has_filters ? 'no_results_subtitle' : params[:archived] == '1' ? 'no_archived_subtitle' : 'empty_subtitle'}") %>
-      </p>
-      <% if has_filters %>
-        <%= link_to t('admin.suppliers.index.advanced.clear'),
-                    admin_suppliers_path(archived: (params[:archived] == '1' ? '1' : nil), per_page: params[:per_page]),
-                    data: { turbo_frame: '_top', loading_message: t('admin.action_loader.updating') },
-                    class: 'mt-2 inline-flex min-h-10 items-center rounded-lg border border-slate-200 px-4 text-sm font-semibold text-emerald-800 hover:bg-emerald-50' %>
-      <% elsif params[:archived] != '1' && policy(Supplier.new).new? %>
-        <%= link_to t('admin.suppliers.index.new'), new_admin_supplier_path,
-                    data: { loading_message: t('admin.action_loader.creating') },
-                    class: 'mt-2 inline-flex min-h-10 items-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800' %>
-      <% end %>
-    </div>
+    <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state(total_count: total_count), icon: :suppliers,
+               empty_title: t("admin.suppliers.index.#{params[:archived] == '1' ? 'no_archived_title' : 'empty_title'}"),
+               empty_hint: t("admin.suppliers.index.#{params[:archived] == '1' ? 'no_archived_subtitle' : 'empty_subtitle'}"),
+               filtered_title: t('admin.suppliers.index.no_results_title'), filtered_hint: t('admin.suppliers.index.no_results_subtitle'),
+               clear_path: admin_suppliers_path(archived: ('1' if params[:archived] == '1'), per_page: params[:per_page]),
+               clear_label: t('admin.suppliers.index.advanced.clear'),
+               clear_data: { turbo_frame: '_top', loading_message: t('admin.action_loader.updating') },
+               create_path: (new_admin_supplier_path if params[:archived] != '1' && policy(Supplier.new).new?), create_label: t('admin.suppliers.index.new'),
+               create_data: { loading_message: t('admin.action_loader.creating') } %>
   <% end %>
 </div>

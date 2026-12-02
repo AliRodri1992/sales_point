@@ -13,7 +13,7 @@
        'sat_health' => [t('admin.units_of_measure.filters.sat_health'),
                         %w[current invalid].include?(params[:sat_health]) ? t("admin.units_of_measure.sat.#{params[:sat_health]}") : nil]
      }.select { |_key, (_label, value)| value.present? } %>
-  <% if active_filters.any? && @unfiltered_count.positive? %>
+  <% if active_filters.any? && catalog_filters_visible? %>
     <nav id="units_of_measure_active_filters"
          aria-label="<%= t('admin.units_of_measure.filters.active') %>"
          class="catalog-list-filter-chips catalog-list-inline-chips">
@@ -37,14 +37,14 @@
       <h2 id="units-directory-title"><%= t('admin.units_of_measure.index.catalog_title') %></h2>
       <p aria-live="polite"><%= t('admin.units_of_measure.index.results', count: @total_count) %></p>
     </div>
-    <% if @units.any? %>
+    <% if catalog_results_visible? %>
       <span class="catalog-list-page-count"><%= t('admin.catalog_directory.showing', count: @units.size) %></span>
     <% end %>
     <%= render 'admin/shared/catalog_mobile_sort', frame: 'units_of_measure_list', columns: {
           'name' => t('admin.units_of_measure.form.name'), 'code' => t('admin.units_of_measure.form.code'),
-          'decimal_precision' => t('admin.units_of_measure.form.precision') } if @units.any? %>
+          'decimal_precision' => t('admin.units_of_measure.form.precision') } if catalog_results_visible? %>
   </header>
-  <% if @units.any? %>
+  <% if catalog_results_visible? %>
     <div class="catalog-list-desktop-table">
       <table class="catalog-list-table">
         <thead>
@@ -97,18 +97,11 @@
                current_page: @current_page, per_page_label: t('admin.units_of_measure.index.per_page'),
                frame: 'units_of_measure_list' %>
   <% else %>
-    <div class="catalog-list-empty-state">
-      <div class="catalog-list-empty-icon"><%= sidebar_empty_state_icon(:units_of_measure) %></div>
-      <h3 ><%= t(@unfiltered_count.positive? ? 'admin.units_of_measure.index.no_results' : 'admin.units_of_measure.index.empty_title') %></h3>
-      <p ><%= t(@unfiltered_count.positive? ? 'admin.units_of_measure.index.try_filters' : 'admin.units_of_measure.index.empty_subtitle') %></p>
-      <% if @unfiltered_count.positive? %>
-        <%= link_to t('admin.units_of_measure.filters.clear'), admin_units_of_measure_path,
-                    data: { turbo_frame: '_top' }, class: 'catalog-list-secondary-button' %>
-      <% elsif policy(UnitOfMeasure).create? %>
-        <%= link_to t('admin.units_of_measure.actions.new'), new_admin_unit_of_measure_path,
-                    data: { turbo_frame: 'unit_of_measure_modal' },
-                    class: 'catalog-list-primary-button' %>
-      <% end %>
-    </div>
+    <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :units_of_measure,
+               empty_title: t('admin.units_of_measure.index.empty_title'), empty_hint: t('admin.units_of_measure.index.empty_subtitle'),
+               filtered_title: t('admin.units_of_measure.index.no_results'), filtered_hint: t('admin.units_of_measure.index.try_filters'),
+               clear_path: admin_units_of_measure_path, clear_label: t('admin.units_of_measure.filters.clear'),
+               create_path: (new_admin_unit_of_measure_path if policy(UnitOfMeasure).create?), create_label: t('admin.units_of_measure.actions.new'),
+               create_data: { turbo_frame: 'unit_of_measure_modal' } %>
   <% end %>
 </div>

@@ -7,11 +7,11 @@
     <p><%= t('admin.branch_workspace.showing', shown: branches.size, total: total_count) %></p>
   </div>
   <div class="branch-directory-help-tools">
-    <%= render 'directory_sort' if branches.any? %>
+    <%= render 'directory_sort' if catalog_results_visible?(total_count) %>
     <%= render 'directory_help', section: 'directory', title: t('admin.branch_workspace.directory_title') %>
   </div>
 </header>
-<% if branches.any? %>
+<% if catalog_results_visible?(total_count) %>
   <div class="branch-table-wrap"><table class="branch-table catalog-list-table"><thead><tr>
     <th scope="col"><%= sort_link('branches.name', t('admin.branches.index.columns.branch'), frame: 'branches_list') %></th>
     <th scope="col"><%= t('admin.branch_workspace.contact') %></th><th scope="col"><%= sort_link('addresses.street', t('admin.branches.index.columns.address'), frame: 'branches_list') %></th>
@@ -29,6 +29,11 @@
              current_page: current_page, per_page_label: t('admin.branch_workspace.rows_per_page'), frame: 'branches_list',
              legacy_class: 'branch-pagination', total_count: total_count %>
 <% else %>
-  <div class="promotion-directory-empty"><span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:branches, class_name: 'size-6') %></span><h3><%= t(@unfiltered_count.to_i.positive? && @branch_filters.values.any?(&:present?) ? 'admin.branch_workspace.no_matches' : 'admin.branches.empty.title') %></h3><p><%= t(@unfiltered_count.to_i.positive? && @branch_filters.values.any?(&:present?) ? 'admin.branch_workspace.no_matches_hint' : 'admin.branches.empty.subtitle') %></p>
-  <% if @unfiltered_count.to_i.positive? && @branch_filters.values.any?(&:present?) %><%= link_to t('admin.branch_workspace.clear_all'), admin_branches_path(branch_directory_parameters.except(*Admin::BranchesListing::FILTER_KEYS, 'page')), class: 'catalog-button', data: { action: 'click->branch-directory#clear', turbo_frame: '_top' } %><% elsif can_manage_branches %><%= link_to t('admin.branches.index.new'), new_admin_branch_path, class: 'catalog-button catalog-button-primary', data: { turbo_frame: '_top' } %><% end %></div>
+  <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state(total_count: total_count), icon: :branches,
+             container_class: 'promotion-directory-empty', icon_class: 'promotion-directory-empty-icon',
+             empty_title: t('admin.branches.empty.title'), empty_hint: t('admin.branches.empty.subtitle'),
+             filtered_title: t('admin.branch_workspace.no_matches'), filtered_hint: t('admin.branch_workspace.no_matches_hint'),
+             clear_path: admin_branches_path(branch_directory_parameters.except(*Admin::BranchesListing::FILTER_KEYS, 'page')),
+             clear_label: t('admin.branch_workspace.clear_all'), clear_data: { action: 'click->branch-directory#clear', turbo_frame: '_top' },
+             create_path: (new_admin_branch_path if can_manage_branches), create_label: t('admin.branches.index.new') %>
 <% end %>

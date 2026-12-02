@@ -8,7 +8,7 @@
 <% default_filter = params[:default_only] if %w[yes no].include?(params[:default_only]) %>
 <% filtered = search_filter.present? || status_filter.present? || code_filter.present? || default_filter.present? %>
 
-<% if filtered && unfiltered_count.positive? %>
+<% if filtered && catalog_filters_visible?(unfiltered_count) %>
   <nav class="languages-active-filters catalog-list-filter-chips" aria-label="<%= t('admin.languages.ui.active_filters') %>">
     <span class="languages-active-filters__label catalog-list-filter-chips-label"><%= t('admin.languages.ui.active_filters') %></span>
     <% if search_filter.present? %>
@@ -135,32 +135,19 @@
       <% end %>
     </ul>
 
-    <% if total_count.positive? %>
-      <%= render 'admin/shared/catalog_pagination', key: 'languages', total_pages: total_pages,
+    <% if catalog_results_visible?(total_count) %>
+      <%= render 'admin/shared/catalog_pagination', key: 'languages', total_pages: total_pages, total_count: total_count,
                  current_page: @current_page || 1, per_page_label: t('admin.languages.index.pagination.per_page_label'),
                  frame: '_top', legacy_class: 'languages-pagination', size_class: 'languages-page-size',
                  links_class: 'languages-pagination-links' %>
     <% end %>
   <% else %>
-    <div class="languages-empty catalog-list-empty-state">
-      <div class="languages-empty__icon catalog-list-empty-icon"><%= sidebar_empty_state_icon(:languages) %></div>
-      <% if unfiltered_count.positive? %>
-        <h3><%= t('admin.languages.ui.no_results_title') %></h3>
-        <p><%= t('admin.languages.ui.no_results_hint') %></p>
-        <%= link_to t('admin.languages.ui.clear_filters'), admin_languages_path,
-                    class: 'catalog-list-secondary-button', data: { turbo_frame: '_top' } %>
-      <% else %>
-        <h3><%= t('admin.languages.index.empty_title') %></h3>
-        <p><%= t('admin.languages.index.empty_subtitle') %></p>
-        <% if policy(Language).create? %>
-          <%= link_to new_admin_language_path(request.query_parameters),
-                      class: 'catalog-list-primary-button',
-                      data: { turbo_frame: 'language_modal' } do %>
-            <%= delta_icon('plus', class: 'size-4', aria: { hidden: true }) %>
-            <%= t('admin.languages.index.new') %>
-          <% end %>
-        <% end %>
-      <% end %>
-    </div>
+    <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state(unfiltered_count: unfiltered_count, total_count: total_count), icon: :languages,
+               container_class: 'languages-empty catalog-list-empty-state', icon_class: 'languages-empty__icon catalog-list-empty-icon',
+               empty_title: t('admin.languages.index.empty_title'), empty_hint: t('admin.languages.index.empty_subtitle'),
+               filtered_title: t('admin.languages.ui.no_results_title'), filtered_hint: t('admin.languages.ui.no_results_hint'),
+               clear_path: admin_languages_path, clear_label: t('admin.languages.ui.clear_filters'),
+               create_path: (new_admin_language_path(request.query_parameters) if policy(Language).create?), create_label: t('admin.languages.index.new'),
+               create_data: { turbo_frame: 'language_modal' } %>
   <% end %>
 </section>

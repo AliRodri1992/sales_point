@@ -3,7 +3,6 @@
 <% total_pages = local_assigns[:total_pages] || @total_pages || 1 %>
 <% product_rows = products.to_a %>
 <% stock_totals = Inventory.where(organization_id: current_organization&.id, product_id: product_rows.map(&:id)).group(:product_id).sum(:stock) %>
-<% filtered = (@unfiltered_count || 0).positive? && request.query_parameters.slice('search', 'status', 'category_id', 'featured', 'tracking_mode', 'stock_status', 'min_price', 'max_price').values.any? { |value| value.present? && value != 'all' } %>
 
 <section class="catalog-list-directory products-directory products-v9-directory" aria-labelledby="products-directory-title">
   <header class="catalog-list-directory-heading">
@@ -11,13 +10,13 @@
       <h2 id="products-directory-title"><%= t('admin.products.index.card_title') %></h2>
       <p aria-live="polite"><%= t('admin.products.index.total_count', count: total_count) %></p>
     </div>
-    <% if product_rows.any? %>
+    <% if catalog_results_visible?(total_count) %>
       <span class="catalog-list-page-count"><%= t('admin.catalog_directory.showing', count: product_rows.size) %></span>
     <% end %>
-    <%= render 'directory_sort' if product_rows.any? %>
+    <%= render 'directory_sort' if catalog_results_visible?(total_count) %>
   </header>
 
-  <% if product_rows.any? %>
+  <% if catalog_results_visible?(total_count) %>
     <div class="catalog-list-desktop-table">
       <table class="catalog-list-table">
         <caption class="sr-only"><%= t('admin.products.index.card_title') %></caption>
@@ -59,22 +58,12 @@
         </li>
       <% end %>
     </ul>
-    <%= render 'admin/shared/catalog_pagination', key: 'products', total_pages: total_pages,
+    <%= render 'admin/shared/catalog_pagination', key: 'products', total_pages: total_pages, total_count: total_count,
                per_page_label: t('admin.general_settings.unit'), frame: '_top' %>
   <% else %>
-    <div class="catalog-list-empty-state">
-      <div class="catalog-list-empty-icon" aria-hidden="true"><%= sidebar_empty_state_icon(:products) %></div>
-      <h3><%= t(filtered ? 'admin.catalog_design.no_results' : 'admin.products.index.empty_title') %></h3>
-      <p><%= t('admin.products.index.empty_subtitle') %></p>
-      <% if filtered %>
-        <%= link_to t('admin.catalog_design.product_clear_all'), admin_products_path,
-                    class: 'catalog-list-secondary-button', data: { turbo_frame: '_top' } %>
-      <% elsif policy(Product).create? %>
-        <%= link_to new_admin_product_path, class: 'catalog-list-primary-button', data: { turbo_frame: '_top' } do %>
-          <%= delta_icon('plus', class: 'size-4', aria: { hidden: true }) %>
-          <%= t('admin.products.index.new') %>
-        <% end %>
-      <% end %>
-    </div>
+    <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state(total_count: total_count), icon: :products,
+               empty_title: t('admin.products.index.empty_title'), empty_hint: t('admin.products.index.empty_subtitle'),
+               clear_path: admin_products_path, clear_label: t('admin.catalog_design.product_clear_all'),
+               create_path: (new_admin_product_path if policy(Product).create?), create_label: t('admin.products.index.new') %>
   <% end %>
 </section>

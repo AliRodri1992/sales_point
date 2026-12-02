@@ -22,9 +22,9 @@
         </div>
         <p><%= tax_text('showing', shown: @records.size, total: @total_count) %></p>
       </div>
-      <%= render 'sort' if @records.any? %>
+      <%= render 'sort' if catalog_results_visible? %>
     </header>
-    <% if @records.any? %>
+    <% if catalog_results_visible? %>
       <table class="promotion-directory-table" role="table">
         <caption class="sr-only"><%= tax_text('directory') %></caption>
         <thead role="rowgroup"><tr role="row">
@@ -39,16 +39,12 @@
       <%= render 'admin/shared/catalog_pagination', key: 'taxes', total_pages: @total_pages,
                  current_page: @current_page, per_page_label: tax_text('rows_per_page'), frame: '_top' %>
     <% else %>
-      <div class="promotion-directory-empty">
-        <span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:taxes) %></span>
-        <h3><%= tax_text(catalog_filters_visible? ? 'empty_filtered' : 'empty') %></h3>
-        <p><%= tax_text(catalog_filters_visible? ? 'empty_filtered_hint' : 'empty_hint') %></p>
-        <% if catalog_filters_visible? %>
-          <%= link_to tax_text('clear_filters'), admin_taxes_path(tax_filters.slice(:sort, :direction, :per_page)), class: 'catalog-button' %>
-        <% elsif policy(Tax).create? %>
-          <%= link_to tax_text('new'), new_admin_tax_path, class: 'catalog-button catalog-button-primary' %>
-        <% end %>
-      </div>
+      <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :taxes,
+                 container_class: 'promotion-directory-empty', icon_class: 'promotion-directory-empty-icon',
+                 empty_title: tax_text('empty'), empty_hint: tax_text('empty_hint'),
+                 filtered_title: tax_text('empty_filtered'), filtered_hint: tax_text('empty_filtered_hint'),
+                 clear_path: admin_taxes_path(tax_filters.slice(:sort, :direction, :per_page)), clear_label: tax_text('clear_filters'),
+                 create_path: (new_admin_tax_path if policy(Tax).create?), create_label: tax_text('new') %>
     <% end %>
   </section>
 </div>
