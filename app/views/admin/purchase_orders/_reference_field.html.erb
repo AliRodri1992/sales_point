@@ -1,0 +1,11 @@
+<% attribute = field.to_s.delete_suffix('_id').to_sym %>
+<% errors = (form.object.errors[field] + form.object.errors[attribute]).uniq %>
+<% error_id = "#{form.field_id(field)}_error" %>
+<div class="catalog-field">
+  <%= form.label field, local_assigns[:required] ? required_field_label(label) : label %>
+  <div data-controller="delta-select" data-searchable="true">
+    <%= form.collection_select field, collection, :id, display, { include_blank: true },
+                               aria: { invalid: errors.any?, required: !!local_assigns[:required], describedby: (error_id if errors.any?) } %>
+  </div>
+  <% if errors.any? %><p id="<%= error_id %>" class="mt-1 text-xs text-rose-700"><%= errors.to_sentence %></p><% end %>
+</div>

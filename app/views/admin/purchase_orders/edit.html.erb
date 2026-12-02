@@ -1,2 +1,13 @@
-<h1 class="mb-6 font-jakarta text-2xl font-bold"><%= t('admin.purchases.edit') %></h1>
-<%= render 'form' %>
+<% content_for :title, t('admin.purchases.orders') %>
+<div class="catalog-workspace">
+  <header class="catalog-header">
+    <div><p class="catalog-eyebrow"><%= t('admin.purchases.orders') %></p>
+      <h1><%= t('admin.purchases.order_ui.edit_order') %></h1>
+      <p><%= t('admin.purchases.order_ui.form_hint') %></p>
+    </div>
+    <%= link_to admin_purchase_order_path(@order), class: 'catalog-button' do %>
+      <%= promotion_icon('chevron-left', class: 'size-4') %><%= t('admin.purchases.back') %>
+    <% end %>
+  </header>
+  <%= render 'form' %>
+</div>

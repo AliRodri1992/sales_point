@@ -1,0 +1,25 @@
+<article class="rounded-xl border border-slate-200 bg-white p-4" data-nested-catalog-row>
+  <div class="mb-3 flex items-center justify-between gap-2">
+    <h3 class="text-sm font-semibold text-slate-800"><%= t('admin.purchases.product') %></h3>
+    <% unless item.object.persisted? %>
+      <button type="button" class="catalog-list-icon-button catalog-list-icon-button--danger"
+              data-action="nested-catalog#remove" aria-label="<%= t('admin.purchases.order_ui.remove_item') %>">
+        <%= promotion_icon('trash', class: 'size-4') %>
+      </button>
+    <% end %>
+  </div>
+  <%= item.hidden_field :id if item.object.persisted? %>
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <%= render 'reference_field', form: item, field: :product_id, collection: @products, display: :name, label: t('admin.purchases.product'), required: true %>
+    <%= render 'reference_field', form: item, field: :supplier_product_id, collection: @offers, display: :presentation_name, label: t('admin.purchases.supplier_product') %>
+  </div>
+  <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <% %i[quantity units_per_package unit_price discount_percent nonrecoverable_tax].each do |field| %>
+      <% minimum = %i[quantity units_per_package].include?(field) ? 0.0001 : 0 %>
+      <%= catalog_field item, field, type: :number_field, label: required_field_label(t("admin.purchases.#{field}")),
+                        min: minimum, step: %i[quantity discount_percent].include?(field) ? 0.001 : 0.0001,
+                        max: (100 if field == :discount_percent), aria: { required: true } %>
+    <% end %>
+  </div>
+  <%= catalog_errors(item.object) %>
+</article>

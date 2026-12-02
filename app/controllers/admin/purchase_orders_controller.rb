@@ -5,13 +5,19 @@ module Admin
     include PurchasesAccess
     include TableListingPagination
 
+    helper_method :order_directory_params
+
     before_action :set_order, only: %i[show edit update submit approve reject send_order cancel close]
 
     def index
       authorize new_record, :index?
       scope = policy_scope(current_organization.purchase_orders)
-              .includes(:branch, :supplier, :currency, :purchase_order_items).order(created_at: :desc)
-      @orders = paginate_table_listing(scope, table_key: 'purchase_orders')
+      @order_counts = scope.group(:status).count
+      @unfiltered_count = @order_counts.values.sum
+      @order_filter_choices = Purchases::OrderDirectory.new(scope, order_directory_params).choices
+      filtered = Purchases::OrderDirectory.new(scope, order_directory_params).call
+      @orders = paginate_table_listing(filtered.includes(:branch, :supplier, :currency, :purchase_order_items),
+                                       table_key: 'purchase_orders')
     end
 
     def show
@@ -21,12 +27,13 @@ module Admin
     def new
       @order = order_from_quotation || new_record
       authorize @order
-      3.times { @order.purchase_order_items.build } if @order.purchase_order_items.empty?
+      @order.purchase_order_items.build if @order.purchase_order_items.empty?
       load_purchase_catalogs
     end
 
     def edit
       authorize @order
+      @order.purchase_order_items.build if @order.purchase_order_items.empty?
       load_purchase_catalogs
     end
 
@@ -60,6 +67,10 @@ module Admin
     def close = transition(:close)
 
     private
+
+    def order_directory_params
+      request.query_parameters.slice(*Purchases::OrderDirectory::PARAMETERS)
+    end
 
     def new_record
       current_organization.purchase_orders.new(requested_by: current_user)

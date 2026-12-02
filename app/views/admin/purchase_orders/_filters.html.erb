@@ -1,0 +1,48 @@
+<% active = Purchases::OrderDirectory::REFERENCES.keys.select { |key| params[key].to_s.match?(/\A[1-9]\d*\z/) } %>
+<%= form_with url: admin_purchase_orders_path, method: :get, class: 'catalog-card promotion-directory-filters', role: :search, aria: { labelledby: 'purchase-order-filters' } do %>
+  <div class="promotion-filter-heading">
+    <h2 id="purchase-order-filters"><%= t('admin.catalog_directory.filters_title') %></h2>
+    <%= render 'section_help', section: 'filters', title: t('admin.catalog_directory.filters_title') %>
+  </div>
+  <% order_directory_params.slice('sort', 'direction', 'per_page').each do |key, value| %><%= hidden_field_tag key, value, id: nil %><% end %>
+  <div class="promotion-filter-grid">
+    <div class="catalog-field promotion-filter-search">
+      <%= label_tag :order_search, t('admin.purchases.order_ui.search') %>
+      <div class="promotion-search-wrap">
+        <%= promotion_icon('search', class: 'size-4') %>
+        <%= search_field_tag :search, params[:search], id: 'order_search', maxlength: 100, autocomplete: 'off', placeholder: t('admin.purchases.order_ui.search_hint') %>
+      </div>
+    </div>
+    <div class="catalog-field promotion-filter-status">
+      <%= label_tag :order_status, t('admin.purchases.status') %>
+      <div data-controller="delta-select">
+        <%= select_tag :status, options_for_select([[t('admin.purchases.order_ui.all_statuses'), '']] +
+              PurchaseOrder.statuses.keys.map { |status| [t("admin.purchases.statuses.#{status}"), status] }, params[:status]), id: 'order_status' %>
+      </div>
+    </div>
+    <%= tag.details class: 'promotion-directory-advanced', open: active.any? do %>
+      <summary class="promotion-advanced-summary catalog-button" aria-controls="order-advanced-fields">
+        <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.catalog_design.advanced_filters') %>
+        <% if active.any? %><span class="promotion-advanced-count"><%= active.size %></span><% end %>
+      </summary>
+    <% end %>
+    <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
+      <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
+    <% end %>
+    <div class="promotion-advanced-fields" id="order-advanced-fields">
+      <% @order_filter_choices.each do |key, choices| %>
+        <div class="catalog-field">
+          <%= label_tag "order_filter_#{key}", t("admin.purchases.#{key.delete_suffix('_id')}") %>
+          <div data-controller="delta-select" data-searchable="true">
+            <%= select_tag key, options_for_select([[t('admin.purchases.order_ui.all'), '']] + choices, params[key]), id: "order_filter_#{key}" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <% if active.any? || params[:search].present? || PurchaseOrder.statuses.key?(params[:status]) %>
+    <div class="promotion-filter-chips justify-end">
+      <%= link_to t('admin.catalog_directory.clear_filters'), admin_purchase_orders_path(order_directory_params.slice('sort', 'direction', 'per_page')), class: 'promotion-filter-clear' %>
+    </div>
+  <% end %>
+<% end %>

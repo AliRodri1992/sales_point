@@ -1,0 +1,35 @@
+  <div class="catalog-actions">
+    <% if @order.draft? && policy(@order).edit? %>
+      <%= link_to t('admin.purchases.edit'), edit_admin_purchase_order_path(@order),
+                  class: 'catalog-button' %>
+      <%= button_to t('admin.purchases.submit'), submit_admin_purchase_order_path(@order),
+                    class: 'catalog-button catalog-button-primary' %>
+    <% end %>
+    <% if @order.pending_approval? && policy(@order).approve? && @order.requested_by_id != current_user.id %>
+      <%= button_to t('admin.purchases.approve'), approve_admin_purchase_order_path(@order),
+                    class: 'catalog-button catalog-button-primary' %>
+      <%= button_to t('admin.purchases.reject'), reject_admin_purchase_order_path(@order),
+                    class: 'catalog-button !text-rose-700' %>
+    <% end %>
+    <% if @order.approved? && policy(@order).dispatch? %>
+      <%= button_to t('admin.purchases.dispatch'), send_order_admin_purchase_order_path(@order),
+                    class: 'catalog-button catalog-button-primary' %>
+    <% end %>
+    <% if @order.receivable? && policy(@order).receive? %>
+      <%= link_to t('admin.purchases.new_receipt'), new_admin_purchase_order_goods_receipt_path(@order),
+                  class: 'catalog-button catalog-button-primary' %>
+    <% end %>
+    <%= link_to t('admin.purchases.receipts'), admin_purchase_order_goods_receipts_path(@order),
+                class: 'catalog-button' %>
+    <% if @order.status.in?(%w[ordered partially_received received]) &&
+          @order.goods_receipts.exists? && policy(@order).close? %>
+      <%= button_to t('admin.purchases.close_with_differences'), close_admin_purchase_order_path(@order),
+                    class: 'catalog-button !text-amber-800',
+                    form: { data: { controller: 'swal-confirm', turbo_confirm: t('admin.purchases.close_with_differences') } } %>
+    <% end %>
+    <% if @order.status.in?(%w[draft pending_approval approved ordered]) && !@order.goods_receipts.exists? && policy(@order).cancel? %>
+      <%= button_to t('admin.purchases.cancel'), cancel_admin_purchase_order_path(@order),
+                    class: 'catalog-button !text-rose-700',
+                    form: { data: { controller: 'swal-confirm', turbo_confirm: t('admin.purchases.cancel') } } %>
+    <% end %>
+  </div>
