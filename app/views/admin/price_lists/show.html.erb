@@ -1,116 +1,189 @@
 <% content_for :title, @record.name %>
 <% items = @record.price_list_items.to_a %>
 <% margin = policy(@record).view_margin? %>
-<div class="catalog-workspace">
-  <header class="catalog-header">
-    <div>
-      <p class="catalog-eyebrow"><%= t('admin.catalog_design.price_lists') %></p>
-      <h1><%= @record.name %></h1>
-      <p class="flex flex-wrap items-center gap-3"><span class="font-mono"><%= @record.code %></span><%= price_list_status(@record) %></p>
+<div class="catalog-workspace pl-workspace pl-detail">
+  <header class="pl-hero pl-detail-hero">
+    <div class="pl-hero-copy">
+      <span class="pl-hero-icon" aria-hidden="true"><%= delta_icon('currency-dollar', class: 'size-7') %></span>
+      <div class="min-w-0">
+        <p class="pl-eyebrow"><%= t('admin.catalog_design.price_lists') %></p>
+        <h1><%= @record.name %></h1>
+        <p class="mt-2 flex flex-wrap items-center gap-3">
+          <span class="pl-code"><%= @record.code %></span>
+          <%= price_list_status(@record) %>
+        </p>
+      </div>
     </div>
-    <div class="catalog-actions">
-      <%= link_to t('admin.catalog_design.back'), catalog_back_path(PriceList), class: 'catalog-button' %>
+    <div class="catalog-actions pl-hero-actions">
+      <%= link_to catalog_back_path(PriceList), class: 'catalog-button' do %>
+        <%= delta_icon('arrow-left', class: 'size-4', aria: { hidden: true }) %>
+        <%= t('admin.catalog_design.back') %>
+      <% end %>
       <% if price_list_editable?(@record) %>
-        <%= link_to t('admin.catalog_design.edit'), edit_admin_price_list_path(@record), class: 'catalog-button catalog-button-primary' %>
+        <%= link_to edit_admin_price_list_path(@record), class: 'catalog-button catalog-button-primary' do %>
+          <%= delta_icon('pencil-square', class: 'size-4', aria: { hidden: true }) %>
+          <%= t('admin.catalog_design.edit') %>
+        <% end %>
       <% end %>
     </div>
   </header>
-  <div class="catalog-main">
+
+  <dl class="pl-detail-stats" aria-label="<%= t('admin.catalog_design.general') %>">
+    <div class="pl-detail-stat">
+      <dt><%= t('admin.catalog_design.products') %></dt>
+      <dd><%= number_with_delimiter(items.map(&:product_id).uniq.size) %></dd>
+    </div>
+    <div class="pl-detail-stat">
+      <dt><%= t('admin.catalog_design.currency') %></dt>
+      <dd><%= @record.currency %></dd>
+    </div>
+    <div class="pl-detail-stat">
+      <dt><%= t('admin.price_lists_ui.priority') %></dt>
+      <dd><%= @record.priority %></dd>
+    </div>
+  </dl>
+
+  <div class="pl-detail-layout">
     <%= catalog_errors(@record) %>
     <%= error_message_for(@record, :status, label: t('admin.catalog_design.status')) %>
-    <section class="catalog-card">
-      <div class="flex items-start justify-between gap-2 overflow-visible pr-4 pt-1">
-          <div class="min-w-0 flex-1"><%= catalog_heading(t('admin.catalog_design.general'), t('admin.price_lists_ui.general_hint'), icon: 'tag') %></div>
-          <div class="mt-3"><%= render 'admin/shared/deltin_section_help', section: 'general', title: t('admin.catalog_design.general'), translation_scope: 'admin.price_lists_ui.help', dom_prefix: 'price-lists' %></div>
-        </div>
-      <dl class="catalog-card-body grid grid-cols-1 gap-5 text-sm sm:grid-cols-2 xl:grid-cols-4">
-        <% [[t('admin.catalog_design.currency'), @record.currency],
-            [t('admin.catalog_design.customer_segment'), @record.customer_segment.presence || t('admin.price_lists_ui.all_segments')],
-            [t('admin.price_lists_ui.period'), price_list_period(@record)],
-            [t('admin.price_lists_ui.priority'), @record.priority],
-            [t('admin.price_lists_ui.default_list'), t(@record.default_list? ? 'admin.catalog_design.yes_option' : 'admin.catalog_design.no_option')],
-            [t('admin.catalog_design.products'), items.map(&:product_id).uniq.size]].each do |label, value| %>
-          <div><dt class="catalog-label"><%= label %></dt><dd class="break-words"><%= value %></dd></div>
+
+    <section class="pl-panel" aria-labelledby="price-list-general-heading">
+      <%= render 'admin/price_lists/section_heading', id: 'price-list-general-heading',
+                 title: t('admin.catalog_design.general'), hint: t('admin.price_lists_ui.general_hint'),
+                 icon: 'tag', section: 'general' %>
+      <dl class="pl-section-body pl-detail-facts">
+        <% [
+          [t('admin.catalog_design.currency'), @record.currency],
+          [t('admin.catalog_design.customer_segment'), @record.customer_segment.presence || t('admin.price_lists_ui.all_segments')],
+          [t('admin.price_lists_ui.period'), price_list_period(@record)],
+          [t('admin.price_lists_ui.priority'), @record.priority],
+          [t('admin.price_lists_ui.default_list'), t(@record.default_list? ? 'admin.catalog_design.yes_option' : 'admin.catalog_design.no_option')],
+          [t('admin.catalog_design.products'), items.map(&:product_id).uniq.size]
+        ].each do |label, value| %>
+          <div>
+            <dt><%= label %></dt>
+            <dd><%= value %></dd>
+          </div>
         <% end %>
       </dl>
       <% actions = %w[activate pause resume duplicate archive].select { |action| policy(@record).public_send("#{action}?") && @record.transition_available?(action) } %>
       <% if actions.any? %>
-        <div class="catalog-actions border-t border-slate-100 px-4 py-3 sm:px-6">
+        <div class="pl-lifecycle">
           <% actions.each do |action| %>
-            <%= button_to t("admin.price_lists_ui.actions.#{action}"), transition_admin_price_list_path(@record), method: :patch,
+            <%= button_to t("admin.price_lists_ui.actions.#{action}"),
+                          transition_admin_price_list_path(@record), method: :patch,
                           params: { commercial_action: action }, class: 'catalog-button',
                           form: { data: { turbo_confirm: t("admin.price_lists_ui.confirm.#{action}", name: @record.name) } } %>
           <% end %>
         </div>
       <% end %>
     </section>
-    <section class="catalog-card">
-      <div class="flex items-start justify-between gap-2 overflow-visible pr-4 pt-1">
-          <div class="min-w-0 flex-1"><%= catalog_heading(t('admin.catalog_design.price_list_items'), t('admin.catalog_design.price_list_help'), icon: 'currency-dollar') %></div>
-          <div class="mt-3"><%= render 'admin/shared/deltin_section_help', section: 'items', title: t('admin.catalog_design.price_list_items'), translation_scope: 'admin.price_lists_ui.help', dom_prefix: 'price-lists' %></div>
-        </div>
+
+    <section class="pl-panel" aria-labelledby="price-list-items-heading">
+      <%= render 'admin/price_lists/section_heading', id: 'price-list-items-heading',
+                 title: t('admin.catalog_design.price_list_items'), hint: t('admin.catalog_design.price_list_help'),
+                 icon: 'cube', section: 'items' %>
       <% if items.any? %>
-        <ul class="divide-y divide-slate-100">
+        <ul class="pl-product-list">
           <% items.each do |item| %>
             <% product = price_list_product(item) %>
-            <li class="grid gap-4 px-4 py-4 text-sm sm:px-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-              <div>
-                <strong class="break-words"><%= product&.name %></strong>
-                <div class="catalog-hint"><%= [product&.sku.presence || product&.code, item.product_variant&.name, item.product_presentation&.name].compact.join(' · ') %></div>
-                <div class="catalog-hint"><%= price_list_period(item) %></div>
+            <li class="pl-detail-item">
+              <div class="min-w-0">
+                <strong class="pl-detail-item-name break-words"><%= product&.name %></strong>
+                <p class="catalog-hint break-words">
+                  <%= [product&.sku.presence || product&.code, item.product_variant&.name,
+                       item.product_presentation&.name].compact.join(' · ') %>
+                </p>
+                <p class="catalog-hint"><%= price_list_period(item) %></p>
               </div>
-              <dl class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div><dt class="catalog-label"><%= t('admin.price_lists_ui.base_price') %></dt><dd><%= price_list_money(product&.price && product.price * price_list_units(item, product), price_list_base_currency) %></dd></div>
-                <div><dt class="catalog-label"><%= t('admin.price_lists_ui.list_price') %></dt><dd class="font-semibold"><%= price_list_money(item.price, @record.currency) %></dd></div>
-                <% if margin %><div><dt class="catalog-label"><%= t('admin.catalog_design.margin') %></dt><dd><%= price_list_margin(item, product, @record.currency) %></dd></div><% end %>
-                <div><dt class="catalog-label"><%= t('admin.price_lists_ui.min_qty') %></dt><dd><%= number_with_precision(item.minimum_quantity, precision: 6, strip_insignificant_zeros: true) %></dd></div>
+              <dl class="pl-detail-item-facts">
+                <div>
+                  <dt><%= t('admin.price_lists_ui.base_price') %></dt>
+                  <dd><%= price_list_money(product&.price && product.price * price_list_units(item, product),
+                                           price_list_base_currency) %></dd>
+                </div>
+                <div>
+                  <dt><%= t('admin.price_lists_ui.list_price') %></dt>
+                  <dd class="pl-highlight-price"><%= price_list_money(item.price, @record.currency) %></dd>
+                </div>
+                <% if margin %>
+                  <div>
+                    <dt><%= t('admin.catalog_design.margin') %></dt>
+                    <dd><%= price_list_margin(item, product, @record.currency) %></dd>
+                  </div>
+                <% end %>
+                <div>
+                  <dt><%= t('admin.price_lists_ui.min_qty') %></dt>
+                  <dd><%= number_with_precision(item.minimum_quantity, precision: 6, strip_insignificant_zeros: true) %></dd>
+                </div>
               </dl>
             </li>
           <% end %>
         </ul>
       <% else %>
-        <p class="catalog-card-body text-sm"><%= t('admin.price_lists_ui.no_items') %></p>
+        <p class="pl-empty-products"><%= t('admin.price_lists_ui.no_items') %></p>
       <% end %>
     </section>
-    <%= render 'admin/shared/commercial_overlaps', record: @record %>
-    <%= render 'admin/shared/commercial_preview', record: @record, preview_url: preview_admin_price_list_path(@record, format: :json), lookup_url: products_lookup_admin_price_lists_path(format: :json) %>
+
+    <div class="pl-detail-tooling">
+      <%= render 'admin/shared/commercial_overlaps', record: @record %>
+      <%= render 'admin/shared/commercial_preview', record: @record,
+                 preview_url: preview_admin_price_list_path(@record, format: :json),
+                 lookup_url: products_lookup_admin_price_lists_path(format: :json) %>
+    </div>
+
     <% if policy(@record).history? %>
-      <section class="catalog-card">
-        <div class="flex items-start justify-between gap-2 overflow-visible pr-4 pt-1">
-          <div class="min-w-0 flex-1"><%= catalog_heading(t('admin.catalog_design.price_history'), t('admin.price_lists_ui.history_hint'), icon: 'clock') %></div>
-          <div class="mt-3"><%= render 'admin/shared/deltin_section_help', section: 'history', title: t('admin.catalog_design.price_history'), translation_scope: 'admin.price_lists_ui.help', dom_prefix: 'price-lists' %></div>
-        </div>
+      <section class="pl-panel" aria-labelledby="price-list-history-heading">
+        <%= render 'admin/price_lists/section_heading', id: 'price-list-history-heading',
+                   title: t('admin.catalog_design.price_history'), hint: t('admin.price_lists_ui.history_hint'),
+                   icon: 'clock', section: 'history' %>
         <% if @price_history.any? %>
-          <ol class="divide-y divide-slate-100">
+          <ol class="pl-history-list">
             <% @price_history.each do |event| %>
-              <li class="grid gap-3 px-4 py-4 text-sm sm:px-6 md:grid-cols-2">
-                <div><strong><%= event.product&.name %></strong>
-                  <p class="catalog-hint"><%= l(event.created_at.in_time_zone, format: :short) %> · <%= event.actor&.display_name %></p>
+              <li class="pl-history-entry">
+                <div class="min-w-0">
+                  <strong class="break-words"><%= event.product&.name %></strong>
+                  <p class="catalog-hint">
+                    <%= l(event.created_at.in_time_zone, format: :short) %>
+                    <%= " · #{event.actor.display_name}" if event.actor %>
+                  </p>
                 </div>
-                <div><strong class="tabular-nums">
-                  <%= price_list_money(event.previous_price, event.currency) %>
-                  <span aria-label="<%= t('admin.price_lists_ui.changed_to') %>">→</span>
-                  <%= price_list_money(event.new_price, event.currency) %>
-                </strong><p class="catalog-hint break-words"><%= event.reason %></p></div>
+                <div class="min-w-0">
+                  <p class="pl-history-change break-words">
+                    <%= price_list_money(event.previous_price, event.currency) %>
+                    <span aria-label="<%= t('admin.price_lists_ui.changed_to') %>">→</span>
+                    <%= price_list_money(event.new_price, event.currency) %>
+                  </p>
+                  <p class="catalog-hint break-words"><%= event.reason %></p>
+                </div>
               </li>
             <% end %>
           </ol>
         <% else %>
-          <p class="catalog-card-body text-sm"><%= t('admin.catalog_design.no_price_history') %></p>
+          <p class="pl-empty-products"><%= t('admin.catalog_design.no_price_history') %></p>
         <% end %>
       </section>
+
       <% if @history.any? %>
-        <section class="catalog-card catalog-card-body">
-          <h2 class="font-jakarta font-bold"><%= t('admin.price_lists_ui.activity') %></h2>
-          <ol class="mt-2 divide-y divide-slate-100">
+        <section class="pl-panel" aria-labelledby="price-list-activity-heading">
+          <div class="pl-section-head">
+            <div class="pl-section-info">
+              <span class="pl-section-icon" aria-hidden="true"><%= delta_icon('clock', class: 'size-5') %></span>
+              <h2 id="price-list-activity-heading"><%= t('admin.price_lists_ui.activity') %></h2>
+            </div>
+          </div>
+          <ol class="pl-detail-activity">
             <% @history.each do |entry| %>
-              <li class="flex flex-wrap items-baseline justify-between gap-2 py-3 text-sm">
-                <div><strong><%= price_list_activity_label(entry) %></strong>
+              <li class="flex flex-wrap items-baseline justify-between gap-3 py-3 text-sm">
+                <div class="min-w-0">
+                  <strong class="text-slate-800"><%= price_list_activity_label(entry) %></strong>
                   <% if entry.event == 'price_list.item_retired' && entry.details['reason'].present? %>
-                    <p class="catalog-hint"><%= entry.details['reason'] %></p>
+                    <p class="catalog-hint break-words"><%= entry.details['reason'] %></p>
                   <% end %>
                 </div>
-                <span class="text-xs text-slate-600"><%= [l(entry.created_at.in_time_zone, format: :short), entry.actor&.display_name].compact.join(' · ') %></span>
+                <span class="text-xs text-slate-600">
+                  <%= [l(entry.created_at.in_time_zone, format: :short), entry.actor&.display_name].compact.join(' · ') %>
+                </span>
               </li>
             <% end %>
           </ol>
