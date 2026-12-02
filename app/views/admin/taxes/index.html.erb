@@ -11,7 +11,7 @@
       <% end %>
     <% end %>
   </header>
-  <%= render 'filters' if @unfiltered_count.positive? %>
+  <%= render 'filters' if catalog_filters_visible? %>
   <section class="catalog-list-directory promotion-directory" aria-labelledby="tax-results-title">
     <header class="promotion-directory-titlebar">
       <div class="min-w-0">
@@ -41,9 +41,9 @@
     <% else %>
       <div class="promotion-directory-empty">
         <span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:taxes) %></span>
-        <h3><%= tax_text(@unfiltered_count.positive? ? 'empty_filtered' : 'empty') %></h3>
-        <p><%= tax_text(@unfiltered_count.positive? ? 'empty_filtered_hint' : 'empty_hint') %></p>
-        <% if @unfiltered_count.positive? %>
+        <h3><%= tax_text(catalog_filters_visible? ? 'empty_filtered' : 'empty') %></h3>
+        <p><%= tax_text(catalog_filters_visible? ? 'empty_filtered_hint' : 'empty_hint') %></p>
+        <% if catalog_filters_visible? %>
           <%= link_to tax_text('clear_filters'), admin_taxes_path(tax_filters.slice(:sort, :direction, :per_page)), class: 'catalog-button' %>
         <% elsif policy(Tax).create? %>
           <%= link_to tax_text('new'), new_admin_tax_path, class: 'catalog-button catalog-button-primary' %>

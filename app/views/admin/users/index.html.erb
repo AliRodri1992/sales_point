@@ -46,7 +46,7 @@
 
   <% active_user_filters = %i[q user_type status role branch].filter { |key| params[key].present? } %>
   <% advanced_user_filters = %i[user_type role branch].count { |key| params[key].present? } %>
-  <% if @unfiltered_count.positive? %>
+  <% if catalog_filters_visible? %>
 <section class="promotion-directory-workspace" aria-labelledby="users-filters-title">
     <%= form_with url: admin_users_path, method: :get, role: 'search',
                   aria: { label: t('admin.users.ui.filters_title') },

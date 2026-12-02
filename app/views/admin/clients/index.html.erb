@@ -24,7 +24,7 @@
 <%= render 'stats' %>
 
 
-<% if @unfiltered_count.positive? %>
+<% if catalog_filters_visible? %>
 <section aria-labelledby="client-filters-title" class="mb-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
   <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
     <h2 id="client-filters-title" class="font-jakarta text-sm font-bold text-slate-900"><%= t('admin.clients.workspace.filters_title') %></h2>

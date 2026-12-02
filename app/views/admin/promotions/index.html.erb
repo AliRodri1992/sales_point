@@ -10,7 +10,7 @@
     <% end %>
   </header>
   <%= render 'metrics' %>
-  <%= render 'filters' if @unfiltered_count.positive? %>
+  <%= render 'filters' if catalog_filters_visible? %>
   <section id="campaign-results" class="catalog-list-directory promotion-directory" aria-labelledby="campaign-results-title">
     <header class="promotion-directory-titlebar">
       <div class="min-w-0">
@@ -41,14 +41,14 @@
     <% else %>
       <div class="promotion-directory-empty">
         <span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:promotions) %></span>
-        <% if @unfiltered_count.positive? %>
+        <% if catalog_filters_visible? %>
           <h3><%= campaign_text('directory.empty_title') %></h3>
           <p><%= campaign_text('directory.empty_hint') %></p>
         <% else %>
           <h3><%= campaign_text('directory.initial_empty_title') %></h3>
           <p><%= campaign_text('directory.initial_empty_hint') %></p>
         <% end %>
-        <% if @unfiltered_count.positive? %>
+        <% if catalog_filters_visible? %>
           <%= link_to campaign_text('directory.clear_filters'), admin_promotions_path(campaign_filters.slice(:sort, :direction, :per_page)), class: 'catalog-button' %>
         <% elsif policy(Promotion).create? %>
           <%= link_to campaign_text('new'), new_admin_promotion_path, class: 'catalog-button catalog-button-primary' %>

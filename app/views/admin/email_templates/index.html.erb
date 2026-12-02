@@ -25,7 +25,7 @@
   </header>
 
 
-  <% if @unfiltered_count.positive? || @filter_errors.present? %>
+  <% if catalog_filters_visible? || @filter_errors.present? %>
     <% advanced_keys = %w[category scope origin updated_from updated_to] %>
     <% advanced_count = advanced_keys.count { |key| params[key].present? } %>
     <section class="catalog-card promotion-directory-filters" aria-labelledby="email-template-filter-title">

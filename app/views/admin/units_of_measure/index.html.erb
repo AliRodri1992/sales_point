@@ -16,7 +16,7 @@
 <%= render 'stats' %>
 
 <div id="units_of_measure_filters">
-  <%= render 'filters' if @unfiltered_count.positive? %>
+  <%= render 'filters' if catalog_filters_visible? %>
 </div>
 
 <div id="units_of_measure_alert" aria-live="polite"></div>

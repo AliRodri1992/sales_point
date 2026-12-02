@@ -32,7 +32,7 @@
     <% end %>
   </section>
 
-  <%= render 'system_roles/directory_filters' if @unfiltered_count.positive? %>
+  <%= render 'system_roles/directory_filters' if catalog_filters_visible? %>
 
   <section class="role-directory-results promotion-directory" aria-labelledby="role-directory-results-heading">
     <div class="promotion-directory-titlebar">
@@ -44,7 +44,7 @@
         </div>
         <p class="mt-1 text-xs text-slate-500" aria-live="polite"><%= t("#{d}.roles.shown", shown: @system_roles.size, total: @total_count) %></p>
       </div>
-      <%= render 'system_roles/directory_sort' if @system_roles.any? %>
+      <%= render 'system_roles/directory_sort' if catalog_results_visible? %>
     </div>
     <div class="px-5 pb-4">
       <nav class="role-directory-tabs" aria-label="<%= t('admin.system_roles.lifecycle.filter_label') %>">
@@ -103,14 +103,14 @@
     <% else %>
       <div class="role-directory-empty" role="status">
         <span class="role-directory-empty-icon"><%= sidebar_empty_state_icon(:roles_permissions, class_name: 'size-6') %></span>
-        <h3 class="font-jakarta text-base font-bold text-slate-900"><%= t(@unfiltered_count.positive? ? 'admin.catalog_design.no_results' : @archived ? 'admin.system_roles.lifecycle.empty_archived_title' : "#{d}.roles.empty_title") %></h3>
+        <h3 class="font-jakarta text-base font-bold text-slate-900"><%= t(catalog_filters_visible? ? 'admin.catalog_design.no_results' : @archived ? 'admin.system_roles.lifecycle.empty_archived_title' : "#{d}.roles.empty_title") %></h3>
         <p class="text-sm text-slate-500"><%= t(@archived ? 'admin.system_roles.lifecycle.empty_archived_hint' : "#{d}.roles.empty_hint") %></p>
-        <% if @unfiltered_count.positive? %>
+        <% if catalog_filters_visible? %>
           <%= link_to t("#{d}.filters.clear"), system_roles_path(filter: @archived ? 'archived' : nil), class: 'catalog-button' %>
         <% end %>
       </div>
     <% end %>
-    <%= render 'system_roles/directory_pagination' if @system_roles.any? %>
+    <%= render 'system_roles/directory_pagination' if catalog_results_visible? %>
   </section>
 
   <%= render 'system_roles/create_modal', role: @new_system_role, open: false if @new_system_role %>

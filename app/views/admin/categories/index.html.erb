@@ -16,7 +16,7 @@
   </header>
 
   <div id="categories_filters">
-  <%= render 'filters' if @unfiltered_count.positive? %>
+  <%= render 'filters' if catalog_filters_visible? %>
 </div>
 
   <%= turbo_stream_from "categories_catalog_#{current_organization.id}" %>
