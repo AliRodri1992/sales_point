@@ -1240,14 +1240,26 @@ RSpec.describe 'Admin email templates', type: :request do
     expect(doc.at_css('turbo-frame#email_templates_list')).to be_present
   end
 
-  it 'renders compact accessible row actions without expanding the table row' do
-    create_template(organization:)
+  it 'omits the update column and exposes direct accessible row actions' do
+    template = create_template(organization:)
     get admin_email_templates_path
 
-    doc = Nokogiri::HTML(response.body)
-    expect(doc.at_css('[data-controller="email-template-actions"]')).to be_present
-    expect(doc.at_css('[data-email-template-actions-target="button"][aria-expanded="false"]')).to be_present
-    expect(doc.at_css('[data-email-template-actions-target="panel"][hidden]')).to be_present
+    table = Nokogiri::HTML(response.body).at_css('.email-template-directory table')
+    expect(table.css('thead th').size).to eq(7)
+    expect(table.css('thead th').map { |heading| heading.text.strip })
+      .not_to include(I18n.t('admin.email_templates.columns.updated'))
+    row = table.at_css('tbody tr')
+    expect(row.css('td').size).to eq(7)
+    expect(row.at_css('[data-controller="email-template-actions"]')).to be_nil
+    actions = row.at_css('.delta-table-actions')
+    archive = actions.at_css("form[action='#{archive_admin_email_template_path(template)}'] button")
+    expect(archive['class']).to include('delta-table-action--danger')
+    expect(archive.ancestors('[hidden]')).to be_empty
+    actions.css('a.delta-table-action, button.delta-table-action').each do |control|
+      expect(control['aria-label']).to be_present
+      expect(control['data-tooltip']).to be_present
+      expect(control.at_css('svg')).to be_present
+    end
   end
 
   it 'exposes authorized edit and archive actions from the catalog' do

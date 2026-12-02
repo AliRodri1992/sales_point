@@ -267,3 +267,8 @@
 - La ayuda muestra a Deltín en cada panel, con contenido específico y paridad de traducciones español/inglés/coreano.
 - Se añadieron pruebas de render de accesibilidad y presencia del asistente, así como cobertura de las traducciones.
 - **Estado: IMPLEMENTADO EN CÓDIGO.** Validación RSpec, RuboCop, i18n, navegador y CI del SHA de aceptación pendientes hasta disponer de resultados verificables.
+
+## Ajuste de tabla y acciones — 2026-12-02
+
+- **IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN:** retirar Actualización únicamente de la tabla del catálogo y exponer como iconos directos las operaciones del menú de tres puntos. Conservar la autorización Pundit, los métodos HTTP, confirmaciones, etiquetas es/en/ko y filtros/ordenamiento por fecha de actualización. Se reutiliza el contrato de acciones de Promociones.
+- Actualizadas las regresiones de solicitud y navegador móvil. No se dispone de checkout Rails ni navegador conectado para ejecutar RSpec/RuboCop localmente; verificar CI especializado y ancho de las filas en móvil.

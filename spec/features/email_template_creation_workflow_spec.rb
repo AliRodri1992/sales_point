@@ -65,13 +65,15 @@ RSpec.describe 'Email template creation workflow', type: :feature, js: true do
 
     expect(page).to have_css('table tbody tr', count: 1)
     expect(page).to have_css('table tbody tr a', text: 'Mobile notice')
+    expect(page).to have_css('table tbody tr .delta-table-action', count: 2)
+    expect(page).to have_no_css('[data-controller="email-template-actions"]', visible: :all)
     expect(page.evaluate_script(<<~JS)).to be(true)
       (() => {
         const table = document.querySelector('table')
         const labels = Array.from(table.querySelectorAll('.promotion-directory-mobile-label'))
         const visibleLabels = labels.filter(label => getComputedStyle(label).display !== 'none')
         return getComputedStyle(table).display === 'block' &&
-          visibleLabels.length >= 5 &&
+          visibleLabels.length >= 4 &&
           document.documentElement.scrollWidth <= window.innerWidth + 2
       })()
     JS

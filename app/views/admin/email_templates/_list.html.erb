@@ -60,7 +60,7 @@
       <table class="promotion-directory-table">
         <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
           <tr>
-            <% %w[name key locale scope state version updated actions].each do |column| %>
+            <% %w[name key locale scope state version actions].each do |column| %>
               <th scope="col" class="<%= 'delta-table-actions-heading' if column == 'actions' %> px-2 py-3.5 sm:px-4 <%= 'sticky right-0 z-10 bg-slate-50' if column == 'actions' %>"><%= t("admin.email_templates.columns.#{column}") %></th>
             <% end %>
           </tr>
@@ -92,7 +92,6 @@
                 <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset <%= tone %>"><%= t("admin.email_templates.status_labels.#{template.status}") %></span>
               </td>
               <td class="font-medium tabular-nums text-slate-700"><span class="promotion-directory-mobile-label"><%= t('admin.email_templates.columns.version') %></span><%= template.published_version&.version_number ? "v#{template.published_version.version_number}" : '—' %></td>
-              <td class="whitespace-nowrap text-xs text-slate-500"><span class="promotion-directory-mobile-label"><%= t('admin.email_templates.columns.updated') %></span><%= l(template.updated_at, format: :short) %></td>
               <td class="promotion-directory-actions">
                 <div class="catalog-list-row-actions promotion-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.email_templates.columns.actions') %>">
                   <%= link_to admin_email_template_path(template), data: { turbo_frame: '_top', tooltip: t('admin.email_templates.view') },
@@ -107,29 +106,13 @@
                       <%= promotion_icon('edit', class: 'size-4') %>
                     <% end %>
                   <% end %>
-                  <% if policy(template).personalize? || policy(template).deactivate? || policy(template).activate? ||
-                        policy(template).reactivate? || (policy(template).archive? && template.status != 'archived') %>
-                    <div data-controller="email-template-actions">
-                      <button type="button"
-                              data-email-template-actions-target="button"
-                              data-action="click->email-template-actions#toggle"
-                              aria-controls="email-template-actions-<%= template.id %>" aria-expanded="false"
-                              aria-label="<%= t('admin.email_templates.more_actions') %>"
-                              class="catalog-list-icon-button delta-table-action">
-                        <%= delta_icon('ellipsis-horizontal', class: 'size-5') %>
-                      </button>
-                      <div id="email-template-actions-<%= template.id %>"
-                           data-email-template-actions-target="panel" hidden
-                           class="fixed z-[100] w-52 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
-                        <div class="grid gap-1">
-                        <% if current_organization && policy(template).personalize? %>
+                  <% if current_organization && policy(template).personalize? %>
                     <%= button_to personalize_admin_email_template_path(template), method: :post,
                                   form: { data: { turbo_confirm: t('admin.email_templates.confirm_personalize', name: template.name), turbo_frame: '_top' } },
                                   data: { tooltip: t('admin.email_templates.personalize') },
                                   aria: { label: t('admin.email_templates.personalize_named', name: template.name) },
-                                  class: 'inline-flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100' do %>
+                                  class: 'catalog-list-icon-button delta-table-action' do %>
                       <%= delta_icon('document-text', class: 'size-4') %>
-                      <span><%= t('admin.email_templates.personalize') %></span>
                     <% end %>
                   <% end %>
                   <% if policy(template).deactivate? %>
@@ -137,9 +120,8 @@
                                   form: { data: { turbo_confirm: t('admin.email_templates.confirm_deactivate'), turbo_frame: '_top' } },
                                   data: { tooltip: t('admin.email_templates.deactivate') },
                                   aria: { label: t('admin.email_templates.deactivate_named', name: template.name) },
-                                  class: 'inline-flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100' do %>
+                                  class: 'catalog-list-icon-button delta-table-action' do %>
                       <%= delta_icon('archive-box-arrow-down', class: 'size-4') %>
-                      <span><%= t('admin.email_templates.deactivate') %></span>
                     <% end %>
                   <% end %>
                   <% if policy(template).activate? %>
@@ -147,9 +129,8 @@
                                   form: { data: { turbo_confirm: t('admin.email_templates.confirm_activate'), turbo_frame: '_top' } },
                                   data: { tooltip: t('admin.email_templates.activate') },
                                   aria: { label: t('admin.email_templates.activate_named', name: template.name) },
-                                  class: 'inline-flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100' do %>
+                                  class: 'catalog-list-icon-button delta-table-action' do %>
                       <%= delta_icon('arrow-path', class: 'size-4') %>
-                      <span><%= t('admin.email_templates.activate') %></span>
                     <% end %>
                   <% end %>
                   <% if policy(template).archive? && template.status != 'archived' %>
@@ -157,9 +138,8 @@
                                   form: { data: { turbo_confirm: t('admin.email_templates.confirm_archive'), turbo_frame: '_top' } },
                                   data: { tooltip: t('admin.email_templates.archive') },
                                   aria: { label: t('admin.email_templates.archive_named', name: template.name) },
-                                  class: 'inline-flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100' do %>
-                      <%= delta_icon('archive-box', class: 'size-4') %>
-                      <span><%= t('admin.email_templates.archive') %></span>
+                                  class: 'catalog-list-icon-button catalog-list-icon-button--danger delta-table-action delta-table-action--danger' do %>
+                      <%= promotion_icon('archive', class: 'size-4') %>
                     <% end %>
                   <% end %>
                   <% if policy(template).reactivate? %>
@@ -167,14 +147,9 @@
                                   form: { data: { turbo_confirm: t('admin.email_templates.confirm_reactivate'), turbo_frame: '_top' } },
                                   data: { tooltip: t('admin.email_templates.reactivate') },
                                   aria: { label: t('admin.email_templates.reactivate_named', name: template.name) },
-                                  class: 'inline-flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100' do %>
+                                  class: 'catalog-list-icon-button delta-table-action' do %>
                       <%= delta_icon('arrow-path', class: 'size-4') %>
-                      <span><%= t('admin.email_templates.reactivate') %></span>
                     <% end %>
-                  <% end %>
-                        </div>
-                      </div>
-                    </div>
                   <% end %>
                 </div>
               </td>
