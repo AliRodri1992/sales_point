@@ -50,7 +50,7 @@
 .translations-status--changed,.translations-status--missing,.translations-status--queued,.translations-status--running { background:#fffbeb; color:#92400e; }
 .translations-status--failed,.translations-status--removed { background:#fff1f2; color:#9f1239; }
 .translations-history-table { min-width:720px; table-layout:auto; }
-.translations-history-table .catalog-list-icon-button { display:inline-grid; place-items:center; width:44px; height:44px; border:1px solid #e2e8f0; border-radius:.5rem; background:#fff; color:#475569; }
+.translations-history-table .catalog-list-icon-button:not(.delta-table-action) { display:inline-grid; place-items:center; width:44px; height:44px; border:1px solid #e2e8f0; border-radius:.5rem; background:#fff; color:#475569; }
 .translations-pagination { border-top:1px solid #f1f5f9; }
 .translations-page-number,.translations-pagination .languages-pagination-arrow { border:1px solid #e2e8f0; border-radius:.5rem; background:#fff; color:#475569; font-size:.75rem; font-weight:650; }
 .translations-pagination [aria-current="page"] { color:#fff; }

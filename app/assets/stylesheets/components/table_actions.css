@@ -1,6 +1,6 @@
 /* Single visual contract for directory actions, derived from Promotions.
    Views retain their own authorization, routes, labels and confirmation data. */
-.delta-table-actions {
+:is(.delta-table-actions, .catalog-list-row-actions) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -66,8 +66,12 @@ summary.delta-table-action::-webkit-details-marker { display: none; }
 table tbody td:has(> .delta-table-actions),
 table tbody td:has(> .catalog-list-row-actions),
 table tbody td:has(> .delta-table-action) {
-  text-align: center;
+  text-align: center !important;
   padding-inline: .75rem !important;
+}
+table tbody td > :is(.delta-table-actions, .catalog-list-row-actions) {
+  width: 100%;
+  margin-inline: auto;
 }
 .delta-table-actions-heading {
   text-align: center;
