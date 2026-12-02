@@ -1,0 +1,25 @@
+{
+  "en": {
+    "admin": {
+      "inventory": {
+        "directory_help": {
+          "label": "Help: %{title}",
+          "close": "Close help",
+          "how_to": "How to use it",
+          "deltin_alt": "Deltin",
+          "showing": "Showing %{shown} of %{total} inventory records",
+          "filters": {
+            "purpose": "Find stock by product or stock status.",
+            "usage": "Open advanced filters to select a branch or tracking mode.",
+            "example": "Example: find low-stock products at a branch."
+          },
+          "directory": {
+            "purpose": "Review stock in your authorized branches.",
+            "usage": "Sort records and open available inventory management actions.",
+            "example": "Example: sort stock from lowest to highest."
+          }
+        }
+      }
+    }
+  }
+}

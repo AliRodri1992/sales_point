@@ -1,0 +1,25 @@
+{
+  "es": {
+    "admin": {
+      "inventory": {
+        "directory_help": {
+          "label": "Ayuda: %{title}",
+          "close": "Cerrar ayuda",
+          "how_to": "Cómo utilizarlo",
+          "deltin_alt": "Deltin",
+          "showing": "Mostrando %{shown} de %{total} registros de inventario",
+          "filters": {
+            "purpose": "Localiza existencias por producto o estado de stock.",
+            "usage": "Abre los filtros avanzados para elegir sucursal o seguimiento.",
+            "example": "Ejemplo: consulta productos con stock bajo en una sucursal."
+          },
+          "directory": {
+            "purpose": "Consulta las existencias de tus sucursales autorizadas.",
+            "usage": "Ordena los registros y abre la gestión de inventario disponible.",
+            "example": "Ejemplo: ordena por existencias de menor a mayor."
+          }
+        }
+      }
+    }
+  }
+}

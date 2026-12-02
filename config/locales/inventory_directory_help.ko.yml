@@ -1,0 +1,25 @@
+{
+  "ko": {
+    "admin": {
+      "inventory": {
+        "directory_help": {
+          "label": "도움말: %{title}",
+          "close": "도움말 닫기",
+          "how_to": "사용 방법",
+          "deltin_alt": "Deltin",
+          "showing": "재고 %{total}개 중 %{shown}개 표시",
+          "filters": {
+            "purpose": "상품 또는 재고 상태로 검색합니다.",
+            "usage": "고급 필터에서 지점 또는 추적 방식을 선택합니다.",
+            "example": "예: 지점의 부족 재고 상품을 조회합니다."
+          },
+          "directory": {
+            "purpose": "권한이 있는 지점의 재고를 확인합니다.",
+            "usage": "목록을 정렬하고 가능한 재고 관리 작업을 실행합니다.",
+            "example": "예: 재고 수량을 오름차순으로 정렬합니다."
+          }
+        }
+      }
+    }
+  }
+}

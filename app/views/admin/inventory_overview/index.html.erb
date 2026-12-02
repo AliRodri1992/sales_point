@@ -1,5 +1,5 @@
 <% content_for :title, t('admin.inventory.overview_title') %>
-<div class="mx-auto max-w-[1480px] space-y-6 pb-10">
+<div class="mx-auto max-w-[1480px] space-y-6 pb-10 promotion-directory-workspace">
   <header class="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
     <div class="flex items-start gap-4">
       <span class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
@@ -36,100 +36,33 @@
     <% end %>
   </section>
 
-  <% if @unfiltered_count.positive? %>
-<section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="inventory-filter-title">
-    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-      <div>
-        <h2 id="inventory-filter-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.inventory.filters.title') %></h2>
-        <p class="mt-1 text-xs text-slate-500"><%= t('admin.inventory.filters.hint') %></p>
-      </div>
-      <% if @filters.except('sort').values.any?(&:present?) %>
-        <%= link_to t('admin.inventory.actions.clear'), admin_inventory_overview_path, class: 'text-sm font-semibold text-emerald-700 hover:underline' %>
-      <% end %>
-    </div>
-    <%= form_with url: admin_inventory_overview_path, method: :get,
-                  data: { controller: 'inventory-search' },
-                  class: 'space-y-4' do %>
-      <div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(180px,230px)_auto] md:items-end">
-        <div>
-          <label for="inventory-search" class="mb-1.5 block text-sm font-semibold text-slate-700"><%= t('admin.inventory.filters.search') %></label>
-          <%= search_field_tag :search, @filters['search'], id: 'inventory-search',
-                               maxlength: 120, autocomplete: 'off',
-                               placeholder: t('admin.inventory.filters.search_placeholder'),
-                               data: { action: 'input->inventory-search#schedule compositionstart->inventory-search#compositionStart compositionend->inventory-search#compositionEnd' },
-                               class: 'w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-100' %>
-        </div>
-        <div>
-          <label for="inventory-branch" class="mb-1.5 block text-sm font-semibold text-slate-700"><%= t('admin.inventory.filters.branch') %></label>
-          <div data-controller="delta-select" data-searchable="true">
-            <%= select_tag :branch_id, options_for_select([[t('admin.inventory.filters.all_branches'), ''], *@branches.map { |branch| [branch.name, branch.id] }], @filters['branch_id']),
-                           id: 'inventory-branch', data: { action: 'change->inventory-search#change' },
-                           class: 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm' %>
-          </div>
-        </div>
-        <button type="submit" class="catalog-button catalog-button-primary inline-flex h-10 items-center justify-center gap-2 px-4">
-          <%= delta_icon('magnifying-glass', class: 'size-4') %>
-          <%= t('admin.inventory.actions.apply') %>
-        </button>
-      </div>
-      <details class="group rounded-xl border border-slate-200 bg-slate-50/70 p-4" <%= 'open' if @filters['status'].present? || @filters['tracking'].present? || @filters['sort'] != 'product' %>>
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-slate-700">
-          <span class="inline-flex items-center gap-2"><%= delta_icon('adjustments-horizontal', class: 'size-4') %><%= t('admin.inventory.filters.advanced') %></span>
-          <%= delta_icon('arrow-down', class: 'size-4 transition group-open:rotate-180') %>
-        </summary>
-        <div class="mt-4 grid gap-3 md:grid-cols-3">
-          <div>
-            <label for="inventory-status" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.inventory.filters.status') %></label>
-            <%= select_tag :status, options_for_select([[t('admin.inventory.filters.any_status'), ''], *%w[available low out].map { |value| [t("admin.inventory.stock_statuses.#{value}"), value] }], @filters['status']),
-                           id: 'inventory-status', data: { action: 'change->inventory-search#change' },
-                           class: 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm' %>
-          </div>
-          <div>
-            <label for="inventory-tracking" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.inventory.filters.tracking') %></label>
-            <%= select_tag :tracking, options_for_select([[t('admin.inventory.filters.any_tracking'), ''], *%w[none lot serial].map { |value| [t("admin.inventory.tracking_modes.#{value}"), value] }], @filters['tracking']),
-                           id: 'inventory-tracking', data: { action: 'change->inventory-search#change' },
-                           class: 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm' %>
-          </div>
-          <% if @inventories.any? %>
-          <div>
-            <label for="inventory-sort" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.inventory.filters.sort') %></label>
-            <%= select_tag :sort, options_for_select(%w[product branch stock_asc stock_desc updated].map { |value| [t("admin.inventory.sorts.#{value}"), value] }, @filters['sort']),
-                           id: 'inventory-sort', data: { action: 'change->inventory-search#change' },
-                           class: 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm' %>
-          </div>
-          <% end %>
-        </div>
-      </details>
-    <% end %>
-    <% active_filters = @filters.except('sort').select { |_, value| value.present? } %>
-    <% if active_filters.any? %>
-      <div class="mt-4 flex flex-wrap items-center gap-2" aria-label="<%= t('admin.inventory.filters.active') %>">
-        <span class="text-xs font-semibold text-slate-500"><%= t('admin.inventory.filters.active') %>:</span>
-        <% active_filters.each do |key, value| %>
-          <% label = case key
-                     when 'branch_id' then @branches.find { |branch| branch.id.to_s == value }&.name
-                     when 'status' then t("admin.inventory.stock_statuses.#{value}")
-                     when 'tracking' then t("admin.inventory.tracking_modes.#{value}")
-                     else value
-                     end %>
-          <%= link_to admin_inventory_overview_path(request.query_parameters.except(key, 'page')),
-                      class: 'inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100',
-                      aria: { label: t('admin.inventory.filters.remove', filter: t("admin.inventory.filters.#{key == 'branch_id' ? 'branch' : key}")) } do %>
-            <%= label %><span aria-hidden="true">×</span>
-          <% end %>
-        <% end %>
-      </div>
-    <% end %>
-  </section>
-<% end %>
+  <%= render 'filters' if @unfiltered_count.positive? %>
 
-  <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="inventory-results-title">
-    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-4">
-      <h2 id="inventory-results-title" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.inventory.results', count: @total_count) %></h2>
+  <section class="catalog-list-directory promotion-directory" aria-labelledby="inventory-results-title">
+    <header class="promotion-directory-titlebar">
+      <div class="min-w-0">
+        <div class="promotion-directory-title">
+          <h2 id="inventory-results-title"><%= t('admin.inventory.results', count: @total_count) %></h2>
+          <%= render 'admin/shared/deltin_section_help', section: 'directory', title: t('admin.inventory.overview_title'),
+                     translation_scope: 'admin.inventory.directory_help', dom_prefix: 'inventory' %>
+        </div>
+        <p aria-live="polite"><%= t('admin.inventory.directory_help.showing', shown: @inventories.size, total: @total_count) %></p>
+      </div>
       <% if @inventories.any? %>
-        <span class="text-xs text-slate-500"><%= t('admin.inventory.page', current: @current_page, total: @total_pages) %></span>
+        <%= form_with url: admin_inventory_overview_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory' } do %>
+          <% @filters.except('sort').each do |key, value| %>
+            <%= hidden_field_tag key, value, id: nil if value.present? %>
+          <% end %>
+          <%= hidden_field_tag :per_page, @per_page, id: nil %>
+          <%= label_tag 'inventory-sort', t('admin.inventory.filters.sort') %>
+          <div class="min-w-0" data-controller="delta-select">
+            <%= select_tag :sort, options_for_select(%w[product branch stock_asc stock_desc updated].map { |value| [t("admin.inventory.sorts.#{value}"), value] }, @filters['sort']),
+                           id: 'inventory-sort', data: { action: 'change->promotion-directory#sort' } %>
+          </div>
+          <noscript><%= button_tag t('admin.inventory.actions.apply'), name: nil, class: 'catalog-button' %></noscript>
+        <% end %>
       <% end %>
-    </div>
+    </header>
     <% if @inventories.any? %>
       <div class="overflow-x-auto">
         <table class="min-w-[860px] w-full text-left text-sm">
