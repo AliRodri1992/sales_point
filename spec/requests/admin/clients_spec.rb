@@ -68,6 +68,25 @@ RSpec.describe 'Admin clients', type: :request do
       expect(response.body).to include('Inactive Client')
     end
 
+    it 'places the Deltin directory helper next to the registered clients heading' do
+      create(:client, organization:)
+      get admin_clients_path
+
+      document = Nokogiri::HTML(response.body)
+      heading = document.at_css('#clients-directory-title')
+      helper = document.at_css('[aria-controls="clients-help-directory"]')
+      expect(heading).to be_present
+      expect(helper).to be_present
+      expect(helper.parent.parent).to eq(heading.parent)
+      expect(document.at_css('.promotion-directory-titlebar .promotion-directory-sort')).to be_present
+      expect(document.css('[aria-controls="clients-help-directory"]').size).to eq(1)
+
+      get admin_clients_path, params: { search: 'missing-client-12345' }
+      filtered = Nokogiri::HTML(response.body)
+      expect(filtered.at_css('.promotion-directory-title [aria-controls="clients-help-directory"]')).to be_present
+      expect(filtered.at_css('.promotion-directory-sort')).to be_nil
+    end
+
     it 'sorts clients by name' do
       create(:client, organization:, name: 'Zulu Client')
       create(:client, organization:, name: 'Alpha Client')

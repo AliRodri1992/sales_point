@@ -4,16 +4,14 @@
       <div class="promotion-directory-title">
         <h2 id="clients-directory-title"><%= t('admin.clients.index.card_title') %></h2>
         <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
+        <%= render 'section_help', section: 'directory', title: t('admin.clients.index.card_title') %>
       </div>
       <p role="status" aria-live="polite"><%= t('admin.clients.index.total_count', count: @total_count) %></p>
       <% if catalog_results_visible? %>
         <p><%= t('admin.catalog_directory.showing', count: clients.size) %></p>
       <% end %>
     </div>
-    <div class="flex min-w-0 flex-wrap items-center justify-end gap-2">
-      <%= render 'directory_sort' if catalog_results_visible? %>
-      <%= render 'section_help', section: 'directory', title: t('admin.clients.index.card_title') %>
-    </div>
+    <%= render 'directory_sort' if catalog_results_visible? %>
   </header>
 
   <% if clients.any? %>

@@ -67,3 +67,10 @@ Se publicaron las siguientes medidas sin recrear ni eliminar la base de datos:
 
 ## Homologación de controles del directorio y Deltín — 2026-12-02
 Se reutiliza el contexto CSS de Promociones, filtros avanzados (crédito, RFC, régimen fiscal), chips removibles, selector de orden con SVG original, paginación compartida y panel Deltín en directorio, alta, edición y detalle. Se mantiene la navegación GET de filtros y se unifica la navegación de orden/página a nivel superior para conservar el estado de los filtros y URL. La baja Turbo de la último cliente del catálogo oculta filtros; permanece la recuperación cuando no hay coincidencias. Se conserva ClientFilter, permisos, aislamiento y tabla móvil desplazable, sin modificar KPI ni negocio. Se actualizan pruebas con fixtures explícitos y controles nuevos. Estado IMPLEMENTADO, NO CERRADO: CI y aceptación visual pendientes.
+
+## Posición del helper de «Clientes registrados» — 2026-12-02
+
+- **Hallazgo CLIENTS-011 · P3 · UX:** el helper `clients-help-directory` estaba a la derecha del encabezado del directorio, después del selector de ordenamiento, a diferencia de las demás pantallas de catálogo.
+- **Corrección IMPLEMENTADA:** el helper se reubicó dentro de `.promotion-directory-title`, junto a `#clients-directory-title` y al contador. El selector `_directory_sort` continúa independiente y conserva el contrato de visibilidad en estados vacíos.
+- No se cambió el partial `admin/shared/deltin_section_help`, sus traducciones ni su controlador JavaScript.
+- **Regresión agregada:** prueba de request para verificar el parentesco del helper con el título, presencia única y estado sin coincidencias; escenario de navegador a 1440/390/320 px y apertura con Deltín. Pendiente verificar el resultado de CI y revisión visual en el SHA de aceptación.

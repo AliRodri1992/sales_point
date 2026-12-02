@@ -73,6 +73,21 @@ RSpec.describe 'Clients directory UX', type: :feature, js: true do
     expect(page).to have_css('#clients-active-filters')
   end
 
+  scenario 'keeps the registered-clients Deltin helper beside its heading on mobile and desktop' do
+    create(:client, organization:, name: 'Help placement client')
+
+    [1440, 390, 320].each do |width|
+      page.driver.browser.manage.window.resize_to(width, 900)
+      visit admin_clients_path
+      expect(page).to have_css('.promotion-directory-title #clients-directory-title')
+      expect(page).to have_css('.promotion-directory-title [aria-controls="clients-help-directory"]', count: 1)
+      expect(page).to have_css('.promotion-directory-titlebar .promotion-directory-sort')
+      expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
+    end
+    find('.promotion-directory-title [aria-controls="clients-help-directory"]').click
+    expect(page).to have_css('#clients-help-directory .languages-help-mascot', visible: true)
+  end
+
   scenario 'keeps recovery filters only when an existing catalogue has no matches' do
     visit admin_clients_path
     expect(page).to have_no_css('#clients-filter-form')
