@@ -3,7 +3,7 @@
 .delta-table-actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   flex-wrap: wrap;
   gap: .375rem;
 }
@@ -55,10 +55,24 @@
   .delta-table-actions .delta-table-action { transition: none; }
 }
 
-/* Center the column label independently of the position of row controls. */
+/* Keep headings and actual action groups on the same centered axis.
+   The shared alignment takes precedence over legacy module and utility classes. */
+:is(.delta-table-actions, .catalog-list-row-actions) {
+  justify-content: center !important;
+}
+table tbody td:has(> .delta-table-actions),
+table tbody td:has(> .catalog-list-row-actions) {
+  text-align: center;
+  padding-inline: .75rem !important;
+}
+.promotion-directory-actions > .promotion-directory-mobile-label {
+  text-align: center;
+}
+
 table thead th.delta-table-actions-heading,
 table thead th.catalog-list-actions-heading,
 table thead th.categories-actions-heading,
 table thead th.branch-actions-heading {
   text-align: center !important;
+  padding-inline: .75rem !important;
 }

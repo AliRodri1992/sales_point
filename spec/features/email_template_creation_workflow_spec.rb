@@ -74,7 +74,33 @@ RSpec.describe 'Email template creation workflow', type: :feature, js: true do
         const visibleLabels = labels.filter(label => getComputedStyle(label).display !== 'none')
         return getComputedStyle(table).display === 'block' &&
           visibleLabels.length >= 4 &&
+          getComputedStyle(table.querySelector('.delta-table-actions')).justifyContent === 'center' &&
           document.documentElement.scrollWidth <= window.innerWidth + 2
+      })()
+    JS
+  end
+
+  scenario 'centers the email catalog actions under the heading on desktop' do
+    EmailTemplate.create!(
+      organization:, key: 'centered_notice', name: 'Centered notice', locale: 'en',
+      category: 'notifications', status: 'draft', enabled: false,
+      subject: 'Notice', html_body: '<p>Notice</p>', text_body: 'Notice'
+    )
+    page.driver.browser.manage.window.resize_to(1440, 900)
+    visit admin_email_templates_path
+
+    expect(page).to have_css('.email-template-directory .delta-table-actions-heading')
+    expect(page.evaluate_script(<<~JS)).to be(true)
+      (() => {
+        const heading = document.querySelector('.email-template-directory .delta-table-actions-heading')
+        const group = document.querySelector('.email-template-directory tbody .delta-table-actions')
+        const controls = Array.from(group.querySelectorAll('.delta-table-action'))
+        const bounds = controls.map(control => control.getBoundingClientRect())
+        const center = (Math.min(...bounds.map(rect => rect.left)) + Math.max(...bounds.map(rect => rect.right))) / 2
+        const cell = group.closest('td').getBoundingClientRect()
+        return getComputedStyle(heading).textAlign === 'center' &&
+          getComputedStyle(group).justifyContent === 'center' &&
+          Math.abs(center - (cell.left + cell.width / 2)) <= 2
       })()
     JS
   end

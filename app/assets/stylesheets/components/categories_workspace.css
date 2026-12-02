@@ -53,8 +53,8 @@
 :is(.categories-description, .catalog-list-description) {color:#475569;font-size:.78125rem;line-height:1.55;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:360px}
 :is(.categories-status, .catalog-list-status) {display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:.3rem .7rem;background:#ecfdf5;color:#047857;font-size:.6875rem;font-weight:700;white-space:nowrap}
 :is(.categories-status--inactive, .catalog-list-status--inactive) {background:#f1f5f9;color:#475569}
-:is(.categories-actions-heading, .catalog-list-actions-heading) {text-align:right}
-:is(.categories-row-actions, .catalog-list-row-actions) {display:flex;align-items:center;justify-content:flex-end;gap:.25rem}
+:is(.categories-actions-heading, .catalog-list-actions-heading) {text-align:center}
+:is(.categories-row-actions, .catalog-list-row-actions) {display:flex;align-items:center;justify-content:center;gap:.375rem}
 :is(.categories-icon-button, .catalog-list-icon-button) {display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;border:1px solid transparent;border-radius:.625rem;color:#475569;background:transparent}
 :is(.categories-icon-button, .catalog-list-icon-button):hover {background:var(--brand-light,#ecfdf5);color:var(--brand-on-white,#047857)}
 :is(.categories-icon-button--danger, .catalog-list-icon-button--danger):hover {background:#fff1f2;color:#be123c}

@@ -256,7 +256,7 @@
   background: currentColor;
 }
 .languages-directory-workspace .languages-directory-table .languages-directory-actions-cell { min-width: 164px; }
-.languages-directory-workspace .languages-mobile-card-footer .languages-row-actions { margin-left: auto; }
+.languages-directory-workspace .languages-mobile-card-footer .languages-row-actions { margin-inline: auto; }
 
 @media (max-width: 1099px) {
   .languages-directory-workspace .languages-mobile-list {

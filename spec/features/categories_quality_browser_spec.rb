@@ -20,6 +20,26 @@ RSpec.describe 'Categories modal workflows', type: :feature, js: true do
     page.driver.browser.manage.window.resize_to(1400, 900)
   end
 
+  scenario 'centers directory action headings and controls at desktop and mobile widths' do
+    create(:category, organization:, name: 'Centered actions')
+    visit admin_categories_path
+
+    [1440, 390].each do |width|
+      page.driver.browser.manage.window.resize_to(width, 900)
+      expect(page).to have_css('.delta-table-actions')
+      expect(page.evaluate_script(<<~JS)).to be(true)
+        (() => {
+          const visible = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== 'hidden'
+          const groups = Array.from(document.querySelectorAll('.delta-table-actions')).filter(visible)
+          const headings = Array.from(document.querySelectorAll('th.delta-table-actions-heading')).filter(visible)
+          return groups.length > 0 &&
+            groups.every(group => getComputedStyle(group).justifyContent === 'center') &&
+            headings.every(heading => getComputedStyle(heading).textAlign === 'center')
+        })()
+      JS
+    end
+  end
+
   scenario 'shows a SweetAlert warning and retains the category and filters when removal is blocked' do
     category = create(:category, organization:, name: 'Groceries', code: 'groceries')
     create(:product, organization:, category:)
