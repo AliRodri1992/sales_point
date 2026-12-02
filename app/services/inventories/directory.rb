@@ -17,6 +17,25 @@ module Inventories
       "LOWER(COALESCE(products.barcode, '')) LIKE :query"
     ].join(' OR ').freeze
 
+    def self.sort_direction(sort, direction)
+      return direction if %w[asc desc].include?(direction)
+
+      %w[stock_desc updated].include?(sort) ? 'desc' : 'asc'
+    end
+
+    def self.order(scope, filters, include_branch: false)
+      direction = sort_direction(filters['sort'], filters['direction']).upcase
+      columns = case filters['sort']
+                when 'stock', 'stock_asc', 'stock_desc' then ["inventories.stock #{direction}", 'products.name ASC']
+                when 'updated' then ["inventories.updated_at #{direction}"]
+                when 'branch' then include_branch ? ["branches.name #{direction}", 'products.name ASC'] : ["products.name #{direction}"]
+                else ["products.name #{direction}"]
+                end
+      columns << 'branches.name ASC' if include_branch && filters['sort'] == 'product'
+      columns << 'inventories.id ASC'
+      scope.order(Arel.sql(columns.join(', ')))
+    end
+
     def self.summary(scope)
       {
         records: scope.count,

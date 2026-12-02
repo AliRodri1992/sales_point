@@ -17,7 +17,9 @@
             "purpose": "Review stock in your authorized branches.",
             "usage": "Sort records and open available inventory management actions.",
             "example": "Example: sort stock from lowest to highest."
-          }
+          },
+          "title": "Inventory directory",
+          "rows_per_page": "Rows per page"
         }
       }
     }

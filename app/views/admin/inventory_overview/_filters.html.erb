@@ -1,6 +1,6 @@
-<% chips = @filters.except('sort').select { |_, value| value.present? } %>
+<% chips = filters.except('sort', 'direction').select { |_, value| value.present? } %>
 <% advanced_count = chips.except('search', 'status').size %>
-<%= form_with url: admin_inventory_overview_path, method: :get,
+<%= form_with url: filter_path, method: :get,
               class: 'catalog-card promotion-directory-filters', role: 'search',
               aria: { label: t('admin.inventory.filters.title') },
               data: { controller: 'inventory-search' } do %>
@@ -9,14 +9,15 @@
     <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.inventory.filters.title'),
                translation_scope: 'admin.inventory.directory_help', dom_prefix: 'inventory' %>
   </div>
-  <%= hidden_field_tag :sort, @filters['sort'], id: nil %>
+  <%= hidden_field_tag :sort, filters['sort'], id: nil %>
+  <%= hidden_field_tag :direction, filters['direction'], id: nil %>
   <%= hidden_field_tag :per_page, @per_page, id: nil %>
   <div class="promotion-filter-grid">
     <div class="catalog-field promotion-filter-search">
       <%= label_tag 'inventory-search', t('admin.inventory.filters.search') %>
       <div class="promotion-search-wrap">
         <%= promotion_icon('search', class: 'size-4') %>
-        <%= search_field_tag :search, @filters['search'], id: 'inventory-search', maxlength: 120, autocomplete: 'off',
+        <%= search_field_tag :search, filters['search'], id: 'inventory-search', maxlength: 120, autocomplete: 'off',
                              placeholder: t('admin.inventory.filters.search_placeholder'),
                              data: { action: 'input->inventory-search#schedule compositionstart->inventory-search#compositionStart compositionend->inventory-search#compositionEnd' } %>
       </div>
@@ -24,7 +25,7 @@
     <div class="catalog-field promotion-filter-status">
       <%= label_tag 'inventory-status', t('admin.inventory.filters.status') %>
       <div data-controller="delta-select">
-        <%= select_tag :status, options_for_select([[t('admin.inventory.filters.any_status'), ''], *%w[available low out].map { |value| [t("admin.inventory.stock_statuses.#{value}"), value] }], @filters['status']),
+        <%= select_tag :status, options_for_select([[t('admin.inventory.filters.any_status'), ''], *%w[available low out].map { |value| [t("admin.inventory.stock_statuses.#{value}"), value] }], filters['status']),
                        id: 'inventory-status', data: { action: 'change->inventory-search#change' } %>
       </div>
     </div>
@@ -38,17 +39,19 @@
       <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.search') %>
     <% end %>
     <div class="promotion-advanced-fields" id="inventory-advanced-fields">
+      <% if local_assigns[:show_branch] %>
       <div class="catalog-field">
         <%= label_tag 'inventory-branch', t('admin.inventory.filters.branch') %>
         <div data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= t('admin.catalog_design.search') %>">
-          <%= select_tag :branch_id, options_for_select([[t('admin.inventory.filters.all_branches'), ''], *@branches.map { |branch| [branch.name, branch.id] }], @filters['branch_id']),
+          <%= select_tag :branch_id, options_for_select([[t('admin.inventory.filters.all_branches'), ''], *@branches.map { |branch| [branch.name, branch.id] }], filters['branch_id']),
                          id: 'inventory-branch', data: { action: 'change->inventory-search#change' } %>
         </div>
       </div>
+      <% end %>
       <div class="catalog-field">
         <%= label_tag 'inventory-tracking', t('admin.inventory.filters.tracking') %>
         <div data-controller="delta-select">
-          <%= select_tag :tracking, options_for_select([[t('admin.inventory.filters.any_tracking'), ''], *%w[none lot serial].map { |value| [t("admin.inventory.tracking_modes.#{value}"), value] }], @filters['tracking']),
+          <%= select_tag :tracking, options_for_select([[t('admin.inventory.filters.any_tracking'), ''], *%w[none lot serial].map { |value| [t("admin.inventory.tracking_modes.#{value}"), value] }], filters['tracking']),
                          id: 'inventory-tracking', data: { action: 'change->inventory-search#change' } %>
         </div>
       </div>
@@ -64,12 +67,12 @@
                      when 'tracking' then t("admin.inventory.tracking_modes.#{value}")
                      else value
                      end %>
-        <%= link_to admin_inventory_overview_path(request.query_parameters.except(key, 'page')),
+        <%= link_to url_for(request.query_parameters.except(key, 'page').merge(action: 'index')),
                     class: 'promotion-filter-chip', aria: { label: t('admin.inventory.filters.remove', filter: field) } do %>
           <span><%= field %>: <%= display %></span><%= promotion_icon('x', class: 'size-3') %>
         <% end %>
       <% end %>
-      <%= link_to t('admin.inventory.actions.clear'), admin_inventory_overview_path(sort: @filters['sort'], per_page: @per_page), class: 'promotion-filter-clear' %>
+      <%= link_to t('admin.inventory.actions.clear'), url_for(action: 'index', sort: filters['sort'], direction: filters['direction'], per_page: @per_page), class: 'promotion-filter-clear' %>
     </nav>
   <% end %>
 <% end %>

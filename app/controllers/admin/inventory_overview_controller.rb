@@ -7,8 +7,8 @@ module Admin
     layout 'admin_dashboard'
     before_action :authenticate_user!
 
-    FILTERS = %w[search branch_id status tracking sort].freeze
-    SORTS = %w[product branch stock_asc stock_desc updated].freeze
+    FILTERS = %w[search branch_id status tracking sort direction].freeze
+    SORTS = %w[product branch stock stock_asc stock_desc updated].freeze
 
     def index
       authorize Inventory, :index?
@@ -46,6 +46,7 @@ module Admin
       @filters['status'] = '' unless Inventories::Directory::STOCK_STATUSES.include?(@filters['status'])
       @filters['tracking'] = '' unless Inventories::Directory::TRACKING_MODES.include?(@filters['tracking'])
       @filters['sort'] = 'product' unless SORTS.include?(@filters['sort'])
+      @filters['direction'] = Inventories::Directory.sort_direction(@filters['sort'], @filters['direction'])
     end
 
     def base_scope
@@ -62,14 +63,7 @@ module Admin
     end
 
     def ordered(scope)
-      order = case @filters['sort']
-              when 'branch' then 'branches.name ASC, products.name ASC'
-              when 'stock_asc' then 'inventories.stock ASC, products.name ASC'
-              when 'stock_desc' then 'inventories.stock DESC, products.name ASC'
-              when 'updated' then 'inventories.updated_at DESC'
-              else 'products.name ASC, branches.name ASC'
-              end
-      scope.order(Arel.sql(order)).order('inventories.id ASC')
+      Inventories::Directory.order(scope, @filters, include_branch: true)
     end
   end
 end

@@ -18,7 +18,10 @@ module Admin
     end
 
     def normalized_inventory_filters
+      sort = %w[product stock stock_asc stock_desc updated].include?(params[:sort]) ? params[:sort] : 'product'
       {
+        'sort' => sort,
+        'direction' => Inventories::Directory.sort_direction(sort, params[:direction]),
         'search' => params[:search].to_s.strip.first(120),
         'status' => Inventories::Directory::STOCK_STATUSES.include?(params[:status]) ? params[:status] : '',
         'tracking' => Inventories::Directory::TRACKING_MODES.include?(params[:tracking]) ? params[:tracking] : ''
@@ -26,9 +29,8 @@ module Admin
     end
 
     def inventory_rows(scope)
-      Inventories::Directory.filter(scope, @inventory_filters)
-                            .order('products.name ASC', 'inventories.id ASC')
-                            .includes(:product, :inventory_lots)
+      filtered = Inventories::Directory.filter(scope, @inventory_filters)
+      Inventories::Directory.order(filtered, @inventory_filters).includes(:product, :inventory_lots)
     end
 
     def load_recent_movements

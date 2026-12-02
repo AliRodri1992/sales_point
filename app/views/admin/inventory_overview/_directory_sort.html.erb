@@ -1,0 +1,22 @@
+<% direction = filters.fetch('direction', 'asc') %>
+<% selected = %w[stock_asc stock_desc].include?(filters['sort']) ? 'stock' : filters['sort'] %>
+<% columns = %w[product stock updated] %>
+<% columns.insert(1, 'branch') if local_assigns[:show_branch] %>
+<%= form_with url: listing_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory' } do %>
+  <% filters.except('sort', 'direction').each do |key, value| %>
+    <%= hidden_field_tag key, value, id: nil if value.present? %>
+  <% end %>
+  <%= hidden_field_tag :direction, direction, id: nil %>
+  <%= hidden_field_tag :per_page, @per_page, id: nil %>
+  <%= label_tag 'inventory-sort', t('admin.catalog_directory.sort_by') %>
+  <div class="min-w-0" data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(columns.map { |key| [t(key == 'stock' ? 'admin.inventory.columns.stock' : "admin.inventory.sorts.#{key}"), key] }, selected),
+                   id: 'inventory-sort', data: { action: 'change->promotion-directory#sort' } %>
+  </div>
+  <%= link_to url_for(request.query_parameters.merge(action: 'index', sort: selected, direction: direction == 'asc' ? 'desc' : 'asc', page: nil)),
+              class: 'promotion-sort-direction', aria: { label: t("admin.catalog_directory.#{direction == 'asc' ? 'desc' : 'asc'}") },
+              title: t("admin.catalog_directory.#{direction == 'asc' ? 'desc' : 'asc'}") do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag t('admin.inventory.actions.apply'), name: nil, class: 'catalog-button' %></noscript>
+<% end %>

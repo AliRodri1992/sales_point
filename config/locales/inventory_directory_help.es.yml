@@ -17,7 +17,9 @@
             "purpose": "Consulta las existencias de tus sucursales autorizadas.",
             "usage": "Ordena los registros y abre la gestión de inventario disponible.",
             "example": "Ejemplo: ordena por existencias de menor a mayor."
-          }
+          },
+          "title": "Directorio de inventario",
+          "rows_per_page": "Filas por página"
         }
       }
     }

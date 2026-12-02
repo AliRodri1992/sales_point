@@ -240,3 +240,11 @@
     height: 17px;
   }
 }
+
+/* Inventory uses the directory rhythm without converting editable stock rows into campaign cards. */
+.promotion-directory-workspace .inventory-directory-table { border-collapse: collapse; font-size: .75rem; }
+.inventory-directory-table thead { border-block: 1px solid #e2e8f0; background: #f8fafc; }
+.inventory-directory-table th { padding: .75rem; font-size: .6875rem; font-weight: 700; letter-spacing: .04em; }
+.inventory-directory-table td { padding: .875rem .75rem; border-bottom: 1px solid #f1f5f9; }
+.inventory-directory-table :is(th,td):first-child { padding-left: 1.25rem; }
+.inventory-directory-table :is(th,td):last-child { padding-right: 1.25rem; }

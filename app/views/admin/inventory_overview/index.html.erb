@@ -36,36 +36,24 @@
     <% end %>
   </section>
 
-  <%= render 'filters' if @unfiltered_count.positive? %>
+  <%= render 'filters', filters: @filters, filter_path: admin_inventory_overview_path, show_branch: true if @unfiltered_count.positive? %>
 
   <section class="catalog-list-directory promotion-directory" aria-labelledby="inventory-results-title">
     <header class="promotion-directory-titlebar">
       <div class="min-w-0">
         <div class="promotion-directory-title">
-          <h2 id="inventory-results-title"><%= t('admin.inventory.results', count: @total_count) %></h2>
-          <%= render 'admin/shared/deltin_section_help', section: 'directory', title: t('admin.inventory.overview_title'),
+          <h2 id="inventory-results-title"><%= t('admin.inventory.directory_help.title') %></h2>
+          <span class="promotion-directory-count" aria-label="<%= t('admin.inventory.results', count: @total_count) %>"><%= number_with_delimiter(@total_count) %></span>
+          <%= render 'admin/shared/deltin_section_help', section: 'directory', title: t('admin.inventory.directory_help.title'),
                      translation_scope: 'admin.inventory.directory_help', dom_prefix: 'inventory' %>
         </div>
         <p aria-live="polite"><%= t('admin.inventory.directory_help.showing', shown: @inventories.size, total: @total_count) %></p>
       </div>
-      <% if @inventories.any? %>
-        <%= form_with url: admin_inventory_overview_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory' } do %>
-          <% @filters.except('sort').each do |key, value| %>
-            <%= hidden_field_tag key, value, id: nil if value.present? %>
-          <% end %>
-          <%= hidden_field_tag :per_page, @per_page, id: nil %>
-          <%= label_tag 'inventory-sort', t('admin.inventory.filters.sort') %>
-          <div class="min-w-0" data-controller="delta-select">
-            <%= select_tag :sort, options_for_select(%w[product branch stock_asc stock_desc updated].map { |value| [t("admin.inventory.sorts.#{value}"), value] }, @filters['sort']),
-                           id: 'inventory-sort', data: { action: 'change->promotion-directory#sort' } %>
-          </div>
-          <noscript><%= button_tag t('admin.inventory.actions.apply'), name: nil, class: 'catalog-button' %></noscript>
-        <% end %>
-      <% end %>
+      <%= render 'admin/inventory_overview/directory_sort', filters: @filters, listing_path: admin_inventory_overview_path, show_branch: true if @inventories.any? %>
     </header>
     <% if @inventories.any? %>
       <div class="overflow-x-auto">
-        <table class="min-w-[860px] w-full text-left text-sm">
+        <table class="min-w-[760px] w-full text-left text-sm inventory-directory-table">
           <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
             <tr>
               <% %w[product branch stock min_stock max_stock status actions].each do |key| %>
@@ -89,7 +77,7 @@
                   <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold <%= { 'out' => 'bg-rose-50 text-rose-700', 'low' => 'bg-amber-50 text-amber-800', 'available' => 'bg-emerald-50 text-emerald-800' }.fetch(stock_status) %>"><%= t("admin.inventory.stock_statuses.#{stock_status}") %></span>
                 </td>
                 <td class="px-5 py-4">
-                  <div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.inventory.columns.actions') %>">
+                  <div class="catalog-list-row-actions promotion-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.inventory.columns.actions') %>">
                     <%= link_to admin_branch_inventories_path(inventory.branch), class: 'catalog-list-icon-button delta-table-action',
                                 data: { tooltip: t('admin.inventory.actions.manage'), turbo_frame: '_top' },
                                 aria: { label: t('admin.inventory.actions.manage') } do %>
@@ -103,13 +91,14 @@
         </table>
       </div>
     <% else %>
-      <div class="flex flex-col items-center gap-3 px-6 py-14 text-center">
-        <span class="rounded-2xl bg-slate-50 p-4 text-slate-500"><%= sidebar_empty_state_icon(:inventory_overview, class_name: 'size-8') %></span>
+      <div class="promotion-directory-empty">
+        <span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:inventory_overview, class_name: 'size-8') %></span>
         <h3 class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.inventory.empty.title') %></h3>
         <p class="max-w-lg text-sm text-slate-600"><%= t('admin.inventory.empty.description') %></p>
-        <%= link_to t('admin.inventory.actions.clear'), admin_inventory_overview_path, class: 'catalog-button' %>
+        <%= link_to t('admin.inventory.actions.clear'), admin_inventory_overview_path, class: 'catalog-button' if @unfiltered_count.positive? %>
       </div>
     <% end %>
+    <%= render 'admin/shared/catalog_pagination', key: 'inventories', total_pages: @total_pages,
+               current_page: @current_page, per_page_label: t('admin.inventory.directory_help.rows_per_page'), frame: '_top' if @inventories.any? %>
   </section>
-  <%= render 'admin/shared/table_pagination', table_key: 'inventories' if @inventories.any? %>
 </div>
