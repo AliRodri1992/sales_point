@@ -47,20 +47,20 @@
 
 <p class="mb-2 text-xs font-medium text-slate-500"><%= t('admin.suppliers.index.metrics_scope') %></p>
 <div class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-  <div class="flex min-w-0 items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+  <div class="delta-kpi-hover flex min-w-0 items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
     <span class="flex size-14 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-7" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 4v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M5 7V4h8v3"/></svg></span>
     <div class="min-w-0"><p class="text-sm text-slate-500"><%= t('admin.suppliers.index.metrics.total') %></p><p class="mt-1 text-2xl font-bold text-slate-900"><%= @supplier_stats.fetch(:total) %></p></div>
   </div>
-  <div class="flex min-w-0 items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+  <div class="delta-kpi-hover flex min-w-0 items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
     <span class="flex size-14 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
     <div class="min-w-0"><p class="text-sm text-slate-500"><%= t('admin.suppliers.index.metrics.active') %></p><p class="mt-1 text-2xl font-bold text-slate-900"><%= @supplier_stats.fetch(:active) %></p></div>
   </div>
-  <div class="flex min-w-0 items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+  <div class="delta-kpi-hover flex min-w-0 items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
     <span class="flex size-14 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-700"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8v8M14 8v8"/></svg></span>
     <div class="min-w-0"><p class="text-sm text-slate-500"><%= t('admin.suppliers.index.metrics.inactive') %></p><p class="mt-1 text-2xl font-bold text-slate-900"><%= @supplier_stats.fetch(:inactive) %></p></div>
   </div>
   <% if current_user.admin? || current_user.permission?('suppliers.commercial.view') %>
-  <div class="flex min-w-0 items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+  <div class="delta-kpi-hover flex min-w-0 items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
     <span class="flex size-14 shrink-0 items-center justify-center rounded-full bg-cyan-50 text-teal-600"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
     <div class="min-w-0"><p class="text-sm text-slate-500"><%= t('admin.suppliers.index.metrics.credit') %></p><p class="mt-1 text-2xl font-bold text-slate-900"><%= @supplier_stats.fetch(:credit) %></p></div>
   </div>

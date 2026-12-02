@@ -11,7 +11,7 @@
       <% query = branch_directory_parameters.except('status', 'page') %>
       <% query['status'] = state unless state == 'total' %>
       <% selected = state != 'total' && @branch_filters['status'] == state %>
-      <%= link_to admin_branches_path(query), class: "promotion-metric branch-kpi branch-kpi--#{state}",
+      <%= link_to admin_branches_path(query), class: "promotion-metric delta-kpi-hover branch-kpi branch-kpi--#{state}",
                   data: { action: 'click->branch-directory#metric', branch_metric: state },
                   aria: { current: selected ? 'true' : nil } do %>
         <span class="min-w-0">

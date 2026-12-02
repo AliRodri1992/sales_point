@@ -14,7 +14,7 @@
     <% selected = (metric == params[:status] && %w[active inactive].include?(metric)) ||
                   (metric == 'default' && params[:default_only] == 'yes') %>
     <%= link_to admin_languages_path(query),
-                class: "languages-metric languages-metric--#{metric}",
+                class: "languages-metric delta-kpi-hover languages-metric--#{metric}",
                 aria: { current: selected ? 'true' : nil } do %>
       <span class="min-w-0">
         <span class="languages-metric-label"><%= t("#{d}.metrics.#{metric}") %></span>

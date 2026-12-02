@@ -22,7 +22,7 @@
       ['protected', 'key', 'blue'],
       ['archived', 'clock', 'amber']
     ].each do |metric, icon, tone| %>
-      <div class="role-directory-stat role-directory-stat--<%= tone %>">
+      <div class="role-directory-stat delta-kpi-hover role-directory-stat--<%= tone %>">
         <div class="min-w-0">
           <span class="role-directory-stat-label"><%= t("#{d}.stats.#{metric}") %></span>
           <strong class="role-directory-stat-number"><%= number_with_delimiter(@role_metrics.fetch(metric.to_sym)) %></strong>

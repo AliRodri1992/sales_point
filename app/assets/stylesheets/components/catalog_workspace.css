@@ -38,6 +38,15 @@
 .catalog-footer { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:.75rem; padding:1rem 1.5rem; border-top:1px solid #e2e8f0; background:#fff; border-radius:1rem; }
 .catalog-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-bottom:1.25rem; }
 .catalog-stat { padding:1rem 1.25rem; border:1px solid #e2e8f0; border-radius:.875rem; background:#fff; }
+/* One visual interaction for every Delta POS KPI, based on Languages. */
+.delta-kpi-hover { transition: border-color 160ms ease, background-color 160ms ease; }
+.delta-kpi-hover.delta-kpi-hover:is(:hover, :focus-visible) {
+  border-color: #34d399;
+  background-color: #f7fefb;
+}
+@media (prefers-reduced-motion: reduce) {
+  .delta-kpi-hover { transition: none; }
+}
 .catalog-stat dt { font-size:.75rem; color:#64748b; }
 .catalog-stat dd { margin-top:.375rem; font-family:var(--font-jakarta); font-size:1.375rem; font-weight:700; font-variant-numeric:tabular-nums; }
 .catalog-filter { display:flex; flex-wrap:wrap; align-items:end; gap:.75rem; padding:1rem 1.25rem; margin-bottom:1.25rem; background:white; border:1px solid #e2e8f0; border-radius:.875rem; }

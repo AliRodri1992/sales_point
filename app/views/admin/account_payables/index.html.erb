@@ -17,12 +17,12 @@
     <% end %>
   </div>
   <div class="grid gap-4 sm:grid-cols-3">
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div class="delta-kpi-hover rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <p class="text-xs font-semibold uppercase tracking-wide text-slate-500"><%= t('admin.accounts_payable.open_count') %></p>
       <p class="mt-2 font-jakarta text-2xl font-bold text-slate-900"><%= @open_count %></p>
     </div>
     <% @currency_balances.each do |currency_code, amounts| %>
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div class="delta-kpi-hover rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <p class="text-xs font-semibold uppercase tracking-wide text-slate-500"><%= currency_code %></p>
         <p class="mt-2 text-sm text-slate-500"><%= t('admin.accounts_payable.open_amount') %></p>
         <p class="font-jakarta text-xl font-bold text-slate-900"><%= number_to_currency(amounts[:open], unit: '') %></p>
