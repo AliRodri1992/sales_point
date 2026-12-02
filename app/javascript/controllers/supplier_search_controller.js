@@ -51,7 +51,6 @@ export default class extends Controller {
   submit(event) {
     event.preventDefault()
     window.clearTimeout(this.pending)
-    if (this.request) return
     this.refresh()
   }
 

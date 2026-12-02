@@ -438,6 +438,7 @@ RSpec.describe 'Admin suppliers', type: :request do
   end
 
   it 'keeps sort and page-size parameters in the supplier filter form' do
+    create(:supplier, organization:)
     get admin_suppliers_path, params: { sort: 'name', direction: 'desc', per_page: 5 }
 
     expect(response).to have_http_status(:ok)
@@ -448,6 +449,7 @@ RSpec.describe 'Admin suppliers', type: :request do
   end
 
   it 'renders supplier filter dropdowns without radio buttons' do
+    create(:supplier, organization:)
     get admin_suppliers_path, params: { status: 'active' }
 
     expect(response).to have_http_status(:ok)
@@ -678,16 +680,23 @@ RSpec.describe 'Admin suppliers', type: :request do
     }
 
     document = Nokogiri::HTML(response.body)
-    form = document.at_css('#supplier-pagination-form')
-    expect(form).to be_present
-    expect(form['data-controller']).to eq('supplier-page-size')
-    expect(form['data-action']).to include('change->supplier-page-size#apply')
-    expect(form['data-turbo-frame']).to eq('_top')
-    expect(form.at_css('select[name="per_page"] option[value="25"][selected]')).to be_present
-    expect(form.at_css('button[type="submit"]')).to be_nil
-    expect(form.at_css('input[name="search"]')['value']).to eq('Alpha')
-    expect(form.at_css('input[name="sort"]')['value']).to eq('name')
-    expect(form.at_css('input[name="direction"]')['value']).to eq('desc')
+    footer = document.at_css('.catalog-list-pagination')
+    selector = footer.at_css('#suppliers_per_page')
+    expect(selector['data-controller']).to eq('table-page-size')
+    expect(selector['data-action']).to include('change->table-page-size#apply')
+    expect(selector.at_css('option[value="25"][selected]')).to be_present
+    expect(footer.at_css('button[type="submit"]')).to be_nil
+    filters = document.at_css('form.promotion-directory-filters')
+    expect(filters.at_css('input[name="search"]')['value']).to eq('Alpha')
+    expect(filters.at_css('input[name="sort"]')['value']).to eq('name')
+    expect(filters.at_css('input[name="direction"]')['value']).to eq('desc')
+    sort = document.at_css('form.promotion-directory-sort')
+    expect(sort.at_css('input[name="search"]')['value']).to eq('Alpha')
+    expect(sort.at_css('input[name="status"]')['value']).to eq('active')
+    expect(sort.at_css('select[name="sort"] option[selected]')['value']).to eq('name')
+    expect(sort.at_css('.promotion-sort-direction')['href']).to include('direction=asc')
+    expect(document.at_css('#supplier-help-filters img[src*="deltin/waving"]')).to be_present
+    expect(document.at_css('#supplier-help-directory img[src*="deltin/waving"]')).to be_present
   end
 
   it 'uses the global Deltin page-size loader and keeps the selector at the far left' do
@@ -701,11 +710,11 @@ RSpec.describe 'Admin suppliers', type: :request do
     expect(loader.attribute_nodes.map(&:name)).to include('hidden')
     expect(loader.at_css('img[src*="deltin/waving"]')).to be_present
 
-    form = document.at_css('#supplier-pagination-form')
-    footer_left = form.parent
-    range = footer_left.at_css('p[aria-live="polite"]')
+    footer_left = document.at_css('.catalog-list-pagination-size')
+    selector = footer_left.at_css('#suppliers_per_page').parent
+    range = footer_left.at_css('span[aria-live="polite"]')
     expect(range).to be_present
-    expect(footer_left.element_children.index(form)).to be < footer_left.element_children.index(range)
+    expect(footer_left.element_children.index(selector)).to be < footer_left.element_children.index(range)
   end
 
   it 'shows 25 or 50 suppliers when requested' do
@@ -719,6 +728,7 @@ RSpec.describe 'Admin suppliers', type: :request do
   end
 
   it 'preserves archive mode when clearing one active filter' do
+    create(:supplier, :deleted, organization:)
     get admin_suppliers_path, params: { archived: '1', status: 'inactive', per_page: 25 }
 
     document = Nokogiri::HTML(response.body)
@@ -728,13 +738,25 @@ RSpec.describe 'Admin suppliers', type: :request do
 
   it 'distinguishes empty catalog, filtered results and empty archives' do
     get admin_suppliers_path
-    expect(response.body).to include('No suppliers yet')
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('[data-directory-state="initial_empty"]')).to be_present
+    expect(document.at_css('.promotion-directory-filters')).to be_nil
+    expect(document.at_css('.promotion-directory-sort')).to be_nil
+    expect(document.at_css('.catalog-list-pagination')).to be_nil
 
+    create(:supplier, organization:)
     get admin_suppliers_path, params: { search: 'NothingMatchedThisSupplier' }
-    expect(response.body).to include('No matching suppliers')
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('[data-directory-state="no_matches"]')).to be_present
+    expect(document.at_css('.promotion-directory-filters')).to be_present
+    expect(document.at_css('.promotion-filter-clear')).to be_present
+    expect(document.at_css('.promotion-directory-sort')).to be_nil
+    expect(document.at_css('.catalog-list-pagination')).to be_nil
 
     get admin_suppliers_path, params: { archived: '1' }
-    expect(response.body).to include('No archived suppliers')
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('[data-directory-state="initial_empty"]')).to be_present
+    expect(document.at_css('.promotion-directory-filters')).to be_nil
   end
 
   it 'uses top-level navigation and a compact page window for large supplier lists' do
@@ -743,7 +765,7 @@ RSpec.describe 'Admin suppliers', type: :request do
     get admin_suppliers_path, params: { per_page: 5, page: 6 }
 
     document = Nokogiri::HTML(response.body)
-    nav = document.at_css('nav[aria-label="Supplier pagination"]')
+    nav = document.at_css('nav.catalog-list-pagination-links')
     expect(nav).to be_present
     expect(nav.css('a[data-turbo-frame="_top"]')).not_to be_empty
     expect(nav.css('a').size).to be <= 9
@@ -758,7 +780,7 @@ RSpec.describe 'Admin suppliers', type: :request do
     create(:supplier, organization:)
     get admin_suppliers_path, params: { per_page: 5 }
     expect(Nokogiri::HTML(response.body).css('tbody tr').size).to eq(5)
-    expect(response.body).to include('supplier-pagination-form')
+    expect(Nokogiri::HTML(response.body).at_css('#suppliers_per_page')).to be_present
   end
 
   it 'rounds up the page count for supplier broadcasts' do
@@ -768,7 +790,7 @@ RSpec.describe 'Admin suppliers', type: :request do
 
     expect(response).to have_http_status(:ok)
     expect(Nokogiri::HTML(response.body).css('tbody tr').size).to eq(10)
-    expect(response.body).to include('supplier-pagination-form')
+    expect(Nokogiri::HTML(response.body).at_css('#suppliers_per_page')).to be_present
   end
 
   it 'supports 10 and 15 records per page' do
