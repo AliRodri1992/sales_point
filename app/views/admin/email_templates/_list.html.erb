@@ -8,9 +8,9 @@
       </div>
       <p><%= t('admin.email_templates.showing', shown: @templates.size, total: @total) %></p>
     </div>
-    <%= render 'directory_sort' if @templates.any? %>
+    <%= render 'directory_sort' if catalog_results_visible?(@total) %>
   </header>
-  <% if @unfiltered_count.to_i.positive? %>
+  <% if catalog_filters_visible? %>
     <nav class="flex flex-wrap gap-2 px-5 pb-3" aria-label="<%= t('admin.email_templates.status_summary') %>">
       <% EmailTemplate::STATUSES.each do |state| %>
         <% selected = params[:status] == state %>
@@ -29,7 +29,7 @@
                   'category' => params[:category], 'scope' => params[:scope],
                   'origin' => params[:origin], 'updated_from' => params[:updated_from],
                   'updated_to' => params[:updated_to] }.compact_blank %>
-    <% if @unfiltered_count.to_i.positive? && active.any? %>
+    <% if catalog_filters_visible? && active.any? %>
       <nav class="promotion-filter-chips !mt-0 !border-0 !pt-0" aria-label="<%= t('admin.email_templates.active_filters') %>">
         <span class="text-xs font-semibold text-slate-500"><%= t('admin.email_templates.active_filters') %>:</span>
         <% active.each do |field, value| %>
@@ -55,7 +55,7 @@
     <% end %>
   </div>
 
-  <% if @templates.any? %>
+  <% if catalog_results_visible?(@total) %>
     <div class="overflow-x-auto">
       <table class="promotion-directory-table">
         <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
@@ -187,17 +187,10 @@
                current_page: @page, total_count: @total, per_page_label: t('admin.email_templates.per_page_label'),
                frame: 'email_templates_list' %>
   <% else %>
-    <div class="promotion-directory-empty">
-      <span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:email_templates, class_name: 'size-6') %></span>
-      <h3 class=""><%= t(@unfiltered_count.to_i.positive? ? 'admin.catalog_design.no_results' : 'admin.email_templates.empty_title') %></h3>
-      <p class=""><%= t('admin.email_templates.empty') %></p>
-      <% if @unfiltered_count.to_i.positive? && active.any? %>
-        <%= link_to t('admin.email_templates.clear_filters'), admin_email_templates_path, data: { turbo_frame: '_top' },
-                    class: 'mt-4 inline-flex min-h-11 items-center rounded-xl border border-emerald-200 px-4 text-sm font-semibold text-emerald-700 hover:bg-emerald-50' %>
-      <% elsif policy(EmailTemplate).create? %>
-        <%= link_to t('admin.email_templates.new'), new_admin_email_template_path, data: { turbo_frame: '_top' },
-                    class: 'mt-4 inline-flex min-h-11 items-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800' %>
-      <% end %>
-    </div>
+    <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state(total_count: @total), icon: :email_templates,
+                 container_class: 'promotion-directory-empty', icon_class: 'promotion-directory-empty-icon',
+                 empty_title: t('admin.email_templates.empty_title'), empty_hint: t('admin.email_templates.empty'),
+                 clear_label: t('admin.email_templates.clear_filters'), clear_path: admin_email_templates_path,
+                 create_label: t('admin.email_templates.new'), create_path: (new_admin_email_template_path if policy(EmailTemplate).create?) %>
   <% end %>
 </section>

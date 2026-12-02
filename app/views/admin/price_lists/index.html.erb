@@ -15,7 +15,7 @@
       <% end %>
     <% end %>
   </header>
-  <%= render 'admin/price_lists/filters', filters: filters if @unfiltered_count.positive? %>
+  <%= render 'admin/price_lists/filters', filters: filters if catalog_filters_visible? %>
   <section class="catalog-list-directory promotion-directory" aria-labelledby="price-list-directory">
     <dl class="grid grid-cols-1 gap-4 border-b border-slate-100 px-4 py-4 sm:grid-cols-3 sm:px-6">
       <% [[t('admin.price_lists_ui.matching'), @total_count], [t('admin.price_lists_ui.products_covered'), @coverage_metrics.fetch(:products)],
@@ -35,9 +35,9 @@
         </div>
         <p aria-live="polite"><%= t('admin.price_lists_ui.showing', shown: @records.size, total: @total_count) %></p>
       </div>
-      <%= render 'directory_sort', columns: columns if @records.any? %>
+      <%= render 'directory_sort', columns: columns if catalog_results_visible? %>
     </header>
-    <% if @records.any? %>
+    <% if catalog_results_visible? %>
       <div class="catalog-list-desktop-table">
         <table class="catalog-list-table">
           <caption class="sr-only"><%= t('admin.price_lists_ui.directory') %></caption>
@@ -91,15 +91,10 @@
       <%= render 'admin/shared/catalog_pagination', key: 'price_lists', total_pages: @total_pages,
                  current_page: @current_page, per_page_label: t('admin.price_lists_ui.rows_per_page'), frame: '_top' %>
     <% else %>
-      <div class="catalog-list-empty-state">
-        <span class="catalog-list-empty-icon" aria-hidden="true"><%= sidebar_empty_state_icon(:price_lists) %></span>
-        <h3><%= t(@unfiltered_count.positive? ? 'admin.price_lists_ui.no_results' : 'admin.price_lists_ui.empty_directory') %></h3>
-        <% if @unfiltered_count.positive? %>
-          <%= link_to t('admin.price_lists_ui.clear_filters'), admin_price_lists_path, class: 'catalog-button' %>
-        <% elsif @unfiltered_count.zero? && policy(PriceList).create? %>
-          <%= link_to t('admin.price_lists_ui.create'), new_admin_price_list_path, class: 'catalog-button catalog-button-primary' %>
-        <% end %>
-      </div>
+      <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :price_lists,
+                 empty_title: t('admin.price_lists_ui.empty_directory'), filtered_title: t('admin.price_lists_ui.no_results'),
+                 clear_label: t('admin.price_lists_ui.clear_filters'), clear_path: admin_price_lists_path,
+                 create_label: t('admin.price_lists_ui.create'), create_path: (new_admin_price_list_path if policy(PriceList).create?) %>
     <% end %>
   </section>
 </div>

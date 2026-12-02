@@ -6,7 +6,7 @@
     <p class="mt-1 text-sm text-slate-500"><%= t('admin.demo_requests.index.subtitle') %></p>
   </div>
 
-  <% if @metrics.fetch(:total).positive? %>
+  <% if catalog_filters_visible?(@metrics.fetch(:total)) %>
   <%= form_with url: admin_demo_requests_path, method: :get, class: 'flex flex-col gap-2 sm:flex-row' do %>
     <%= text_field_tag :search, params[:search],
                        placeholder: t('admin.demo_requests.index.search_placeholder'),
@@ -156,16 +156,9 @@
 
     <%= render 'admin/shared/catalog_pagination', key: 'demo_requests', total_pages: @total_pages, current_page: @current_page, per_page_label: t('admin.general_settings.unit'), frame: '_top' %>
   <% else %>
-    <div class="px-6 py-14 text-center">
-      <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
-        <%= sidebar_empty_state_icon(:demo_requests, class_name: 'size-6') %>
-      </div>
-      <h2 class="mt-4 text-base font-semibold text-slate-900"><%= t(@metrics.fetch(:total).positive? ? 'admin.catalog_design.no_results' : 'admin.demo_requests.index.empty_title') %></h2>
-      <p class="mt-1 text-sm text-slate-500"><%= t('admin.demo_requests.index.empty_subtitle') %></p>
-      <% if @metrics.fetch(:total).positive? %>
-        <%= link_to t('admin.catalog_design.product_clear_all'), admin_demo_requests_path,
-                    class: 'catalog-button mt-4' %>
-      <% end %>
-    </div>
+    <%= render 'admin/shared/catalog_directory_empty',
+               state: catalog_directory_state(unfiltered_count: @metrics.fetch(:total)), icon: :demo_requests,
+               empty_title: t('admin.demo_requests.index.empty_title'), empty_hint: t('admin.demo_requests.index.empty_subtitle'),
+               clear_path: admin_demo_requests_path %>
   <% end %>
 </div>

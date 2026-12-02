@@ -19,7 +19,9 @@
             "example": "Example: sort stock from lowest to highest."
           },
           "title": "Inventory directory",
-          "rows_per_page": "Rows per page"
+          "rows_per_page": "Rows per page",
+          "no_matches": "No inventory matches these filters",
+          "no_matches_hint": "Change the search, status, branch or tracking criteria, or clear filters."
         }
       }
     }

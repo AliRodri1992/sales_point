@@ -36,7 +36,7 @@
     <% end %>
   </section>
 
-  <%= render 'filters', filters: @filters, filter_path: admin_inventory_overview_path, show_branch: true if @unfiltered_count.positive? %>
+  <%= render 'filters', filters: @filters, filter_path: admin_inventory_overview_path, show_branch: true if catalog_filters_visible? %>
 
   <section class="catalog-list-directory promotion-directory" aria-labelledby="inventory-results-title">
     <header class="promotion-directory-titlebar">
@@ -49,9 +49,9 @@
         </div>
         <p aria-live="polite"><%= t('admin.inventory.directory_help.showing', shown: @inventories.size, total: @total_count) %></p>
       </div>
-      <%= render 'admin/inventory_overview/directory_sort', filters: @filters, listing_path: admin_inventory_overview_path, show_branch: true if @inventories.any? %>
+      <%= render 'admin/inventory_overview/directory_sort', filters: @filters, listing_path: admin_inventory_overview_path, show_branch: true if catalog_results_visible? %>
     </header>
-    <% if @inventories.any? %>
+    <% if catalog_results_visible? %>
       <div class="overflow-x-auto">
         <table class="min-w-[760px] w-full text-left text-sm inventory-directory-table">
           <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
@@ -91,14 +91,13 @@
         </table>
       </div>
     <% else %>
-      <div class="promotion-directory-empty">
-        <span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:inventory_overview, class_name: 'size-8') %></span>
-        <h3 class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.inventory.empty.title') %></h3>
-        <p class="max-w-lg text-sm text-slate-600"><%= t('admin.inventory.empty.description') %></p>
-        <%= link_to t('admin.inventory.actions.clear'), admin_inventory_overview_path, class: 'catalog-button' if @unfiltered_count.positive? %>
-      </div>
+      <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :inventory_overview,
+                 container_class: 'promotion-directory-empty', icon_class: 'promotion-directory-empty-icon',
+                 empty_title: t('admin.inventory.empty.title'), empty_hint: t('admin.inventory.empty.description'),
+                 filtered_title: t('admin.inventory.directory_help.no_matches'), filtered_hint: t('admin.inventory.directory_help.no_matches_hint'),
+                 clear_label: t('admin.inventory.actions.clear'), clear_path: admin_inventory_overview_path %>
     <% end %>
     <%= render 'admin/shared/catalog_pagination', key: 'inventories', total_pages: @total_pages,
-               current_page: @current_page, per_page_label: t('admin.inventory.directory_help.rows_per_page'), frame: '_top' if @inventories.any? %>
+               current_page: @current_page, per_page_label: t('admin.inventory.directory_help.rows_per_page'), frame: '_top' if catalog_results_visible? %>
   </section>
 </div>

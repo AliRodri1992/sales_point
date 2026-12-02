@@ -36,16 +36,16 @@
       <% unless @source_available %><p class="catalog-hint translations-no-source"><%= t('admin.translation_manager.no_source') %></p><% end %>
     </div>
   </section>
-  <%= render 'translation_filters' %>
+  <%= render 'translation_filters' if catalog_filters_visible? %>
   <section class="languages-results catalog-list-directory translations-directory">
     <header class="languages-results__header catalog-list-directory-heading">
       <div class="translations-section-copy">
         <div class="languages-results-heading-title"><h2><%= t('admin.translation_manager.directory') %></h2><span class="languages-results-count"><%= number_with_delimiter(@total_count) %></span></div>
         <p aria-live="polite"><%= t('admin.translation_manager.results', count: @total_count) %></p>
       </div>
-      <div class="translations-directory-tools"><%= render 'translation_sort' if @total_count.positive? %><%= render 'section_help', section: 'translation_directory', title: t('admin.translation_manager.directory') %></div>
+      <div class="translations-directory-tools"><%= render 'translation_sort' if catalog_results_visible? %><%= render 'section_help', section: 'translation_directory', title: t('admin.translation_manager.directory') %></div>
     </header>
-    <% if @translation_rows.any? %>
+    <% if catalog_results_visible? %>
       <div class="translations-table-scroll">
         <table class="catalog-list-table translations-table translations-values-table">
           <caption class="sr-only"><%= t('admin.translation_manager.directory') %></caption>
@@ -78,10 +78,10 @@
       </div>
       <%= render 'translation_pagination', key: 'translations' %>
     <% else %>
-      <div class="catalog-list-empty-state">
-        <span class="catalog-list-empty-icon"><%= delta_icon('language', class: 'size-8') %></span>
-        <p><%= t('admin.translation_manager.empty') %></p>
-      </div>
+      <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :languages,
+                 empty_title: t('admin.translation_manager.empty'),
+                 clear_label: t('admin.translation_manager.clear'),
+                 clear_path: translations_admin_language_path(@language, request.query_parameters.except('search', 'status', 'prefix', 'page')) %>
     <% end %>
   </section>
 </div>

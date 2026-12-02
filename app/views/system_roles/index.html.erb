@@ -101,14 +101,11 @@
   </div>
 
     <% else %>
-      <div class="role-directory-empty" role="status">
-        <span class="role-directory-empty-icon"><%= sidebar_empty_state_icon(:roles_permissions, class_name: 'size-6') %></span>
-        <h3 class="font-jakarta text-base font-bold text-slate-900"><%= t(catalog_filters_visible? ? 'admin.catalog_design.no_results' : @archived ? 'admin.system_roles.lifecycle.empty_archived_title' : "#{d}.roles.empty_title") %></h3>
-        <p class="text-sm text-slate-500"><%= t(@archived ? 'admin.system_roles.lifecycle.empty_archived_hint' : "#{d}.roles.empty_hint") %></p>
-        <% if catalog_filters_visible? %>
-          <%= link_to t("#{d}.filters.clear"), system_roles_path(filter: @archived ? 'archived' : nil), class: 'catalog-button' %>
-        <% end %>
-      </div>
+      <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :roles_permissions,
+                 container_class: 'role-directory-empty', icon_class: 'role-directory-empty-icon',
+                 empty_title: t(@archived ? 'admin.system_roles.lifecycle.empty_archived_title' : "#{d}.roles.empty_title"),
+                 empty_hint: t(@archived ? 'admin.system_roles.lifecycle.empty_archived_hint' : "#{d}.roles.empty_hint"),
+                 clear_label: t("#{d}.filters.clear"), clear_path: system_roles_path(filter: @archived ? 'archived' : nil) %>
     <% end %>
     <%= render 'system_roles/directory_pagination' if catalog_results_visible? %>
   </section>

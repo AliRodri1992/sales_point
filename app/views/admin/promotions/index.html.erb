@@ -21,9 +21,9 @@
         </div>
         <p><%= @total_count.zero? ? campaign_text('directory.no_results') : campaign_text('directory.showing', shown: @records.size, total: @total_count) %></p>
       </div>
-      <%= render 'directory_sort' if @records.any? %>
+      <%= render 'directory_sort' if catalog_results_visible? %>
     </header>
-    <% if @records.any? %>
+    <% if catalog_results_visible? %>
       <table class="promotion-directory-table" role="table">
         <caption class="sr-only"><%= campaign_text('directory.caption') %></caption>
         <thead role="rowgroup">
@@ -39,23 +39,14 @@
         </tbody>
       </table>
     <% else %>
-      <div class="promotion-directory-empty">
-        <span class="promotion-directory-empty-icon"><%= sidebar_empty_state_icon(:promotions) %></span>
-        <% if catalog_filters_visible? %>
-          <h3><%= campaign_text('directory.empty_title') %></h3>
-          <p><%= campaign_text('directory.empty_hint') %></p>
-        <% else %>
-          <h3><%= campaign_text('directory.initial_empty_title') %></h3>
-          <p><%= campaign_text('directory.initial_empty_hint') %></p>
-        <% end %>
-        <% if catalog_filters_visible? %>
-          <%= link_to campaign_text('directory.clear_filters'), admin_promotions_path(campaign_filters.slice(:sort, :direction, :per_page)), class: 'catalog-button' %>
-        <% elsif policy(Promotion).create? %>
-          <%= link_to campaign_text('new'), new_admin_promotion_path, class: 'catalog-button catalog-button-primary' %>
-        <% end %>
-      </div>
+      <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :promotions,
+                 container_class: 'promotion-directory-empty', icon_class: 'promotion-directory-empty-icon',
+                 empty_title: campaign_text('directory.initial_empty_title'), empty_hint: campaign_text('directory.initial_empty_hint'),
+                 filtered_title: campaign_text('directory.empty_title'), filtered_hint: campaign_text('directory.empty_hint'),
+                 clear_label: campaign_text('directory.clear_filters'), clear_path: admin_promotions_path(campaign_filters.slice(:sort, :direction, :per_page)),
+                 create_label: campaign_text('new'), create_path: (new_admin_promotion_path if policy(Promotion).create?) %>
     <% end %>
-    <% if @records.any? %>
+    <% if catalog_results_visible? %>
       <%= render 'admin/shared/catalog_pagination', key: 'promotions', total_pages: @total_pages,
                current_page: @current_page, per_page_label: campaign_text('directory.rows_per_page'), frame: '_top' %>
     <% end %>

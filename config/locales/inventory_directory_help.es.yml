@@ -19,7 +19,9 @@
             "example": "Ejemplo: ordena por existencias de menor a mayor."
           },
           "title": "Directorio de inventario",
-          "rows_per_page": "Mostrar"
+          "rows_per_page": "Mostrar",
+          "no_matches": "No se encontraron existencias con estos filtros",
+          "no_matches_hint": "Cambia la búsqueda, el estado, la sucursal o el seguimiento, o limpia los filtros."
         }
       }
     }

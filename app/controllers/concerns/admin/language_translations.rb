@@ -7,6 +7,7 @@ module Admin
     def translations
       directory = TranslationBackups::Directory.new(@language)
       @translation_counts = directory.counts
+      @unfiltered_count = directory.rows.size
       @source_available = directory.source.any?
       @pending_backup = @language.translation_backups.pending.first
       @translation_rows = paginate_translation_rows(filtered_translations(directory), 'translations')
