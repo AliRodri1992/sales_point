@@ -20,7 +20,7 @@ RSpec.describe 'Admin sidebar navigation icons', type: :request do
     expect(sidebar).to be_present
 
     names = %w[
-      purchase-orders accounts-payable cash-register
+      purchases purchase-requests purchase-quotations purchase-orders purchase-returns accounts-payable cash-register
       demo-requests suppliers price-lists promotions
     ]
     names.each do |name|
@@ -54,9 +54,26 @@ RSpec.describe 'Admin sidebar navigation icons', type: :request do
     expect(sidebar.at_css('#adminSidebarNavigationLabel').text).to eq(
       I18n.t('admin.shared.sidebar.navigation', locale: :en)
     )
-    expect(sidebar.css('.sidebar-catalog > summary[aria-label]').length).to eq(2)
+    expect(sidebar.css('.sidebar-catalog > summary[aria-label]').length).to eq(3)
     expect(sidebar.at_css("a[href='#{admin_suppliers_path}']")['aria-current']).to eq('false')
     expect(sidebar.to_html).not_to include('data-tooltip="Low stock">8')
+  end
+
+  it 'lists purchases in workflow order and highlights only the current destination' do
+    destinations = [admin_purchase_requests_path, admin_purchase_quotations_path,
+                    admin_purchase_orders_path, admin_purchase_returns_path]
+
+    destinations.each do |path|
+      get path
+
+      expect(response).to have_http_status(:ok)
+      sidebar = Nokogiri::HTML(response.body).at_css('#adminSidebar')
+      group = sidebar.at_css('#sidebarPurchases')
+      expect(group['data-section-active']).to eq('true')
+      expect(group['open']).to be_present
+      expect(group.css('.sidebar-submenu a').pluck('href')).to eq(destinations)
+      expect(sidebar.css('nav a[aria-current="page"]').pluck('href')).to eq([path])
+    end
   end
 
   it 'highlights supplier dossier subpages under Suppliers with aria-current' do
@@ -82,6 +99,7 @@ RSpec.describe 'Admin sidebar navigation icons', type: :request do
     expect(sidebar.at_css("a[href='#{admin_branches_path}']")).to be_present
     expect(sidebar.at_css("a[href='#{admin_demo_requests_path}']")).to be_nil
     expect(sidebar.at_css("a[href='#{admin_suppliers_path}']")).to be_nil
+    expect(sidebar.at_css('#sidebarPurchases')).to be_nil
   end
 
   it 'automatically provisions a newly introduced supplier permission to the admin role' do

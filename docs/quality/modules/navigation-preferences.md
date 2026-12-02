@@ -56,3 +56,7 @@ No se han trasladado ni inventado hallazgos en esta apertura. **Esto no signific
 - **Dictamen:** NO CERRADO. Al auditar, agregar comandos, fecha, resultados reales y enlaces de ejecución.
 
 Política: [Estándar modular](../module-quality-standard.md) · [Plantilla ampliada](../module-audit-template.md).
+
+## Agrupación de Compras — 2026-12-02
+
+**IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN:** grupo desplegable Compras en Operación, con Solicitudes de compra → Cotizaciones → Órdenes de compra → Devoluciones al proveedor. Cada destino usa su política de índice sobre la organización actual, ruta, icono y estado activo independientes. Recepciones permanece como contexto de la orden porque solo existe un índice anidado. No se crea un resumen ni se amplían permisos. Se conservan los grupos restantes del sidebar y la infraestructura responsive. Regresiones de orden, estado activo y visibilidad añadidas; CI y navegador pendientes.

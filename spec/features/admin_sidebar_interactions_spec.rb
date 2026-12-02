@@ -58,10 +58,10 @@ RSpec.describe 'Admin sidebar interactions', type: :feature, js: true do
 
     find('#sidebarToggle').click
     expect_sidebar_collapsed
-    find('#adminSidebar .sidebar-catalog > summary', match: :first).click
+    find('#adminSidebar summary', text: I18n.t('admin.shared.sidebar.catalogs', locale: :en), visible: :all).click
     expect(page).to have_css('#adminSidebarFlyout.is-visible')
     expect_sidebar_flyout_links
-    expect(find('#adminSidebar .sidebar-catalog > summary', match: :first)['aria-expanded']).to eq('true')
+    expect(find('#adminSidebar summary', text: I18n.t('admin.shared.sidebar.catalogs', locale: :en), visible: :all)['aria-expanded']).to eq('true')
     expect(page).to have_css('#adminSidebarFlyout.is-visible')
 
     find('body').send_keys(:escape)

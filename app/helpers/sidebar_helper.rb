@@ -5,7 +5,11 @@ module SidebarHelper
     close: 'x-mark',
     dashboard: 'squares-2x2',
     onboarding: 'list-bullet',
-    purchase_orders: 'clipboard-document-list',
+    purchases: 'shopping-cart',
+    purchase_requests: 'clipboard-document-list',
+    purchase_quotations: 'document-magnifying-glass',
+    purchase_orders: 'document-check',
+    purchase_returns: 'archive-box-arrow-down',
     account_payables: 'document-text',
     cash_register: 'banknotes',
     inventory_overview: 'cube',
@@ -30,6 +34,19 @@ module SidebarHelper
     taxes: 'tax-document',
     suppliers: 'truck'
   }.freeze
+
+  def sidebar_purchase_destinations
+    return [] unless current_organization
+
+    [
+      [PurchaseRequest, 'purchase_requests', :requests],
+      [PurchaseQuotation, 'purchase_quotations', :quotations],
+      [PurchaseOrder, 'purchase_orders', :orders],
+      [PurchaseReturn, 'purchase_returns', :returns]
+    ].filter_map do |model, destination, label|
+      [destination, label] if policy(model.new(organization: current_organization)).index?
+    end
+  end
 
   def sidebar_settings_destinations
     {
