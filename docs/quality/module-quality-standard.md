@@ -126,3 +126,6 @@ Antes de modificar una pantalla, documentar en el expediente del módulo:
 | UI y accesibilidad | Ayudas, modales, foco y responsive | Estados y teclado comprobados | Capturas y ejecución real |
 
 No copiar reglas de negocio entre módulos por similitud visual. Los catálogos (incluidas monedas) deben proceder de la fuente real configurada. Un inventario estático no acredita una prueba de navegador.
+
+### Filtros de moneda
+Los filtros de moneda existentes o nuevos deben usar CurrencyFilterOptions con la relación autorizada sin filtros del directorio (columna currency_id o currency). Mostrar monedas activas del catálogo y las referencias históricas del ámbito, sin ofrecer inactivas o eliminadas sin referencias. Mostrar código, nombre y símbolo del catálogo en SVG decorativo accesible; conservar el valor original del filtro (ID/código). Los conteos, cuando se muestran, se calculan por moneda sobre ese ámbito y no se mezclan organizaciones. No reutilizar esta regla para habilitar monedas inactivas en formularios de alta.

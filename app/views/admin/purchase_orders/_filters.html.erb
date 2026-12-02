@@ -33,7 +33,7 @@
       <% @order_filter_choices.each do |key, choices| %>
         <div class="catalog-field">
           <%= label_tag "order_filter_#{key}", t("admin.purchases.#{key.delete_suffix('_id')}") %>
-          <div data-controller="delta-select" data-searchable="true">
+          <div data-controller="delta-select" data-searchable="true" data-currency-symbols="<%= key == 'currency_id' %>" data-search-placeholder="<%= t('admin.purchases.order_ui.search') %>">
             <%= select_tag key, options_for_select([[t('admin.purchases.order_ui.all'), '']] + choices, params[key]), id: "order_filter_#{key}" %>
           </div>
         </div>

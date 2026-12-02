@@ -59,6 +59,23 @@ RSpec.describe 'Purchase orders directory', type: :request do
     expect(document.at_css('#purchase-order-help-filters .languages-help-mascot')).to be_present
   end
 
+  it 'offers active currencies even without orders and preserves historical currencies' do
+    order = create_order(code: 'PO-HISTORY')
+    order.currency.update!(active: false)
+    unused = create(:currency, symbol: '€')
+    excluded = create(:currency, active: false)
+
+    get admin_purchase_orders_path, params: { currency_id: unused.id }
+    document = Nokogiri::HTML(response.body)
+    options = document.css('#order_filter_currency_id option').index_by { |option| option['value'] }
+
+    expect(options.fetch(unused.id.to_s)['data-currency-count']).to eq('0')
+    expect(options.fetch(unused.id.to_s)['data-currency-symbol']).to eq('€')
+    expect(options.fetch(order.currency_id.to_s)['data-currency-count']).to eq('1')
+    expect(options).not_to have_key(excluded.id.to_s)
+    expect(document.at_css('[data-directory-state="no_matches"]')).to be_present
+  end
+
   it 'renders shared contextual help and dynamic line templates in the editor' do
     get new_admin_purchase_order_path
     document = Nokogiri::HTML(response.body)

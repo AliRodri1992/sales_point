@@ -22,9 +22,10 @@ module Purchases
 
     def choices
       REFERENCES.transform_values do |reference|
+        next CurrencyFilterOptions.new(@scope).options(counts: true) if reference == :currency
+
         table = @scope.klass.reflect_on_association(reference).klass.table_name
-        label = reference == :currency ? :code : :name
-        @scope.joins(reference).reorder(nil).distinct.pluck("#{table}.#{label}", "#{table}.id").sort_by(&:first)
+        @scope.joins(reference).reorder(nil).distinct.pluck("#{table}.name", "#{table}.id").sort_by(&:first)
       end
     end
 

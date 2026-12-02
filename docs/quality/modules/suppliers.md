@@ -61,3 +61,6 @@ Política: [Estándar modular](../module-quality-standard.md) · [Plantilla ampl
 
 - **IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN:** en `/admin/suppliers` se reutilizan la ayuda Deltín, la disposición de filtros y filtros avanzados, chips, selector de orden reversible y paginación de Promociones. Se mantienen textos es/en/ko, campos, búsqueda en vivo, permisos fiscal/comercial, acciones y navegación al expediente. La paginación usa el componente global existente.
 - Vacío inicial o archivo vacío: sin filtros ni orden/paginación; no coincidencias: conservar filtros y limpieza, ocultar orden/paginación. La ayuda del directorio permanece disponible. Pruebas de vista y navegador actualizadas. RSpec, RuboCop y verificación visual pendientes; no se cuenta con checkout ejecutable en esta sesión.
+
+### Filtro compartido de monedas — 2026-12-02
+Se usa CurrencyFilterOptions sobre el ámbito autorizado del directorio, respetando permisos comerciales y archivo. Las opciones incorporan código, nombre y símbolo SVG; las monedas históricas se admiten en la consulta y se conserva el símbolo al seleccionar o limpiar. Estado IMPLEMENTADO, NO CERRADO: CI y navegador pendientes.

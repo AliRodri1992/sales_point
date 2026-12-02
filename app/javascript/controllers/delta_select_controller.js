@@ -166,7 +166,8 @@ export default class extends Controller {
     const options = [...this.select.options]
     const signature = JSON.stringify(options.map((option) => [
       option.value, option.textContent, option.selected, option.disabled,
-      option.hidden, option.dataset.countryCode, option.dataset.flagUrl, option.dataset.swatchColor
+      option.hidden, option.dataset.countryCode, option.dataset.flagUrl, option.dataset.swatchColor,
+      option.dataset.currencySymbol, option.dataset.currencyCount
     ]))
     // Focus and opening may trigger refresh several times. Recreating unchanged
     // buttons detaches Selenium targets and loses keyboard focus mid-click.
@@ -182,9 +183,9 @@ export default class extends Controller {
       item.disabled = option.disabled
       item.hidden = option.hidden
       item.dataset.nativeHidden = String(option.hidden)
-      item.dataset.searchText = `${option.textContent} ${option.dataset.countryCode || ""}`
+      item.dataset.searchText = `${option.textContent} ${option.dataset.countryCode || ""} ${option.dataset.currencySymbol || ""}`
       item.className = "delta-select-option flex min-h-11 w-full min-w-0 items-center gap-3 rounded-none px-4 py-3 text-left text-sm font-medium transition-colors focus:outline-none"
-      item.append(this.optionContent(option))
+      item.append(this.optionContent(option, true))
       item.addEventListener("click", () => this.choose(index))
       item.addEventListener("keydown", (event) => {
         const items = [...this.optionsContainer.querySelectorAll("[role='option']:not([disabled]):not([hidden])")]
@@ -214,7 +215,29 @@ export default class extends Controller {
     })
   }
 
-  optionContent(option) {
+  currencySymbol(symbol) {
+    const namespace = "http://www.w3.org/2000/svg"
+    const svg = document.createElementNS(namespace, "svg")
+    svg.setAttribute("viewBox", "0 0 32 24")
+    svg.setAttribute("width", "32")
+    svg.setAttribute("height", "24")
+    svg.setAttribute("class", "shrink-0 text-current")
+    svg.setAttribute("aria-hidden", "true")
+    svg.setAttribute("focusable", "false")
+    const text = document.createElementNS(namespace, "text")
+    text.setAttribute("x", "16")
+    text.setAttribute("y", "12")
+    text.setAttribute("text-anchor", "middle")
+    text.setAttribute("dominant-baseline", "central")
+    text.setAttribute("font-size", Array.from(symbol).length > 2 ? "10" : "15")
+    text.setAttribute("font-weight", "600")
+    text.setAttribute("fill", "currentColor")
+    text.textContent = symbol
+    svg.append(text)
+    return svg
+  }
+
+  optionContent(option, showCount = false) {
     const content = document.createElement("span")
     content.className = "flex min-w-0 items-center gap-2.5"
 
@@ -240,10 +263,20 @@ export default class extends Controller {
       content.append(dot)
     }
 
+    const symbol = option?.dataset.currencySymbol
+    if (this.element.dataset.currencySymbols === "true" && symbol) content.append(this.currencySymbol(symbol))
+
     const name = document.createElement("span")
     name.className = this.element.dataset.wrapOptions === "true" ? "min-w-0 break-words leading-5" : "truncate"
     name.textContent = option?.textContent?.trim() || ""
     content.append(name)
+    if (showCount && this.element.dataset.currencySymbols === "true" && /^\d+$/.test(option?.dataset.currencyCount || "")) {
+      const count = document.createElement("span")
+      count.className = "ml-auto shrink-0 text-xs tabular-nums font-medium"
+      count.textContent = option.dataset.currencyCount
+      content.classList.add("flex-1")
+      content.append(count)
+    }
     return content
   }
 

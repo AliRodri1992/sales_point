@@ -64,7 +64,7 @@ module Admin
     def apply_currency_filter(scope)
       return scope if params[:currency].blank? || params[:currency] == 'all'
 
-      currency = Currency.active.find_by(code: params[:currency].to_s.upcase)
+      currency = @supplier_currencies.find { |item| item.code == params[:currency].to_s.upcase }
       currency ? scope.where(currency_id: currency.id) : scope.none
     end
 

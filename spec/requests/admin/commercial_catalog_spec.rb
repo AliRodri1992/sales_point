@@ -24,6 +24,24 @@ RSpec.describe 'Commercial catalog administration', type: :request do
     end
   end
 
+  it 'offers active and historical currencies in both commercial filters' do
+    unused = create(:currency, symbol: '€')
+    historical = Currency.find_by!(code: 'MXN')
+    organization.price_lists.create!(name: 'Historical list', currency: historical.code)
+    organization.promotions.create!(name: 'Historical promotion', currency: historical.code)
+    historical.update!(active: false)
+    excluded = create(:currency, active: false)
+
+    { admin_price_lists_path => '#price_lists_currency', admin_promotions_path => '#campaign_currency' }.each do |url, selector|
+      get url, params: { currency: unused.code }
+      options = Nokogiri::HTML(response.body).css("#{selector} option").index_by { |option| option['value'] }
+
+      expect(options.fetch(unused.code)['data-currency-symbol']).to eq('€')
+      expect(options).to have_key(historical.code)
+      expect(options).not_to have_key(excluded.code)
+    end
+  end
+
   it 'creates variants, conversions and alternate codes in the same product request' do
     post admin_products_path, params: { product: {
       name: 'Shirt', code: 'SHIRT', price: 100,

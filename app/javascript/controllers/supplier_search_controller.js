@@ -63,7 +63,10 @@ export default class extends Controller {
     const selected = options.find((option) => option.dataset.optionValue === value.value) || options[0]
     options.forEach((option) => option.setAttribute("aria-selected", String(option === selected)))
     const label = dropdown.querySelector('[data-supplier-dropdown-target="label"]')
-    if (label && selected) label.textContent = selected.querySelector("[data-option-label]")?.textContent.trim() || ""
+    if (label && selected) {
+      const content = selected.querySelector("[data-option-label]")
+      label.replaceChildren(...Array.from(content?.childNodes || []).map(node => node.cloneNode(true)))
+    }
     dropdown.open = false
   }
 

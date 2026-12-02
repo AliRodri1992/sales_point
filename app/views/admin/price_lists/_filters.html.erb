@@ -57,10 +57,10 @@
         <div class="catalog-field">
           <%= label_tag :price_lists_currency, labels['currency'] %>
           <div class="relative" data-controller="delta-select" data-searchable="true"
-               data-search-placeholder="<%= t('admin.catalog_design.search') %>">
+               data-currency-symbols="true" data-search-placeholder="<%= t('admin.catalog_design.search') %>">
             <%= select_tag :currency,
                            options_for_select([[t('admin.price_lists_ui.all_currencies'), '']] +
-                                              price_list_currency_places.keys.sort.map { |code| [code, code] },
+                                              @currency_filter_options,
                                               params[:currency]), id: :price_lists_currency %>
           </div>
         </div>

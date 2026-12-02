@@ -117,3 +117,6 @@ Evidencias de referencia: [Commercial CI #45122063844](https://github.com/AliRod
 - **Tratamiento:** reutiliza `delta-kpi-hover`, patrón de Idiomas, con `border-color: #34d399` y `background-color: #f7fefb` al hover/focus visible; conserva sus estados seleccionados y sus permisos/navegación existentes.
 - **Accesibilidad y UI:** las tarjetas que antes no eran interactivas no se convierten en enlaces; respeta `prefers-reduced-motion`. Incluido en `spec/views/shared/delta_kpi_hover_spec.rb`.
 - **Estado:** IMPLEMENTADO EN CÓDIGO; validación en CI y comprobación visual responsive pendientes del SHA definitivo.
+
+### Filtro compartido de monedas — 2026-12-02
+Se usa CurrencyFilterOptions para ofrecer monedas activas y referencias históricas de la organización, con código, nombre y símbolo SVG. No cambia la selección de monedas en creación/edición. Estado IMPLEMENTADO, NO CERRADO: CI y navegador pendientes.

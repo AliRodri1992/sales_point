@@ -140,7 +140,8 @@ export default class extends Controller {
       return
     }
 
-    this.labelTarget.textContent = selected.querySelector("[data-option-label]")?.textContent.trim() || ""
+    const label = selected.querySelector("[data-option-label]")
+    this.labelTarget.replaceChildren(...Array.from(label?.childNodes || []).map(node => node.cloneNode(true)))
     options.forEach((option) => option.setAttribute("aria-selected", String(option === selected)))
   }
 

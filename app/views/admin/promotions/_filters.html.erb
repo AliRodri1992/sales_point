@@ -37,8 +37,8 @@
     <div class="promotion-advanced-fields" id="campaign-advanced-fields">
       <div class="catalog-field">
         <%= label_tag :campaign_currency, campaign_text('filters.currency') %>
-        <div data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= campaign_text('lookup.currencies') %>">
-          <%= select_tag :currency, options_for_select(campaign_currency_options, filters[:currency]), id: 'campaign_currency', include_blank: campaign_text('directory.all.currency') %>
+        <div data-controller="delta-select" data-searchable="true" data-currency-symbols="true" data-search-placeholder="<%= campaign_text('lookup.currencies') %>">
+          <%= select_tag :currency, options_for_select(@currency_filter_options, filters[:currency]), id: 'campaign_currency', include_blank: campaign_text('directory.all.currency') %>
         </div>
       </div>
       <% %i[benefit_kind validity usage].each do |key| %>
