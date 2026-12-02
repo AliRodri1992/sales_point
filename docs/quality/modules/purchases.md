@@ -49,3 +49,7 @@ No se han trasladado ni inventado hallazgos en esta apertura. **Esto no signific
 - **Dictamen:** NO CERRADO. Al auditar, agregar comandos, fecha, resultados reales y enlaces de ejecución.
 
 Política: [Estándar modular](../module-quality-standard.md) · [Plantilla ampliada](../module-audit-template.md).
+
+## Separación de navegación — 2026-12-02
+
+**IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN:** se retira la llamada al antiguo menú transversal de Compras de las 18 vistas de solicitudes, cotizaciones, órdenes, recepciones y devoluciones. El sidebar es el punto de navegación entre directorios. Se mantienen los breadcrumbs, enlaces a documentos concretos y acciones de continuidad del flujo, sin modificar rutas ni permisos. Regresión de navegación en los cuatro índices; RSpec, RuboCop y navegador pendientes.

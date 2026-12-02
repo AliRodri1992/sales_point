@@ -72,6 +72,8 @@ RSpec.describe 'Admin sidebar navigation icons', type: :request do
       expect(group['data-section-active']).to eq('true')
       expect(group['open']).to be_present
       expect(group.css('.sidebar-submenu a').pluck('href')).to eq(destinations)
+      content = Nokogiri::HTML(response.body).at_css('#adminDashboardContent')
+      expect(content.css('nav:not([aria-label]) a').pluck('href') & destinations).to be_empty
       expect(sidebar.css('nav a[aria-current="page"]').pluck('href')).to eq([path])
     end
   end
