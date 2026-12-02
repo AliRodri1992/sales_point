@@ -84,3 +84,10 @@ Política: [Estándar modular](../module-quality-standard.md) · [Plantilla ampl
 
 ### Filtro compartido de monedas — 2026-12-02
 Se usa CurrencyFilterOptions en lugar del conjunto de todas las claves de precisión; incluye monedas activas e históricas de la organización, con código, nombre y símbolo SVG. No cambia la selección de moneda de formularios. Estado IMPLEMENTADO, NO CERRADO: CI y navegador pendientes.
+
+### Paridad de filtros con Promociones — 2026-12-02
+
+- **Hallazgo de diseño P2:** el directorio utilizaba un formulario de búsqueda de tres columnas y un acordeón inferior distintos de Promociones.
+- **Implementación:** el filtro ahora comparte `promotion-directory-filters`, `promotion-filter-grid`, `promotion-directory-advanced`, `promotion-advanced-fields`, campos y chips de Promociones. Se eliminan las reglas de disposición propias que producían la divergencia.
+- Se conservan la búsqueda de productos, estado, moneda, segmento, vigencia, filtros activos, ayudas con Deltín, permisos, ordenamiento y paginación. Las etiquetas y valores continúan siendo propios de Lista de precios.
+- Se ajustaron los contratos de request y navegador, con revisión de la expansión y disposición a 1440, 768, 390 y 320 píxeles. **Estado: implementado; pruebas del SHA pendiente de CI y evaluación visual independiente.**

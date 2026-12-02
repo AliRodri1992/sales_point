@@ -125,12 +125,17 @@ RSpec.describe 'Price lists workspace', type: :feature, js: true do
     [1440, 768, 390, 320].each do |width|
       page.driver.browser.manage.window.resize_to(width, 960)
       visit admin_price_lists_path(customer_segment: 'Wholesale')
-      expect(page).to have_css('details[open]')
+      expect(page).to have_css('.pl-filter-panel.promotion-directory-filters')
+      expect(page).to have_css('.pl-filter-panel .promotion-filter-grid')
+      expect(page).to have_css('.pl-filter-panel details.promotion-directory-advanced[open]')
+      expect(page).to have_css('.pl-filter-panel .promotion-advanced-fields', visible: true)
+      expect(page).to have_css('.pl-filter-panel .promotion-advanced-count', text: '1')
+      expect(page).to have_css('.pl-filter-panel .promotion-filter-chips')
       expect(page).to have_link(href: admin_price_list_path(wholesale), text: /\ATea wholesale\z/i)
       expect(page).to have_no_link(href: admin_price_list_path(retail))
       expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
     end
-    within('.products-filter-chips') { find('.products-filter-chip', text: 'Wholesale').click }
+    within('.pl-filter-panel .promotion-filter-chips') { find('.promotion-filter-chip', text: 'Wholesale').click }
     expect(page).to have_link(href: admin_price_list_path(retail), text: /\ACoffee retail\z/i)
   end
 end

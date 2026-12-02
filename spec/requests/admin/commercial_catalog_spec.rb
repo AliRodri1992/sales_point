@@ -70,6 +70,10 @@ RSpec.describe 'Commercial catalog administration', type: :request do
     expect(directory.at_css('footer.catalog-list-pagination')).to be_present
     expect(directory.at_css('button[aria-controls="price-lists-help-directory"]')).to be_present
     expect(directory.at_css('button[aria-controls="price-lists-help-filters"]')).to be_present
+    expect(directory.at_css('form.pl-filter-panel.promotion-directory-filters')).to be_present
+    expect(directory.at_css('.pl-filter-panel .promotion-filter-grid')).to be_present
+    expect(directory.at_css('.pl-filter-panel details.promotion-directory-advanced')).to be_present
+    expect(directory.at_css('.pl-filter-panel .promotion-filter-submit')).to be_present
 
     [new_admin_price_list_path, edit_admin_price_list_path(list)].each do |path|
       get path
