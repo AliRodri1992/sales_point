@@ -51,6 +51,31 @@ RSpec.describe 'System roles directory redesign', type: :request do
     expect(document.at_css('#system_roles_per_page')).to be_nil
   end
 
+  it 'uses the shared filter and sorting controls' do
+    get system_roles_path
+
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('.promotion-filter-grid')).to be_present
+    expect(document.at_css('.promotion-directory-sort #role_sort')).to be_present
+    expect(document.at_css('.promotion-sort-direction')).to be_present
+    expect(document.at_css('.promotion-directory-count')).to be_present
+    expect(document.at_css('[data-section-help-trigger]')).to be_present
+  end
+
+  it 'filters inactive roles and reverses the name order' do
+    create(:system_role, name: 'Alpha directory role', code: 'alpha_directory_role', status: :inactive)
+    create(:system_role, name: 'Zulu directory role', code: 'zulu_directory_role', status: :inactive)
+
+    get system_roles_path, params: { search: 'directory role', status: 'inactive', sort: 'name', direction: 'desc' }
+
+    document = Nokogiri::HTML(response.body)
+    expect(response).to have_http_status(:ok)
+    expect(document.css('[data-role-card] h2').map { |heading| heading.text.strip }).to eq(
+      ['Zulu directory role', 'Alpha directory role']
+    )
+    expect(document.at_css('.promotion-advanced-count').text.strip).to eq('1')
+  end
+
   it 'escapes SQL wildcard characters in the search query' do
     create(:system_role, name: 'Warehouse Operations', code: 'warehouse_operations')
 

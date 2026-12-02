@@ -378,3 +378,9 @@ Política: [Estándar modular](../module-quality-standard.md) · [Plantilla ampl
 - **Tratamiento:** reutiliza `delta-kpi-hover`, patrón de Idiomas, con `border-color: #34d399` y `background-color: #f7fefb` al hover/focus visible; conserva sus estados seleccionados y sus permisos/navegación existentes.
 - **Accesibilidad y UI:** las tarjetas que antes no eran interactivas no se convierten en enlaces; respeta `prefers-reduced-motion`. Incluido en `spec/views/shared/delta_kpi_hover_spec.rb`.
 - **Estado:** IMPLEMENTADO EN CÓDIGO; validación en CI y comprobación visual responsive pendientes del SHA definitivo.
+
+## Homologación visual del directorio — 2026-12-01
+
+- **SYSTEM_ROLES-015 · IMPLEMENTADO:** reutilización de filtros, ordenación reversible, iconos, contador de resultados y ayuda Deltín compartidos; filtro por estado validado en servidor. Se conservan las tarjetas y las rutas, políticas y flujos de edición de permisos existentes.
+- **SYSTEM_ROLES-014 · IMPLEMENTADO:** ayuda contextual y buscador homologado en la matriz sin alterar los switches, la selección local ni la confirmación de cambios.
+- Regresión añadida en `spec/requests/system_roles_directory_spec.rb`. RSpec, RuboCop y navegador real no ejecutados desde esta sesión; CI y aceptación pendientes.
