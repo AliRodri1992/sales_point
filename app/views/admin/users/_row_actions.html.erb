@@ -1,4 +1,4 @@
-<div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.users.index.columns.actions') %>">
+<div class="catalog-list-row-actions promotion-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.users.index.columns.actions') %>">
   <% if policy(User).show?(user) %>
   <%= link_to admin_user_path(user), data: { turbo_frame: '_top', tooltip: t('admin.users.actions.view') },
               aria: { label: t('admin.users.actions.view') },
@@ -20,7 +20,7 @@
                              deactivation_account: user.email,
                              tooltip: t('admin.users.ui.deactivation_title') },
                      aria: { label: t('admin.users.ui.deactivation_title') },
-                  class: 'catalog-list-icon-button delta-table-action delta-table-action--danger' do %>
+                  class: 'catalog-list-icon-button catalog-list-icon-button--danger delta-table-action delta-table-action--danger' do %>
         <%= promotion_icon('archive', class: 'size-4') %>
       <% end %>
     <% end %>

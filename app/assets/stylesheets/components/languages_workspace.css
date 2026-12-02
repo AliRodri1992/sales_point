@@ -256,48 +256,6 @@
   background: currentColor;
 }
 .languages-directory-workspace .languages-directory-table .languages-directory-actions-cell { min-width: 164px; }
-.languages-directory-workspace .languages-row-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: nowrap;
-  gap: .375rem;
-}
-.languages-directory-workspace .languages-row-actions .catalog-list-icon-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  flex: 0 0 44px;
-  border: 1px solid #e2e8f0;
-  border-radius: .5rem;
-  background: #fff;
-  color: #475569;
-}
-.languages-directory-workspace .languages-row-actions .catalog-list-icon-button:hover {
-  border-color: var(--brand, #059669);
-  background: var(--brand-light, #ecfdf5);
-  color: var(--brand-on-white, #047857);
-}
-.languages-directory-workspace .languages-row-actions .catalog-list-icon-button--danger {
-  color: #be123c;
-}
-.languages-directory-workspace .languages-row-actions .catalog-list-icon-button--danger:hover {
-  border-color: #fecdd3;
-  background: #fff1f2;
-  color: #be123c;
-}
-.languages-directory-workspace .languages-row-actions .catalog-list-icon-button:disabled {
-  opacity: .35;
-  cursor: not-allowed;
-  border-color: #e2e8f0;
-  background: #fff;
-}
-.languages-directory-workspace .languages-row-actions form { margin: 0; }
 .languages-directory-workspace .languages-mobile-card-footer .languages-row-actions { margin-left: auto; }
 
 @media (max-width: 1099px) {
@@ -323,14 +281,7 @@
     padding-top: 0;
     border-top: 0;
   }
-  .languages-directory-workspace .languages-row-actions .catalog-list-icon-button {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    min-height: 44px;
-    flex-basis: 44px;
   }
-}
 @media (max-width: 740px) {
   .languages-directory-workspace .languages-mobile-list {
     grid-template-columns: minmax(0, 1fr);
@@ -338,5 +289,4 @@
   }
 }
 @media (max-width: 390px) {
-  .languages-directory-workspace .languages-row-actions { flex-wrap: wrap; }
-}
+  }

@@ -80,9 +80,6 @@
 .promotion-directory-table .promotion-directory-status .catalog-status { white-space: nowrap; }
 .promotion-directory-table .promotion-status--exhausted { background: #fff7ed; color: #9a3412; }
 .promotion-directory-mobile-label { display: none; }
-.promotion-directory-table .promotion-row-actions { justify-content: flex-end; flex-wrap: nowrap; gap: .375rem; }
-.promotion-directory-workspace .promotion-row-actions .catalog-list-icon-button { width: 32px; height: 32px; min-width: 32px; min-height: 32px; }
-.promotion-directory-table .promotion-row-actions .catalog-list-icon-button:disabled { opacity: .35; cursor: not-allowed; background: white; border-color: #e2e8f0; }
 .promotion-directory-empty { display: grid; justify-items: center; text-align: center; gap: .5rem; padding: 3rem 1rem; border-top: 1px solid #f1f5f9; }
 .promotion-directory-empty-icon { display: grid; place-items: center; color: var(--brand-on-white); background: #ecfdf5; width: 50px; height: 50px; border-radius: .75rem; margin-bottom: .25rem; }
 .promotion-directory-empty h3 { font-size: .875rem; font-weight: 700; color: #0f172a; }
@@ -108,8 +105,6 @@
   .promotion-directory-table .promotion-directory-status { grid-row: 1; grid-column: 2; justify-self: end; }
   .promotion-directory-table .promotion-directory-actions { grid-column: 1/-1; border-top: 1px solid #f1f5f9 !important; padding-top: .625rem !important; }
   .promotion-directory-table .promotion-directory-mobile-label { display: block; margin-bottom: .25rem; color: #64748b; font-size: .6875rem; font-weight: 600; }
-  .promotion-directory-table .promotion-row-actions { justify-content: flex-end; }
-  .promotion-directory-workspace .promotion-row-actions .catalog-list-icon-button { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
   .promotion-directory-sort label { display: none; }
 }
 @container promotion-index (max-width: 760px) {
@@ -171,8 +166,6 @@
   .promotion-directory-workspace .promotion-directory-table .promotion-directory-status { grid-row:1; grid-column:2; justify-self:end; }
   .promotion-directory-workspace .promotion-directory-table .promotion-directory-actions { grid-column:1/-1; border-top:1px solid #f1f5f9 !important; padding-top:.625rem !important; }
   .promotion-directory-workspace .promotion-directory-table .promotion-directory-mobile-label { display:block; margin-bottom:.25rem; color:#64748b; font-size:.6875rem; font-weight:600; }
-  .promotion-directory-workspace .promotion-directory-table .promotion-row-actions { justify-content:flex-end; }
-  .promotion-directory-workspace .promotion-row-actions .catalog-list-icon-button { width:40px; height:40px; min-width:40px; min-height:40px; }
   .promotion-directory-workspace .promotion-filter-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
   .promotion-directory-workspace .promotion-filter-search { grid-row:1; grid-column:1; }
   .promotion-directory-workspace .promotion-filter-status { grid-row:1; grid-column:2; }
@@ -214,7 +207,6 @@
   .promotion-directory-workspace .promotion-advanced-summary { font-size:.75rem; white-space:normal; padding-inline:.5rem; }
   .promotion-directory-workspace .promotion-filter-submit { padding-inline:.5rem; }
   .promotion-directory-workspace .promotion-directory-table .promotion-directory-row { gap:.625rem; padding:.75rem; }
-  .promotion-directory-workspace .promotion-row-actions { flex-wrap:wrap; }
 }
 /* Narrow app panes need the same card behavior even with a wide desktop viewport. */
 @container promotion-index (max-width:790px) {

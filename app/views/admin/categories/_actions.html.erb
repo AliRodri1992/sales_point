@@ -1,4 +1,4 @@
-<div class="categories-row-actions catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.categories.index.columns.actions') %>">
+<div class="categories-row-actions catalog-list-row-actions promotion-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.categories.index.columns.actions') %>">
   <% if policy(Category).show? %>
     <%= link_to admin_category_path(category, request.query_parameters),
                 data: { turbo_frame: 'category_modal', categories_filter_navigation: true,
@@ -26,6 +26,7 @@
                     controller: 'swal-confirm',
                     turbo_frame: 'categories_list',
                     turbo_confirm: t('admin.categories.index.confirm_delete'),
+                    tooltip: t('admin.categories.index.delete'),
                     swal_cancel_text: t('admin.categories.confirm.cancel')
                   },
                   aria: { label: "#{t('admin.categories.index.delete')}: #{category.name}" } do %>

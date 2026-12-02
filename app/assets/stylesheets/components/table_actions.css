@@ -1,21 +1,18 @@
-/* Table actions follow the Promotions directory's neutral icon-button language.
-   Keep the component independent of the module so permission and Turbo logic stay in each view. */
+/* Single visual contract for directory actions, derived from Promotions.
+   Views retain their own authorization, routes, labels and confirmation data. */
 .delta-table-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: .375rem;
 }
 .delta-table-actions > form { display: inline-flex; margin: 0; flex: 0 0 auto; }
-/* Desktop directory headings and buttons share the same centered axis.
-   Mobile cards keep their trailing actions on the right. */
-.users-directory-table .delta-table-actions { justify-content: center; }
 .delta-table-actions .delta-table-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 auto;
+  flex: 0 0 44px;
   width: 44px;
   height: 44px;
   min-width: 44px;
@@ -52,14 +49,8 @@
   opacity: .55;
   cursor: not-allowed;
 }
-@media (max-width: 640px) {
-  .delta-table-actions { gap: .375rem; }
-}
-
-.promotion-directory-workspace .promotion-row-actions .delta-table-action,
-.languages-directory-workspace .languages-row-actions .delta-table-action {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
+.delta-table-actions summary.delta-table-action { list-style: none; }
+.delta-table-actions summary.delta-table-action::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .delta-table-actions .delta-table-action { transition: none; }
 }
