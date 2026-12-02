@@ -42,6 +42,14 @@ RSpec.describe 'Shared directory action alignment', type: :feature, js: true do
     expect(page).to have_css('#delta-action-tooltip', text: expected_label, visible: true)
     expect(page.evaluate_script("document.activeElement.getAttribute('aria-describedby').includes('delta-action-tooltip')")).to be(true)
 
+    %i[categories units_of_measure clients suppliers branches languages users].each do |directory|
+      visit public_send("admin_#{directory}_path")
+      page.execute_script("document.querySelector('table tbody a.delta-table-action').focus({ preventScroll: true })")
+      expected = find('table tbody a.delta-table-action', match: :first)['data-tooltip']
+      expect(expected).to be_present
+      expect(page).to have_css('#delta-action-tooltip[role="tooltip"]', text: expected, visible: true)
+    end
+
     visit system_roles_path
     page.execute_script(<<~JS)
       const node = document.createElement('button')

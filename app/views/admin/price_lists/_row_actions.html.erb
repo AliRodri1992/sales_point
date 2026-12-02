@@ -16,8 +16,8 @@
     <% end %>
   <% elsif permissions.update? %>
     <%= button_tag type: :button, disabled: true, class: 'catalog-list-icon-button delta-table-action',
-                   title: t('admin.catalog_design.archived'),
-                   aria: { label: t('admin.catalog_design.archived') } do %>
+                   title: "#{t('admin.catalog_design.edit')} · #{t('admin.catalog_design.archived')}",
+                   aria: { label: "#{t('admin.catalog_design.edit')} · #{t('admin.catalog_design.archived')}" } do %>
       <%= promotion_icon('edit', class: 'size-4') %>
     <% end %>
   <% end %>
@@ -32,8 +32,8 @@
   <% elsif permissions.destroy? %>
     <%= button_tag type: :button, disabled: true,
                    class: 'catalog-list-icon-button catalog-list-icon-button--danger delta-table-action delta-table-action--danger',
-                   title: t('admin.catalog_design.archived'),
-                   aria: { label: t('admin.catalog_design.archived') } do %>
+                   title: "#{t('admin.price_lists_ui.actions.archive')} · #{t('admin.catalog_design.archived')}",
+                   aria: { label: "#{t('admin.price_lists_ui.actions.archive')} · #{t('admin.catalog_design.archived')}" } do %>
       <%= promotion_icon('archive', class: 'size-4') %>
     <% end %>
   <% end %>
