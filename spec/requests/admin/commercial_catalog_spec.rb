@@ -40,6 +40,38 @@ RSpec.describe 'Commercial catalog administration', type: :request do
     expect(response.body).to include('Shirt')
   end
 
+  it 'renders redesigned price list views while preserving sorting, pagination and Deltin help' do
+    list = organization.price_lists.create!(name: 'Showroom catalog', currency: 'MXN')
+    list.price_list_items.create!(product:, price: 89)
+
+    get admin_price_lists_path
+    directory = Nokogiri::HTML(response.body)
+    expect(directory.css('.pl-kpi').size).to eq(3)
+    expect(directory.at_css('.pl-directory .pl-table')).to be_present
+    expect(directory.at_css('form.promotion-directory-sort')).to be_present
+    expect(directory.at_css('footer.catalog-list-pagination')).to be_present
+    expect(directory.at_css('button[aria-controls="price-lists-help-directory"]')).to be_present
+    expect(directory.at_css('button[aria-controls="price-lists-help-filters"]')).to be_present
+
+    [new_admin_price_list_path, edit_admin_price_list_path(list)].each do |path|
+      get path
+      editor = Nokogiri::HTML(response.body)
+      expect(editor.at_css('.pl-form .pl-form-top')).to be_present
+      expect(editor.at_css('.pl-items-toolbar [data-controller="price-list-lookup"]')).to be_present
+      expect(editor.at_css('button[aria-controls="price-lists-help-general"]')).to be_present
+      expect(editor.at_css('button[aria-controls="price-lists-help-period"]')).to be_present
+      expect(editor.at_css('button[aria-controls="price-lists-help-items"]')).to be_present
+      expect(editor.at_css('input#price_list_code[readonly]')).to be_present
+    end
+
+    get admin_price_list_path(list)
+    detail = Nokogiri::HTML(response.body)
+    expect(detail.at_css('.pl-detail-stats')).to be_present
+    expect(detail.at_css('.pl-detail-item .pl-highlight-price')).to be_present
+    expect(detail.at_css('.pl-detail-tooling [data-controller="commercial-preview"]')).to be_present
+    expect(detail.at_css('button[aria-controls="price-lists-help-history"]')).to be_present
+  end
+
   it 'creates a price list, renders every screen and records price changes with their reason' do
     post admin_price_lists_path, params: { price_list: {
       name: 'Retail', code: 'RETAIL', currency: 'MXN', status: 'active',

@@ -95,6 +95,30 @@ RSpec.describe 'Price lists workspace', type: :feature, js: true do
     expect(page).to have_no_button('Activate')
   end
 
+  scenario 'maintains the redesigned pricing workspace layout at desktop and mobile sizes' do
+    list = organization.price_lists.create!(name: 'Responsive list', currency: 'MXN')
+    list.price_list_items.create!(product:, price: 18)
+
+    [1440, 768, 390, 320].each do |width|
+      page.driver.browser.manage.window.resize_to(width, 960)
+      visit admin_price_lists_path
+      expect(page).to have_css('.pl-kpi', count: 3)
+      expect(page).to have_css('.pl-directory')
+      expect(page).to have_css('[aria-controls="price-lists-help-directory"]')
+      expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
+
+      visit admin_price_list_path(list)
+      expect(page).to have_css('.pl-detail-stats')
+      expect(page).to have_css('.pl-detail-item')
+      expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
+
+      visit edit_admin_price_list_path(list)
+      expect(page).to have_css('.pl-form-top .pl-panel', count: 2)
+      expect(page).to have_css('.pl-item-row')
+      expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
+    end
+  end
+
   scenario 'keeps filtered lists and removable criteria accessible on mobile and desktop' do
     wholesale = organization.price_lists.create!(name: 'Tea wholesale', currency: 'MXN', customer_segment: 'Wholesale')
     retail = organization.price_lists.create!(name: 'Coffee retail', currency: 'MXN', customer_segment: 'Retail')

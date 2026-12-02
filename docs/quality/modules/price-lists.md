@@ -64,3 +64,13 @@ Política: [Estándar modular](../module-quality-standard.md) · [Plantilla ampl
 - Doce listas demo de la organización Delta POS, con tres partidas por lista, escalas de cantidad, segmentos y estados efectivos. Códigos deterministas de semillas; la generación automática de las altas normales permanece intacta. Las recargas respetan ediciones y retiros manuales.
 - Se conserva el paginador compartido `admin/shared/catalog_pagination` y se añade el contador de registros de la página utilizado en Productos. Las regresiones cubren navegación, filtros y orden; verificación pendiente del SHA publicado.
 - [Commercial CI #45091060738](https://github.com/AliRodri1992/sales_point/actions/runs/45091060738), SHA `76f0885`: 172 pruebas funcionales (incluidas las semillas) y 22 de navegador, cero fallos. RuboCop detectó ocho observaciones de formato, corregidas en la siguiente revisión; pendiente CI del SHA de corrección.
+
+### Rediseño integral del módulo — 2026-12-02
+
+- **Rama:** `feature/fixes`. **Pantallas rediseñadas:** directorio de listas, crear, editar y mostrar. Referencia: sistema de diseño Delta Emerald y estándares propios de Rails 8, accesibilidad, UX y pruebas.
+- **Directorio:** encabezado propio con iconografía de precios y acción de alta autorizada, tres KPI visuales, filtros comerciales de dos niveles, tabla con jerarquía de datos, estados destacados y tarjetas móviles. La paginación `admin/shared/catalog_pagination`, el ordenamiento `_directory_sort` y las ayudas con Deltín permanecen sin cambios de contrato.
+- **Alta/edición:** composición balanceada de datos de la lista y vigencia, matriz de precios a ancho completo y tarjetas por producto; reutiliza `price-list-editor`, `price-list-lookup`, nombres de campos, validaciones de servidor y motivos del historial, manteniendo los permisos de margen.
+- **Detalle:** resumen de indicadores, condiciones comerciales, precios por producto, operaciones de estado autorizadas, verificador de coincidencias, simulador y bitácora. Mantiene las guardas de seguridad y consulta histórica.
+- **Implementación visual:** `app/assets/stylesheets/components/price_lists_workspace.css` importado de forma aislada; ERB y SVG nativos, estados responsivos, foco visible y respeto a `prefers-reduced-motion`.
+- **Pruebas agregadas:** `spec/requests/admin/commercial_catalog_spec.rb` y `spec/features/price_lists_workspace_browser_spec.rb` verifican elementos conservados, render de secciones y composición a 1440/768/390/320 px.
+- **Estado:** IMPLEMENTADO. Compilación de CSS, prueba focalizada, RSpec de navegador, CI global y revisión visual manual pendientes de evidencia en SHA final; no cerrar el expediente sin esos resultados.
