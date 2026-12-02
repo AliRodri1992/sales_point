@@ -1,19 +1,28 @@
-<div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
-    <div>
-      <h2 class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.clients.index.card_title') %></h2>
-      <p class="mt-1 text-xs text-slate-500" role="status" aria-live="polite"><%= t('admin.clients.index.total_count', count: @total_count) %></p>
+<div class="catalog-list-directory promotion-directory" aria-labelledby="clients-directory-title">
+  <header class="promotion-directory-titlebar">
+    <div class="min-w-0">
+      <div class="promotion-directory-title">
+        <h2 id="clients-directory-title"><%= t('admin.clients.index.card_title') %></h2>
+        <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
+      </div>
+      <p role="status" aria-live="polite"><%= t('admin.clients.index.total_count', count: @total_count) %></p>
+      <% if catalog_results_visible? %>
+        <p><%= t('admin.catalog_directory.showing', count: clients.size) %></p>
+      <% end %>
     </div>
-    <span class="rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700"><%= t('admin.clients.workspace.directory') %></span>
-  </div>
+    <div class="flex min-w-0 flex-wrap items-center justify-end gap-2">
+      <%= render 'directory_sort' if catalog_results_visible? %>
+      <%= render 'section_help', section: 'directory', title: t('admin.clients.index.card_title') %>
+    </div>
+  </header>
 
   <% if clients.any? %>
     <div class="overflow-x-auto">
       <table class="w-full min-w-[870px] text-sm">
         <thead class="bg-slate-50/80">
           <tr class="border-b border-slate-100 text-xs text-slate-500">
-            <th scope="col" class="px-5 py-3 text-left font-semibold sm:px-6"><%= sort_link('code', t('admin.clients.index.columns.code'), frame: 'clients_list') %></th>
-            <th scope="col" class="px-4 py-3 text-left font-semibold"><%= sort_link('name', t('admin.clients.index.columns.name'), frame: 'clients_list') %></th>
+            <th scope="col" class="px-5 py-3 text-left font-semibold sm:px-6"><%= sort_link('code', t('admin.clients.index.columns.code'), frame: '_top') %></th>
+            <th scope="col" class="px-4 py-3 text-left font-semibold"><%= sort_link('name', t('admin.clients.index.columns.name'), frame: '_top') %></th>
             <th scope="col" class="px-4 py-3 text-left font-semibold"><%= t('admin.clients.index.columns.contact') %></th>
             <th scope="col" class="px-4 py-3 text-left font-semibold"><%= t('admin.clients.index.columns.rfc') %></th>
             <th scope="col" class="px-4 py-3 text-center font-semibold"><%= t('admin.clients.index.columns.status') %></th>
@@ -82,12 +91,13 @@
       </table>
     </div>
 
-    <%= render 'admin/shared/catalog_pagination', key: 'clients', total_pages: @total_pages, current_page: @current_page, per_page_label: t('admin.clients.index.pagination.per_page_label'), frame: 'clients_list' %>
+    <%= render 'admin/shared/catalog_pagination', key: 'clients', total_pages: @total_pages, current_page: @current_page, per_page_label: t('admin.clients.index.pagination.per_page_label'), frame: '_top' %>
   <% else %>
     <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :clients,
+               container_class: 'promotion-directory-empty', icon_class: 'promotion-directory-empty-icon',
                empty_title: t('admin.clients.index.empty_title'), empty_hint: t('admin.clients.index.empty_subtitle'),
                filtered_title: t('admin.clients.workspace.no_results'), filtered_hint: t('admin.clients.workspace.try_filters'),
-               clear_path: admin_clients_path, clear_label: t('admin.clients.workspace.clear'),
+               clear_path: admin_clients_path(request.query_parameters.slice('sort', 'direction', 'per_page')), clear_label: t('admin.clients.workspace.clear'),
                create_path: (new_admin_client_path if policy(Client).create?), create_label: t('admin.clients.index.new') %>
   <% end %>
 </div>

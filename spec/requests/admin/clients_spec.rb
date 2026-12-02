@@ -89,12 +89,13 @@ RSpec.describe 'Admin clients', type: :request do
       rows = Nokogiri::HTML(response.body).css('tbody tr')
 
       expect(rows.size).to eq(5)
-      expect(response.body).to include('client-pagination-form')
+      expect(Nokogiri::HTML(response.body).at_css('#clients_per_page')).to be_present
     end
   end
 
   describe 'Redesign and advanced filters' do
     it 'displays overview, fiscal filter and the new form sections' do
+      create(:client, organization:)
       get admin_clients_path
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(I18n.t('admin.clients.workspace.filters_title'), 'clients-fiscal-regime')
@@ -164,6 +165,7 @@ RSpec.describe 'Admin clients', type: :request do
     end
 
     it 'renders compact filters and field errors within the new design' do
+      create(:client, organization:)
       get admin_clients_path
       expect(response).to have_http_status(:ok)
       expect(response.body).to include('clients-search', 'clients-credit', 'clients-rfc', 'bg-emerald-700')

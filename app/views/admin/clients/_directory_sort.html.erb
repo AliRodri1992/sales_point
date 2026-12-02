@@ -1,0 +1,20 @@
+<% columns = ClientFilter::SORTABLE_COLUMNS.keys %>
+<% sort = params[:sort].presence_in(columns) || 'name' %>
+<% direction = params[:direction] == 'desc' ? 'desc' : 'asc' %>
+<% query = request.query_parameters.slice(*%w[search status credit rfc sat_fiscal_regime_id per_page]) %>
+<%= form_with url: admin_clients_path, method: :get, class: 'promotion-directory-sort',
+              data: { controller: 'promotion-directory', turbo_frame: '_top' } do %>
+  <% query.each do |key, value| %><%= hidden_field_tag key, value, id: nil %><% end %>
+  <%= hidden_field_tag :direction, direction, id: nil %>
+  <%= label_tag :clients_directory_sort, t('admin.clients.directory_ui.sort_label') %>
+  <div class="min-w-0" data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(columns.map { |column| [t("admin.clients.directory_ui.sort.#{column}"), column] }, sort),
+                   id: 'clients_directory_sort', data: { action: 'change->promotion-directory#sort' } %>
+  </div>
+  <%= link_to admin_clients_path(query.merge('sort' => sort, 'direction' => direction == 'asc' ? 'desc' : 'asc')),
+              class: 'promotion-sort-direction', data: { turbo_frame: '_top' },
+              title: t('admin.clients.directory_ui.reverse_sort'), aria: { label: t('admin.clients.directory_ui.reverse_sort') } do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag t('admin.catalog_design.filter'), name: nil, class: 'catalog-button' %></noscript>
+<% end %>

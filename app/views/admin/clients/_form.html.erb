@@ -9,10 +9,11 @@
   <section aria-labelledby="client-identity-heading">
     <div class="mb-5 flex items-start gap-3">
       <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700" aria-hidden="true"><%= delta_icon('identification', class: 'size-5') %></span>
-      <div>
+      <div class="min-w-0 flex-1">
         <h2 id="client-identity-heading" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.clients.workspace.identity_heading') %></h2>
         <p class="mt-1 text-xs leading-relaxed text-slate-500"><%= t('admin.clients.workspace.identity_description') %></p>
       </div>
+      <%= render 'section_help', section: 'identity', title: t('admin.clients.workspace.identity_heading') %>
     </div>
     <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
       <div>
@@ -48,10 +49,11 @@
   <section aria-labelledby="client-contact-heading" class="border-t border-slate-100 pt-7">
     <div class="mb-5 flex items-start gap-3">
       <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700" aria-hidden="true"><%= delta_icon('chat-bubble-left-right', class: 'size-5') %></span>
-      <div>
+      <div class="min-w-0 flex-1">
         <h2 id="client-contact-heading" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.clients.workspace.contact_heading') %></h2>
         <p class="mt-1 text-xs leading-relaxed text-slate-500"><%= t('admin.clients.workspace.contact_description') %></p>
       </div>
+      <%= render 'section_help', section: 'contact', title: t('admin.clients.workspace.contact_heading') %>
     </div>
     <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
       <div>
@@ -68,10 +70,11 @@
   <section aria-labelledby="client-fiscal-heading" class="border-t border-slate-100 pt-7">
     <div class="mb-5 flex items-start gap-3">
       <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700" aria-hidden="true"><%= delta_icon('document-text', class: 'size-5') %></span>
-      <div>
+      <div class="min-w-0 flex-1">
         <h2 id="client-fiscal-heading" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.clients.workspace.fiscal_heading') %></h2>
         <p class="mt-1 text-xs leading-relaxed text-slate-500"><%= t('admin.clients.workspace.fiscal_description') %></p>
       </div>
+      <%= render 'section_help', section: 'fiscal', title: t('admin.clients.workspace.fiscal_heading') %>
     </div>
     <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
       <div>
@@ -105,10 +108,11 @@
   <section aria-labelledby="client-commercial-heading" class="border-t border-slate-100 pt-7">
     <div class="mb-5 flex items-start gap-3">
       <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700" aria-hidden="true"><%= delta_icon('banknotes', class: 'size-5') %></span>
-      <div>
+      <div class="min-w-0 flex-1">
         <h2 id="client-commercial-heading" class="font-jakarta text-base font-bold text-slate-900"><%= t('admin.clients.workspace.commercial_heading') %></h2>
         <p class="mt-1 text-xs leading-relaxed text-slate-500"><%= t('admin.clients.workspace.commercial_description') %></p>
       </div>
+      <%= render 'section_help', section: 'commercial', title: t('admin.clients.workspace.commercial_heading') %>
     </div>
     <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
       <div>

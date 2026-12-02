@@ -12,8 +12,8 @@
     <% end %>
   </header>
 
-  <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="client-profile-name">
-    <div class="flex flex-wrap items-center gap-4 border-b border-slate-100 bg-gradient-to-r from-emerald-50/80 to-white px-5 py-6 sm:px-7">
+  <section class="overflow-visible rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="client-profile-name">
+    <div class="flex flex-wrap items-center gap-4 rounded-t-2xl border-b border-slate-100 bg-gradient-to-r from-emerald-50/80 to-white px-5 py-6 sm:px-7">
       <span class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white font-jakarta text-xl font-bold text-emerald-800 shadow-sm" aria-hidden="true"><%= @client.name.to_s.first&.upcase %></span>
       <div class="min-w-0 flex-1">
         <h2 id="client-profile-name" class="break-words font-jakarta text-xl font-bold text-slate-900"><%= @client.name %></h2>
@@ -25,6 +25,7 @@
           </span>
         </div>
       </div>
+      <%= render 'section_help', section: 'identity', title: t('admin.clients.workspace.identity_heading') %>
       <% if policy(Client).update? %>
         <%= link_to edit_admin_client_path(@client), data: { turbo_frame: '_top' },
                     class: 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800' do %>
@@ -37,7 +38,10 @@
     <% primary_mobile = @client.phones.find { |phone| phone.deleted_at.nil? && phone.kind == 'mobile' && phone.primary? } %>
     <div class="grid gap-5 p-5 sm:grid-cols-2 sm:p-7">
       <section class="rounded-xl border border-slate-100 bg-slate-50/60 p-5" aria-labelledby="client-contact-details">
-        <h3 id="client-contact-details" class="mb-4 font-jakarta text-sm font-bold text-slate-900"><%= t('admin.clients.workspace.contact_heading') %></h3>
+        <div class="mb-4 flex items-start justify-between gap-3">
+          <h3 id="client-contact-details" class="font-jakarta text-sm font-bold text-slate-900"><%= t('admin.clients.workspace.contact_heading') %></h3>
+          <%= render 'section_help', section: 'contact', title: t('admin.clients.workspace.contact_heading') %>
+        </div>
         <dl class="space-y-4">
           <div>
             <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500"><%= t('admin.clients.show.fields.email') %></dt>
@@ -50,7 +54,10 @@
         </dl>
       </section>
       <section class="rounded-xl border border-slate-100 bg-slate-50/60 p-5" aria-labelledby="client-fiscal-details">
-        <h3 id="client-fiscal-details" class="mb-4 font-jakarta text-sm font-bold text-slate-900"><%= t('admin.clients.workspace.fiscal_heading') %></h3>
+        <div class="mb-4 flex items-start justify-between gap-3">
+          <h3 id="client-fiscal-details" class="font-jakarta text-sm font-bold text-slate-900"><%= t('admin.clients.workspace.fiscal_heading') %></h3>
+          <%= render 'section_help', section: 'fiscal', title: t('admin.clients.workspace.fiscal_heading') %>
+        </div>
         <dl class="space-y-4">
           <div>
             <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500"><%= t('admin.clients.show.fields.rfc') %></dt>
@@ -67,7 +74,10 @@
         </dl>
       </section>
       <section class="rounded-xl border border-slate-100 bg-slate-50/60 p-5 sm:col-span-2" aria-labelledby="client-commercial-details">
-        <h3 id="client-commercial-details" class="mb-4 font-jakarta text-sm font-bold text-slate-900"><%= t('admin.clients.workspace.commercial_heading') %></h3>
+        <div class="mb-4 flex items-start justify-between gap-3">
+          <h3 id="client-commercial-details" class="font-jakarta text-sm font-bold text-slate-900"><%= t('admin.clients.workspace.commercial_heading') %></h3>
+          <%= render 'section_help', section: 'commercial', title: t('admin.clients.workspace.commercial_heading') %>
+        </div>
         <dl class="grid gap-5 sm:grid-cols-2">
           <div>
             <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500"><%= t('admin.clients.show.fields.credit_limit') %></dt>

@@ -13,6 +13,49 @@ en:
       statuses:
         active: "Active"
         inactive: "Inactive"
+      directory_ui:
+        sort_label: "Sort by"
+        reverse_sort: "Reverse order"
+        active_filters: "Active filters"
+        remove_filter: "Remove filter %{filter}"
+        clear_all: "Clear filters"
+        sort:
+          code: "Code"
+          name: "Name"
+          email: "Email address"
+          rfc: "Tax ID"
+          credit_limit: "Credit limit"
+          status: "Status"
+          created_at: "Registration date"
+        help:
+          label: "Help: %{title}"
+          close: "Close help"
+          deltin_alt: "Deltín, Delta POS assistant"
+          how_to: "How to use it"
+          filters:
+            purpose: "Find customers by commercial and fiscal information."
+            usage: "Search by code, name, email, phone or tax ID. Expand advanced filters to check credit, tax ID and tax regime."
+            example: "Select With credit to find customers with a limit above zero."
+          directory:
+            purpose: "Review customers registered in your organization."
+            usage: "Sort results and open a customer record using the actions allowed by your permissions."
+            example: "Sort by name to find a customer alphabetically."
+          identity:
+            purpose: "Identify a customer by code and name."
+            usage: "Use a unique code and enter the customer's name or business name."
+            example: "CLI-0001 identifies a customer within your organization."
+          contact:
+            purpose: "Record the customer's communication channels."
+            usage: "Enter the email address and primary mobile number when available."
+            example: "Use a contact email provided by the customer."
+          fiscal:
+            purpose: "Review or record the customer's fiscal information."
+            usage: "Check the tax ID, tax regime and postal code when applicable."
+            example: "Verify fiscal information before using it on an invoice."
+          commercial:
+            purpose: "Review or configure the customer's credit and notes."
+            usage: "Set a credit limit according to agreed terms and keep relevant notes."
+            example: "A zero limit means no credit has been assigned."
       index:
         title: "Customers"
         subtitle: "Manage your business customers."

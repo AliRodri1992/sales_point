@@ -1,0 +1,82 @@
+<% query = request.query_parameters.slice(*%w[search status credit rfc sat_fiscal_regime_id sort direction per_page]) %>
+<% advanced_count = %w[credit rfc].count { |key| %w[yes no].include?(params[key]) } + (params[:sat_fiscal_regime_id].to_s.match?(/\A[1-9]\d*\z/) ? 1 : 0) %>
+<%= form_with url: admin_clients_path, method: :get, id: 'clients-filter-form',
+              data: { turbo_frame: '_top' }, class: 'catalog-card promotion-directory-filters', role: 'search',
+              aria: { labelledby: 'client-filters-title' } do %>
+  <div class="promotion-filter-heading">
+    <h2 id="client-filters-title"><%= t('admin.clients.workspace.filters_title') %></h2>
+    <%= render 'section_help', section: 'filters', title: t('admin.clients.workspace.filters_title') %>
+  </div>
+  <% query.slice('sort', 'direction', 'per_page').each do |key, value| %>
+    <%= hidden_field_tag key, value, id: nil %>
+  <% end %>
+  <div class="promotion-filter-grid">
+    <div class="catalog-field promotion-filter-search">
+      <%= label_tag 'clients-search', t('admin.clients.workspace.search') %>
+      <div class="promotion-search-wrap">
+        <%= promotion_icon('search', class: 'size-4') %>
+        <%= search_field_tag :search, params[:search], id: 'clients-search', maxlength: 100, autocomplete: 'off',
+                             placeholder: t('admin.clients.index.search_placeholder') %>
+      </div>
+    </div>
+    <div class="catalog-field promotion-filter-status">
+      <%= label_tag 'clients-status', t('admin.clients.form.status') %>
+      <div data-controller="delta-select">
+        <%= select_tag :status, options_for_select([
+              [t('admin.clients.index.filters.all_statuses'), 'all'],
+              [t('admin.clients.statuses.active'), 'active'],
+              [t('admin.clients.statuses.inactive'), 'inactive']
+            ], params[:status] || 'all'), id: 'clients-status' %>
+      </div>
+    </div>
+    <%= tag.details class: 'promotion-directory-advanced', open: advanced_count.positive? do %>
+      <summary class="promotion-advanced-summary catalog-button" aria-controls="clients-advanced-fields">
+        <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.clients.workspace.advanced_filters') %>
+        <% if advanced_count.positive? %><span class="promotion-advanced-count"><%= advanced_count %></span><% end %>
+      </summary>
+    <% end %>
+    <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
+      <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
+    <% end %>
+    <div class="promotion-advanced-fields" id="clients-advanced-fields">
+      <% { 'credit' => ['credit_filter', 'with_credit', 'without_credit'], 'rfc' => [nil, 'with_rfc', 'without_rfc'] }.each do |key, labels| %>
+        <div class="catalog-field">
+          <%= label_tag "clients-#{key}", labels.first ? t("admin.clients.workspace.#{labels.first}") : t('admin.clients.form.rfc') %>
+          <div data-controller="delta-select">
+            <%= select_tag key, options_for_select([[t('admin.clients.workspace.all'), 'all'],
+                  [t("admin.clients.workspace.#{labels[1]}"), 'yes'],
+                  [t("admin.clients.workspace.#{labels[2]}"), 'no']], params[key] || 'all'), id: "clients-#{key}" %>
+          </div>
+        </div>
+      <% end %>
+      <div class="catalog-field">
+        <%= label_tag 'clients-fiscal-regime', t('admin.clients.form.fiscal_regime') %>
+        <div data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= t('admin.clients.workspace.search_regime') %>">
+          <%= select_tag :sat_fiscal_regime_id, options_for_select([[t('admin.clients.workspace.all'), '']] +
+                @fiscal_regimes.map { |regime| ["#{regime.code} — #{regime.description}", regime.id] },
+                params[:sat_fiscal_regime_id]), id: 'clients-fiscal-regime' %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% regime = @fiscal_regimes.find { |item| item.id.to_s == params[:sat_fiscal_regime_id].to_s } %>
+  <% chips = {
+       'search' => [t('admin.clients.workspace.search'), params[:search].to_s.strip.first(100).presence],
+       'status' => [t('admin.clients.form.status'), Client.statuses.key?(params[:status]) ? t("admin.clients.statuses.#{params[:status]}") : nil],
+       'credit' => [t('admin.clients.workspace.credit_filter'), { 'yes' => t('admin.clients.workspace.with_credit'), 'no' => t('admin.clients.workspace.without_credit') }[params[:credit]]],
+       'rfc' => [t('admin.clients.form.rfc'), { 'yes' => t('admin.clients.workspace.with_rfc'), 'no' => t('admin.clients.workspace.without_rfc') }[params[:rfc]]],
+       'sat_fiscal_regime_id' => [t('admin.clients.form.fiscal_regime'), regime ? "#{regime.code} — #{regime.description}" : (params[:sat_fiscal_regime_id].to_s if params[:sat_fiscal_regime_id].to_s.match?(/\A[1-9]\d*\z/))]
+     }.select { |_key, (_label, value)| value.present? } %>
+  <% if chips.any? %>
+    <nav id="clients-active-filters" class="promotion-filter-chips" aria-label="<%= t('admin.clients.directory_ui.active_filters') %>">
+      <% chips.each do |key, (label, value)| %>
+        <%= link_to admin_clients_path(query.except(key)), class: 'promotion-filter-chip', data: { turbo_frame: '_top' },
+                    aria: { label: t('admin.clients.directory_ui.remove_filter', filter: "#{label}: #{value}") } do %>
+          <span><%= label %>: <%= value %></span><%= promotion_icon('x', class: 'size-3') %>
+        <% end %>
+      <% end %>
+      <%= link_to t('admin.clients.directory_ui.clear_all'), admin_clients_path(query.slice('sort', 'direction', 'per_page')),
+                  class: 'promotion-filter-clear', data: { turbo_frame: '_top' } %>
+    </nav>
+  <% end %>
+<% end %>

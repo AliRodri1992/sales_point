@@ -5,3 +5,7 @@
   <%= render 'list', clients: @clients %>
 <% end %>
 <turbo-stream action="swal" target="swal"><template><%= @swal_message %></template></turbo-stream>
+
+<% unless catalog_filters_visible? %>
+  <%= turbo_stream.update 'clients_filters', '' %>
+<% end %>

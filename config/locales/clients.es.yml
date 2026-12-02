@@ -13,6 +13,49 @@ es:
       statuses:
         active: "Activo"
         inactive: "Inactivo"
+      directory_ui:
+        sort_label: "Ordenar por"
+        reverse_sort: "Invertir orden"
+        active_filters: "Filtros activos"
+        remove_filter: "Quitar filtro %{filter}"
+        clear_all: "Limpiar filtros"
+        sort:
+          code: "Código"
+          name: "Nombre"
+          email: "Correo electrónico"
+          rfc: "RFC"
+          credit_limit: "Límite de crédito"
+          status: "Estado"
+          created_at: "Fecha de registro"
+        help:
+          label: "Ayuda: %{title}"
+          close: "Cerrar ayuda"
+          deltin_alt: "Deltín, asistente de Delta POS"
+          how_to: "Cómo utilizarlo"
+          filters:
+            purpose: "Encuentra clientes por su información comercial y fiscal."
+            usage: "Busca por código, nombre, correo, teléfono o RFC. Abre los filtros avanzados para consultar crédito, RFC y régimen fiscal."
+            example: "Selecciona Con crédito para localizar clientes con un límite mayor que cero."
+          directory:
+            purpose: "Consulta los clientes registrados en tu organización."
+            usage: "Ordena los resultados y abre la ficha del cliente mediante las acciones disponibles según tus permisos."
+            example: "Ordena por nombre para encontrar un cliente alfabéticamente."
+          identity:
+            purpose: "Identifica al cliente mediante su código y nombre."
+            usage: "Usa un código único y registra su nombre o razón social."
+            example: "CLI-0001 identifica un cliente dentro de tu organización."
+          contact:
+            purpose: "Registra los canales de comunicación del cliente."
+            usage: "Captura su correo y celular principal cuando estén disponibles."
+            example: "Usa un correo de contacto que el cliente haya proporcionado."
+          fiscal:
+            purpose: "Consulta o registra los datos fiscales del cliente."
+            usage: "Verifica el RFC, régimen fiscal y código postal cuando corresponda."
+            example: "Comprueba la información fiscal antes de utilizarla en una factura."
+          commercial:
+            purpose: "Consulta o configura el crédito y las notas del cliente."
+            usage: "Registra un límite de crédito conforme a las condiciones acordadas y conserva notas pertinentes."
+            example: "Un límite de cero indica que no tiene crédito asignado."
       index:
         title: "Clientes"
         subtitle: "Administra los clientes de tu negocio."

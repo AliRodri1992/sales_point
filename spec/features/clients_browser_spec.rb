@@ -21,6 +21,7 @@ RSpec.describe 'Clients directory UX', type: :feature, js: true do
   end
 
   scenario 'shows field-level errors and creates a client from the structured form' do
+    create(:client, organization:, name: 'Existing customer')
     visit admin_clients_path
     expect(page).to have_css('#clients-search')
     expect(page).to have_css('#clients-credit', visible: :all)
@@ -50,5 +51,39 @@ RSpec.describe 'Clients directory UX', type: :feature, js: true do
     expect(page).to have_css('#clients-search')
     expect(page).to have_css('.overflow-x-auto table', text: 'Mobile client')
     expect(page).to have_css('main > header a', text: 'New customer')
+  end
+
+  scenario 'shares promotion controls and preserves filters when sorting' do
+    create(:client, organization:, name: 'Credit customer', credit_limit: 100)
+    visit admin_clients_path(credit: 'yes')
+    expect(page).to have_css('.promotion-directory-workspace .promotion-directory-filters')
+    expect(page).to have_css('#clients-advanced-fields', visible: true)
+    expect(page).to have_css('.promotion-advanced-count', text: '1')
+    expect(page).to have_css('.promotion-pagination-arrow', count: 2)
+    find("[aria-controls='clients-help-filters']").click
+    expect(page).to have_css('#clients-help-filters .languages-help-mascot', visible: true)
+    find('#clients-help-filters .promotion-help-close').click
+    dropdown = find('#clients_directory_sort', visible: :all).find(:xpath, '..')
+    dropdown.find('button[aria-haspopup="listbox"]').click
+    dropdown.find('[role="option"]', text: 'Code', exact_text: true).click
+    expect(page).to have_current_path(/sort=code/)
+    find('.promotion-sort-direction').click
+    expect(page).to have_current_path(/direction=desc/)
+    expect(URI.parse(current_url).query).to include('credit=yes')
+    expect(page).to have_css('#clients-active-filters')
+  end
+
+  scenario 'keeps recovery filters only when an existing catalogue has no matches' do
+    visit admin_clients_path
+    expect(page).to have_no_css('#clients-filter-form')
+    expect(page).to have_no_css('.promotion-directory-sort')
+    expect(page).to have_no_css('#clients_per_page', visible: :all)
+
+    create(:client, organization:, name: 'Existing customer')
+    visit admin_clients_path(search: 'unmatched customer 000')
+    expect(page).to have_css('#clients-filter-form')
+    expect(page).to have_no_css('.promotion-directory-sort')
+    expect(page).to have_no_css('#clients_per_page', visible: :all)
+    expect(page).to have_css('.promotion-directory-empty')
   end
 end
