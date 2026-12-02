@@ -183,8 +183,14 @@
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
           <p class="text-sm text-slate-600"><%= schedule.branch.name %> · <%= t("admin.supplier_dossier.kinds.#{schedule.kind}") %></p>
           <% if policy(@supplier).restore_schedules? %>
-            <%= button_to t('admin.supplier_details.restore'), restore_admin_supplier_schedule_path(@supplier, schedule),
-                          method: :patch, class: 'rounded-lg border border-emerald-200 bg-white px-4 py-2 text-sm font-semibold text-emerald-700' %>
+            <div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.catalog_design.actions') %>">
+              <%= button_to restore_admin_supplier_schedule_path(@supplier, schedule), method: :patch,
+                            class: 'catalog-list-icon-button delta-table-action',
+                            data: { tooltip: t('admin.supplier_details.restore') },
+                            aria: { label: t('admin.supplier_details.restore') } do %>
+                <%= delta_icon('arrow-path', class: 'size-4') %>
+              <% end %>
+            </div>
           <% end %>
         </div>
       <% end %>

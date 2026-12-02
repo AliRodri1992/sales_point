@@ -7,8 +7,11 @@
   flex-wrap: wrap;
   gap: .375rem;
 }
-.delta-table-actions > form { display: inline-flex; margin: 0; flex: 0 0 auto; }
-.delta-table-actions .delta-table-action {
+.delta-table-actions > form,
+.catalog-list-row-actions > form { display: inline-flex; margin: 0; flex: 0 0 auto; }
+.delta-table-actions > :is(a, button, form, details),
+.catalog-list-row-actions > :is(a, button, form, details) { flex-shrink: 0; }
+.delta-table-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -26,33 +29,33 @@
   cursor: pointer;
   transition: background-color .15s, border-color .15s, color .15s;
 }
-.delta-table-actions .delta-table-action svg { width: 1rem; height: 1rem; flex-shrink: 0; }
-.delta-table-actions .delta-table-action:not(:disabled):not([aria-disabled="true"]):hover {
+.delta-table-action svg { width: 1rem; height: 1rem; flex-shrink: 0; color: inherit; }
+.delta-table-action:not(:disabled):not([aria-disabled="true"]):hover {
   border-color: #a7f3d0;
   background: #ecfdf5;
   color: #047857;
 }
-.delta-table-actions .delta-table-action--danger:not(:disabled):not([aria-disabled="true"]):hover {
+.delta-table-action--danger:not(:disabled):not([aria-disabled="true"]):hover {
   border-color: #fecdd3;
   background: #fff1f2;
   color: #be123c;
 }
-.delta-table-actions .delta-table-action:focus-visible {
+.delta-table-action:focus-visible {
   outline: 2px solid #047857;
   outline-offset: 2px;
 }
-.delta-table-actions .delta-table-action:disabled,
-.delta-table-actions .delta-table-action[aria-disabled="true"] {
+.delta-table-action:disabled,
+.delta-table-action[aria-disabled="true"] {
   border-color: #e2e8f0;
   background: #fff;
   color: #94a3b8;
   opacity: .55;
   cursor: not-allowed;
 }
-.delta-table-actions summary.delta-table-action { list-style: none; }
-.delta-table-actions summary.delta-table-action::-webkit-details-marker { display: none; }
+summary.delta-table-action { list-style: none; }
+summary.delta-table-action::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .delta-table-actions .delta-table-action { transition: none; }
+  .delta-table-action { transition: none; }
 }
 
 /* Keep headings and actual action groups on the same centered axis.
@@ -61,9 +64,13 @@
   justify-content: center !important;
 }
 table tbody td:has(> .delta-table-actions),
-table tbody td:has(> .catalog-list-row-actions) {
+table tbody td:has(> .catalog-list-row-actions),
+table tbody td:has(> .delta-table-action) {
   text-align: center;
   padding-inline: .75rem !important;
+}
+.delta-table-actions-heading {
+  text-align: center;
 }
 .promotion-directory-actions > .promotion-directory-mobile-label {
   text-align: center;
