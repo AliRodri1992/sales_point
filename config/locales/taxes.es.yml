@@ -35,7 +35,7 @@
       "showing": "Mostrando %{shown} de %{total} resultados"
       "sort": "Ordenar por"
       "change_order": "Cambiar orden"
-      "rows_per_page": "Filas por página"
+      "rows_per_page": "Mostrar"
       "required_hint": "Campo obligatorio"
       "close_help": "Cerrar ayuda"
       "how_to": "Cómo utilizarlo"

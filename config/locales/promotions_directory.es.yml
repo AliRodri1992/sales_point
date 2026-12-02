@@ -15,7 +15,7 @@
           "empty_hint": "Prueba con otra búsqueda o limpia los filtros aplicados.",
           "clear_filters": "Limpiar filtros",
           "clear_all": "Limpiar todo",
-          "rows_per_page": "Filas por página",
+          "rows_per_page": "Mostrar",
           "sort_label": "Ordenar por",
           "change_order": "Cambiar orden",
           "order": {

@@ -74,7 +74,7 @@
         "changed": "Lista modificada",
         "filters_title": "Filtros de listas de precios",
         "showing": "Mostrando %{shown} de %{total} listas de precios",
-        "rows_per_page": "Filas por página",
+        "rows_per_page": "Mostrar",
         "created_at": "Fecha de creación",
         "no_results": "No hay listas de precios que coincidan",
         "clear_filters": "Limpiar filtros",

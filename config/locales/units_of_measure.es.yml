@@ -15,7 +15,7 @@ es:
           other: "%{count} resultados"
         sat_linked: "Vinculadas con SAT"
         decimals: "dec."
-        per_page: "Filas por página"
+        per_page: "Mostrar"
         pagination: "Paginación de unidades"
         no_results: "No encontramos coincidencias"
         try_filters: "Ajusta la búsqueda o limpia los filtros para ver más unidades."

@@ -108,7 +108,7 @@
         "directory_title": "Directorio de sucursales",
         "directory_filters": "Filtros de sucursales",
         "showing": "Mostrando %{shown} de %{total} sucursales",
-        "rows_per_page": "Filas por página",
+        "rows_per_page": "Mostrar",
         "reverse_sort": "Invertir orden",
         "directory_hint": "Consulta las ubicaciones y su estado; abre una sucursal para consultar su operación.",
         "sort": {
