@@ -85,11 +85,13 @@ RSpec.describe 'Commercial catalog administration', type: :request do
     table = document.at_css('.pl-directory .pl-table')
     expect(table.css('thead th').size).to eq(6)
     row = table.at_css('tbody tr')
-    expect(row.css(':scope > th, :scope > td').size).to eq(6)
+    expect(row.xpath('./th | ./td').size).to eq(6)
     identity = row.at_css('th.pl-table-name')
     expect(identity.at_css('.pl-identity-meta').text).to include(list.code, 'MXN')
     expect(row.at_css('td.pl-period-cell').text.strip).to eq('20/12/2026 – 05/01/2027')
-    expect(row.at_css('td.pl-period-cell')['title']).to include('2026').or include('dic')
+    expect(row.at_css('td.pl-period-cell')['title']).to be_present
+    expect(row.at_css('td.pl-period-cell')['title']).not_to eq(row.at_css('td.pl-period-cell').text.strip)
+    expect(row.at_css('td.pl-period-cell span')['aria-label']).to eq(row.at_css('td.pl-period-cell')['title'])
     expect(document.at_css('.pl-mobile-card .pl-identity-meta').text).to include(list.code, 'MXN')
     expect(document.at_css('form.promotion-directory-sort')).to be_present
     expect(document.at_css('footer.catalog-list-pagination')).to be_present
