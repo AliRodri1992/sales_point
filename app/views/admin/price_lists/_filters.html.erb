@@ -76,9 +76,8 @@
           <div class="relative" data-controller="delta-select">
             <%= select_tag :validity,
                            options_for_select([[t('admin.price_lists_ui.all_periods'), '']] +
-                                              %w[current upcoming ended].map do |value|
-                                                [t("admin.price_lists_ui.validity.#{value}"), value]
-                                              end, params[:validity]), id: :price_lists_validity %>
+                                              %w[current upcoming ended].map { |value| [t("admin.price_lists_ui.validity.#{value}"), value] },
+                                              params[:validity]), id: :price_lists_validity %>
           </div>
         </div>
       </div>
