@@ -10,7 +10,7 @@
   <div class="overflow-x-auto rounded-xl border border-slate-200"><% if @invoices.any? %>
   <table data-financial-table="invoices" class="w-full min-w-[760px] text-left text-sm">
     <thead class="bg-slate-50 text-slate-500"><tr><% %w[invoice supplier issued_on due_on amount status].each do |key| %>
-      <th class="p-3"><%= t("admin.accounts_payable.#{key}") %></th><% end %><th scope="col" class="p-3 text-right"><%= t('admin.catalog_design.actions') %></th></tr></thead>
+      <th class="p-3"><%= t("admin.accounts_payable.#{key}") %></th><% end %><th scope="col" class="delta-table-actions-heading p-3 "><%= t('admin.catalog_design.actions') %></th></tr></thead>
     <tbody><% @invoices.each do |invoice| %>
       <tr class="border-t border-slate-100">
         <td class="p-3"><%= link_to invoice.folio.presence || "##{invoice.id}", admin_supplier_invoice_path(invoice), class: 'font-semibold text-emerald-800 hover:underline' %></td>

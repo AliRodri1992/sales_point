@@ -49,7 +49,7 @@
             <th scope="col"><%= t('admin.catalog_design.customer_segment') %></th>
             <th scope="col"><%= sort_link('starts_at', columns.fetch('starts_at')) %> / <%= sort_link('ends_at', columns.fetch('ends_at')) %></th>
             <th scope="col"><%= t('admin.catalog_design.status') %></th>
-            <th scope="col" class="catalog-list-actions-heading"><%= t('admin.catalog_design.actions') %></th>
+            <th scope="col" class="delta-table-actions-heading catalog-list-actions-heading"><%= t('admin.catalog_design.actions') %></th>
           </tr></thead>
           <tbody>
             <% @records.each do |record| %>

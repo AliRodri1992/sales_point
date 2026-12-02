@@ -7,7 +7,7 @@
   <%= render 'admin/financials/filters', path: admin_supplier_credit_notes_path, statuses: SupplierCreditNote.statuses.keys if catalog_filters_visible? %>
   <div class="overflow-x-auto rounded-xl border border-slate-200"><% if @credits.any? %>
   <table data-financial-table="credits" class="w-full min-w-[760px] text-left text-sm">
-    <thead class="bg-slate-50"><tr><% %w[folio supplier issued_on amount balance status].each do |key| %><th class="p-3"><%= t("admin.accounts_payable.#{key}") %></th><% end %><th scope="col" class="p-3 text-right"><%= t('admin.catalog_design.actions') %></th></tr></thead>
+    <thead class="bg-slate-50"><tr><% %w[folio supplier issued_on amount balance status].each do |key| %><th class="p-3"><%= t("admin.accounts_payable.#{key}") %></th><% end %><th scope="col" class="delta-table-actions-heading p-3 "><%= t('admin.catalog_design.actions') %></th></tr></thead>
     <tbody><% @credits.each do |credit| %><tr class="border-t border-slate-100">
       <td class="p-3"><%= link_to credit.folio.presence || "##{credit.id}", admin_supplier_credit_note_path(credit), class: 'font-semibold text-emerald-800 hover:underline' %></td>
       <td class="p-3"><%= credit.supplier.name %></td><td class="p-3"><%= l(credit.issued_on) %></td>

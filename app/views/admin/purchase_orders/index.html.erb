@@ -13,7 +13,7 @@
       <% %w[code supplier branch status total].each do |key| %>
         <th class="p-4 text-left"><%= t("admin.purchases.#{key}") %></th>
       <% end %>
-    <th scope="col" class="p-3 text-right"><%= t('admin.catalog_design.actions') %></th></tr></thead><tbody>
+    <th scope="col" class="delta-table-actions-heading p-3 "><%= t('admin.catalog_design.actions') %></th></tr></thead><tbody>
       <% @orders.each do |order| %>
         <tr class="border-t border-slate-100">
           <td class="p-4"><%= link_to order.code, admin_purchase_order_path(order),
