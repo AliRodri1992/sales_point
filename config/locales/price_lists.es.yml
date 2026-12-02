@@ -71,7 +71,51 @@
         "item_retired": "Fila de precio retirada",
         "updated": "Lista actualizada",
         "created": "Lista creada",
-        "changed": "Lista modificada"
+        "changed": "Lista modificada",
+        "filters_title": "Filtros de listas de precios",
+        "showing": "Mostrando %{shown} de %{total} listas de precios",
+        "rows_per_page": "Filas por página",
+        "created_at": "Fecha de creación",
+        "no_results": "No hay listas de precios que coincidan",
+        "clear_filters": "Limpiar filtros",
+        "active_filters": "Filtros aplicados",
+        "remove_filter": "Quitar filtro: %{filter}",
+        "help": {
+          "label": "Ayuda: %{title}",
+          "close": "Cerrar ayuda",
+          "how_to": "Cómo utilizarlo",
+          "deltin_alt": "Deltin",
+          "filters": {
+            "purpose": "Localiza listas por nombre, código o estado.",
+            "usage": "Abre los filtros avanzados para elegir moneda, segmento, producto o vigencia.",
+            "example": "Ejemplo: consulta las listas vigentes en MXN."
+          },
+          "directory": {
+            "purpose": "Consulta las listas de precios de tu organización.",
+            "usage": "Ordena los registros y abre las acciones permitidas para cada lista.",
+            "example": "Ejemplo: consulta una lista antes de modificar sus precios."
+          },
+          "general": {
+            "purpose": "Identifica la lista y sus condiciones comerciales.",
+            "usage": "Revisa la moneda, el segmento y la prioridad.",
+            "example": "Ejemplo: una lista para clientes mayoristas."
+          },
+          "period": {
+            "purpose": "Define cuándo se aplican los precios.",
+            "usage": "Indica el inicio y fin de vigencia si corresponde.",
+            "example": "Ejemplo: una lista válida durante un mes."
+          },
+          "items": {
+            "purpose": "Consulta o configura los precios por producto.",
+            "usage": "Revisa el precio, la cantidad mínima y las presentaciones.",
+            "example": "Ejemplo: un precio especial a partir de diez unidades."
+          },
+          "history": {
+            "purpose": "Consulta los cambios de precio registrados.",
+            "usage": "Revisa el importe anterior, el nuevo y el motivo.",
+            "example": "Ejemplo: identifica el motivo de un ajuste de precio."
+          }
+        }
       }
     }
   }

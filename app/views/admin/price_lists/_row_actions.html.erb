@@ -1,6 +1,6 @@
 <% permissions = policy(record) %>
 <% context = request.query_parameters %>
-<div class="catalog-list-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.catalog_design.actions') %>">
+<div class="catalog-list-row-actions promotion-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.catalog_design.actions') %>">
   <% if permissions.show? %>
     <%= link_to admin_price_list_path(record, context), class: 'catalog-list-icon-button delta-table-action',
                 data: { tooltip: t('admin.catalog_design.show'), turbo_frame: '_top' },

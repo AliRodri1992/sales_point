@@ -1,31 +1,40 @@
 <% labels = { 'search' => t('admin.catalog_design.search'), 'status' => t('admin.catalog_design.status'),
               'currency' => t('admin.catalog_design.currency'), 'customer_segment' => t('admin.catalog_design.customer_segment'),
               'validity' => t('admin.price_lists_ui.period'), 'product_id' => t('admin.catalog_design.product_id') } %>
-<section class="products-filter-panel" aria-label="<%= t('admin.catalog_design.filter') %>">
-  <%= form_with url: admin_price_lists_path, method: :get, class: 'grid min-w-0 gap-3' do %>
+<section class="catalog-card promotion-directory-filters" aria-label="<%= t('admin.catalog_design.filter') %>">
+  <div class="promotion-filter-heading">
+    <h2><%= t('admin.price_lists_ui.filters_title') %></h2>
+    <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.price_lists_ui.filters_title'), translation_scope: 'admin.price_lists_ui.help', dom_prefix: 'price-lists' %>
+  </div>
+  <%= form_with url: admin_price_lists_path, method: :get, class: 'promotion-filter-grid' do %>
     <% %w[per_page sort direction].each do |key| %>
       <%= hidden_field_tag key, params[key] if params[key].is_a?(String) && params[key].present? %>
     <% end %>
-    <div class="grid min-w-0 gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto] md:items-end">
-      <div class="catalog-field">
+      <div class="catalog-field promotion-filter-search">
         <%= label_tag :price_lists_search, labels['search'] %>
-        <%= search_field_tag :search, filters['search'], id: :price_lists_search, maxlength: 100, placeholder: t('admin.price_lists_ui.name_or_code') %>
+        <div class="promotion-search-wrap">
+          <%= promotion_icon('search', class: 'size-4') %>
+          <%= search_field_tag :search, filters['search'], id: :price_lists_search, maxlength: 100, placeholder: t('admin.price_lists_ui.name_or_code') %>
+        </div>
       </div>
-      <div class="catalog-field">
+      <div class="catalog-field promotion-filter-status">
         <%= label_tag :price_lists_status, labels['status'] %>
         <div class="relative" data-controller="delta-select">
           <%= select_tag :status, options_for_select([[t('admin.catalog_design.all_statuses'), '']] + price_list_statuses.map { |state| [t("admin.price_lists_ui.status.#{state}"), state] }, params[:status]), id: :price_lists_status %>
         </div>
       </div>
-      <%= button_tag t('admin.catalog_design.filter'), type: :submit, name: nil, class: 'catalog-button catalog-button-primary' %>
-    </div>
-    <details class="products-filters__advanced" <%= 'open' if (filters.keys - %w[search status]).any? %>>
-      <summary>
-        <%= delta_icon('adjustments-horizontal', class: 'size-4') %>
-        <span class="products-filters__advanced-title"><%= t('admin.catalog_design.advanced_filters') %></span>
-        <%= delta_icon('chevron-down', class: 'size-4 products-filters__chevron') %>
+    <% advanced_count = (filters.keys - %w[search status]).size %>
+    <details class="promotion-directory-advanced" <%= 'open' if advanced_count.positive? %>>
+      <summary class="catalog-button promotion-advanced-summary" aria-controls="price-lists-advanced-fields">
+        <%= delta_icon('funnel', class: 'size-4', aria: { hidden: true }) %>
+        <%= t('admin.catalog_design.advanced_filters') %>
+        <% if advanced_count.positive? %><span class="promotion-advanced-count"><%= advanced_count %></span><% end %>
       </summary>
-      <div class="catalog-fields mt-3">
+    </details>
+    <%= button_tag type: :submit, name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
+      <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.search') %>
+    <% end %>
+    <div class="promotion-advanced-fields" id="price-lists-advanced-fields">
         <div class="catalog-field">
           <%= label_tag :price_lists_currency, labels['currency'] %>
           <div class="relative" data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= t('admin.catalog_design.search') %>">
@@ -43,18 +52,17 @@
             <%= select_tag :validity, options_for_select([[t('admin.price_lists_ui.all_periods'), '']] + %w[current upcoming ended].map { |value| [t("admin.price_lists_ui.validity.#{value}"), value] }, params[:validity]), id: :price_lists_validity %>
           </div>
         </div>
-      </div>
-    </details>
+    </div>
   <% end %>
   <% if filters.any? %>
-    <nav class="products-filter-chips" aria-label="<%= t('admin.catalog_design.product_active_filters') %>">
+    <nav class="promotion-filter-chips products-filter-chips" aria-label="<%= t('admin.price_lists_ui.active_filters') %>">
       <% filters.each do |key, value| %>
-        <%= link_to admin_price_lists_path(request.query_parameters.except(key, 'page')), class: 'products-filter-chip',
-                    aria: { label: t('admin.catalog_design.product_remove_filter', filter: "#{labels.fetch(key)} · #{value}") } do %>
+        <%= link_to admin_price_lists_path(request.query_parameters.except(key, 'page')), class: 'promotion-filter-chip products-filter-chip',
+                    aria: { label: t('admin.price_lists_ui.remove_filter', filter: "#{labels.fetch(key)} · #{value}") } do %>
           <%= labels.fetch(key) %> · <%= value %> <%= delta_icon('x-mark', class: 'size-3.5') %>
         <% end %>
       <% end %>
-      <%= link_to t('admin.catalog_design.product_clear_all'), admin_price_lists_path, class: 'products-filter-chips__clear' %>
+      <%= link_to t('admin.price_lists_ui.clear_filters'), admin_price_lists_path, class: 'promotion-filter-clear' %>
     </nav>
   <% end %>
 </section>

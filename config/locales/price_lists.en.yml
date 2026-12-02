@@ -71,7 +71,51 @@
         "item_retired": "Price row retired",
         "updated": "List updated",
         "created": "List created",
-        "changed": "List changed"
+        "changed": "List changed",
+        "filters_title": "Price list filters",
+        "showing": "Showing %{shown} of %{total} price lists",
+        "rows_per_page": "Rows per page",
+        "created_at": "Creation date",
+        "no_results": "No matching price lists",
+        "clear_filters": "Clear filters",
+        "active_filters": "Applied filters",
+        "remove_filter": "Remove filter: %{filter}",
+        "help": {
+          "label": "Help: %{title}",
+          "close": "Close help",
+          "how_to": "How to use it",
+          "deltin_alt": "Deltin",
+          "filters": {
+            "purpose": "Find lists by name, code or status.",
+            "usage": "Open advanced filters to select currency, segment, product or validity.",
+            "example": "Example: find current MXN price lists."
+          },
+          "directory": {
+            "purpose": "View your organization's price lists.",
+            "usage": "Sort records and use the actions permitted for each list.",
+            "example": "Example: review a list before changing its prices."
+          },
+          "general": {
+            "purpose": "Identify the list and its commercial conditions.",
+            "usage": "Review currency, segment and priority.",
+            "example": "Example: a wholesale customer price list."
+          },
+          "period": {
+            "purpose": "Define when prices apply.",
+            "usage": "Specify start and end dates when applicable.",
+            "example": "Example: a list valid for one month."
+          },
+          "items": {
+            "purpose": "Review or configure product prices.",
+            "usage": "Review price, minimum quantity and presentations.",
+            "example": "Example: a special price from ten units."
+          },
+          "history": {
+            "purpose": "Review recorded price changes.",
+            "usage": "Check the previous price, new price and reason.",
+            "example": "Example: identify the reason for a price adjustment."
+          }
+        }
       }
     }
   }

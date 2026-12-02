@@ -2,9 +2,9 @@
 <% filters = price_list_filter_values(@selected_product) %>
 <% columns = { 'name' => t('admin.catalog_design.name'), 'code' => t('admin.catalog_design.code'),
                'currency' => t('admin.catalog_design.currency'), 'starts_at' => t('admin.catalog_design.starts_at'),
-               'ends_at' => t('admin.catalog_design.ends_at') } %>
-<div class="catalog-workspace catalog-list-workspace">
-  <header class="catalog-header">
+               'ends_at' => t('admin.catalog_design.ends_at'), 'created_at' => t('admin.price_lists_ui.created_at') } %>
+<div class="catalog-workspace catalog-list-workspace promotion-directory-workspace">
+  <header class="catalog-header promotion-directory-heading">
     <div><p class="catalog-eyebrow"><%= t('admin.catalog_design.commercial') %></p>
       <h1><%= t('admin.catalog_design.price_lists') %></h1>
       <p><%= t('admin.catalog_design.price_lists_intro') %></p>
@@ -16,7 +16,7 @@
     <% end %>
   </header>
   <%= render 'admin/price_lists/filters', filters: filters if @unfiltered_count.positive? %>
-  <section class="catalog-list-directory" aria-labelledby="price-list-directory">
+  <section class="catalog-list-directory promotion-directory" aria-labelledby="price-list-directory">
     <dl class="grid grid-cols-1 gap-4 border-b border-slate-100 px-4 py-4 sm:grid-cols-3 sm:px-6">
       <% [[t('admin.price_lists_ui.matching'), @total_count], [t('admin.price_lists_ui.products_covered'), @coverage_metrics.fetch(:products)],
           [t('admin.price_lists_ui.currencies'), @coverage_metrics.fetch(:currencies)]].each do |label, count| %>
@@ -26,12 +26,16 @@
         </div>
       <% end %>
     </dl>
-    <header class="catalog-list-directory-heading">
-      <div><h2 id="price-list-directory"><%= t('admin.price_lists_ui.directory') %></h2></div>
-      <% if @records.any? %>
-        <span class="catalog-list-page-count"><%= t('admin.catalog_directory.showing', count: @records.size) %></span>
-      <% end %>
-      <%= render 'admin/shared/catalog_mobile_sort', columns: columns, frame: '_top' if @records.any? %>
+    <header class="promotion-directory-titlebar">
+      <div class="min-w-0">
+        <div class="promotion-directory-title">
+          <h2 id="price-list-directory"><%= t('admin.price_lists_ui.directory') %></h2>
+          <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
+          <%= render 'admin/shared/deltin_section_help', section: 'directory', title: t('admin.price_lists_ui.directory'), translation_scope: 'admin.price_lists_ui.help', dom_prefix: 'price-lists' %>
+        </div>
+        <p aria-live="polite"><%= t('admin.price_lists_ui.showing', shown: @records.size, total: @total_count) %></p>
+      </div>
+      <%= render 'directory_sort', columns: columns if @records.any? %>
     </header>
     <% if @records.any? %>
       <div class="catalog-list-desktop-table">
@@ -85,13 +89,13 @@
         <% end %>
       </ul>
       <%= render 'admin/shared/catalog_pagination', key: 'price_lists', total_pages: @total_pages,
-                 current_page: @current_page, per_page_label: t('admin.products.index.pagination.per_page_label'), frame: '_top' %>
+                 current_page: @current_page, per_page_label: t('admin.price_lists_ui.rows_per_page'), frame: '_top' %>
     <% else %>
       <div class="catalog-list-empty-state">
         <span class="catalog-list-empty-icon" aria-hidden="true"><%= sidebar_empty_state_icon(:price_lists) %></span>
-        <h3><%= t(@unfiltered_count.positive? ? 'admin.catalog_design.no_results' : 'admin.price_lists_ui.empty_directory') %></h3>
-        <% if @unfiltered_count.positive? && filters.any? %>
-          <%= link_to t('admin.catalog_design.product_clear_all'), admin_price_lists_path, class: 'catalog-button' %>
+        <h3><%= t(@unfiltered_count.positive? ? 'admin.price_lists_ui.no_results' : 'admin.price_lists_ui.empty_directory') %></h3>
+        <% if @unfiltered_count.positive? %>
+          <%= link_to t('admin.price_lists_ui.clear_filters'), admin_price_lists_path, class: 'catalog-button' %>
         <% elsif @unfiltered_count.zero? && policy(PriceList).create? %>
           <%= link_to t('admin.price_lists_ui.create'), new_admin_price_list_path, class: 'catalog-button catalog-button-primary' %>
         <% end %>

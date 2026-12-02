@@ -19,7 +19,10 @@
     <%= catalog_errors(@record) %>
     <%= error_message_for(@record, :status, label: t('admin.catalog_design.status')) %>
     <section class="catalog-card">
-      <%= catalog_heading(t('admin.catalog_design.general'), t('admin.price_lists_ui.general_hint'), icon: 'tag') %>
+      <div class="flex items-start justify-between gap-2 overflow-visible pr-4 pt-1">
+          <div class="min-w-0 flex-1"><%= catalog_heading(t('admin.catalog_design.general'), t('admin.price_lists_ui.general_hint'), icon: 'tag') %></div>
+          <div class="mt-3"><%= render 'admin/shared/deltin_section_help', section: 'general', title: t('admin.catalog_design.general'), translation_scope: 'admin.price_lists_ui.help', dom_prefix: 'price-lists' %></div>
+        </div>
       <dl class="catalog-card-body grid grid-cols-1 gap-5 text-sm sm:grid-cols-2 xl:grid-cols-4">
         <% [[t('admin.catalog_design.currency'), @record.currency],
             [t('admin.catalog_design.customer_segment'), @record.customer_segment.presence || t('admin.price_lists_ui.all_segments')],
@@ -42,7 +45,10 @@
       <% end %>
     </section>
     <section class="catalog-card">
-      <%= catalog_heading(t('admin.catalog_design.price_list_items'), t('admin.catalog_design.price_list_help'), icon: 'currency-dollar') %>
+      <div class="flex items-start justify-between gap-2 overflow-visible pr-4 pt-1">
+          <div class="min-w-0 flex-1"><%= catalog_heading(t('admin.catalog_design.price_list_items'), t('admin.catalog_design.price_list_help'), icon: 'currency-dollar') %></div>
+          <div class="mt-3"><%= render 'admin/shared/deltin_section_help', section: 'items', title: t('admin.catalog_design.price_list_items'), translation_scope: 'admin.price_lists_ui.help', dom_prefix: 'price-lists' %></div>
+        </div>
       <% if items.any? %>
         <ul class="divide-y divide-slate-100">
           <% items.each do |item| %>
@@ -70,7 +76,10 @@
     <%= render 'admin/shared/commercial_preview', record: @record, preview_url: preview_admin_price_list_path(@record, format: :json), lookup_url: products_lookup_admin_price_lists_path(format: :json) %>
     <% if policy(@record).history? %>
       <section class="catalog-card">
-        <%= catalog_heading(t('admin.catalog_design.price_history'), t('admin.price_lists_ui.history_hint'), icon: 'clock') %>
+        <div class="flex items-start justify-between gap-2 overflow-visible pr-4 pt-1">
+          <div class="min-w-0 flex-1"><%= catalog_heading(t('admin.catalog_design.price_history'), t('admin.price_lists_ui.history_hint'), icon: 'clock') %></div>
+          <div class="mt-3"><%= render 'admin/shared/deltin_section_help', section: 'history', title: t('admin.catalog_design.price_history'), translation_scope: 'admin.price_lists_ui.help', dom_prefix: 'price-lists' %></div>
+        </div>
         <% if @price_history.any? %>
           <ol class="divide-y divide-slate-100">
             <% @price_history.each do |event| %>

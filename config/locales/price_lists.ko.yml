@@ -71,7 +71,51 @@
         "item_retired": "가격 행 삭제",
         "updated": "가격표 업데이트",
         "created": "가격표 생성",
-        "changed": "가격표 변경"
+        "changed": "가격표 변경",
+        "filters_title": "가격표 필터",
+        "showing": "가격표 %{total}개 중 %{shown}개 표시",
+        "rows_per_page": "페이지당 행 수",
+        "created_at": "생성일",
+        "no_results": "일치하는 가격표가 없습니다",
+        "clear_filters": "필터 초기화",
+        "active_filters": "적용된 필터",
+        "remove_filter": "필터 제거: %{filter}",
+        "help": {
+          "label": "도움말: %{title}",
+          "close": "도움말 닫기",
+          "how_to": "사용 방법",
+          "deltin_alt": "Deltin",
+          "filters": {
+            "purpose": "이름, 코드 또는 상태로 가격표를 찾습니다.",
+            "usage": "고급 필터에서 통화, 고객 유형, 상품 또는 유효 기간을 선택합니다.",
+            "example": "예: 현재 유효한 MXN 가격표를 찾습니다."
+          },
+          "directory": {
+            "purpose": "조직의 가격표를 조회합니다.",
+            "usage": "목록을 정렬하고 권한에 따라 작업을 수행합니다.",
+            "example": "예: 가격 변경 전에 가격표를 확인합니다."
+          },
+          "general": {
+            "purpose": "가격표와 거래 조건을 확인합니다.",
+            "usage": "통화, 고객 유형 및 우선순위를 확인합니다.",
+            "example": "예: 도매 고객용 가격표."
+          },
+          "period": {
+            "purpose": "가격이 적용되는 기간을 설정합니다.",
+            "usage": "필요한 경우 시작일과 종료일을 지정합니다.",
+            "example": "예: 한 달 동안 유효한 가격표."
+          },
+          "items": {
+            "purpose": "상품별 가격을 조회하거나 설정합니다.",
+            "usage": "가격, 최소 수량 및 상품 구성을 확인합니다.",
+            "example": "예: 10개 이상 구매 시 특별 가격."
+          },
+          "history": {
+            "purpose": "기록된 가격 변경 내역을 확인합니다.",
+            "usage": "이전 가격, 새 가격 및 변경 사유를 확인합니다.",
+            "example": "예: 가격 조정 사유를 확인합니다."
+          }
+        }
       }
     }
   }
