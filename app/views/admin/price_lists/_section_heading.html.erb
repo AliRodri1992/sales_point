@@ -1,0 +1,11 @@
+<header class="pl-section-head">
+  <div class="pl-section-info">
+    <span class="pl-section-icon" aria-hidden="true"><%= delta_icon(icon, class: 'size-5') %></span>
+    <div class="min-w-0">
+      <h2 id="<%= id %>"><%= title %></h2>
+      <% if hint.present? %><p><%= hint %></p><% end %>
+    </div>
+  </div>
+  <%= render 'admin/shared/deltin_section_help', section: section, title: title,
+             translation_scope: 'admin.price_lists_ui.help', dom_prefix: 'price-lists' %>
+</header>
