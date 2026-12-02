@@ -18,7 +18,7 @@
             <td class="break-words"><span class="promotion-directory-mobile-label"><%= t("admin.purchases.#{key}") %></span><%= value %></td>
           <% end %>
           <td class="promotion-directory-status"><%= render 'status', order: order %></td>
-          <td class="font-semibold tabular-nums"><span class="promotion-directory-mobile-label"><%= t('admin.purchases.total') %></span><%= number_with_precision(order.total, precision: 2, delimiter: ',') %> <%= order.currency.code %></td>
+          <td class="font-semibold tabular-nums"><span class="promotion-directory-mobile-label"><%= t('admin.purchases.total') %></span><%= number_with_precision(order.total, precision: 2, delimiter: ',') %> <%= @order_currency_codes.fetch(order.currency_id, '—') %></td>
           <td class="promotion-directory-actions"><%= render 'admin/shared/row_view_action', url: admin_purchase_order_path(order), name: order.code %></td>
         </tr>
       <% end %>

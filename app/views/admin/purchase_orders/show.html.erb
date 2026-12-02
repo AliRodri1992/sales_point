@@ -13,7 +13,7 @@
     <% { goods_amount: @order.goods_total, freight_amount: @order.freight_amount, insurance_amount: @order.insurance_amount, total: @order.total }.each do |key, value| %>
       <div class="delta-kpi-hover rounded-xl border border-slate-200 bg-white p-4">
         <p class="text-xs font-semibold text-slate-500"><%= t("admin.purchases.#{key}") %></p>
-        <p class="mt-2 break-words font-jakarta text-xl font-bold tabular-nums <%= 'text-emerald-700' if key == :total %>"><%= number_with_precision(value, precision: 2) %> <span class="text-xs"><%= @order.currency.code %></span></p>
+        <p class="mt-2 break-words font-jakarta text-xl font-bold tabular-nums <%= 'text-emerald-700' if key == :total %>"><%= number_with_precision(value, precision: 2) %> <span class="text-xs"><%= (@order_currency_code || '—') %></span></p>
       </div>
     <% end %>
   </div>
@@ -30,7 +30,7 @@
     <section class="catalog-card !overflow-visible">
       <%= render 'heading', section: 'identity', icon: 'clipboard-document-list', title: t('admin.purchases.order_ui.identity'), subtitle: t('admin.purchases.order_ui.identity_hint') %>
       <dl class="catalog-card-body grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <% {supplier: @order.supplier.name, branch: @order.branch.name, currency: @order.currency.code,
+        <% {supplier: @order.supplier.name, branch: @order.branch.name, currency: (@order_currency_code || '—'),
              expected_on: (@order.expected_on && l(@order.expected_on, format: :short)), requested_by: @order.requested_by.display_name,
              approved_by: @order.approved_by&.display_name, exchange_rate: @order.exchange_rate}.each do |key, value| %>
           <div class="min-w-0"><dt class="text-xs font-semibold text-slate-500"><%= t("admin.purchases.#{key}") %></dt><dd class="mt-1 break-words text-sm font-medium"><%= value || '—' %></dd></div>
@@ -61,7 +61,7 @@
           <tbody><% items.each do |item| %>
             <tr><td class="font-semibold"><%= item.product.name %></td>
               <% [item.quantity, item.units_per_package, item.unit_price, "#{item.discount_percent}%", item.nonrecoverable_tax, received.fetch(item.id, 0), item.quantity - received.fetch(item.id, 0)].each do |value| %><td class="tabular-nums"><%= value %></td><% end %>
-              <td class="font-semibold tabular-nums"><%= number_with_precision(item.line_total, precision: 2) %> <%= @order.currency.code %></td></tr>
+              <td class="font-semibold tabular-nums"><%= number_with_precision(item.line_total, precision: 2) %> <%= (@order_currency_code || '—') %></td></tr>
           <% end %></tbody>
         </table>
       </div>

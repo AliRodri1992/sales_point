@@ -59,3 +59,5 @@ Se rediseñan index/new/edit/show de órdenes, sin cambiar los módulos vecinos.
 
 ### Filtro de monedas — 2026-12-02
 Se reemplaza la lista derivada únicamente de órdenes existentes por el catálogo activo de BD más las monedas históricas referenciadas por la relación autorizada. Se muestra código, nombre, símbolo SVG y conteo de órdenes por moneda (sin otros filtros; ámbito autorizado). Monedas activas sin órdenes muestran cero y permiten el estado sin coincidencias. No se modifica la moneda seleccionable en altas. Estado IMPLEMENTADO, NO CERRADO: CI y comprobación visual pendientes.
+
+La consulta del listado y detalle conserva el código de una moneda con baja lógica referenciada mediante lectura explícita del catálogo histórico, sin habilitarla para altas. Se añade prueba de regresión.

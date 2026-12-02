@@ -18,10 +18,12 @@ module Admin
       filtered = Purchases::OrderDirectory.new(scope, order_directory_params).call
       @orders = paginate_table_listing(filtered.includes(:branch, :supplier, :currency, :purchase_order_items),
                                        table_key: 'purchase_orders')
+      @order_currency_codes = Currency.with_deleted.where(id: @orders.map(&:currency_id)).pluck(:id, :code).to_h
     end
 
     def show
       authorize @order
+      @order_currency_code = Currency.with_deleted.find_by(id: @order.currency_id)&.code
     end
 
     def new

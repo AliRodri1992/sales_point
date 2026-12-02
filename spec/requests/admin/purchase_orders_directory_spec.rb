@@ -76,6 +76,21 @@ RSpec.describe 'Purchase orders directory', type: :request do
     expect(document.at_css('[data-directory-state="no_matches"]')).to be_present
   end
 
+  it 'can read an order whose currency has been archived' do
+    currency = create(:currency)
+    order = create_order(code: 'PO-ARCHIVED-CURRENCY')
+    order.update!(currency:)
+    currency.destroy!
+
+    get admin_purchase_orders_path, params: { currency_id: currency.id }
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(order.code, currency.code)
+
+    get admin_purchase_order_path(order)
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(currency.code)
+  end
+
   it 'renders shared contextual help and dynamic line templates in the editor' do
     get new_admin_purchase_order_path
     document = Nokogiri::HTML(response.body)
