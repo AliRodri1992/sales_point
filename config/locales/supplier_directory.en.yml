@@ -1,0 +1,28 @@
+{
+  "en": {
+    "admin": {
+      "supplier_directory": {
+        "filters_title": "Supplier filters",
+        "applied_filters": "Applied filters",
+        "showing": "Showing %{shown} of %{total} suppliers",
+        "created_at": "Registration date",
+        "help": {
+          "label": "Help: %{title}",
+          "close": "Close help",
+          "deltin_alt": "Deltín",
+          "how_to": "How to use",
+          "filters": {
+            "purpose": "Find suppliers using their information and commercial terms.",
+            "usage": "Search by name or code, select a status and use advanced filters available to your permissions.",
+            "example": "For example, find active suppliers with credit in MXN."
+          },
+          "directory": {
+            "purpose": "Review your supplier catalog and supplier records.",
+            "usage": "Sort results, change pages or open a supplier record using the available actions.",
+            "example": "If there are no matches, clear filters and try another search."
+          }
+        }
+      }
+    }
+  }
+}

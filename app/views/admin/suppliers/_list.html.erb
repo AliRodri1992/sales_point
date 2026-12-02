@@ -11,12 +11,21 @@ else
   {}
 end %>
 
-<div class="rounded-2xl border border-slate-200 bg-white">
-  <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl px-5 py-3">
-    <p class="text-xs text-slate-600"><%= t('admin.suppliers.index.filtered_count', count: total_count) %></p>
-  </div>
+<section class="catalog-list-directory promotion-directory" aria-labelledby="suppliers-directory-title">
+  <header class="promotion-directory-titlebar">
+    <div class="min-w-0">
+      <div class="promotion-directory-title">
+        <h2 id="suppliers-directory-title"><%= t('admin.suppliers.index.card_title') %></h2>
+        <span class="promotion-directory-count"><%= number_with_delimiter(total_count) %></span>
+        <%= render 'admin/shared/deltin_section_help', section: 'directory', title: t('admin.suppliers.index.card_title'),
+                   translation_scope: 'admin.supplier_directory.help', dom_prefix: 'supplier' %>
+      </div>
+      <p aria-live="polite"><%= t('admin.supplier_directory.showing', shown: suppliers.size, total: total_count) %></p>
+    </div>
+    <%= render 'directory_sort', can_view_fiscal: can_view_fiscal, can_view_general: can_view_general if catalog_results_visible?(total_count) %>
+  </header>
 
-  <% if suppliers.any? %>
+  <% if catalog_results_visible?(total_count) %>
     <div data-supplier-mobile-cards class="grid gap-3 px-4 pb-4 md:hidden">
       <% suppliers.each do |supplier| %>
         <article class="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" data-supplier-mobile-card="<%= supplier.id %>">
@@ -61,14 +70,14 @@ end %>
       <table class="w-full min-w-[760px] text-sm">
         <thead class="bg-slate-50" data-loading-scope="true">
           <tr class="border-y border-slate-200 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
-            <th scope="col" class="px-4 py-3 text-left"><%= sort_link('name', t('admin.suppliers.index.columns.name'), frame: '_top') %></th>
+            <th scope="col" class="px-4 py-3 text-left"><%= t('admin.suppliers.index.columns.name') %></th>
             <% if can_view_fiscal %>
-              <th scope="col" class="px-4 py-3 text-left"><%= sort_link('rfc', t('admin.suppliers.index.columns.rfc'), frame: '_top') %></th>
+              <th scope="col" class="px-4 py-3 text-left"><%= t('admin.suppliers.index.columns.rfc') %></th>
             <% end %>
             <% if can_view_general %>
-              <th scope="col" class="px-4 py-3 text-left"><%= sort_link('email', t('admin.suppliers.index.columns.email'), frame: '_top') %></th>
+              <th scope="col" class="px-4 py-3 text-left"><%= t('admin.suppliers.index.columns.email') %></th>
             <% end %>
-            <th scope="col" class="px-4 py-3 text-center"><%= sort_link('status', t('admin.suppliers.index.columns.status'), frame: '_top') %></th>
+            <th scope="col" class="px-4 py-3 text-center"><%= t('admin.suppliers.index.columns.status') %></th>
             <th scope="col" class="delta-table-actions-heading sticky right-0 z-10 border-l border-slate-200 bg-slate-50 px-4 py-3 "><%= t('admin.suppliers.index.columns.actions') %></th>
           </tr>
         </thead>
@@ -112,10 +121,10 @@ end %>
                empty_title: t("admin.suppliers.index.#{params[:archived] == '1' ? 'no_archived_title' : 'empty_title'}"),
                empty_hint: t("admin.suppliers.index.#{params[:archived] == '1' ? 'no_archived_subtitle' : 'empty_subtitle'}"),
                filtered_title: t('admin.suppliers.index.no_results_title'), filtered_hint: t('admin.suppliers.index.no_results_subtitle'),
-               clear_path: admin_suppliers_path(archived: ('1' if params[:archived] == '1'), per_page: params[:per_page]),
+               clear_path: admin_suppliers_path(archived: ('1' if params[:archived] == '1'), per_page: params[:per_page], sort: params[:sort], direction: params[:direction]),
                clear_label: t('admin.suppliers.index.advanced.clear'),
                clear_data: { turbo_frame: '_top', loading_message: t('admin.action_loader.updating') },
                create_path: (new_admin_supplier_path if params[:archived] != '1' && policy(Supplier.new).new?), create_label: t('admin.suppliers.index.new'),
                create_data: { loading_message: t('admin.action_loader.creating') } %>
   <% end %>
-</div>
+</section>

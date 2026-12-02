@@ -1,0 +1,28 @@
+{
+  "es": {
+    "admin": {
+      "supplier_directory": {
+        "filters_title": "Filtros de proveedores",
+        "applied_filters": "Filtros aplicados",
+        "showing": "Mostrando %{shown} de %{total} proveedores",
+        "created_at": "Fecha de registro",
+        "help": {
+          "label": "Ayuda: %{title}",
+          "close": "Cerrar ayuda",
+          "deltin_alt": "Deltín",
+          "how_to": "Cómo utilizar",
+          "filters": {
+            "purpose": "Localiza proveedores por sus datos y condiciones comerciales.",
+            "usage": "Busca por nombre o código, selecciona un estado y utiliza los filtros avanzados disponibles según tus permisos.",
+            "example": "Por ejemplo, consulta proveedores activos con crédito en MXN."
+          },
+          "directory": {
+            "purpose": "Consulta los proveedores del catálogo y sus expedientes.",
+            "usage": "Ordena los resultados, cambia de página o abre un expediente desde las acciones disponibles.",
+            "example": "Si no encuentras coincidencias, limpia los filtros y prueba otra búsqueda."
+          }
+        }
+      }
+    }
+  }
+}

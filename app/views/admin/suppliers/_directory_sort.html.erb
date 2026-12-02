@@ -1,0 +1,27 @@
+<% sort_fields = %w[name code status created_at] %>
+<% sort_fields << 'rfc' if can_view_fiscal %>
+<% sort_fields << 'email' if can_view_general %>
+<% selected_sort = params[:sort].presence_in(sort_fields) || 'name' %>
+<% direction = params[:direction] == 'desc' ? 'desc' : 'asc' %>
+<% filters = params.permit(:search, :status, :classification, :person_type, :currency, :credit,
+                          :sat_fiscal_regime_id, :responsible_user_id, :credit_days_min, :credit_days_max,
+                          :credit_limit_min, :credit_limit_max, :minimum_order_amount_min, :minimum_order_amount_max,
+                          :discount_percent_min, :discount_percent_max, :created_at_from, :created_at_to,
+                          :updated_at_from, :updated_at_to, :per_page, :archived).to_h %>
+<%= form_with url: admin_suppliers_path, method: :get, class: 'promotion-directory-sort',
+              data: { controller: 'promotion-directory', turbo_frame: '_top' } do %>
+  <% filters.each do |field, value| %><%= hidden_field_tag field, value, id: nil %><% end %>
+  <%= hidden_field_tag :direction, direction, id: nil %>
+  <%= label_tag :supplier_sort, t('admin.catalog_directory.sort_by') %>
+  <div class="min-w-0" data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(sort_fields.map { |field| [field == 'created_at' ? t('admin.supplier_directory.created_at') : t("admin.suppliers.index.columns.#{field}"), field] }, selected_sort),
+                   id: 'supplier_sort', data: { action: 'change->promotion-directory#sort' } %>
+  </div>
+  <% next_direction = direction == 'asc' ? 'desc' : 'asc' %>
+  <%= link_to admin_suppliers_path(filters.merge(sort: selected_sort, direction: next_direction)), class: 'promotion-sort-direction',
+              title: t("admin.catalog_directory.#{next_direction}"), aria: { label: t("admin.catalog_directory.#{next_direction}") },
+              data: { turbo_frame: '_top' } do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag t('admin.catalog_directory.sort_by'), name: nil, class: 'catalog-button' %></noscript>
+<% end %>

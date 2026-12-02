@@ -1,0 +1,103 @@
+<% advanced_keys = %w[classification person_type currency credit sat_fiscal_regime_id responsible_user_id
+                       credit_days_min credit_days_max credit_limit_min credit_limit_max minimum_order_amount_min
+                       minimum_order_amount_max discount_percent_min discount_percent_max created_at_from created_at_to
+                       updated_at_from updated_at_to] %>
+<%= form_with url: admin_suppliers_path, method: :get, role: 'search',
+              aria: { label: t('admin.supplier_directory.filters_title') },
+              data: { controller: 'supplier-search', turbo_frame: '_top', action: 'change->supplier-search#schedule input->supplier-search#schedule submit->supplier-search#submit' },
+              class: 'catalog-card promotion-directory-filters' do %>
+  <div class="promotion-filter-heading">
+    <h2><%= t('admin.supplier_directory.filters_title') %></h2>
+    <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.supplier_directory.filters_title'),
+               translation_scope: 'admin.supplier_directory.help', dom_prefix: 'supplier' %>
+  </div>
+  <%= hidden_field_tag :archived, '1' if params[:archived] == '1' %>
+  <% %i[per_page sort direction].each do |field| %>
+    <%= hidden_field_tag field, params[field], id: nil if params[field].present? %>
+  <% end %>
+  <div class="promotion-filter-grid">
+    <div class="catalog-field promotion-filter-search">
+      <%= label_tag :search, t('admin.suppliers.index.search_label') %>
+      <div class="promotion-search-wrap">
+        <%= promotion_icon('search', class: 'size-4') %>
+        <%= search_field_tag :search, params[:search],
+                         placeholder: t('admin.suppliers.index.search_placeholder' +
+                           ((current_user.admin? || current_user.permission?('suppliers.fiscal.view') ||
+                             current_user.permission?('suppliers.fiscal.manage')) ? '' : '_limited')), autocomplete: 'off', data: { supplier_search_target: 'input' }, class: 'w-full' %>
+      </div>
+    </div>
+    <div class="catalog-field promotion-filter-status">
+      <span id="supplier_status_label" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.status') %></span>
+      <%= render 'filter_dropdown', name: :status, options: [[t('admin.suppliers.index.filters.all_statuses'), 'all']] + %w[active inactive].map { |value| [t("admin.suppliers.index.advanced.options.#{value}"), value] }, selected: params[:status] || 'all' %>
+    </div>
+    <%= tag.details class: 'promotion-directory-advanced', open: advanced_keys.any? { |key| params[key].present? && params[key] != 'all' }, data: { advanced_filters: true } do %>
+      <summary class="promotion-advanced-summary catalog-button" aria-controls="supplier-advanced-fields">
+        <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.suppliers.index.advanced.title') %>
+      </summary>
+    <% end %>
+    <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit',
+                              data: { supplier_search_target: 'submitButton' } do %>
+      <%= promotion_icon('search', class: 'size-4') %><span data-supplier-search-target="submitLabel"><%= t('admin.catalog_design.filter') %></span>
+    <% end %>
+    <div class="promotion-advanced-fields" id="supplier-advanced-fields">
+      <fieldset class="col-span-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/40 p-4">
+        <legend class="px-2 font-jakarta text-sm font-bold text-slate-800"><%= t('admin.suppliers.index.advanced.groups.identity') %></legend>
+        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <% if current_user.admin? || current_user.permission?('suppliers.view') ||
+                current_user.permission?('suppliers.update') %>
+          <div class="catalog-field"><span id="supplier_classification_label" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.classification') %></span><%= render 'filter_dropdown', name: :classification, options: ['all','manufacturer','distributor','wholesaler','service','other'].map { |value| [t("admin.suppliers.index.advanced.options.#{value}"), value] }, selected: params[:classification] || 'all' %></div>
+          <% end %>
+          <% if current_user.admin? || current_user.permission?('suppliers.fiscal.view') ||
+                current_user.permission?('suppliers.fiscal.manage') %>
+          <div class="catalog-field"><span id="supplier_person_type_label" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.person_type') %></span><%= render 'filter_dropdown', name: :person_type, options: ['all','individual','company'].map { |value| [t("admin.suppliers.index.advanced.options.#{value}"), value] }, selected: params[:person_type] || 'all' %></div>
+          <% end %>
+          <% if current_user.admin? || current_user.permission?('suppliers.view') ||
+                current_user.permission?('suppliers.update') %>
+          <div class="catalog-field"><span id="supplier_responsible_user_id_label" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.responsible') %></span><%= render 'filter_dropdown', name: :responsible_user_id, options: [[t('admin.suppliers.index.advanced.options.all'), '']] + current_organization.users.order(:id).map { |user| [user.email, user.id] }, selected: params[:responsible_user_id] || '' %></div>
+          <% end %>
+        </div>
+      </fieldset>
+      <% if current_user.admin? || current_user.permission?('suppliers.fiscal.view') ||
+            current_user.permission?('suppliers.fiscal.manage') %>
+      <fieldset class="col-span-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/40 p-4">
+        <legend class="px-2 font-jakarta text-sm font-bold text-slate-800"><%= t('admin.suppliers.index.advanced.groups.fiscal') %></legend>
+        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="catalog-field"><span id="supplier_sat_fiscal_regime_id_label" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.fiscal_regime') %></span><%= render 'filter_dropdown', name: :sat_fiscal_regime_id, options: [[t('admin.suppliers.index.advanced.options.all'), '']] + @supplier_regimes.map { |regime| ["#{regime.code}", regime.id] }, selected: params[:sat_fiscal_regime_id] || '' %></div>
+        </div>
+      </fieldset>
+      <% end %>
+      <% if current_user.admin? || current_user.permission?('suppliers.commercial.view') ||
+            current_user.permission?('suppliers.commercial.manage') %>
+      <fieldset class="col-span-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/40 p-4">
+        <legend class="px-2 font-jakarta text-sm font-bold text-slate-800"><%= t('admin.suppliers.index.advanced.groups.commercial') %></legend>
+        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="catalog-field"><span id="supplier_currency_label" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.currency') %></span><%= render 'filter_dropdown', name: :currency, options: [[t('admin.suppliers.index.advanced.options.all'), 'all']] + Array(@supplier_currencies).map { |currency| [currency.code, currency.code] }, selected: params[:currency] || 'all' %></div>
+          <div class="catalog-field"><span id="supplier_credit_label" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.credit') %></span><%= render 'filter_dropdown', name: :credit, options: ['all','yes','no'].map { |value| [t("admin.suppliers.index.advanced.options.#{value}"), value] }, selected: params[:credit] || 'all' %></div>
+          <div class="catalog-field"><label for="supplier_credit_days_min" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.credit_days_min') %></label><%= number_field_tag :credit_days_min, params[:credit_days_min], id: 'supplier_credit_days_min', min: 0, step: 1, class: 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500' %></div>
+          <div class="catalog-field"><label for="supplier_credit_days_max" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.credit_days_max') %></label><%= number_field_tag :credit_days_max, params[:credit_days_max], id: 'supplier_credit_days_max', min: 0, step: 1, class: 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500' %></div>
+          <div class="catalog-field"><label for="supplier_credit_limit_min" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.credit_limit_min') %></label><%= number_field_tag :credit_limit_min, params[:credit_limit_min], id: 'supplier_credit_limit_min', min: 0, step: 0.01, class: 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500' %></div>
+          <div class="catalog-field"><label for="supplier_credit_limit_max" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.credit_limit_max') %></label><%= number_field_tag :credit_limit_max, params[:credit_limit_max], id: 'supplier_credit_limit_max', min: 0, step: 0.01, class: 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500' %></div>
+          <div class="catalog-field"><label for="supplier_minimum_order_amount_min" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.minimum_order_amount_min') %></label><%= number_field_tag :minimum_order_amount_min, params[:minimum_order_amount_min], id: 'supplier_minimum_order_amount_min', min: 0, step: 0.01, class: 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500' %></div>
+          <div class="catalog-field"><label for="supplier_minimum_order_amount_max" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.minimum_order_amount_max') %></label><%= number_field_tag :minimum_order_amount_max, params[:minimum_order_amount_max], id: 'supplier_minimum_order_amount_max', min: 0, step: 0.01, class: 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500' %></div>
+          <div class="catalog-field"><label for="supplier_discount_percent_min" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.discount_percent_min') %></label><%= number_field_tag :discount_percent_min, params[:discount_percent_min], id: 'supplier_discount_percent_min', min: 0, step: 0.01, class: 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500' %></div>
+          <div class="catalog-field"><label for="supplier_discount_percent_max" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.discount_percent_max') %></label><%= number_field_tag :discount_percent_max, params[:discount_percent_max], id: 'supplier_discount_percent_max', min: 0, step: 0.01, class: 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500' %></div>
+        </div>
+      </fieldset>
+      <% end %>
+      <fieldset class="col-span-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/40 p-4">
+        <legend class="px-2 font-jakarta text-sm font-bold text-slate-800"><%= t('admin.suppliers.index.advanced.groups.dates') %></legend>
+        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="catalog-field"><label for="supplier_created_at_from" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.created_at_from') %></label><%= date_field_tag :created_at_from, params[:created_at_from], id: 'supplier_created_at_from', class: 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500' %></div>
+          <div class="catalog-field"><label for="supplier_created_at_to" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.created_at_to') %></label><%= date_field_tag :created_at_to, params[:created_at_to], id: 'supplier_created_at_to', class: 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500' %></div>
+          <div class="catalog-field"><label for="supplier_updated_at_from" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.updated_at_from') %></label><%= date_field_tag :updated_at_from, params[:updated_at_from], id: 'supplier_updated_at_from', class: 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500' %></div>
+          <div class="catalog-field"><label for="supplier_updated_at_to" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.updated_at_to') %></label><%= date_field_tag :updated_at_to, params[:updated_at_to], id: 'supplier_updated_at_to', class: 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500' %></div>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+  <div data-supplier-search-target="error" role="alert" class="mt-3 hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+    <span><%= t('admin.suppliers.index.search_error') %></span>
+    <button type="button" data-action="supplier-search#retry" class="ml-2 font-semibold underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-rose-600"><%= t('admin.suppliers.index.retry') %></button>
+  </div>
+  <%= render 'active_filters_frame' %>
+<% end %>
