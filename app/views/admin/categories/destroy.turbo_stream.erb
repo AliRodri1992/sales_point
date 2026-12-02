@@ -1,5 +1,5 @@
 <%= turbo_stream.update "categories_filters" do %>
-  <%= render 'filters' if @unfiltered_count.positive? %>
+  <%= render 'filters' if catalog_filters_visible? %>
 <% end %>
 <%= turbo_stream.update "categories_list" do %>
   <%= render "list", categories: @categories, total_count: @total_count, total_pages: @total_pages %>
