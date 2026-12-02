@@ -21,7 +21,7 @@
   <%= button_tag type: :submit,
                  class: 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800' do %>
     <%= delta_icon('magnifying-glass', class: 'size-4') %>
-    <%= t('admin.accounts_payable.filter_search') %>
+    <%= t('admin.catalog_design.filter') %>
   <% end %>
   <% if @filter_query.present? || @filter_status != 'all' %>
     <%= link_to t('admin.accounts_payable.filter_clear'), path,

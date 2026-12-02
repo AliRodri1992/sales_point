@@ -56,7 +56,7 @@
     <div class="catalog-list-filter-actions">
       <%= button_tag type: :submit, class: 'catalog-list-apply-button' do %>
         <%= delta_icon('funnel', class: 'size-4') %>
-        <%= t('admin.units_of_measure.filters.apply') %>
+        <%= t('admin.catalog_design.filter') %>
       <% end %>
       <%= link_to t('admin.units_of_measure.filters.clear'), admin_units_of_measure_path,
                   data: { turbo_frame: '_top' },

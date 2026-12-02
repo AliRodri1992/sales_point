@@ -31,7 +31,7 @@
       </summary>
     <% end %>
     <%= button_tag type: :submit, name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
-      <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.search') %>
+      <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
     <% end %>
     <div class="promotion-advanced-fields" id="branch-advanced-fields">
           <div class="catalog-field"><label for="branch-filter-country"><%= t('admin.branch_workspace.filters.country_id') %></label><div class="branch-select" data-controller="delta-select" data-search-placeholder="<%= t('admin.branch_workspace.filters.search') %>" data-searchable="true" data-country-flags="true"><%= select_tag :country_id, options_for_select([[t('admin.branch_workspace.any_country'), ''], *@branch_countries.map { |country| country_flag_option(country) }], @branch_filters['country_id']), id: 'branch-filter-country', data: { action: 'change->branch-directory#change' } %></div></div>
