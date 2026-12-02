@@ -27,6 +27,32 @@ RSpec.describe 'Shared directory action alignment', type: :feature, js: true do
     Warden.test_reset!
   end
 
+  scenario 'shows localized actions on hover and keyboard focus, but not in Roles and permissions' do
+    visit admin_products_path
+    view_action = find('table tbody a.delta-table-action', match: :first)
+    expected_label = view_action['data-tooltip']
+    expect(expected_label).to be_present
+
+    view_action.hover
+    expect(page).to have_css('#delta-action-tooltip[role="tooltip"]', text: expected_label, visible: true)
+    expect(view_action['aria-describedby']).to include('delta-action-tooltip')
+
+    page.execute_script("document.querySelector('table tbody a.delta-table-action').blur()")
+    page.execute_script("document.querySelector('table tbody a.delta-table-action').focus()")
+    expect(page).to have_css('#delta-action-tooltip', text: expected_label, visible: true)
+    expect(page.evaluate_script("document.activeElement.getAttribute('aria-describedby').includes('delta-action-tooltip')")).to be(true)
+
+    visit system_roles_path
+    page.execute_script(<<~JS)
+      const node = document.createElement('button')
+      node.className = 'delta-table-action'
+      node.dataset.tooltip = 'Do not display in roles'
+      document.querySelector('.role-directory-workspace').appendChild(node)
+      node.focus()
+    JS
+    expect(page).to have_no_css('#delta-action-tooltip', visible: true)
+  end
+
   %i[products categories units_of_measure clients suppliers branches languages users].each do |directory|
     scenario "centers and sizes the action controls in #{directory}" do
       page.current_window.resize_to(1440, 900)

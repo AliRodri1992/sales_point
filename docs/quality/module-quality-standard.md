@@ -129,3 +129,11 @@ No copiar reglas de negocio entre módulos por similitud visual. Los catálogos 
 
 ### Filtros de moneda
 Los filtros de moneda existentes o nuevos deben usar CurrencyFilterOptions con la relación autorizada sin filtros del directorio (columna currency_id o currency). Mostrar monedas activas del catálogo y las referencias históricas del ámbito, sin ofrecer inactivas o eliminadas sin referencias. Mostrar código, nombre y símbolo del catálogo en SVG decorativo accesible; conservar el valor original del filtro (ID/código). Los conteos, cuando se muestran, se calculan por moneda sobre ese ámbito y no se mezclan organizaciones. No reutilizar esta regla para habilitar monedas inactivas en formularios de alta.
+
+### Tooltips compartidos en acciones — 2026-12-02
+
+- El texto de las acciones por registro se presenta ahora mediante una sola capa de tooltip `delta-action-tooltip` para controles `delta-table-action`, `catalog-list-icon-button` y acciones con `data-tooltip` en el contenido principal.
+- Prioridad de texto: traducción `data-tooltip`, `title` o nombre accesible `aria-label` (sin agregar el nombre del registro cuando está delimitado con dos puntos); no se infiere el significado a partir de un icono.
+- Activación por hover/foco, lectura a través de `aria-describedby`, cierre por Escape/pérdida de foco/desplazamiento/Turbo y superposición fija para no recortarse en tablas y tarjetas móviles. Mantiene las políticas, métodos, confirmaciones y destinos de cada acción.
+- **Exclusión explícita:** rutas y contenedores de Roles y permisos no muestran tooltips nuevos; sus componentes no se modifican. Prueba de navegador añadida en `spec/features/table_actions_consistency_browser_spec.rb`.
+- **Estado:** implementado en el código compartido, pendiente de confirmación de CI y comprobación visual en navegador para el SHA publicado.

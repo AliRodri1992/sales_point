@@ -87,3 +87,22 @@ table thead th.branch-actions-heading {
   text-align: center !important;
   padding-inline: .75rem !important;
 }
+
+/* Fixed overlay avoids clipping by table scroll regions, dialogs and mobile cards. */
+.delta-action-tooltip {
+  position: fixed;
+  z-index: 100002;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 16px));
+  padding: .42rem .67rem;
+  border: 1px solid #334155;
+  border-radius: .5rem;
+  background: #0f172a;
+  color: #fff;
+  font: 600 .75rem/1.45 var(--font-sans);
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  box-shadow: 0 8px 18px #0f172a30;
+}
+.delta-action-tooltip[hidden] { display: none !important; }
