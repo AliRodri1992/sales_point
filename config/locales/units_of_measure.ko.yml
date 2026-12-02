@@ -1,6 +1,47 @@
 ko:
   admin:
     units_of_measure:
+      directory_ui:
+        sort_label: "정렬 기준"
+        reverse_sort: "정렬 방향 전환"
+        identity: "단위 식별 정보"
+        configuration: "운영 설정"
+        sort:
+          name: "이름"
+          code: "내부 코드"
+          abbreviation: "약어"
+          decimal_precision: "소수 자릿수"
+          status: "상태"
+          created_at: "등록일"
+        help:
+          label: "도움말: %{title}"
+          close: "도움말 닫기"
+          deltin_alt: "Delta POS 도우미 델틴"
+          how_to: "사용 방법"
+          filters:
+            purpose: "상업 및 세무 정보로 단위를 검색합니다."
+            usage: "이름, 코드 또는 약어를 검색하세요. 상세 필터에서 소수 수량, SAT 코드 또는 유효성을 선택하세요."
+            example: "소수 수량 필터로 소수점을 지원하는 단위를 찾으세요."
+          directory:
+            purpose: "조직의 측정 단위와 세무 참조를 확인합니다."
+            usage: "목록을 정렬하거나 단위 상세 정보를 여세요. 가능한 작업은 권한에 따라 달라집니다."
+            example: "소수 자릿수로 정렬하여 소수 수량을 지원하는 단위를 확인하세요."
+          identity:
+            purpose: "운영에서 단위를 식별하는 방법을 정의합니다."
+            usage: "고유한 내부 코드, 이름과 쉽게 알아볼 수 있는 약어를 입력하세요."
+            example: "개: 코드 PCE, 약어 pc."
+          fiscal:
+            purpose: "운영 단위를 유효한 세무 코드에 연결합니다."
+            usage: "해당 SAT 코드를 검색하여 선택하세요. 다시 활성화하기 전에 유효성을 확인하세요."
+            example: "개 단위는 H87 코드를 확인하세요."
+          configuration:
+            purpose: "단위의 운영 설정을 구성합니다."
+            usage: "소수 자릿수와 상태를 선택하세요. 비활성 단위의 이력은 보존됩니다."
+            example: "소수 자릿수가 0인 단위는 정수 수량만 허용합니다."
+          detail:
+            purpose: "단위 식별 정보, 세무 참조, 소수 자릿수와 상태를 확인합니다."
+            usage: "SAT 유효성을 확인하고 권한이 있으면 편집하세요."
+            example: "작업에 단위를 사용하기 전에 소수 자릿수를 확인하세요."
       index:
         eyebrow: "상업 카탈로그"
         title: "측정 단위"

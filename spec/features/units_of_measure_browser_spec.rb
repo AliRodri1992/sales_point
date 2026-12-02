@@ -309,4 +309,28 @@ RSpec.describe 'Units of measure modal and responsive flows', type: :feature, js
     expect(URI.parse(current_url).query).to include('fractional=yes', 'sat_health=current')
     expect(page).to have_css('#units_of_measure_list', text: 'Fractional reference')
   end
+
+  scenario 'uses shared directory controls and distinguishes empty and filtered results' do
+    visit admin_units_of_measure_path
+    expect(page).to have_no_css('#units-of-measure-filters')
+    expect(page).to have_no_css('.promotion-directory-sort')
+    expect(page).to have_no_css('#units_of_measure_per_page')
+
+    create(:unit_of_measure, organization:, sat_unit_key: sat_key, code: 'UI_REF')
+    visit admin_units_of_measure_path
+    expect(page).to have_css('.promotion-directory-workspace .promotion-directory-filters')
+    expect(page).to have_css('.promotion-directory-sort')
+    expect(page).to have_css('.promotion-pagination-arrow', count: 2)
+    expect(page).to have_no_css('#units-advanced-fields', visible: true)
+    find('.promotion-advanced-summary').click
+    expect(page).to have_css('#units-advanced-fields', visible: true)
+    find("[aria-controls='units-help-filters']").click
+    expect(page).to have_css('#units-help-filters .languages-help-mascot', visible: true)
+    find('#units-help-filters .promotion-help-close').click
+    fill_in 'units-search', with: 'not matching any unit 000'
+    expect(page).to have_css('[data-directory-state="no_matches"]')
+    expect(page).to have_css('#units-of-measure-filters')
+    expect(page).to have_no_css('.promotion-directory-sort')
+    expect(page).to have_no_css('#units_of_measure_per_page')
+  end
 end

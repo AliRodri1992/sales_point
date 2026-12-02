@@ -1,32 +1,44 @@
-<section class="catalog-list-filter-panel" aria-labelledby="units-filter-title">
-  <div class="catalog-list-filter-heading">
+<% advanced_count = %w[fractional sat_unit_key_id sat_health].count { |key| params[key].present? && params[key] != 'all' } %>
+<%= form_with url: admin_units_of_measure_path, method: :get,
+              id: 'units-of-measure-filters',
+              data: { turbo_frame: '_top', controller: 'categories-search', action: 'change->categories-search#submitNow' },
+              class: 'catalog-card promotion-directory-filters', role: 'search', aria: { labelledby: 'units-filter-title' } do %>
+  <div class="promotion-filter-heading">
     <h2 id="units-filter-title"><%= t('admin.catalog_directory.filters_title') %></h2>
-    <p><%= t('admin.catalog_directory.filters_hint') %></p>
+    <%= render 'section_help', section: 'filters', title: t('admin.catalog_directory.filters_title') %>
   </div>
-  <%= form_with url: admin_units_of_measure_path, method: :get,
-                id: 'units-of-measure-filters',
-                data: { turbo_frame: '_top', controller: 'categories-search',
-                        action: 'change->categories-search#submitNow' },
-                class: 'catalog-list-filter-form catalog-list-filter-form--units' do %>
-    <%= hidden_field_tag :sort, params[:sort] %>
-    <%= hidden_field_tag :direction, params[:direction] %>
-    <%= hidden_field_tag :per_page, params[:per_page] %>
-    <div class="catalog-list-filter-field catalog-list-search-field">
-      <label for="units-search"><%= t('admin.units_of_measure.filters.search') %></label>
-      <%= search_field_tag :search, params[:search], id: 'units-search', maxlength: 100,
-                           placeholder: t('admin.units_of_measure.filters.placeholder'),
-                           data: { action: 'input->categories-search#debouncedSubmit' } %>
-    </div>
-    <div class="catalog-list-filter-field">
-      <label for="units-status"><%= t('admin.units_of_measure.form.status') %></label>
-      <div class="relative" data-controller="delta-select">
-        <%= select_tag :status, options_for_select([[t('admin.units_of_measure.filters.all'), 'all'],
-                  [t('admin.units_of_measure.statuses.active'), 'active'],
-                  [t('admin.units_of_measure.statuses.inactive'), 'inactive']], params[:status] || 'all'),
-                  id: 'units-status' %>
+  <% %i[sort direction per_page].each do |field| %>
+    <%= hidden_field_tag field, params[field], id: "units_filter_#{field}" %>
+  <% end %>
+  <div class="promotion-filter-grid">
+    <div class="catalog-field promotion-filter-search">
+      <%= label_tag 'units-search', t('admin.units_of_measure.filters.search') %>
+      <div class="promotion-search-wrap">
+        <%= promotion_icon('search', class: 'size-4') %>
+        <%= search_field_tag :search, params[:search], id: 'units-search', maxlength: 100, autocomplete: 'off',
+                             placeholder: t('admin.units_of_measure.filters.placeholder'),
+                             data: { action: 'input->categories-search#debouncedSubmit' } %>
       </div>
     </div>
-    <div class="catalog-list-filter-field">
+    <div class="catalog-field promotion-filter-status">
+      <%= label_tag 'units-status', t('admin.units_of_measure.form.status') %>
+      <div data-controller="delta-select">
+        <%= select_tag :status, options_for_select([[t('admin.units_of_measure.filters.all'), 'all'],
+                  [t('admin.units_of_measure.statuses.active'), 'active'],
+                  [t('admin.units_of_measure.statuses.inactive'), 'inactive']], params[:status] || 'all'), id: 'units-status' %>
+      </div>
+    </div>
+    <%= tag.details class: 'promotion-directory-advanced', open: advanced_count.positive? do %>
+      <summary class="promotion-advanced-summary catalog-button" aria-controls="units-advanced-fields">
+        <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.catalog_design.advanced_filters') %>
+        <% if advanced_count.positive? %><span class="promotion-advanced-count"><%= advanced_count %></span><% end %>
+      </summary>
+    <% end %>
+    <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
+      <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
+    <% end %>
+    <div class="promotion-advanced-fields" id="units-advanced-fields">
+    <div class="catalog-field">
       <label for="units-fractional"><%= t('admin.units_of_measure.filters.fractional') %></label>
       <div class="relative" data-controller="delta-select">
         <%= select_tag :fractional, options_for_select([[t('admin.units_of_measure.filters.all'), 'all'],
@@ -35,14 +47,14 @@
                   id: 'units-fractional' %>
       </div>
     </div>
-    <div class="catalog-list-filter-field">
+    <div class="catalog-field">
       <label for="units-sat"><%= t('admin.units_of_measure.filters.sat') %></label>
       <div class="relative" data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= t('admin.units_of_measure.filters.search_sat') %>">
         <%= select_tag :sat_unit_key_id, options_for_select([[t('admin.units_of_measure.filters.all'), '']] + @sat_filter_options, params[:sat_unit_key_id]),
                        id: 'units-sat' %>
       </div>
     </div>
-    <div class="catalog-list-filter-field">
+    <div class="catalog-field">
       <label for="units-sat-health"><%= t('admin.units_of_measure.filters.sat_health') %></label>
       <div class="relative" data-controller="delta-select">
         <%= select_tag :sat_health, options_for_select([
@@ -53,14 +65,13 @@
                          id: 'units-sat-health' %>
       </div>
     </div>
-    <div class="catalog-list-filter-actions">
-      <%= catalog_filter_button type: :submit, class: 'catalog-list-apply-button' do %>
-        <%= delta_icon('funnel', class: 'size-4') %>
-        <%= t('admin.catalog_design.filter') %>
-      <% end %>
-      <%= link_to t('admin.units_of_measure.filters.clear'), admin_units_of_measure_path,
-                  data: { turbo_frame: '_top' },
-                  class: 'catalog-list-clear-filters' %>
+
+    </div>
+  </div>
+  <% if advanced_count.positive? || params[:search].present? || UnitOfMeasure.statuses.key?(params[:status]) %>
+    <div class="promotion-filter-chips justify-end">
+      <%= link_to t('admin.units_of_measure.filters.clear'), admin_units_of_measure_path(request.query_parameters.slice('sort', 'direction', 'per_page')),
+                  class: 'promotion-filter-clear', data: { turbo_frame: '_top' } %>
     </div>
   <% end %>
-</section>
+<% end %>

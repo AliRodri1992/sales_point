@@ -45,6 +45,7 @@ export default class extends Controller {
   escape(event) {
     if (this.panelTarget.hidden) return
     event.preventDefault()
+    event.stopPropagation()
     this.closeAndFocus()
   }
 

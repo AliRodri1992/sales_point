@@ -1,6 +1,47 @@
 es:
   admin:
     units_of_measure:
+      directory_ui:
+        sort_label: "Ordenar por"
+        reverse_sort: "Invertir orden"
+        identity: "Identificación de la unidad"
+        configuration: "Configuración operativa"
+        sort:
+          name: "Nombre"
+          code: "Código interno"
+          abbreviation: "Abreviatura"
+          decimal_precision: "Precisión decimal"
+          status: "Estado"
+          created_at: "Fecha de alta"
+        help:
+          label: "Ayuda: %{title}"
+          close: "Cerrar ayuda"
+          deltin_alt: "Deltín, asistente de Delta POS"
+          how_to: "Cómo utilizarlo"
+          filters:
+            purpose: "Localiza unidades por sus datos comerciales y fiscales."
+            usage: "Busca por nombre, código o abreviatura. Abre los filtros avanzados para seleccionar fracciones, clave SAT o vigencia."
+            example: "Filtra por cantidades fraccionarias para encontrar unidades que permiten decimales."
+          directory:
+            purpose: "Consulta las unidades de medida de tu empresa y sus referencias fiscales."
+            usage: "Ordena el listado o abre una unidad para ver sus detalles. Las acciones disponibles dependen de tus permisos."
+            example: "Ordena por precisión decimal para revisar las unidades que admiten fracciones."
+          identity:
+            purpose: "Define cómo se identifica la unidad en tus operaciones."
+            usage: "Registra un código interno único, un nombre y una abreviatura reconocible."
+            example: "Pieza: código PZA, abreviatura pza."
+          fiscal:
+            purpose: "Relaciona la unidad operativa con una clave fiscal vigente."
+            usage: "Busca y selecciona la clave SAT correspondiente a la unidad. Revisa su vigencia antes de reactivarla."
+            example: "Para una pieza, revisa la clave H87."
+          configuration:
+            purpose: "Configura el uso operativo de la unidad."
+            usage: "Selecciona la precisión decimal y el estado adecuado. Una unidad inactiva conserva su historial."
+            example: "Una unidad con precisión 0 solo permite cantidades enteras."
+          detail:
+            purpose: "Revisa la identificación, referencia fiscal, precisión y estado de la unidad."
+            usage: "Comprueba la vigencia SAT y utiliza Editar si tienes permiso y necesitas actualizar los datos."
+            example: "Verifica la precisión antes de utilizar la unidad en una operación."
       index:
         eyebrow: "Catálogos comerciales"
         title: "Unidades de medida"

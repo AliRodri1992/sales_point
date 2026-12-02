@@ -1,0 +1,21 @@
+<% direction = listing_query['direction'] == 'desc' ? 'desc' : 'asc' %>
+<% columns = Admin::UnitsOfMeasureListing::SORTABLE_COLUMNS %>
+<% sort = listing_query['sort'].presence_in(columns) || 'name' %>
+<%= form_with url: admin_units_of_measure_path, method: :get, class: 'promotion-directory-sort',
+              data: { controller: 'promotion-directory', turbo_frame: 'units_of_measure_list', turbo_action: 'advance' } do %>
+  <% listing_query.except('page', 'sort', 'direction').each do |key, value| %>
+    <%= hidden_field_tag key, value, id: nil %>
+  <% end %>
+  <%= hidden_field_tag :direction, direction, id: nil %>
+  <%= label_tag :units_directory_sort, t('admin.units_of_measure.directory_ui.sort_label') %>
+  <div class="min-w-0" data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(columns.map { |column| [t("admin.units_of_measure.directory_ui.sort.#{column}"), column] }, sort),
+                   id: 'units_directory_sort', data: { action: 'change->promotion-directory#sort' } %>
+  </div>
+  <%= link_to admin_units_of_measure_path(listing_query.except('page').merge('sort' => sort, 'direction' => direction == 'asc' ? 'desc' : 'asc')),
+              class: 'promotion-sort-direction', data: { turbo_frame: 'units_of_measure_list' },
+              aria: { label: t('admin.units_of_measure.directory_ui.reverse_sort') }, title: t('admin.units_of_measure.directory_ui.reverse_sort') do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag t('admin.catalog_design.filter'), name: nil, class: 'catalog-button' %></noscript>
+<% end %>

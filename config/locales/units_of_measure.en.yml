@@ -1,6 +1,47 @@
 en:
   admin:
     units_of_measure:
+      directory_ui:
+        sort_label: "Sort by"
+        reverse_sort: "Reverse order"
+        identity: "Unit identification"
+        configuration: "Operational settings"
+        sort:
+          name: "Name"
+          code: "Internal code"
+          abbreviation: "Abbreviation"
+          decimal_precision: "Decimal precision"
+          status: "Status"
+          created_at: "Created date"
+        help:
+          label: "Help: %{title}"
+          close: "Close help"
+          deltin_alt: "Deltín, Delta POS assistant"
+          how_to: "How to use it"
+          filters:
+            purpose: "Find units by their commercial and fiscal details."
+            usage: "Search by name, code or abbreviation. Expand advanced filters to select fractional quantities, SAT code or validity."
+            example: "Filter by fractional quantities to find units that support decimals."
+          directory:
+            purpose: "Review your organization's units of measure and their fiscal references."
+            usage: "Sort the list or open a unit to review its details. Available actions depend on your permissions."
+            example: "Sort by decimal precision to review units that support fractions."
+          identity:
+            purpose: "Define how the unit is identified in your operations."
+            usage: "Enter a unique internal code, a name and a recognizable abbreviation."
+            example: "Piece: code PCE, abbreviation pc."
+          fiscal:
+            purpose: "Link the operational unit to a valid fiscal code."
+            usage: "Search for the corresponding SAT code. Check its validity before reactivating the unit."
+            example: "For a piece, review code H87."
+          configuration:
+            purpose: "Configure how the unit is used in operations."
+            usage: "Choose decimal precision and status. An inactive unit retains its history."
+            example: "A unit with precision 0 allows whole quantities only."
+          detail:
+            purpose: "Review the unit's identity, fiscal reference, precision and status."
+            usage: "Check SAT validity and use Edit if authorized and changes are needed."
+            example: "Verify precision before using the unit in an operation."
       index:
         eyebrow: "Commercial catalogs"
         title: "Units of measure"

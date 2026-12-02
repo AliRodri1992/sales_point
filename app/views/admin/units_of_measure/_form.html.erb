@@ -6,6 +6,10 @@
                       controller: 'units-of-measure-context',
                       action: 'submit->units-of-measure-context#preserve' },
               class: 'space-y-5' do |form| %>
+  <div class="flex items-center justify-between gap-3">
+    <h3 class="font-jakarta text-sm font-bold text-slate-800"><%= t('admin.units_of_measure.directory_ui.identity') %></h3>
+    <%= render 'section_help', section: 'identity', title: t('admin.units_of_measure.directory_ui.identity') %>
+  </div>
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
     <div>
       <%= form.label :code, required_field_label(t('admin.units_of_measure.form.code')), class: 'mb-1.5 block text-sm font-semibold text-slate-700' %>
@@ -41,10 +45,11 @@
   <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-4">
     <div class="mb-3 flex items-center gap-2">
       <div class="flex size-8 items-center justify-center rounded-lg bg-white text-emerald-700"><%= delta_icon('cog', class: 'size-4') %></div>
-      <div>
+      <div class="min-w-0 flex-1">
         <p class="text-sm font-bold text-slate-800"><%= t('admin.units_of_measure.form.fiscal_title') %></p>
         <p class="text-xs text-slate-500"><%= t('admin.units_of_measure.form.fiscal_hint') %></p>
       </div>
+      <%= render 'section_help', section: 'fiscal', title: t('admin.units_of_measure.form.fiscal_title') %>
     </div>
     <%= form.label :sat_unit_key_id, required_field_label(t('admin.units_of_measure.form.sat')), class: 'mb-1.5 block text-sm font-semibold text-slate-700' %>
     <div class="relative" data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= t('admin.units_of_measure.filters.search_sat') %>">
@@ -62,6 +67,10 @@
     <% end %>
     <%= error_message_for(unit, :sat_unit_key_id, label: t('admin.units_of_measure.form.sat')) %>
     <%= error_message_for(unit, :sat_unit_key, label: t('admin.units_of_measure.form.sat')) %>
+  </div>
+  <div class="flex items-center justify-between gap-3">
+    <h3 class="font-jakarta text-sm font-bold text-slate-800"><%= t('admin.units_of_measure.directory_ui.configuration') %></h3>
+    <%= render 'section_help', section: 'configuration', title: t('admin.units_of_measure.directory_ui.configuration') %>
   </div>
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
     <div>

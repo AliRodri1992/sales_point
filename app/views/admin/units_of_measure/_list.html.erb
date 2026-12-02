@@ -1,7 +1,7 @@
 <% listing_query = request.query_parameters.slice(*%w[search status fractional sat_unit_key_id sat_health sort direction page per_page])
                                     .merge('page' => @current_page) %>
 <div data-controller="units-of-measure-context" data-list-query="<%= listing_query.to_query %>"
-     class="catalog-list-directory" aria-labelledby="units-directory-title">
+     class="catalog-list-directory promotion-directory" aria-labelledby="units-directory-title">
   <% sat_filter = @sat_filter_options.find { |(_label, id)| id.to_s == params[:sat_unit_key_id].to_s }&.first %>
   <% active_filters = {
        'search' => [t('admin.units_of_measure.filters.search'), params[:search].to_s.strip.presence],
@@ -16,33 +16,37 @@
   <% if active_filters.any? && catalog_filters_visible? %>
     <nav id="units_of_measure_active_filters"
          aria-label="<%= t('admin.units_of_measure.filters.active') %>"
-         class="catalog-list-filter-chips catalog-list-inline-chips">
+         class="promotion-filter-chips catalog-list-inline-chips px-5 pb-3">
       <span class="catalog-list-filter-chips-label"><%= t('admin.units_of_measure.filters.active') %></span>
       <% active_filters.each do |key, (label, value)| %>
         <%= link_to admin_units_of_measure_path(listing_query.except(key, 'page')),
                     data: { turbo_frame: '_top' },
                     aria: { label: t('admin.units_of_measure.filters.remove', filter: "#{label}: #{value}") },
-                    class: 'catalog-list-filter-chip' do %>
-          <span class="truncate"><%= label %>: <%= value %></span>
-          <%= delta_icon('x-mark', class: 'size-3.5 shrink-0') %>
+                    class: 'promotion-filter-chip' do %>
+          <span><%= label %>: <%= value %></span>
+          <%= promotion_icon('x', class: 'size-3') %>
         <% end %>
       <% end %>
-      <%= link_to t('admin.units_of_measure.filters.clear_all'), admin_units_of_measure_path,
+      <%= link_to t('admin.units_of_measure.filters.clear_all'), admin_units_of_measure_path(listing_query.slice('sort', 'direction', 'per_page')),
                   data: { turbo_frame: '_top' },
-                  class: 'catalog-list-clear-filters' %>
+                  class: 'promotion-filter-clear' %>
     </nav>
   <% end %>
-  <header class="catalog-list-directory-heading">
-    <div>
-      <h2 id="units-directory-title"><%= t('admin.units_of_measure.index.catalog_title') %></h2>
+  <header class="promotion-directory-titlebar">
+    <div class="min-w-0">
+      <div class="promotion-directory-title">
+        <h2 id="units-directory-title"><%= t('admin.units_of_measure.index.catalog_title') %></h2>
+        <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
+      </div>
       <p aria-live="polite"><%= t('admin.units_of_measure.index.results', count: @total_count) %></p>
+      <% if catalog_results_visible? %>
+        <p><%= t('admin.catalog_directory.showing', count: @units.size) %></p>
+      <% end %>
     </div>
-    <% if catalog_results_visible? %>
-      <span class="catalog-list-page-count"><%= t('admin.catalog_directory.showing', count: @units.size) %></span>
-    <% end %>
-    <%= render 'admin/shared/catalog_mobile_sort', frame: 'units_of_measure_list', columns: {
-          'name' => t('admin.units_of_measure.form.name'), 'code' => t('admin.units_of_measure.form.code'),
-          'decimal_precision' => t('admin.units_of_measure.form.precision') } if catalog_results_visible? %>
+    <div class="flex min-w-0 flex-wrap items-center justify-end gap-2">
+      <%= render 'directory_sort', listing_query: listing_query if catalog_results_visible? %>
+      <%= render 'section_help', section: 'directory', title: t('admin.units_of_measure.index.catalog_title') %>
+    </div>
   </header>
   <% if catalog_results_visible? %>
     <div class="catalog-list-desktop-table">
@@ -98,9 +102,10 @@
                frame: 'units_of_measure_list' %>
   <% else %>
     <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :units_of_measure,
+               container_class: 'promotion-directory-empty', icon_class: 'promotion-directory-empty-icon',
                empty_title: t('admin.units_of_measure.index.empty_title'), empty_hint: t('admin.units_of_measure.index.empty_subtitle'),
                filtered_title: t('admin.units_of_measure.index.no_results'), filtered_hint: t('admin.units_of_measure.index.try_filters'),
-               clear_path: admin_units_of_measure_path, clear_label: t('admin.units_of_measure.filters.clear'),
+               clear_path: admin_units_of_measure_path(listing_query.slice('sort', 'direction', 'per_page')), clear_label: t('admin.units_of_measure.filters.clear'),
                create_path: (new_admin_unit_of_measure_path if policy(UnitOfMeasure).create?), create_label: t('admin.units_of_measure.actions.new'),
                create_data: { turbo_frame: 'unit_of_measure_modal' } %>
   <% end %>

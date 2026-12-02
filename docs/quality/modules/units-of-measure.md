@@ -244,3 +244,6 @@ Categorías ejecuta también los contratos compartidos y helpers de navegación.
 - **Tratamiento:** reutiliza `delta-kpi-hover`, patrón de Idiomas, con `border-color: #34d399` y `background-color: #f7fefb` al hover/focus visible; conserva sus estados seleccionados y sus permisos/navegación existentes.
 - **Accesibilidad y UI:** las tarjetas que antes no eran interactivas no se convierten en enlaces; respeta `prefers-reduced-motion`. Incluido en `spec/views/shared/delta_kpi_hover_spec.rb`.
 - **Estado:** IMPLEMENTADO EN CÓDIGO; validación en CI y comprobación visual responsive pendientes del SHA definitivo.
+
+## Homologación de controles y ayudas Deltín — 2026-12-02
+Alcance: directorio y ayudas contextuales en las pantallas propias de Unidades de medida. Se reutilizan las clases reales de Promociones, el SVG de orden y su parcial de paginación, así como el parcial compartido de Deltín (textos exclusivos es/en/ko). Se mantienen las reglas catalog_filters_visible?/catalog_results_visible?, icono de sidebar, búsqueda inmediata, chips, alcance organizacional y contexto CRUD Turbo. Escape dentro de una ayuda se consume para no cerrar el modal anfitrión. Sin cambios de permisos, esquema ni negocio. Estado IMPLEMENTADO, NO CERRADO; CI y comprobación visual pendientes.
