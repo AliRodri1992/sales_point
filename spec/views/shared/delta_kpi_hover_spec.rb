@@ -3,7 +3,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Shared KPI hover parity' do
-  KPI_VIEWS = {
+  let(:kpi_views) do
+    {
     'app/views/admin/languages/_metrics.html.erb' => 1,
     'app/views/admin/branches/_overview.html.erb' => 1,
     'app/views/system_roles/index.html.erb' => 1,
@@ -14,10 +15,11 @@ RSpec.describe 'Shared KPI hover parity' do
     'app/views/admin/inventory_overview/index.html.erb' => 1,
     'app/views/admin/promotions/_metrics.html.erb' => 1,
     'app/views/admin/units_of_measure/_stats.html.erb' => 4
-  }.freeze
+    }
+  end
 
   it 'applies the same hover class to all KPI cards in the requested dashboards' do
-    KPI_VIEWS.each do |path, card_count|
+    kpi_views.each do |path, card_count|
       content = Rails.root.join(path).read
       expect(content.scan('delta-kpi-hover').size).to eq(card_count), path
     end
