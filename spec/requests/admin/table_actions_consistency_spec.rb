@@ -17,6 +17,7 @@ RSpec.describe 'Promotions-style actions across directories', type: :request do
 
     actions = Nokogiri::HTML(response.body).at_css('table tbody tr .delta-table-actions')
     expect(actions).to be_present, "Missing shared actions in #{path}"
+    expect(actions.ancestors('table').first.at_css('thead th.delta-table-actions-heading')).to be_present
     expect_accessible_actions(actions)
     actions
   end

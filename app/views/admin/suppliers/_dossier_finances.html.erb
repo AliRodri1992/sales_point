@@ -48,7 +48,7 @@
             <% %w[folio issued_on due_on amount balance status].each do |column| %>
               <th scope="col" class="px-4 py-3"><%= t("admin.supplier_dossier.finance.columns.#{column}") %></th>
             <% end %>
-            <th scope="col" class="px-4 py-3 text-right"><%= t('admin.catalog_design.actions') %></th>
+            <th scope="col" class="delta-table-actions-heading px-4 py-3 "><%= t('admin.catalog_design.actions') %></th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">

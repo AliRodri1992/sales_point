@@ -89,7 +89,7 @@
             <th scope="col" <%= tag.attributes(aria: { sort: sort_direction == 'desc' ? 'descending' : 'ascending' }) if sort_filter == 'code' %>><%= sort_link('code', t('admin.categories.index.columns.code'), url_options: { action: 'index', id: nil, format: nil }, frame: 'categories_list') %></th>
             <th scope="col"><%= t('admin.categories.index.columns.description') %></th>
             <th scope="col"><%= t('admin.categories.index.columns.status') %></th>
-            <th scope="col" class="categories-actions-heading catalog-list-actions-heading"><%= t('admin.categories.index.columns.actions') %></th>
+            <th scope="col" class="delta-table-actions-heading categories-actions-heading catalog-list-actions-heading"><%= t('admin.categories.index.columns.actions') %></th>
           </tr>
         </thead>
         <tbody>
