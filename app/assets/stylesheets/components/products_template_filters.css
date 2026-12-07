@@ -120,16 +120,16 @@
   white-space: normal;
   text-align: center;
 }
-.delta-advanced-filter-trigger .products-filters__advanced-title { min-width: 0; overflow-wrap: anywhere; }
-.delta-advanced-filter-trigger .products-filters__advanced-symbol {
+.delta-advanced-filter > summary.delta-advanced-filter-trigger .products-filters__advanced-title { min-width: 0; overflow-wrap: anywhere; }
+.delta-advanced-filter > summary.delta-advanced-filter-trigger .products-filters__advanced-symbol {
   width: 17px;
   height: 17px;
   border: 0;
   background: transparent;
   color: currentColor;
 }
-.delta-advanced-filter-trigger .products-filters__advanced-symbol svg { width: 17px; height: 17px; }
-.delta-advanced-filter-trigger .products-filters__advanced-title { font-size: 12px; font-weight: 700; }
+.delta-advanced-filter > summary.delta-advanced-filter-trigger .products-filters__advanced-symbol svg { width: 17px; height: 17px; }
+.delta-advanced-filter > summary.delta-advanced-filter-trigger .products-filters__advanced-title { font-size: 12px; font-weight: 700; }
 .delta-advanced-filter-trigger .products-filters__advanced-count[hidden] { display: none; }
 .delta-advanced-filter-trigger .products-filters__advanced-count {
   min-width: 20px;
@@ -255,6 +255,6 @@
   }
 }
 @media (max-width: 340px) {
-  .delta-advanced-filter-trigger .products-filters__advanced-title { font-size: 10px; }
+  .delta-advanced-filter > summary.delta-advanced-filter-trigger .products-filters__advanced-title { font-size: 10px; }
   .delta-advanced-filter > summary.delta-advanced-filter-trigger { gap: 3px; }
 }

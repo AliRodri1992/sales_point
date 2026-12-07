@@ -5,7 +5,7 @@
 .promotion-directory-heading .catalog-eyebrow { font-size: .625rem; margin-bottom: .25rem; letter-spacing: .14em; }
 .promotion-directory-heading h1 { font-size: 1.6875rem; line-height: 1.25; }
 .promotion-directory-heading .catalog-button { white-space: nowrap; }
-.promotion-directory-workspace .catalog-button { min-height: 41px; border-radius: .5rem; padding: .5rem 1rem; }
+.promotion-directory-workspace .catalog-button:where(:not(.delta-advanced-filter-trigger)) { min-height: 41px; border-radius: .5rem; padding: .5rem 1rem; }
 .promotion-directory-workspace .catalog-button-primary { box-shadow: 0 2px 5px #0596691c; }
 .promotion-directory-workspace .promotion-metrics { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .75rem; }
 .promotion-directory-workspace .promotion-metric { border-radius: .75rem; padding: 1rem; }
@@ -204,7 +204,7 @@
 }
 @media (max-width:390px) {
   .promotion-directory-workspace .promotion-directory-heading > .catalog-button { width:100%; }
-  .promotion-directory-workspace .promotion-advanced-summary { font-size:.75rem; white-space:normal; padding-inline:.5rem; }
+  .promotion-directory-workspace .promotion-advanced-summary:where(:not(.delta-advanced-filter-trigger)) { font-size:.75rem; white-space:normal; padding-inline:.5rem; }
   .promotion-directory-workspace .promotion-filter-submit { padding-inline:.5rem; }
   .promotion-directory-workspace .promotion-directory-table .promotion-directory-row { gap:.625rem; padding:.75rem; }
 }

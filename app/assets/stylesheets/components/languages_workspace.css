@@ -78,7 +78,7 @@
 .languages-filter-status { grid-column: 2; grid-row: 1; }
 .languages-filter-advanced { grid-column: 3; grid-row: 1; }
 .languages-filter-submit { grid-column: 4; grid-row: 1; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 41px; border-radius: .5rem; white-space: nowrap; }
-.languages-directory-workspace .languages-advanced-summary { display: inline-flex; width: 100%; min-height: 41px; align-items: center; justify-content: center; gap: .375rem; border-radius: .5rem; cursor: pointer; white-space: nowrap; }
+.languages-directory-workspace .languages-advanced-summary:where(:not(.delta-advanced-filter-trigger)) { display: inline-flex; width: 100%; min-height: 41px; align-items: center; justify-content: center; gap: .375rem; border-radius: .5rem; cursor: pointer; white-space: nowrap; }
 .languages-advanced-summary::-webkit-details-marker { display: none; }
 .languages-advanced-summary::marker { content: ''; }
 .languages-advanced-count { border-radius: 999px; background: #d1fae5; color: #065f46; padding: .125rem .375rem; font-size: .625rem; line-height: 1; }
@@ -93,7 +93,7 @@
 .languages-search-wrap input { padding-left: 2.25rem !important; }
 .languages-directory-workspace [data-controller="delta-select"] > button[aria-haspopup="listbox"] { width: 100%; min-height: 41px; border: 1px solid #e2e8f0; border-radius: .5rem; padding: .5rem .75rem; font-size: .8125rem; }
 .languages-directory-workspace [data-controller="delta-select"] > button[aria-haspopup="listbox"]:hover { border-color: var(--brand); }
-.languages-directory-workspace .catalog-button { border-radius: .5rem; }
+.languages-directory-workspace .catalog-button:where(:not(.delta-advanced-filter-trigger)) { border-radius: .5rem; }
 .languages-directory-workspace :is(a,button,input):focus-visible { outline: 2px solid var(--brand-on-white); outline-offset: 2px; }
 
 .languages-active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 1rem; padding: .75rem 1rem; border: 1px solid #e2e8f0; border-radius: .75rem; background: #fff; }

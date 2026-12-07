@@ -68,7 +68,7 @@
 .products-v9-filter-grid > .products-filters__advanced[open] > summary { border-color:#059669;background:#ecfdf5;border-radius:9px;color:#047857; }
 .products-v9-filter-grid .products-filters__advanced-symbol { display:grid;place-items:center;width:18px;height:18px;border:0;background:none; }
 .products-v9-filter-grid .products-filters__advanced-symbol svg { width:17px;height:17px; }
-.products-v9-filter-grid .products-filters__advanced-title { font-size:12px;font-weight:650; }
+.products-v9-filter-grid :not(.delta-advanced-filter-trigger) > .products-filters__advanced-title { font-size:12px;font-weight:650; }
 .products-v9-filter-grid .products-filters__advanced-hint { display:none; }
 .products-v9-filter-grid .products-filters__advanced-count { min-width:19px;min-height:19px;font-size:10px; }
 .products-v9-filter-grid .products-filters__chevron { width:14px;height:14px; }

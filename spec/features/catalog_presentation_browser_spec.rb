@@ -101,7 +101,7 @@ RSpec.describe 'Unified catalog presentation', type: :feature, js: true do
           })()
         JS
         reference ||= styles
-        expect(styles).to eq(reference), "#{path} at #{width}px"
+        expect(styles).to eq(reference), "#{path} at #{width}px: #{styles.inspect} != #{reference.inspect}"
         trigger.send_keys(:enter)
         expect(page).to have_no_css(panel, visible: true)
       end
