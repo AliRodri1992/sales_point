@@ -9,7 +9,7 @@ RSpec.describe 'Commercial and configuration browser tab titles', type: :request
   before do
     create(:organization_membership, organization:, user: administrator)
     create(:user_role, user: administrator,
-                       system_role: create(:system_role, :system, code: 'administrator'))
+                       system_role: create(:system_role, :system, code: 'super_admin'))
     sign_in administrator
   end
 
@@ -27,7 +27,7 @@ RSpec.describe 'Commercial and configuration browser tab titles', type: :request
     destinations.each do |path, title_key|
       get path
 
-      expect(response).to have_http_status(:ok)
+      expect(response).to have_http_status(:ok), path
       expect(Nokogiri::HTML(response.body).at_css('head title').text).to eq(
         "Delta POS | #{I18n.t(title_key, locale: :en)}"
       )

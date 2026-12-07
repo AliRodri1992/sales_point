@@ -113,15 +113,13 @@ RSpec.describe 'Catalog redesign workflows', type: :feature, js: true do
     expect(page).to have_css('[role="alert"]')
     expect(page).to have_field('language_name', with: 'French')
     fill_in 'language_code', with: 'fr'
-    within(find_by_id('language_status', visible: :all).find(:xpath, '..')) do
-      find('button[aria-haspopup="listbox"]').click
-      find('[role="option"]', text: 'Inactive', exact_text: true).click
-    end
+    expect(page).to have_css('#language_status[role="status"]')
+    expect(page).to have_no_css('select[name="language[status]"]', visible: :all)
     expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
     click_button 'Create language'
     expect(page).to have_current_path(admin_languages_path, ignore_query: true)
     expect(page).to have_css('turbo-frame#languages_list', text: 'French')
-    expect(Language.find_by!(code: 'fr')).to have_attributes(name: 'French', status: 'inactive')
+    expect(Language.find_by!(code: 'fr')).to have_attributes(name: 'French', status: 'active')
   end
   scenario 'applies advanced product filters on mobile and restores the active URL' do
     first_category = create(:category, organization:, name: 'Beverages')
@@ -138,7 +136,7 @@ RSpec.describe 'Catalog redesign workflows', type: :feature, js: true do
     wrapper.find('button[aria-haspopup="listbox"]').click
     wrapper.find('[role="option"]', text: 'Beverages', exact_text: true).click
 
-    click_button 'Search'
+    within('form.products-filters') { click_button 'Filter' }
     expect(page).to have_current_path(/category_id=#{first_category.id}/)
     expect(page).to have_css('details.products-filters__advanced[open]')
     expect(page).to have_css('#admin_products_list', text: 'Catalog orange tea')
@@ -160,6 +158,7 @@ RSpec.describe 'Catalog redesign workflows', type: :feature, js: true do
   end
 
   scenario 'keeps product advanced filters compact and grouped on a narrow screen' do
+    create(:product, organization:)
     page.current_window.resize_to(390, 844)
     visit admin_products_path
 
@@ -180,7 +179,7 @@ RSpec.describe 'Catalog redesign workflows', type: :feature, js: true do
     wrapper = find('#products_category', visible: :all).find(:xpath, '..')
     wrapper.find('button[aria-haspopup="listbox"]').click
     wrapper.find('[role="option"]', text: 'Drinkware', exact_text: true).click
-    click_button 'Search'
+    within('form.products-filters') { click_button 'Filter' }
 
     expect(page).to have_current_path(/category_id=#{category.id}/)
     expect(page.current_url).to include('sort=products.price', 'direction=desc', 'per_page=5')

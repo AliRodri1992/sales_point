@@ -52,15 +52,26 @@ RSpec.describe 'Currency, inventory serial and authorization boundaries', type: 
 
   describe UserPolicy do
     it 'denies ordinary users access to user administration' do
-      policy = described_class.new(instance_double(User, admin?: false, permission?: false), nil)
-      expect(policy.index?).to be(false)
-      expect(policy.create?).to be(false)
+      organization = create(:organization)
+      actor = create(:user)
+      create(:organization_membership, organization:, user: actor)
+      CurrentOrganizationAccess.set(organization:, enforce_tenant: true) do
+        policy = described_class.new(actor, nil)
+        expect(policy.index?).to be(false)
+        expect(policy.create?).to be(false)
+      end
     end
 
     it 'allows administrators to view and update users' do
-      policy = described_class.new(double(admin?: true), nil)
-      expect(policy.show?).to be(true)
-      expect(policy.update?).to be(true)
+      organization = create(:organization)
+      actor = create(:user)
+      create(:organization_membership, organization:, user: actor)
+      create(:user_role, user: actor, organization:, system_role: create(:system_role, :system, code: 'administrator'))
+      CurrentOrganizationAccess.set(organization:, enforce_tenant: true) do
+        policy = described_class.new(actor, nil)
+        expect(policy.show?).to be(true)
+        expect(policy.update?).to be(true)
+      end
     end
 
     it 'handles a missing user without granting permissions' do

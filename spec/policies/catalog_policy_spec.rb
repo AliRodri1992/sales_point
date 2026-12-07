@@ -4,11 +4,11 @@ require 'rails_helper'
 
 RSpec.describe CatalogPolicy do
   { LanguagePolicy => 'languages', ProductPolicy => 'products', ClientPolicy => 'customers',
-    CategoryPolicy => 'categories', UserPolicy => 'users' }.each do |policy_class, prefix|
+    CategoryPolicy => 'categories' }.each do |policy_class, prefix|
     describe policy_class do
       let(:user) { build(:user) }
       let(:permissions) { [] }
-      let(:policy) { policy_class.new(user, policy_class == UserPolicy ? User : Object.new) }
+      let(:policy) { policy_class.new(user, Object.new) }
 
       before do
         allow(user).to receive(:admin?).and_return(false)
@@ -33,6 +33,60 @@ RSpec.describe CatalogPolicy do
           permissions.push("#{prefix}.#{action}", 'users.invite')
           expect(policy.public_send("#{action}?")).to be(false)
         end
+      end
+    end
+  end
+
+  describe UserPolicy do
+    let(:organization) { create(:organization) }
+    let(:actor) { create(:user) }
+    let(:role) { create(:system_role, :system, :active) }
+
+    before do
+      create(:organization_membership, organization:, user: actor)
+      create(:user_role, organization:, user: actor, system_role: role)
+    end
+
+    def grant(*codes)
+      codes.each do |code|
+        permission = Permission.find_by(code:) || create(:permission, code:, status: :active)
+        create(:system_role_permission, system_role: role, permission:)
+      end
+    end
+
+    def allowed_actions
+      CurrentOrganizationAccess.set(organization:, enforce_tenant: true) do
+        policy = described_class.new(actor, User)
+        CatalogPolicy::ACTIONS.select { |action| policy.public_send("#{action}?") }
+      end
+    end
+
+    CatalogPolicy::ACTIONS.each do |action|
+      it "requires the specific #{action} grant" do
+        grant('users.access')
+        expect(allowed_actions).to be_empty
+      end
+
+      it "permits only #{action} with the required global grants" do
+        grant('users.access', "users.#{action}", 'users.invite')
+        expect(allowed_actions).to eq([action])
+      end
+
+      it "denies #{action} without module access" do
+        grant("users.#{action}", 'users.invite')
+        expect(allowed_actions).to be_empty
+      end
+    end
+
+    it 'does not permit creation without invitation permission' do
+      grant('users.access', 'users.create')
+      expect(allowed_actions).to be_empty
+    end
+
+    it 'does not reuse global grants in another organization' do
+      grant('users.access', 'users.index')
+      CurrentOrganizationAccess.set(organization: create(:organization), enforce_tenant: true) do
+        expect(described_class.new(actor, User).index?).to be(false)
       end
     end
   end

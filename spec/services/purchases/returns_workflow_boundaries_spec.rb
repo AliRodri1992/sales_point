@@ -4,10 +4,10 @@ require 'rails_helper'
 
 RSpec.describe 'Return and approval boundary decisions', type: :service do
   describe Purchases::ProcessReturn do
-    def locked_return(draft:, items:)
+    def locked_return(draft:, items:, posted: true)
       branch = instance_double(Branch)
       allow(branch).to receive(:with_lock).and_yield
-      goods = instance_double(GoodsReceipt, branch:)
+      goods = instance_double(GoodsReceipt, branch:, posted?: posted)
       allow(goods).to receive(:with_lock).and_yield
       record = double(goods_receipt: goods, draft?: draft, purchase_return_items: items)
       allow(record).to receive(:with_lock).and_yield
@@ -24,6 +24,12 @@ RSpec.describe 'Return and approval boundary decisions', type: :service do
       record = locked_return(draft: true, items: [])
       expect { described_class.call(purchase_return: record, user: double) }
         .to raise_error(ArgumentError, /requires items/)
+    end
+
+    it 'rejects returns against reversed receipts' do
+      record = locked_return(draft: true, items: [double], posted: false)
+      expect { described_class.call(purchase_return: record, user: double) }
+        .to raise_error(ArgumentError, /Receipt must be posted/)
     end
 
     it 'processes an empty available-lot collection as insufficient stock' do

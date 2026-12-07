@@ -11,6 +11,7 @@ FactoryBot.define do
     end
 
     trait :without_address do
+      sequence(:code) { |n| "BR-LEGACY-#{n}" }
       transient do
         without_address { true }
       end

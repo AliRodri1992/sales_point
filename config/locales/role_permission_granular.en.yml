@@ -188,3 +188,21 @@ en:
         promotions_history:
           name: View history · Promotions
           description: Allows viewing the record’s change history.
+        taxes_access:
+          name: Access · Taxes
+          description: Enables the module. Each operation also requires its own permission.
+        taxes_index:
+          name: List · Taxes
+          description: Allows viewing and searching the record list.
+        taxes_show:
+          name: Show · Taxes
+          description: Allows viewing an individual record.
+        taxes_create:
+          name: Create · Taxes
+          description: Allows creating new records.
+        taxes_update:
+          name: Update · Taxes
+          description: Allows updating existing records.
+        taxes_destroy:
+          name: Delete / archive · Taxes
+          description: Allows removing records through the module’s deletion workflow.

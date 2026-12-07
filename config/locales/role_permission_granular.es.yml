@@ -200,3 +200,23 @@ es:
         promotions_history:
           name: Ver historial · Promociones
           description: Permite consultar el historial de cambios del registro.
+        taxes_access:
+          name: Acceder · Impuestos
+          description: Habilita el módulo. Cada operación requiere además su permiso
+            individual.
+        taxes_index:
+          name: Listar · Impuestos
+          description: Permite consultar y buscar en la lista de registros.
+        taxes_show:
+          name: Mostrar · Impuestos
+          description: Permite consultar el detalle de un registro.
+        taxes_create:
+          name: Crear · Impuestos
+          description: Permite registrar nuevos elementos.
+        taxes_update:
+          name: Actualizar · Impuestos
+          description: Permite actualizar los datos de registros existentes.
+        taxes_destroy:
+          name: Eliminar / archivar · Impuestos
+          description: Permite dar de baja registros mediante el flujo de eliminación
+            del módulo.

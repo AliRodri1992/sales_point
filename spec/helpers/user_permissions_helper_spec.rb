@@ -10,7 +10,6 @@ RSpec.describe UserPermissionsHelper, type: :helper do
   before do
     create(:organization_membership, user: actor, organization:)
     allow(helper).to receive(:current_user).and_return(actor)
-    allow(actor).to receive(:permission?).and_return(false)
     helper.define_singleton_method(:policy) { |record| Pundit.policy!(current_user, record) }
   end
 
@@ -18,12 +17,18 @@ RSpec.describe UserPermissionsHelper, type: :helper do
     expect(helper.allowed_user_transitions(user, organization:)).to be_empty
   end
 
+  around do |example|
+    CurrentOrganizationAccess.set(organization:, enforce_tenant: true) { example.run }
+  end
+
   it 'requires unblock permission to return a blocked account to its previous state' do
     create(:organization_membership, user:, organization:, account_status: :blocked)
     UserStatusEvent.create!(user:, actor:, organization:, from_status: 'active', to_status: 'blocked', reason: 'Review')
-    create(:user_role, user: actor, system_role: create(:system_role, :system, code: 'administrator'))
+    role = create(:system_role, :system, code: 'administrator')
+    create(:user_role, user: actor, organization:, system_role: role)
     expect(helper.allowed_user_transitions(user, organization:)).to be_empty
-    allow(actor).to receive(:permission?).with('users.unblock', organization:).and_return(true)
+    permission = Permission.find_by(code: 'users.unblock') || create(:permission, code: 'users.unblock', status: :active)
+    create(:system_role_permission, system_role: role, permission:)
     expect(helper.allowed_user_transitions(user, organization:)).to eq(['active'])
   end
 

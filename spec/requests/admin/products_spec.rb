@@ -483,6 +483,7 @@ RSpec.describe 'Admin::Products', type: :request do
 
   describe 'advanced product filters' do
     it 'renders an expandable filter panel with a compact search action' do
+      create(:product, organization:)
       get admin_products_path
       document = Nokogiri::HTML(response.body)
       expect(document.at_css('details.products-filters__advanced')).to be_present
@@ -516,6 +517,7 @@ RSpec.describe 'Admin::Products', type: :request do
 
     it 'shows only this organization categories in the advanced filters' do
       visible = create(:category, organization:)
+      create(:product, organization:, category: visible)
       foreign = create(:category, organization: create(:organization))
       get admin_products_path
 
@@ -539,6 +541,7 @@ RSpec.describe 'Admin::Products', type: :request do
 
     it 'renders removable, accessible chips and restores advanced selections from the query' do
       category = create(:category, organization:)
+      create(:product, organization:, category:, featured: false, tracking_mode: :none)
       get admin_products_path, params: { status: 'active', category_id: category.id,
                                          featured: 'false', tracking_mode: 'none' }
 
@@ -557,6 +560,7 @@ RSpec.describe 'Admin::Products', type: :request do
     end
 
     it 'lays out six advanced filters in the same sequence as the Products template' do
+      create(:product, organization:)
       get admin_products_path
 
       document = Nokogiri::HTML(response.body)
@@ -571,6 +575,7 @@ RSpec.describe 'Admin::Products', type: :request do
     end
 
     it 'offers branded, searchable category choices and keeps Search compact' do
+      create(:product, organization:)
       get admin_products_path
 
       document = Nokogiri::HTML(response.body)
@@ -590,12 +595,13 @@ RSpec.describe 'Admin::Products', type: :request do
       expect(response).to have_http_status(:ok)
       document = Nokogiri::HTML(response.body)
       expect(document.at_css('#admin_products_list').text).to include(
-        I18n.t('admin.catalog_design.no_results')
+        I18n.t('admin.catalog_directory.no_matches_title')
       )
       expect(document.at_css('#admin_products_list a[href="/admin/products"]')).to be_present
     end
 
     it 'preserves the selected sorting and page size in the advanced filters form' do
+      create(:product, organization:)
       get admin_products_path, params: { sort: 'products.price', direction: 'desc',
                                          per_page: '5', status: 'active' }
 
@@ -608,6 +614,7 @@ RSpec.describe 'Admin::Products', type: :request do
     end
 
     it 'does not propagate invalid sorting values through the filters form' do
+      create(:product, organization:)
       get admin_products_path, params: { sort: 'products.dangerous', direction: 'wrong', per_page: '9999' }
 
       form = Nokogiri::HTML(response.body).at_css('form.products-filters')
