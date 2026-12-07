@@ -28,7 +28,7 @@
     <% end %>
   </div>
   <%= render 'filters' if catalog_filters_visible? %>
-  <section class="catalog-list-directory promotion-directory" aria-labelledby="purchase-orders-directory">
+  <section class="<%= catalog_results_visible? ? 'catalog-list-directory promotion-directory' : 'overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm' %>" aria-labelledby="purchase-orders-directory">
     <header class="promotion-directory-titlebar">
       <div class="min-w-0">
         <div class="promotion-directory-title">
@@ -47,7 +47,6 @@
       <%= render 'admin/shared/catalog_pagination', key: 'purchase_orders', total_pages: @total_pages, current_page: @current_page, frame: '_top' %>
     <% else %>
       <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :purchase_orders,
-                 container_class: 'promotion-directory-empty', icon_class: 'promotion-directory-empty-icon',
                  empty_title: t('admin.purchases.order_ui.empty'), empty_hint: t('admin.purchases.order_ui.empty_hint'),
                  clear_path: admin_purchase_orders_path(order_directory_params.slice('sort', 'direction', 'per_page')),
                  create_path: (new_admin_purchase_order_path if policy(PurchaseOrder.new(organization: current_organization)).create?),

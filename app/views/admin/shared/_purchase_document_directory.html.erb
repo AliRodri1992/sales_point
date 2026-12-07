@@ -19,7 +19,7 @@
   </header>
   <%= render 'admin/shared/purchase_document_filters', url: url, model: model, directory: directory,
              dom_prefix: dom_prefix, clear_path: clear_path if catalog_filters_visible? %>
-  <section class="catalog-list-directory promotion-directory" aria-labelledby="<%= dom_prefix %>-directory">
+  <section class="<%= catalog_results_visible? ? 'catalog-list-directory promotion-directory' : 'overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm' %>" aria-labelledby="<%= dom_prefix %>-directory">
     <header class="promotion-directory-titlebar">
       <div class="min-w-0">
         <div class="promotion-directory-title">
@@ -39,7 +39,6 @@
       <%= render 'admin/shared/catalog_pagination', key: dom_prefix, total_pages: @total_pages, current_page: @current_page, frame: '_top' %>
     <% else %>
       <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: dom_prefix.to_sym,
-                 container_class: 'promotion-directory-empty', icon_class: 'promotion-directory-empty-icon',
                  empty_title: t("admin.purchases.document_filters.empty_titles.#{title_key}"),
                  empty_hint: t("admin.purchases.document_filters.empty_hints.#{title_key}"),
                  clear_path: clear_path, create_path: create_path, create_label: create_label %>

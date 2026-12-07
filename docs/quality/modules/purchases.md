@@ -69,3 +69,7 @@ PURCHASES-001 · P3 · PROPIO · Confirmado por código en f1142e2ec4efa0653d06a
 ## Directorios de compras — 2026-12-07
 
 Continuación de PURCHASES-001: encabezados, tablas adaptables, ayuda Deltín de directorio, contador mostrado/total, ordenación permitida y paginación compartida para las cuatro rutas. Se incorpora preferencia de filas para devoluciones y filtros de fecha y moneda donde corresponden. Se conservan alcance autorizado, acciones y estados vacíos (inicial sin controles; sin coincidencias con recuperación). Devoluciones mantiene el alta desde recepción, no un alta independiente. Estado implementado en código, pendiente de pruebas y navegador.
+
+### Paridad visual del estado vacío con Solicitudes de demostración — 2026-12-07
+
+Continuación de PURCHASES-001: en las cuatro rutas de Compras se elimina la variante visual de Promociones para el estado vacío y se usa el parcial compartido con sus clases predeterminadas y la misma tarjeta de Solicitudes de demo. Se conservan el encabezado del directorio y su ayuda Deltín, el SVG propio, mensajes traducidos, altas autorizadas y recuperación por limpieza de filtros. La presentación con registros no cambia. Regresiones de estructura y clases añadidas en los specs existentes. Validación de navegador y ejecución de RSpec/RuboCop pendientes.

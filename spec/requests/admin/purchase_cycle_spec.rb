@@ -204,7 +204,7 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
 
     get admin_purchase_requests_path, params: { search: '%' }
     document = Nokogiri::HTML(response.body)
-    expect(document.at_css('[data-directory-state="no_matches"]')).to be_present
+    expect(document.at_css('.catalog-list-empty-state[data-directory-state="no_matches"]')).to be_present
     expect(document.at_css('summary.delta-advanced-filter-trigger')).to be_present
   end
 
@@ -217,7 +217,7 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
     expect(document.at_css('summary.delta-advanced-filter-trigger .products-filters__advanced-count').text).to eq('1')
 
     get admin_purchase_quotations_path, params: { status: 'accepted' }
-    expect(Nokogiri::HTML(response.body).at_css('[data-directory-state="no_matches"]')).to be_present
+    expect(Nokogiri::HTML(response.body).at_css('.catalog-list-empty-state[data-directory-state="no_matches"]')).to be_present
   end
 
   it 'filters returns by reason and order reference' do
@@ -238,7 +238,7 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
     expect(document.at_css('summary.delta-advanced-filter-trigger .products-filters__advanced-count').text).to eq('1')
 
     get admin_purchase_returns_path, params: { reason: 'surplus' }
-    expect(Nokogiri::HTML(response.body).at_css('[data-directory-state="no_matches"]')).to be_present
+    expect(Nokogiri::HTML(response.body).at_css('.catalog-list-empty-state[data-directory-state="no_matches"]')).to be_present
   end
 
   it 'keeps directory help but hides filters and pagination in all initially empty directories' do
@@ -246,7 +246,10 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
       get public_send("admin_#{key}_path")
       document = Nokogiri::HTML(response.body)
       expect(response).to have_http_status(:ok)
-      expect(document.at_css('[data-directory-state="initial_empty"]')).to be_present
+      empty_state = document.at_css('.catalog-list-empty-state[data-directory-state="initial_empty"]')
+      expect(empty_state).to be_present
+      expect(empty_state.at_css('.catalog-list-empty-icon svg')).to be_present
+      expect(empty_state.parent['class'].split).to include('rounded-xl', 'border-slate-200', 'shadow-sm')
       expect(document.at_css("##{key}-help-directory .languages-help-mascot")).to be_present
       expect(document.at_css('.promotion-directory-filters')).to be_nil
       expect(document.at_css("##{key}_sort")).to be_nil
@@ -292,7 +295,7 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
 
     get admin_purchase_quotations_path, params: { valid_until: Date.yesterday.iso8601 }
     document = Nokogiri::HTML(response.body)
-    expect(document.at_css('[data-directory-state="no_matches"]')).to be_present
+    expect(document.at_css('.catalog-list-empty-state[data-directory-state="no_matches"]')).to be_present
     expect(document.at_css('.promotion-directory-filters')).to be_present
     expect(document.at_css('#purchase_quotations_sort')).to be_nil
     expect(document.at_css('#purchase_quotations_per_page')).to be_nil

@@ -24,7 +24,10 @@ RSpec.describe 'Purchase orders directory', type: :request do
     document = Nokogiri::HTML(response.body)
 
     expect(response).to have_http_status(:ok)
-    expect(document.at_css('[data-directory-state="initial_empty"]')).to be_present
+    empty_state = document.at_css('.catalog-list-empty-state[data-directory-state="initial_empty"]')
+    expect(empty_state).to be_present
+    expect(empty_state.at_css('.catalog-list-empty-icon svg')).to be_present
+    expect(empty_state.parent['class'].split).to include('rounded-xl', 'border-slate-200', 'shadow-sm')
     expect(document.at_css('.promotion-directory-filters')).to be_nil
     expect(document.at_css('#purchase_order_sort')).to be_nil
     expect(document.at_css('#purchase_orders_per_page')).to be_nil
@@ -36,7 +39,10 @@ RSpec.describe 'Purchase orders directory', type: :request do
     document = Nokogiri::HTML(response.body)
 
     expect(response).to have_http_status(:ok)
-    expect(document.at_css('[data-directory-state="no_matches"]')).to be_present
+    empty_state = document.at_css('.catalog-list-empty-state[data-directory-state="no_matches"]')
+    expect(empty_state).to be_present
+    expect(empty_state.at_css('.catalog-list-empty-icon svg')).to be_present
+    expect(empty_state.parent['class'].split).to include('rounded-xl', 'border-slate-200', 'shadow-sm')
     expect(document.at_css('.promotion-directory-filters')).to be_present
     expect(document.at_css('#purchase_order_sort')).to be_nil
     expect(document.at_css('#purchase_orders_per_page')).to be_nil
