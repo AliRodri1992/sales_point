@@ -2,12 +2,49 @@ es:
   admin:
     purchases:
       document_filters:
+        showing: "Mostrando %{shown} de %{total} resultados"
+        created_on: "Fecha de registro"
+        sort:
+          code: "Folio"
+          branch: "Sucursal"
+          supplier: "Proveedor"
+          status: "Estado"
+          needed_on: "Fecha requerida"
+          valid_until: "Válida hasta"
+          created_at: "Fecha de registro"
+          id: "Folio"
+          order_reference: "Orden de compra"
+          reason: "Motivo"
+        directories:
+          requests: "Solicitudes registradas"
+          quotations: "Cotizaciones registradas"
+          returns: "Devoluciones registradas"
+        subtitles:
+          requests: "Consulta y administra las solicitudes de abastecimiento."
+          quotations: "Consulta las ofertas y condiciones de tus proveedores."
+          returns: "Consulta las devoluciones de mercancía al proveedor."
+        empty_titles:
+          requests: "Aún no hay solicitudes de compra"
+          quotations: "Aún no hay cotizaciones"
+          returns: "Aún no hay devoluciones al proveedor"
+        empty_hints:
+          requests: "Registra una solicitud para iniciar el abastecimiento."
+          quotations: "Registra una cotización para evaluar una oferta."
+          returns: "Las devoluciones se registran desde una recepción de mercancía autorizada."
+        search_hints:
+          purchase_requests: "Buscar folio o sucursal…"
+          purchase_quotations: "Buscar folio o proveedor…"
+          purchase_returns: "Buscar folio de devolución u orden…"
         search_hint: "Buscar por folio…"
         help:
           label: "Ayuda: %{title}"
           close: "Cerrar ayuda"
           deltin_alt: "Deltín, asistente de Delta POS"
           how_to: "Cómo utilizarlo"
+          directory:
+            purpose: "Consulta los documentos disponibles y sus estados."
+            usage: "Ordena el listado y selecciona cuántos registros mostrar por página."
+            example: "Abre un registro para consultar su detalle. Si no hay coincidencias, limpia los filtros."
           filters:
             purpose: "Localiza los documentos de compra disponibles."
             usage: "Busca por folio, selecciona un estado o abre los filtros avanzados."

@@ -232,9 +232,76 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
     document = Nokogiri::HTML(response.body)
     expect(response).to have_http_status(:ok)
     expect(document.at_css("a[href='#{admin_purchase_return_path(record)}']")).to be_present
+    expect(document.at_css('#purchase_returns_sort')).to be_present
+    expect(document.at_css('#purchase_returns_per_page')).to be_present
+    expect(document.at_css('#purchase_returns-help-directory .languages-help-mascot')).to be_present
     expect(document.at_css('summary.delta-advanced-filter-trigger .products-filters__advanced-count').text).to eq('1')
 
     get admin_purchase_returns_path, params: { reason: 'surplus' }
     expect(Nokogiri::HTML(response.body).at_css('[data-directory-state="no_matches"]')).to be_present
+  end
+
+  it 'keeps directory help but hides filters and pagination in all initially empty directories' do
+    %w[purchase_requests purchase_quotations purchase_returns].each do |key|
+      get public_send("admin_#{key}_path")
+      document = Nokogiri::HTML(response.body)
+      expect(response).to have_http_status(:ok)
+      expect(document.at_css('[data-directory-state="initial_empty"]')).to be_present
+      expect(document.at_css("##{key}-help-directory .languages-help-mascot")).to be_present
+      expect(document.at_css('.promotion-directory-filters')).to be_nil
+      expect(document.at_css("##{key}_sort")).to be_nil
+      expect(document.at_css("##{key}_per_page")).to be_nil
+    end
+  end
+
+  it 'sorts and paginates requests without losing advanced filters' do
+    6.times do |index|
+      PurchaseRequest.create!(organization:, branch:, requested_by: user, code: "REQ-PAGE-#{index}",
+                              needed_on: Date.current)
+    end
+    get admin_purchase_requests_path, params: {
+      search: 'REQ-PAGE', branch_id: branch.id, needed_on: Date.current.iso8601,
+      sort: 'code', direction: 'desc', per_page: 5
+    }
+    document = Nokogiri::HTML(response.body)
+    expect(response).to have_http_status(:ok)
+    expected = (1..5).to_a.reverse.map { |i| "REQ-PAGE-#{i}" }
+    expect(document.css('tbody tr td:first-child a').map(&:text)).to eq(expected)
+    expect(document.at_css('[data-purchase-results]')).to be_present
+    expect(document.at_css('summary .products-filters__advanced-count').text).to eq('2')
+    expect(document.at_css('#purchase_requests_per_page')).to be_present
+    next_link = document.at_css('a.promotion-pagination-arrow')
+    expect(next_link).to be_present
+    query = Rack::Utils.parse_query(URI.parse(next_link['href']).query)
+    expect(query).to include('page' => '2', 'branch_id' => branch.id.to_s, 'sort' => 'code', 'per_page' => '5')
+    get next_link['href']
+    expect(Nokogiri::HTML(response.body).css('tbody tr td:first-child a').map(&:text)).to eq(['REQ-PAGE-0'])
+  end
+
+  it 'applies quotation currency and date filters and preserves recovery controls' do
+    quotation = PurchaseQuotation.create!(organization:, supplier:, currency: supplier.currency,
+                                          valid_until: Date.tomorrow, code: 'QT-DATE')
+    get admin_purchase_quotations_path, params: {
+      currency_id: supplier.currency.id, valid_until: Date.tomorrow.iso8601
+    }
+    document = Nokogiri::HTML(response.body)
+    expect(response).to have_http_status(:ok)
+    expect(document.css('tbody tr td:first-child a').map(&:text)).to eq([quotation.code])
+    expect(document.at_css('#purchase_quotations_sort')).to be_present
+    expect(document.at_css('#purchase_quotations_per_page')).to be_present
+
+    get admin_purchase_quotations_path, params: { valid_until: Date.yesterday.iso8601 }
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('[data-directory-state="no_matches"]')).to be_present
+    expect(document.at_css('.promotion-directory-filters')).to be_present
+    expect(document.at_css('#purchase_quotations_sort')).to be_nil
+    expect(document.at_css('#purchase_quotations_per_page')).to be_nil
+  end
+
+  it 'allows saving a separate returns page size' do
+    patch admin_table_page_preference_path('purchase_returns'), params: { per_page: 5 }
+    expect(response).to have_http_status(:no_content)
+    expect(user.table_page_preferences.active_records.find_by!(organization:, table_key: 'purchase_returns').per_page)
+      .to eq(5)
   end
 end

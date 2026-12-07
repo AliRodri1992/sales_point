@@ -65,3 +65,7 @@ La consulta del listado y detalle conserva el código de una moneda con baja ló
 ## Unificación de filtros — 2026-12-07
 
 PURCHASES-001 · P3 · PROPIO · Confirmado por código en f1142e2ec4efa0653d06a3b38f0d5a86d35dfd1f: órdenes usaba el disparador anterior; los otros tres índices no tenían filtros. Se reutiliza el título traducido y el parcial de Productos en los cuatro directorios. Se añaden búsqueda literal, estado y filtro avanzado por sucursal/proveedor/motivo en solicitudes/cotizaciones/devoluciones, sobre las relaciones autorizadas. Se mantienen paginación existente y permisos; devoluciones conserva su listado sin paginación. Estado inicial vacío sin filtros; sin coincidencias conserva recuperación. Skills UI/UX, sistema de diseño, accesibilidad y pruebas consultadas. RSpec, RuboCop, I18n, CI y navegador pendientes; no se declara cierre.
+
+## Directorios de compras — 2026-12-07
+
+Continuación de PURCHASES-001: encabezados, tablas adaptables, ayuda Deltín de directorio, contador mostrado/total, ordenación permitida y paginación compartida para las cuatro rutas. Se incorpora preferencia de filas para devoluciones y filtros de fecha y moneda donde corresponden. Se conservan alcance autorizado, acciones y estados vacíos (inicial sin controles; sin coincidencias con recuperación). Devoluciones mantiene el alta desde recepción, no un alta independiente. Estado implementado en código, pendiente de pruebas y navegador.

@@ -1,0 +1,15 @@
+<% query = directory.query.except('sort', 'direction') %>
+<%= form_with url: url, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: '_top' } do %>
+  <% query.each do |key, value| %><%= hidden_field_tag key, value, id: nil %><% end %>
+  <%= hidden_field_tag :direction, directory.direction, id: nil %>
+  <%= label_tag "#{dom_prefix}_sort", t('admin.catalog_directory.sort_by') %>
+  <div class="min-w-0" data-controller="delta-select">
+    <% labels = directory.sort_keys.map { |key| [t("admin.purchases.document_filters.sort.#{key}"), key] } %>
+    <%= select_tag :sort, options_for_select(labels, directory.sort_key), id: "#{dom_prefix}_sort", data: { action: 'change->promotion-directory#sort' } %>
+  </div>
+  <%= link_to "#{url}?#{query.merge('sort' => directory.sort_key, 'direction' => directory.direction == 'asc' ? 'desc' : 'asc').to_query}",
+              class: 'promotion-sort-direction', aria: { label: t("admin.catalog_directory.#{directory.direction == 'asc' ? 'desc' : 'asc'}") }, title: t('admin.purchases.order_ui.reverse_sort') do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag t('admin.catalog_directory.sort_by'), name: nil, class: 'catalog-button' %></noscript>
+<% end %>

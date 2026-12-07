@@ -1,21 +1,22 @@
 <% heading_id = "#{dom_prefix}-filters-heading" %>
 <% fields_id = "#{dom_prefix}-advanced-fields" %>
-<% advanced_key = directory.advanced_key %>
-<% count = directory.advanced_active? ? 1 : 0 %>
-<%= form_with url: url, method: :get, class: 'catalog-card promotion-directory-filters mb-4', role: :search, aria: { labelledby: heading_id } do %>
+<% count = directory.active_keys.size %>
+<%= form_with url: url, method: :get, class: 'catalog-card promotion-directory-filters', role: :search, aria: { labelledby: heading_id } do %>
   <div class="promotion-filter-heading">
     <h2 id="<%= heading_id %>"><%= t('admin.catalog_directory.search_filters_title') %></h2>
     <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title'),
                translation_scope: 'admin.purchases.document_filters.help', dom_prefix: dom_prefix %>
   </div>
-  <%= hidden_field_tag :per_page, params[:per_page], id: nil if params[:per_page].present? %>
+  <% directory.query.slice('sort', 'direction', 'per_page').each do |key, value| %>
+    <%= hidden_field_tag key, value, id: nil %>
+  <% end %>
   <div class="promotion-filter-grid">
     <div class="catalog-field promotion-filter-search">
       <%= label_tag "#{dom_prefix}-search", t('admin.catalog_design.search') %>
       <div class="promotion-search-wrap">
         <%= promotion_icon('search', class: 'size-4') %>
         <%= search_field_tag :search, params[:search], id: "#{dom_prefix}-search", maxlength: 100, autocomplete: 'off',
-                             placeholder: t('admin.purchases.document_filters.search_hint') %>
+                             placeholder: t("admin.purchases.document_filters.search_hints.#{dom_prefix}") %>
       </div>
     </div>
     <div class="catalog-field promotion-filter-status">
@@ -34,18 +35,25 @@
       <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
     <% end %>
     <div class="promotion-advanced-fields" id="<%= fields_id %>">
-      <div class="catalog-field">
-        <%= label_tag "#{dom_prefix}-#{advanced_key}", t("admin.purchases.#{advanced_key.delete_suffix('_id')}") %>
-        <div data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= t('admin.catalog_design.search') %>">
-          <%= select_tag advanced_key, options_for_select([[t('admin.purchases.order_ui.all'), '']] + directory.choices, params[advanced_key]),
-                         id: "#{dom_prefix}-#{advanced_key}" %>
+      <% directory.advanced_keys.each do |key| %>
+        <div class="catalog-field">
+          <% field_id = "#{dom_prefix}-#{key}" %>
+          <%= label_tag field_id, t(key == 'created_on' ? 'admin.purchases.document_filters.created_on' : "admin.purchases.#{key.delete_suffix('_id')}") %>
+          <% if Purchases::DocumentDirectory::DATE_KEYS.include?(key) %>
+            <%= date_field_tag key, params[key], id: field_id %>
+          <% else %>
+            <div data-controller="delta-select" data-searchable="true" data-currency-symbols="<%= key == 'currency_id' %>"
+                 data-search-placeholder="<%= t('admin.catalog_design.search') %>">
+              <%= select_tag key, options_for_select([[t('admin.purchases.order_ui.all'), '']] + directory.choices(key), params[key]), id: field_id %>
+            </div>
+          <% end %>
         </div>
-      </div>
+      <% end %>
     </div>
   </div>
   <% if count.positive? || params[:search].present? || model.statuses.key?(params[:status].to_s) %>
     <div class="promotion-filter-chips justify-end">
-      <%= link_to t('admin.catalog_directory.clear_filters'), url + (params[:per_page].present? ? "?#{request.query_parameters.slice('per_page').to_query}" : ''), class: 'promotion-filter-clear' %>
+      <%= link_to t('admin.catalog_directory.clear_filters'), clear_path, class: 'promotion-filter-clear' %>
     </div>
   <% end %>
 <% end %>

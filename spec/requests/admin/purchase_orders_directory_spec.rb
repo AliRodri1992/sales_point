@@ -55,6 +55,8 @@ RSpec.describe 'Purchase orders directory', type: :request do
     expect(response).to have_http_status(:ok)
     expect(document.css('tbody tr td:first-child a').map(&:text)).to eq(%w[PO-ALPHA PO-ZULU])
     expect(document.at_css('#purchase_orders_per_page')).to be_present
+    expect(document.at_css('[data-purchase-results]')).to be_present
+    expect(document.at_css('#purchase-order-help-directory .languages-help-mascot')).to be_present
     expect(document.css('.promotion-pagination-arrow').size).to eq(2)
     expect(document.at_css('#purchase-order-help-filters .languages-help-mascot')).to be_present
     expect(document.at_css('#purchase-order-filters').text).to eq(I18n.t('admin.catalog_directory.search_filters_title', locale: :en))

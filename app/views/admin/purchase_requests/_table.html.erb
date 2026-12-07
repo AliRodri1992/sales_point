@@ -1,0 +1,24 @@
+<div class="overflow-x-auto">
+  <table class="catalog-list-table promotion-directory-table w-full">
+    <caption class="sr-only"><%= t('admin.purchases.requests') %></caption>
+    <thead><tr>
+      <% %w[code branch status needed_on].each do |key| %>
+        <th scope="col"><%= t("admin.purchases.document_filters.sort.#{key}") %></th>
+      <% end %>
+      <th scope="col" class="delta-table-actions-heading"><%= t('admin.catalog_design.actions') %></th>
+    </tr></thead>
+    <tbody>
+      <% records.each do |record| %>
+        <tr class="promotion-directory-row">
+          <td class="promotion-directory-identity">
+            <%= link_to record.code, admin_purchase_request_path(record), class: 'font-semibold text-emerald-700 hover:underline break-all' %>
+          </td>
+          <% [['branch', record.branch.name], ['status', t("admin.purchases.statuses.#{record.status}")], ['needed_on', record.needed_on ? l(record.needed_on, format: :short) : '—']].each do |key, value| %>
+            <td class="break-words"><span class="promotion-directory-mobile-label"><%= t("admin.purchases.document_filters.sort.#{key}") %></span><%= value %></td>
+          <% end %>
+          <td class="promotion-directory-actions"><%= render 'admin/shared/row_view_action', url: admin_purchase_request_path(record), name: record.code %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

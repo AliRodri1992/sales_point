@@ -1,0 +1,48 @@
+<% title = t("admin.purchases.#{title_key}") %>
+<% directory_title = t("admin.purchases.document_filters.directories.#{title_key}") %>
+<% directory = @document_directory %>
+<% content_for :title, title %>
+<div class="catalog-workspace promotion-directory-workspace">
+  <header class="catalog-header promotion-directory-heading">
+    <div class="flex min-w-0 items-start gap-3">
+      <span class="catalog-icon"><%= sidebar_empty_state_icon(dom_prefix.to_sym, class_name: 'size-6') %></span>
+      <div class="min-w-0">
+        <h1><%= title %></h1>
+        <p><%= t("admin.purchases.document_filters.subtitles.#{title_key}") %></p>
+      </div>
+    </div>
+    <% if create_path.present? %>
+      <%= link_to create_path, class: 'catalog-button catalog-button-primary' do %>
+        <%= promotion_icon('plus', class: 'size-4') %><%= create_label %>
+      <% end %>
+    <% end %>
+  </header>
+  <%= render 'admin/shared/purchase_document_filters', url: url, model: model, directory: directory,
+             dom_prefix: dom_prefix, clear_path: clear_path if catalog_filters_visible? %>
+  <section class="catalog-list-directory promotion-directory" aria-labelledby="<%= dom_prefix %>-directory">
+    <header class="promotion-directory-titlebar">
+      <div class="min-w-0">
+        <div class="promotion-directory-title">
+          <h2 id="<%= dom_prefix %>-directory"><%= directory_title %></h2>
+          <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
+        </div>
+        <p aria-live="polite" data-purchase-results><%= t('admin.purchases.document_filters.showing', shown: records.size, total: @total_count) %></p>
+      </div>
+      <div class="flex min-w-0 flex-wrap items-center justify-end gap-2">
+        <%= render 'admin/shared/purchase_document_sort', directory: directory, url: url, dom_prefix: dom_prefix if catalog_results_visible? %>
+        <%= render 'admin/shared/deltin_section_help', section: 'directory', title: directory_title,
+                   translation_scope: 'admin.purchases.document_filters.help', dom_prefix: dom_prefix %>
+      </div>
+    </header>
+    <% if catalog_results_visible? %>
+      <%= render table_partial, records: records %>
+      <%= render 'admin/shared/catalog_pagination', key: dom_prefix, total_pages: @total_pages, current_page: @current_page, frame: '_top' %>
+    <% else %>
+      <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: dom_prefix.to_sym,
+                 container_class: 'promotion-directory-empty', icon_class: 'promotion-directory-empty-icon',
+                 empty_title: t("admin.purchases.document_filters.empty_titles.#{title_key}"),
+                 empty_hint: t("admin.purchases.document_filters.empty_hints.#{title_key}"),
+                 clear_path: clear_path, create_path: create_path, create_label: create_label %>
+    <% end %>
+  </section>
+</div>

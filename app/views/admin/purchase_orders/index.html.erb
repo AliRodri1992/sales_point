@@ -2,7 +2,7 @@
 <div class="catalog-workspace promotion-directory-workspace">
   <header class="catalog-header promotion-directory-heading">
     <div class="flex min-w-0 items-start gap-3">
-      <span class="catalog-icon"><%= delta_icon('clipboard-document-list', class: 'size-6') %></span>
+      <span class="catalog-icon"><%= sidebar_empty_state_icon(:purchase_orders, class_name: 'size-6') %></span>
       <div class="min-w-0">
         <h1><%= t('admin.purchases.orders') %></h1>
         <p><%= t('admin.purchases.order_ui.subtitle') %></p>
@@ -35,7 +35,7 @@
           <h2 id="purchase-orders-directory"><%= t('admin.purchases.order_ui.directory') %></h2>
           <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
         </div>
-        <p aria-live="polite"><%= t('admin.purchases.order_ui.results', count: @total_count) %></p>
+        <p aria-live="polite" data-purchase-results><%= t('admin.purchases.document_filters.showing', shown: @orders.size, total: @total_count) %></p>
       </div>
       <div class="flex min-w-0 flex-wrap items-center justify-end gap-2">
         <%= render 'directory_sort' if catalog_results_visible? %>

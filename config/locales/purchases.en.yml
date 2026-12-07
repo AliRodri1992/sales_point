@@ -2,12 +2,49 @@ en:
   admin:
     purchases:
       document_filters:
+        showing: "Showing %{shown} of %{total} results"
+        created_on: "Registration date"
+        sort:
+          code: "Reference"
+          branch: "Branch"
+          supplier: "Supplier"
+          status: "Status"
+          needed_on: "Required date"
+          valid_until: "Valid until"
+          created_at: "Registration date"
+          id: "Reference"
+          order_reference: "Purchase order"
+          reason: "Reason"
+        directories:
+          requests: "Registered requests"
+          quotations: "Registered quotations"
+          returns: "Registered returns"
+        subtitles:
+          requests: "View and manage replenishment requests."
+          quotations: "Review supplier offers and conditions."
+          returns: "Review merchandise returned to suppliers."
+        empty_titles:
+          requests: "No purchase requests yet"
+          quotations: "No quotations yet"
+          returns: "No supplier returns yet"
+        empty_hints:
+          requests: "Create a request to start replenishment."
+          quotations: "Create a quotation to review an offer."
+          returns: "Returns are created from an authorized goods receipt."
+        search_hints:
+          purchase_requests: "Search reference or branch…"
+          purchase_quotations: "Search reference or supplier…"
+          purchase_returns: "Search return or order reference…"
         search_hint: "Search by reference…"
         help:
           label: "Help: %{title}"
           close: "Close help"
           deltin_alt: "Deltín, Delta POS assistant"
           how_to: "How to use"
+          directory:
+            purpose: "Review available documents and their statuses."
+            usage: "Sort the list and choose how many records to display per page."
+            example: "Open a record to view its details. Clear filters when there are no matches."
           filters:
             purpose: "Find the purchasing documents available to you."
             usage: "Search by reference, select a status or open advanced filters."

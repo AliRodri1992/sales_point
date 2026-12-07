@@ -3,15 +3,15 @@
 module Admin
   class PurchaseReturnsController < ApplicationController
     include PurchasesAccess
+    include TableListingPagination
 
     def index
       authorize PurchaseReturn.new(organization: current_organization), :index?
-      scope = policy_scope(current_organization.purchase_returns)
+      scope = policy_scope(current_organization.purchase_returns).joins(goods_receipt: :purchase_order)
       @unfiltered_count = scope.count
-      @document_directory = Purchases::DocumentDirectory.new(scope, params)
-      filtered = @document_directory.call.includes(goods_receipt: :purchase_order).order(created_at: :desc)
-      @returns = filtered
-      @total_count = filtered.count
+      @document_directory = Purchases::DocumentDirectory.new(scope, request.query_parameters.with_indifferent_access)
+      filtered = @document_directory.call.includes(goods_receipt: :purchase_order)
+      @returns = paginate_table_listing(filtered, table_key: 'purchase_returns')
     end
 
     def show

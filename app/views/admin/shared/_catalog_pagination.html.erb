@@ -13,7 +13,7 @@
     </div>
     <span aria-live="polite"><%= t('admin.catalog_directory.page', page: current_page, total: total_pages) %></span>
   </div>
-  <% if %w[promotions users taxes email_templates branches categories products clients suppliers demo_requests inventories branch_inventories inventory_lots purchase_orders account_payables units_of_measure price_lists].include?(key) %>
+  <% if %w[promotions users taxes email_templates branches categories products clients suppliers demo_requests inventories branch_inventories inventory_lots purchase_orders purchase_requests purchase_quotations purchase_returns account_payables units_of_measure price_lists].include?(key) %>
     <%= render 'admin/promotions/pagination_links', total_pages: total_pages, current_page: current_page, frame: frame %>
   <% elsif key == 'languages' %>
     <%= render 'admin/languages/pagination_links', total_pages: total_pages, current_page: current_page, frame: frame %>

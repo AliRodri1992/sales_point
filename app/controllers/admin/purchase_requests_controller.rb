@@ -9,10 +9,10 @@ module Admin
 
     def index
       authorize new_record, :index?
-      scope = policy_scope(current_organization.purchase_requests)
+      scope = policy_scope(current_organization.purchase_requests).joins(:branch)
       @unfiltered_count = scope.count
-      @document_directory = Purchases::DocumentDirectory.new(scope, params)
-      filtered = @document_directory.call.includes(:branch).order(created_at: :desc)
+      @document_directory = Purchases::DocumentDirectory.new(scope, request.query_parameters.with_indifferent_access)
+      filtered = @document_directory.call.includes(:branch)
       @requests = paginate_table_listing(filtered, table_key: 'purchase_requests')
     end
 

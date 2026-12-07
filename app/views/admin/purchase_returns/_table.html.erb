@@ -1,0 +1,24 @@
+<div class="overflow-x-auto">
+  <table class="catalog-list-table promotion-directory-table w-full">
+    <caption class="sr-only"><%= t('admin.purchases.returns') %></caption>
+    <thead><tr>
+      <% %w[id order_reference reason status created_at].each do |key| %>
+        <th scope="col"><%= t("admin.purchases.document_filters.sort.#{key}") %></th>
+      <% end %>
+      <th scope="col" class="delta-table-actions-heading"><%= t('admin.catalog_design.actions') %></th>
+    </tr></thead>
+    <tbody>
+      <% records.each do |record| %>
+        <tr class="promotion-directory-row">
+          <td class="promotion-directory-identity">
+            <%= link_to "##{record.id}", admin_purchase_return_path(record), class: 'font-semibold text-emerald-700 hover:underline break-all' %>
+          </td>
+          <% [['order_reference', record.goods_receipt.purchase_order.code], ['reason', t("admin.purchases.reasons.#{record.reason}")], ['status', t("admin.purchases.statuses.#{record.status}")], ['created_at', l(record.created_at.to_date, format: :short)]].each do |key, value| %>
+            <td class="break-words"><span class="promotion-directory-mobile-label"><%= t("admin.purchases.document_filters.sort.#{key}") %></span><%= value %></td>
+          <% end %>
+          <td class="promotion-directory-actions"><%= render 'admin/shared/row_view_action', url: admin_purchase_return_path(record), name: "##{record.id}" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

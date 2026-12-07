@@ -2,37 +2,64 @@
 
 module Purchases
   class DocumentDirectory
+    FILTERS = {
+      'PurchaseRequest' => %w[branch_id needed_on],
+      'PurchaseQuotation' => %w[supplier_id currency_id valid_until],
+      'PurchaseReturn' => %w[reason created_on]
+    }.freeze
+    SORTS = {
+      'PurchaseRequest' => { 'code' => 'purchase_requests.code', 'branch' => 'branches.name',
+                             'status' => 'purchase_requests.status', 'needed_on' => 'purchase_requests.needed_on',
+                             'created_at' => 'purchase_requests.created_at' },
+      'PurchaseQuotation' => { 'code' => 'purchase_quotations.code', 'supplier' => 'suppliers.name',
+                               'status' => 'purchase_quotations.status',
+                               'valid_until' => 'purchase_quotations.valid_until',
+                               'created_at' => 'purchase_quotations.created_at' },
+      'PurchaseReturn' => { 'id' => 'purchase_returns.id', 'order_reference' => 'purchase_orders.code',
+                            'status' => 'purchase_returns.status', 'reason' => 'purchase_returns.reason',
+                            'created_at' => 'purchase_returns.created_at' }
+    }.freeze
+    DATE_KEYS = %w[needed_on valid_until created_on].freeze
+    ASSOCIATIONS = { 'branch_id' => :branch, 'supplier_id' => :supplier }.freeze
+
     def initialize(scope, params)
       @scope = scope
       @params = params
     end
 
     def call
-      filter_advanced(filter_status(search(@scope)))
+      sorted(filter_advanced(filter_status(search(@scope))))
     end
 
-    def advanced_key
-      case @scope.klass.name
-      when 'PurchaseRequest' then 'branch_id'
-      when 'PurchaseQuotation' then 'supplier_id'
-      when 'PurchaseReturn' then 'reason'
+    def advanced_keys = FILTERS.fetch(@scope.klass.name)
+    def sort_keys = SORTS.fetch(@scope.klass.name).keys
+    def sort_key = @params[:sort].presence_in(sort_keys) || 'created_at'
+    def direction = @params[:direction] == 'asc' ? 'asc' : 'desc'
+
+    def query
+      @params.slice('search', 'status', 'sort', 'direction', 'per_page', *advanced_keys)
+             .select { |_key, value| value.is_a?(String) }
+    end
+
+    def active_keys
+      advanced_keys.select { |key| filter_value(key).present? }
+    end
+
+    def choices(key)
+      case key
+      when 'reason' then reason_choices
+      when 'currency_id' then CurrencyFilterOptions.new(@scope).options(counts: true)
+      else reference_choices(key)
       end
     end
 
-    def choices
-      return reason_choices if advanced_key == 'reason'
+    private
 
-      association = advanced_key.delete_suffix('_id').to_sym
+    def reference_choices(key)
+      association = ASSOCIATIONS.fetch(key)
       table = @scope.klass.reflect_on_association(association).klass.table_name
       @scope.joins(association).reorder(nil).distinct.pluck("#{table}.name", "#{table}.id").sort_by(&:first)
     end
-
-    def advanced_active?
-      value = @params[advanced_key].to_s
-      advanced_key == 'reason' ? PurchaseReturn.reasons.key?(value) : value.match?(/\A[1-9]\d*\z/)
-    end
-
-    private
 
     def reason_choices
       PurchaseReturn.reasons.keys.map { |reason| [I18n.t("admin.purchases.reasons.#{reason}"), reason] }
@@ -43,12 +70,13 @@ module Purchases
       return scope if term.blank?
 
       pattern = "%#{scope.klass.sanitize_sql_like(term)}%"
-      if scope.klass == PurchaseReturn
-        scope.joins(goods_receipt: :purchase_order).where(
-          'CAST(purchase_returns.id AS TEXT) ILIKE :q OR purchase_orders.code ILIKE :q', q: pattern
-        )
-      else
-        scope.where('code ILIKE ?', pattern)
+      case scope.klass.name
+      when 'PurchaseReturn'
+        scope.where('CAST(purchase_returns.id AS TEXT) ILIKE :q OR purchase_orders.code ILIKE :q', q: pattern)
+      when 'PurchaseRequest'
+        scope.where('purchase_requests.code ILIKE :q OR branches.name ILIKE :q', q: pattern)
+      when 'PurchaseQuotation'
+        scope.where('purchase_quotations.code ILIKE :q OR suppliers.name ILIKE :q', q: pattern)
       end
     end
 
@@ -57,10 +85,31 @@ module Purchases
       scope.klass.statuses.key?(status) ? scope.where(status:) : scope
     end
 
-    def filter_advanced(scope)
-      return scope unless advanced_active?
+    def filter_value(key)
+      value = @params[key].to_s
+      return parse_date(value) if DATE_KEYS.include?(key)
+      return value.presence_in(PurchaseReturn.reasons.keys) if key == 'reason'
 
-      scope.where(advanced_key => @params[advanced_key])
+      value if value.match?(/\A[1-9]\d*\z/)
+    end
+
+    def parse_date(value)
+      Date.iso8601(value) if value.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+    rescue ArgumentError
+      nil
+    end
+
+    def filter_advanced(scope)
+      active_keys.each do |key|
+        value = filter_value(key)
+        scope = key == 'created_on' ? scope.where(created_at: value.all_day) : scope.where(key => value)
+      end
+      scope
+    end
+
+    def sorted(scope)
+      column = SORTS.fetch(@scope.klass.name).fetch(sort_key)
+      scope.reorder(Arel.sql("#{column} #{direction.upcase} NULLS LAST"), id: :desc)
     end
   end
 end

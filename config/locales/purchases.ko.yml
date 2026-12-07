@@ -2,12 +2,49 @@ ko:
   admin:
     purchases:
       document_filters:
+        showing: "전체 %{total}건 중 %{shown}건 표시"
+        created_on: "등록일"
+        sort:
+          code: "참조 번호"
+          branch: "지점"
+          supplier: "공급업체"
+          status: "상태"
+          needed_on: "필요일"
+          valid_until: "유효 기간"
+          created_at: "등록일"
+          id: "참조 번호"
+          order_reference: "구매 주문"
+          reason: "사유"
+        directories:
+          requests: "등록된 구매 요청"
+          quotations: "등록된 견적"
+          returns: "등록된 반품"
+        subtitles:
+          requests: "구매 요청을 조회하고 관리합니다."
+          quotations: "공급업체의 제안과 조건을 검토합니다."
+          returns: "공급업체 반품을 조회합니다."
+        empty_titles:
+          requests: "구매 요청이 없습니다"
+          quotations: "견적이 없습니다"
+          returns: "공급업체 반품이 없습니다"
+        empty_hints:
+          requests: "상품 조달을 시작하려면 구매 요청을 등록하세요."
+          quotations: "제안을 검토하려면 견적을 등록하세요."
+          returns: "승인된 입고 내역에서 반품을 등록할 수 있습니다."
+        search_hints:
+          purchase_requests: "참조 번호 또는 지점 검색…"
+          purchase_quotations: "참조 번호 또는 공급업체 검색…"
+          purchase_returns: "반품 또는 주문 번호 검색…"
         search_hint: "참조 번호로 검색…"
         help:
           label: "도움말: %{title}"
           close: "도움말 닫기"
           deltin_alt: "Delta POS 도우미 델틴"
           how_to: "사용 방법"
+          directory:
+            purpose: "조회 가능한 문서와 상태를 확인합니다."
+            usage: "목록을 정렬하고 페이지당 표시할 항목 수를 선택합니다."
+            example: "문서를 열어 세부 정보를 확인하세요. 검색 결과가 없으면 필터를 지우세요."
           filters:
             purpose: "조회 가능한 구매 문서를 찾습니다."
             usage: "참조 번호로 검색하거나 상태를 선택하고 고급 필터를 엽니다."
