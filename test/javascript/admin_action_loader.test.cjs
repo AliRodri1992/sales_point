@@ -4,7 +4,7 @@ const fs = require("node:fs")
 const vm = require("node:vm")
 const path = require("node:path")
 
-function setup() {
+function setup(busyFrames = []) {
   const source = fs.readFileSync(
     path.resolve(__dirname, "../../app/javascript/controllers/admin_action_loader_controller.js"), "utf8"
   ).replace('import { Controller } from "@hotwired/stimulus"', "")
@@ -13,6 +13,7 @@ function setup() {
   const timers = new Map()
   let nextTimer = 0
   const document = {
+    querySelectorAll() { return busyFrames },
     addEventListener(type, callback) { listeners.set(type, callback) },
     removeEventListener(type) { listeners.delete(type) }
   }
@@ -81,11 +82,11 @@ test("full-page Turbo navigation starts loading, fragment-only visit does not", 
 
 test("only full-page form submissions qualify for blocking overlay", () => {
   const app = setup()
-  const form = (frame, scope, method = "post") => ({
-    dataset: { loadingMessage: "" },
+  const form = (frame, scope, method = "post", explicitTarget) => ({
+    dataset: { loadingMessage: "", turboFrame: explicitTarget },
     method,
     closest(selector) {
-      if (selector === "turbo-frame") return frame ? {} : null
+      if (selector === "turbo-frame") return frame ? { id: "purchase_origin", getAttribute: () => frame === "_top" ? "_top" : null } : null
       if (selector === "[data-loading-scope]") return scope ? {} : null
       return null
     }
@@ -94,6 +95,9 @@ test("only full-page form submissions qualify for blocking overlay", () => {
   assert.equal(app.controller.shouldBlockForm(form(false, true, "get")), false)
   assert.equal(app.controller.shouldBlockForm(form(false, true)), true)
   assert.equal(app.controller.shouldBlockForm(form(false, false)), false)
+  assert.equal(app.controller.shouldBlockForm(form("_top", true)), true)
+  assert.equal(app.controller.shouldBlockForm(form("_top", true, "get", "purchase_origin")), false)
+  assert.equal(app.controller.shouldBlockForm(form(true, true, "post", "_top")), true)
   app.controller.disconnect()
 })
 
@@ -122,5 +126,18 @@ test("prevented visits do not show a full-screen overlay", () => {
     detail: { url: "https://delta.example/admin/promotions" }
   })
   assert.equal(app.timers.size, 0)
+  app.controller.disconnect()
+})
+
+test("promoted purchase frame navigation does not show the global overlay", () => {
+  const url = "https://delta.example/admin/purchase_orders?status=draft"
+  const app = setup([{ src: url }])
+  app.listeners.get("turbo:before-visit")({ defaultPrevented: false, detail: { url } })
+  assert.equal(app.timers.size, 0)
+  app.listeners.get("turbo:before-visit")({
+    defaultPrevented: false, detail: { url: "https://delta.example/admin/purchase_orders/new" }
+  })
+  app.advance(160)
+  assert.equal(app.controller.element.hidden, false)
   app.controller.disconnect()
 })

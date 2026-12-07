@@ -30,6 +30,15 @@ address pages also use card-shaped skeletons on cold pagination and preserve
 previous records during filter requests. Document grids likewise show a card
 skeleton only when filtering a currently empty results region.
 
+Purchasing adds five directory frames (`admin_*_list`) covering requests,
+quotations, orders, receipts and returns. Search, filters, metrics, sorting,
+pagination, saved page size and clearing filters refresh the directory together
+and advance browser history. The four contextual origin selectors use form
+skeletons on genuine GET requests; detail links and document mutations target
+`_top`. The admin Deltín loader covers mutations inside the purchasing loading
+scope, not frame refreshes. Server-rendered related-document sections do not
+introduce artificial loading.
+
 ## When NOT to add one
 
 Do not use a skeleton for immediately rendered server-side pages (including

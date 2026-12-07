@@ -110,3 +110,15 @@ test("stale completion does not replace newer loading state", () => {
   app.controller.finish({ detail: { region: "products", requestId: 11 } })
   assert.equal(app.controller.loading, false)
 })
+
+test("top-level document submissions do not trigger a local purchase skeleton", () => {
+  const app = setup()
+  const frame = { id: "products", getAttribute: () => "_top" }
+  const form = { dataset: {}, closest: (selector) => selector === "turbo-frame" ? frame : null }
+  assert.equal(app.controller.related(form), false)
+  form.dataset.turboFrame = "products"
+  assert.equal(app.controller.related(form), true)
+  form.dataset.turboFrame = "_top"
+  assert.equal(app.controller.related(form), false)
+  assert.equal(app.controller.related(frame), true)
+})

@@ -83,11 +83,12 @@ export default class extends Controller {
   }
 
   related(target) {
+    if (target?.id === this.regionValue) return true
     const frame = target?.closest?.("turbo-frame")
     const formFrame = target?.dataset?.turboFrame ||
       target?.closest?.("form[data-turbo-frame]")?.dataset?.turboFrame
-    return frame?.id === this.regionValue || formFrame === this.regionValue ||
-      target?.id === this.regionValue
+    if (formFrame) return formFrame === this.regionValue
+    return frame?.id === this.regionValue && frame.getAttribute?.("target") !== "_top"
   }
 
   turboStart(event) {

@@ -78,6 +78,27 @@ RSpec.describe 'Scoped skeleton loading', type: :feature, js: true do
     expect(page).to have_css('.delta-skeleton--card', minimum: 2, visible: :all)
   end
 
+  scenario 'refreshes purchase request results without replacing the dashboard or opening the global loader' do
+    branch = create(:branch, organization:)
+    PurchaseRequest.create!(organization:, branch:, requested_by: user, code: 'REQ-COFFEE')
+    PurchaseRequest.create!(organization:, branch:, requested_by: user, code: 'REQ-TEA')
+    visit admin_purchase_requests_path
+
+    frame = '#admin_purchase_requests_list'
+    expect(page).to have_css("#{frame} tbody", text: 'REQ-TEA')
+    page.execute_script("document.querySelector('#adminDashboardContent').dataset.purchaseTest = 'preserved'")
+    within(frame) do
+      fill_in 'purchase_requests-search', with: 'REQ-COFFEE'
+      find('button.promotion-filter-submit').click
+    end
+
+    expect(page).to have_css("#{frame} tbody", text: 'REQ-COFFEE')
+    expect(page).to have_no_css("#{frame} tbody", text: 'REQ-TEA')
+    expect(page).to have_css('#adminDashboardContent[data-purchase-test="preserved"]')
+    expect(page).to have_css('[data-skeleton-loading-region-value="admin_purchase_requests_list"][aria-busy="false"]')
+    expect(page).to have_css('#admin-action-loader[hidden]', visible: :all)
+  end
+
   scenario 'targets product searches to their own Turbo Frame' do
     create(:product, organization:, name: 'Ground coffee')
     create(:product, organization:, name: 'Herbal tea')

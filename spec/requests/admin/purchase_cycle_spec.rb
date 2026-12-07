@@ -401,6 +401,41 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
     expect(Inventory.find_by!(branch:, product:).stock).to eq(2)
   end
 
+  it 'uses a localized frame and an accessible skeleton in all purchasing directories' do
+    %w[purchase_requests purchase_quotations purchase_orders goods_receipts purchase_returns].each do |key|
+      frame_id = "admin_#{key}_list"
+      get public_send("admin_#{key}_path"), headers: { 'Turbo-Frame' => frame_id }
+
+      expect(response).to have_http_status(:ok)
+      document = Nokogiri::HTML(response.body)
+      frame = document.at_css("turbo-frame##{frame_id}")
+      expect(frame['target']).to eq('_top')
+      expect(frame['data-turbo-action']).to eq('advance')
+      region = frame.ancestors('[data-controller="skeleton-loading"]').first
+      expect(region['data-skeleton-loading-region-value']).to eq(frame_id)
+      expect(region.at_css('[data-skeleton-loading-target="placeholder"][hidden] .delta-skeleton--table')).to be_present
+      expect(region.at_css('[data-skeleton-loading-target="error"][hidden]')).to be_present
+    end
+  end
+
+  it 'keeps receiving mutations full-page while selecting the order in its origin frame' do
+    order = submitted_order
+    frame_id = 'admin_goods_receipts_origin'
+    get new_admin_goods_receipt_path
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css("turbo-frame##{frame_id} form[data-turbo-frame='#{frame_id}']")).to be_present
+
+    get new_admin_goods_receipt_path, params: { purchase_order_id: order.id }, headers: { 'Turbo-Frame' => frame_id }
+    expect(response).to have_http_status(:ok)
+    document = Nokogiri::HTML(response.body)
+    frame = document.at_css("turbo-frame##{frame_id}[target='_top']")
+    expect(frame.at_css("form[action='#{admin_purchase_order_goods_receipts_path(order)}']")).to be_present
+    expect(order.goods_receipts.count).to eq(0)
+
+    get new_admin_goods_receipt_path, params: { purchase_order_id: order.id }
+    expect(Nokogiri::HTML(response.body).at_css('main[data-loading-scope="purchases"]')).to be_present
+  end
+
   it 'allows saving a separate returns page size' do
     patch admin_table_page_preference_path('purchase_returns'), params: { per_page: 5 }
     expect(response).to have_http_status(:no_content)

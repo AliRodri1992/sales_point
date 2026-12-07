@@ -10,11 +10,7 @@
     <%= link_to t('admin.purchases.back'), back_path, class: 'catalog-button' %>
   </header>
   <section class="catalog-card !overflow-visible">
-    <header class="catalog-card-heading"><span class="catalog-icon"><%= delta_icon('document-text', class: 'size-5') %></span>
-      <div class="min-w-0 flex-1"><h2><%= origin_label %></h2><p><%= t('admin.purchases.document_ui.origin_hint') %></p></div>
-      <%= render 'admin/shared/deltin_section_help', section: 'directory', title: origin_label,
-                 translation_scope: 'admin.purchases.document_filters.help', dom_prefix: module_icon %>
-    </header>
+    <%= render 'admin/shared/purchase_section_heading', title: origin_label, section: 'origin', icon: 'document-text', dom_prefix: module_icon %>
     <div class="catalog-card-body">
       <% if choices.any? %>
         <%= form_with url: destination, method: :get, class: 'space-y-4', data: { turbo_frame: frame_id } do %>
