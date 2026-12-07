@@ -1,32 +1,80 @@
-<section class="space-y-5 rounded-2xl border border-slate-200 bg-white p-6">
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    <h1 class="font-jakarta text-2xl font-bold"><%= @request.code %></h1>
-    <span class="rounded-xl bg-slate-100 px-3 py-2 text-sm"><%= t("admin.purchases.statuses.#{@request.status}") %></span>
-  </div>
-  <p><strong><%= t('admin.purchases.branch') %>:</strong> <%= @request.branch.name %></p>
-  <p><strong><%= t('admin.purchases.needed_on') %>:</strong> <%= @request.needed_on %></p>
-  <p><%= @request.notes %></p>
-  <table class="min-w-full text-left text-sm"><thead><tr>
-    <th class="p-3"><%= t('admin.purchases.product') %></th>
-    <th class="p-3"><%= t('admin.purchases.quantity') %></th></tr></thead><tbody>
-    <% @request.purchase_request_items.includes(:product).each do |item| %>
-      <tr class="border-t"><td class="p-3"><%= item.product.name %></td><td class="p-3"><%= item.quantity %></td></tr>
-    <% end %></tbody></table>
-  <div class="flex flex-wrap gap-3">
-    <% if @request.draft? && policy(@request).edit? %>
-      <%= link_to t('admin.purchases.edit'), edit_admin_purchase_request_path(@request), class: 'rounded-xl border p-3' %>
-      <%= button_to t('admin.purchases.submit'), submit_admin_purchase_request_path(@request),
-                    class: 'rounded-xl bg-emerald-600 px-5 py-3 text-white' %>
-      <%= button_to t('admin.purchases.cancel'), cancel_admin_purchase_request_path(@request), class: 'rounded-xl border border-rose-300 p-3 text-rose-700' %>
-    <% end %>
-    <% if @request.approved? && policy(PurchaseQuotation.new(organization: current_organization)).create? %>
-      <%= link_to t('admin.purchases.quote_request'),
-                  new_admin_purchase_quotation_path(purchase_request_id: @request.id),
-                  class: 'rounded-xl border border-emerald-300 p-3 text-emerald-700' %>
-    <% end %>
-    <% if @request.submitted? && policy(@request).approve? %>
-      <%= button_to t('admin.purchases.approve'), approve_admin_purchase_request_path(@request), class: 'rounded-xl bg-emerald-600 px-5 py-3 text-white' %>
-      <%= button_to t('admin.purchases.reject'), reject_admin_purchase_request_path(@request), class: 'rounded-xl border border-rose-300 p-3 text-rose-700' %>
-    <% end %>
-  </div>
-</section>
+<div class="catalog-workspace space-y-5">
+  <%= render 'admin/shared/purchase_page_header', module_key: 'requests', module_icon: :purchase_requests,
+             title: @request.code, subtitle: @request.branch.name, record: @request, back_path: admin_purchase_requests_path %>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.document_ui.identity'), section: 'identity', icon: 'clipboard-document-list', dom_prefix: 'request-detail' %>
+    <div class="catalog-card-body">
+      <%= render 'admin/shared/purchase_definition', fields: { t('admin.purchases.branch') => @request.branch.name,
+        t('admin.purchases.requested_by') => @request.requested_by.display_name, t('admin.purchases.needed_on') => @request.needed_on,
+        t('admin.purchases.date') => l(@request.created_at, format: :short), t('admin.purchases.notes') => @request.notes } %>
+    </div>
+  </section>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.order_ui.workflow'), section: 'workflow', icon: 'clock', dom_prefix: 'request-detail' %>
+    <div class="catalog-card-body space-y-3">
+      <% if @request.submitted? && @request.requested_by_id == current_user.id %>
+        <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-800"><%= t('admin.purchases.document_ui.self_approval') %></p>
+      <% end %>
+      <div class="catalog-actions">
+        <% if @request.draft? && policy(@request).edit? %>
+          <%= link_to t('admin.purchases.edit'), edit_admin_purchase_request_path(@request), class: 'catalog-button' %>
+          <%= button_to t('admin.purchases.submit'), submit_admin_purchase_request_path(@request), class: 'catalog-button catalog-button-primary' %>
+          <%= button_to t('admin.purchases.cancel'), cancel_admin_purchase_request_path(@request), class: 'catalog-button !text-rose-700',
+                        form: { data: { controller: 'swal-confirm', turbo_confirm: t('admin.purchases.cancel') } } %>
+        <% end %>
+        <% if @request.submitted? && @request.requested_by_id != current_user.id %>
+          <% if policy(@request).approve? %><%= button_to t('admin.purchases.approve'), approve_admin_purchase_request_path(@request), class: 'catalog-button catalog-button-primary' %><% end %>
+          <% if policy(@request).reject? %><%= button_to t('admin.purchases.reject'), reject_admin_purchase_request_path(@request), class: 'catalog-button !text-rose-700' %><% end %>
+        <% end %>
+        <% if @request.approved? && policy(PurchaseQuotation.new(organization: current_organization)).create? %>
+          <%= link_to t('admin.purchases.quote_request'), new_admin_purchase_quotation_path(purchase_request_id: @request.id), class: 'catalog-button catalog-button-primary' %>
+        <% end %>
+        <% if @request.approved? && policy(PurchaseOrder.new(organization: current_organization)).create? %>
+          <%= link_to t('admin.purchases.new_order'), new_admin_purchase_order_path(purchase_request_id: @request.id), class: 'catalog-button' %>
+        <% end %>
+      </div>
+    </div>
+  </section>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.items'), section: 'lines', icon: 'cube', dom_prefix: 'request-detail' %>
+    <div class="catalog-card-body grid gap-3 xl:grid-cols-2">
+      <% @request.purchase_request_items.includes(:product).each do |item| %>
+        <article class="min-w-0 rounded-xl border border-slate-200 p-4">
+          <h3 class="mb-3 break-words font-semibold"><%= item.product.name %></h3>
+          <%= render 'admin/shared/purchase_definition', fields: { t('admin.purchases.quantity') => item.quantity, t('admin.purchases.notes') => item.notes } %>
+        </article>
+      <% end %>
+      <% if @request.purchase_request_items.empty? %><p class="text-sm text-slate-500"><%= t('admin.purchases.document_ui.no_related') %></p><% end %>
+    </div>
+  </section>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.quotations'), section: 'related', icon: 'document-magnifying-glass', dom_prefix: 'request-quotations' %>
+    <div class="catalog-card-body grid gap-4 xl:grid-cols-2">
+      <% @related_quotations.each do |quotation| %>
+        <article class="min-w-0 rounded-xl border border-slate-200 p-4">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <%= link_to quotation.code, admin_purchase_quotation_path(quotation), class: 'font-semibold text-emerald-700 hover:underline' %>
+            <%= render 'admin/purchase_orders/status', order: quotation %>
+          </div>
+          <%= render 'admin/shared/purchase_definition', fields: { t('admin.purchases.supplier') => quotation.supplier.name,
+            t('admin.purchases.total') => "#{number_with_precision(quotation.purchase_quotation_items.sum(&:quoted_amount), precision: 2)} #{quotation.currency&.code}",
+            t('admin.purchases.valid_until') => quotation.valid_until,
+            t('admin.purchases.lead_time_days') => quotation.purchase_quotation_items.map(&:lead_time_days).max } %>
+        </article>
+      <% end %>
+      <% if @related_quotations.empty? %><p class="text-sm text-slate-500"><%= t('admin.purchases.document_ui.no_related') %></p><% end %>
+    </div>
+  </section>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.orders'), section: 'related', icon: 'document-check', dom_prefix: 'request-orders' %>
+    <div class="catalog-card-body space-y-3">
+      <% @related_orders.each do |order| %>
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-3">
+          <div><%= link_to order.code, admin_purchase_order_path(order), class: 'font-semibold text-emerald-700 hover:underline' %><p class="text-xs text-slate-500"><%= order.supplier.name %></p></div>
+          <%= render 'admin/purchase_orders/status', order: order %>
+        </div>
+      <% end %>
+      <% if @related_orders.empty? %><p class="text-sm text-slate-500"><%= t('admin.purchases.document_ui.no_related') %></p><% end %>
+    </div>
+  </section>
+</div>

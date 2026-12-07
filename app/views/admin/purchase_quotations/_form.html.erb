@@ -1,39 +1,40 @@
-<%= form_with model: [:admin, @quotation], class: 'space-y-5' do |form| %>
-  <% if @quotation.errors.any? %><p class="rounded-xl bg-rose-50 p-3 text-sm text-rose-700"><%= @quotation.errors.full_messages.to_sentence %></p><% end %>
-  <div class="grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 md:grid-cols-2">
-    <div><%= form.label :supplier_id, t('admin.purchases.supplier'), class: 'mb-2 block text-sm' %>
-      <%= form.collection_select :supplier_id, @suppliers, :id, :name, { include_blank: true },
-                                 class: 'w-full rounded-xl border border-slate-200 p-3', required: true %></div>
-    <div><%= form.label :currency_id, t('admin.purchases.currency'), class: 'mb-2 block text-sm' %>
-      <%= form.collection_select :currency_id, @currencies, :id, :code, { include_blank: true },
-                                 class: 'w-full rounded-xl border border-slate-200 p-3', required: true %></div>
-    <div><%= form.label :purchase_request_id, t('admin.purchases.request'), class: 'mb-2 block text-sm' %>
-      <%= form.collection_select :purchase_request_id, current_organization.purchase_requests.approved,
-                                 :id, :code, { include_blank: true },
-                                 class: 'w-full rounded-xl border border-slate-200 p-3' %></div>
-    <div><%= form.label :valid_until, t('admin.purchases.valid_until'), class: 'mb-2 block text-sm' %>
-      <%= form.date_field :valid_until, class: 'w-full rounded-xl border border-slate-200 p-3' %></div>
-    <div class="md:col-span-2"><%= form.label :notes, t('admin.purchases.notes'), class: 'mb-2 block text-sm' %>
-      <%= form.text_area :note_body, name: "#{form.object_name}[notes]", rows: 2, class: 'w-full rounded-xl border border-slate-200 p-3' %></div>
-  </div>
-  <section class="rounded-2xl border border-slate-200 bg-white p-6">
-    <h2 class="mb-4 font-semibold"><%= t('admin.purchases.items') %></h2>
-    <%= form.fields_for :purchase_quotation_items do |item| %>
-      <div class="mb-4 grid gap-3 border-b border-slate-100 pb-4 md:grid-cols-3">
-        <%= item.hidden_field :id if item.object.persisted? %>
-        <% %i[product_id supplier_product_id].each do |key| %>
-          <div><%= item.label key, t("admin.purchases.#{key == :product_id ? 'product' : 'supplier_product'}"), class: 'mb-1 block text-sm' %>
-            <%= item.collection_select key, key == :product_id ? @products : @offers,
-                                       :id, key == :product_id ? :name : :presentation_name,
-                                       { include_blank: true }, class: 'w-full rounded-xl border border-slate-200 p-2' %></div>
-        <% end %>
-        <% %i[quantity units_per_package unit_price discount_percent lead_time_days].each do |key| %>
-          <div><%= item.label key, t("admin.purchases.#{key}"), class: 'mb-1 block text-sm' %>
-            <%= item.number_field key, min: 0, step: key == :lead_time_days ? 1 : 0.001,
-                                  class: 'w-full rounded-xl border border-slate-200 p-2' %></div>
+<%= form_with model: [:admin, @quotation], html: { novalidate: true }, class: 'space-y-5', data: { controller: 'nested-catalog' } do |form| %>
+  <%= catalog_errors(@quotation) %>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.document_ui.identity'), section: 'identity', icon: 'clipboard-document-list', dom_prefix: 'quotation' %>
+    <div class="catalog-card-body catalog-fields">
+      <%= render 'admin/purchase_orders/reference_field', form: form, field: :supplier_id, collection: @suppliers, display: :name, label: t('admin.purchases.supplier'), required: true %>
+      <%= render 'admin/purchase_orders/reference_field', form: form, field: :currency_id, collection: @currencies, display: :code, label: t('admin.purchases.currency'), required: true %>
+      <%= render 'admin/purchase_orders/reference_field', form: form, field: :purchase_request_id, collection: policy_scope(current_organization.purchase_requests).approved, display: :code, label: t('admin.purchases.request') %>
+      <%= catalog_field form, :valid_until, type: :date_field, label: t('admin.purchases.valid_until') %>
+    </div>
+  </section>
+  <section class="catalog-card !overflow-visible" data-nested-catalog-group data-nested-catalog-limit="50">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.items'), section: 'lines', icon: 'cube', dom_prefix: 'quotation' %>
+    <div class="catalog-card-body">
+      <% if @quotation.errors[:purchase_quotation_items].any? %><p role="alert" class="mb-3 text-sm text-rose-700"><%= @quotation.errors[:purchase_quotation_items].to_sentence %></p><% end %>
+      <div class="grid gap-4 xl:grid-cols-2" data-nested-catalog-rows>
+        <%= form.fields_for :purchase_quotation_items do |item| %>
+          <%= render 'item_fields', item: item %>
         <% end %>
       </div>
-    <% end %>
+      <template>
+        <%= form.fields_for :purchase_quotation_items, PurchaseQuotationItem.new, child_index: 'NEW_RECORD' do |item| %>
+          <%= render 'item_fields', item: item %>
+        <% end %>
+      </template>
+      <button type="button" class="catalog-button mt-4" data-action="nested-catalog#add">
+        <%= promotion_icon('plus', class: 'size-4') %><%= t('admin.purchases.order_ui.add_item') %>
+      </button>
+    </div>
   </section>
-  <%= form.submit t('admin.purchases.save'), class: 'rounded-xl bg-emerald-600 px-5 py-3 font-semibold text-white' %>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.notes'), section: 'notes', icon: 'document-text', dom_prefix: 'quotation' %>
+    <div class="catalog-card-body">
+      <%= catalog_field form, :note_body, type: :text_area, label: t('admin.purchases.notes'), name: form.field_name(:notes), id: form.field_id(:notes), rows: 3 %>
+    </div>
+  </section>
+  <%= render 'admin/shared/purchase_form_footer', form: form,
+             cancel_path: (@quotation.persisted? ? admin_purchase_quotation_path(@quotation) : admin_purchase_quotations_path),
+             submit_label: t('admin.purchases.save') %>
 <% end %>

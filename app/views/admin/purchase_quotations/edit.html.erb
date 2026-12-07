@@ -1,2 +1,6 @@
-<h1 class="mb-6 font-jakarta text-2xl font-bold"><%= t('admin.purchases.edit') %></h1>
-<%= render 'form' %>
+<div class="catalog-workspace">
+  <%= render 'admin/shared/purchase_page_header', module_key: 'quotations', module_icon: :purchase_quotations,
+             title: t('admin.purchases.document_ui.edit_quotation'), subtitle: t('admin.purchases.document_ui.quotation_hint'),
+             back_path: admin_purchase_quotation_path(@quotation), record: @quotation %>
+  <%= render 'form' %>
+</div>
