@@ -1,8 +1,8 @@
 <% active = Purchases::OrderDirectory::REFERENCES.keys.select { |key| params[key].to_s.match?(/\A[1-9]\d*\z/) } %>
 <%= form_with url: admin_purchase_orders_path, method: :get, class: 'catalog-card promotion-directory-filters', role: :search, aria: { labelledby: 'purchase-order-filters' } do %>
   <div class="promotion-filter-heading">
-    <h2 id="purchase-order-filters"><%= t('admin.catalog_directory.filters_title') %></h2>
-    <%= render 'section_help', section: 'filters', title: t('admin.catalog_directory.filters_title') %>
+    <h2 id="purchase-order-filters"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+    <%= render 'section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %>
   </div>
   <% order_directory_params.slice('sort', 'direction', 'per_page').each do |key, value| %><%= hidden_field_tag key, value, id: nil %><% end %>
   <div class="promotion-filter-grid">
@@ -20,10 +20,9 @@
               PurchaseOrder.statuses.keys.map { |status| [t("admin.purchases.statuses.#{status}"), status] }, params[:status]), id: 'order_status' %>
       </div>
     </div>
-    <%= tag.details class: 'promotion-directory-advanced', open: active.any? do %>
-      <summary class="promotion-advanced-summary catalog-button" aria-controls="order-advanced-fields">
-        <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.catalog_design.advanced_filters') %>
-        <% if active.any? %><span class="promotion-advanced-count"><%= active.size %></span><% end %>
+    <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: active.any? do %>
+      <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="order-advanced-fields">
+        <%= render 'admin/shared/advanced_filter_trigger', count: active.size, legacy_count_class: 'promotion-advanced-count' %>
       </summary>
     <% end %>
     <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>

@@ -4,6 +4,7 @@
     <%= link_to t('admin.purchases.new_quotation'), new_admin_purchase_quotation_path, class: 'rounded-xl bg-emerald-600 px-4 py-3 font-semibold text-white' %>
   <% end %>
 </div>
+<%= render 'admin/shared/purchase_document_filters', url: admin_purchase_quotations_path, model: PurchaseQuotation, directory: @document_directory, dom_prefix: 'purchase_quotations' if catalog_filters_visible? %>
 <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
   <% if @quotations.any? %>
   <table class="min-w-full divide-y divide-slate-100 text-sm">
@@ -15,14 +16,14 @@
         <td class="p-4"><%= quotation.supplier.name %></td>
         <td class="p-4"><%= t("admin.purchases.statuses.#{quotation.status}") %></td>
         <td class="p-4"><%= quotation.valid_until %></td>
-      
+
           <td class="p-3"><%= render 'admin/shared/row_view_action', url: admin_purchase_quotation_path(quotation), name: quotation.code %></td>
         </tr>
     <% end %></tbody>
   </table>
   <% else %>
-    <%= render 'admin/shared/table_empty_state', icon: :purchase_orders, message: t('admin.purchases.empty') %>
+    <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :purchase_quotations, empty_title: t('admin.purchases.empty'), clear_path: admin_purchase_quotations_path(request.query_parameters.slice('per_page')) %>
   <% end %>
-  
+
 </div>
 <%= render 'admin/shared/table_pagination', table_key: 'purchase_quotations' if @quotations.any? %>

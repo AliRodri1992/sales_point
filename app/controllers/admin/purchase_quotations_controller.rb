@@ -9,8 +9,11 @@ module Admin
 
     def index
       authorize new_record, :index?
-      scope = policy_scope(current_organization.purchase_quotations).includes(:supplier).order(created_at: :desc)
-      @quotations = paginate_table_listing(scope, table_key: 'purchase_quotations')
+      scope = policy_scope(current_organization.purchase_quotations)
+      @unfiltered_count = scope.count
+      @document_directory = Purchases::DocumentDirectory.new(scope, params)
+      filtered = @document_directory.call.includes(:supplier).order(created_at: :desc)
+      @quotations = paginate_table_listing(filtered, table_key: 'purchase_quotations')
     end
 
     def show

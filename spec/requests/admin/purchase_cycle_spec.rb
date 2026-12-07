@@ -193,4 +193,48 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
     expect(purchase_return.reload).to be_processed
     expect(Inventory.find_by!(branch:, product:).stock).to eq(2)
   end
+
+  it 'filters purchase requests by literal reference and branch' do
+    request_record = PurchaseRequest.create!(organization:, branch:, requested_by: user, code: 'REQ-ALPHA')
+    get admin_purchase_requests_path, params: { search: 'REQ-ALPHA', branch_id: branch.id }
+    document = Nokogiri::HTML(response.body)
+    expect(response).to have_http_status(:ok)
+    expect(document.css('tbody a').map(&:text)).to include(request_record.code)
+    expect(document.at_css('summary.delta-advanced-filter-trigger .products-filters__advanced-count').text).to eq('1')
+
+    get admin_purchase_requests_path, params: { search: '%' }
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('[data-directory-state="no_matches"]')).to be_present
+    expect(document.at_css('summary.delta-advanced-filter-trigger')).to be_present
+  end
+
+  it 'filters quotations by supplier and state and keeps the filters for recovery' do
+    quotation = PurchaseQuotation.create!(organization:, supplier:, currency: supplier.currency, code: 'QT-ALPHA')
+    get admin_purchase_quotations_path, params: { supplier_id: supplier.id, status: 'draft' }
+    document = Nokogiri::HTML(response.body)
+    expect(response).to have_http_status(:ok)
+    expect(document.css('tbody a').map(&:text)).to include(quotation.code)
+    expect(document.at_css('summary.delta-advanced-filter-trigger .products-filters__advanced-count').text).to eq('1')
+
+    get admin_purchase_quotations_path, params: { status: 'accepted' }
+    expect(Nokogiri::HTML(response.body).at_css('[data-directory-state="no_matches"]')).to be_present
+  end
+
+  it 'filters returns by reason and order reference' do
+    order = submitted_order
+    receipt = Purchases::Receive.call(
+      order:, user:, idempotency_key: 'return-directory',
+      entries: [{ purchase_order_item_id: order.purchase_order_items.first.id,
+                  delivered_quantity: 2, accepted_quantity: 2, damaged_quantity: 0 }]
+    )
+    record = PurchaseReturn.create!(organization:, goods_receipt: receipt, requested_by: user, reason: :damaged)
+    get admin_purchase_returns_path, params: { search: order.code, reason: 'damaged' }
+    document = Nokogiri::HTML(response.body)
+    expect(response).to have_http_status(:ok)
+    expect(document.at_css("a[href='#{admin_purchase_return_path(record)}']")).to be_present
+    expect(document.at_css('summary.delta-advanced-filter-trigger .products-filters__advanced-count').text).to eq('1')
+
+    get admin_purchase_returns_path, params: { reason: 'surplus' }
+    expect(Nokogiri::HTML(response.body).at_css('[data-directory-state="no_matches"]')).to be_present
+  end
 end

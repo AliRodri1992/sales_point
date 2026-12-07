@@ -61,3 +61,7 @@ Se rediseñan index/new/edit/show de órdenes, sin cambiar los módulos vecinos.
 Se reemplaza la lista derivada únicamente de órdenes existentes por el catálogo activo de BD más las monedas históricas referenciadas por la relación autorizada. Se muestra código, nombre, símbolo SVG y conteo de órdenes por moneda (sin otros filtros; ámbito autorizado). Monedas activas sin órdenes muestran cero y permiten el estado sin coincidencias. No se modifica la moneda seleccionable en altas. Estado IMPLEMENTADO, NO CERRADO: CI y comprobación visual pendientes.
 
 La consulta del listado y detalle conserva el código de una moneda con baja lógica referenciada mediante lectura explícita del catálogo histórico, sin habilitarla para altas. Se añade prueba de regresión.
+
+## Unificación de filtros — 2026-12-07
+
+PURCHASES-001 · P3 · PROPIO · Confirmado por código en f1142e2ec4efa0653d06a3b38f0d5a86d35dfd1f: órdenes usaba el disparador anterior; los otros tres índices no tenían filtros. Se reutiliza el título traducido y el parcial de Productos en los cuatro directorios. Se añaden búsqueda literal, estado y filtro avanzado por sucursal/proveedor/motivo en solicitudes/cotizaciones/devoluciones, sobre las relaciones autorizadas. Se mantienen paginación existente y permisos; devoluciones conserva su listado sin paginación. Estado inicial vacío sin filtros; sin coincidencias conserva recuperación. Skills UI/UX, sistema de diseño, accesibilidad y pruebas consultadas. RSpec, RuboCop, I18n, CI y navegador pendientes; no se declara cierre.

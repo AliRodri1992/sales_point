@@ -1,6 +1,17 @@
 ko:
   admin:
     purchases:
+      document_filters:
+        search_hint: "참조 번호로 검색…"
+        help:
+          label: "도움말: %{title}"
+          close: "도움말 닫기"
+          deltin_alt: "Delta POS 도우미 델틴"
+          how_to: "사용 방법"
+          filters:
+            purpose: "조회 가능한 구매 문서를 찾습니다."
+            usage: "참조 번호로 검색하거나 상태를 선택하고 고급 필터를 엽니다."
+            example: "필터를 조합하여 문서를 찾고 필터를 지워 목록을 복원합니다."
       order_ui:
         subtitle: "발행부터 입고까지 지점의 구매를 관리합니다."
         total_orders: "등록된 주문"

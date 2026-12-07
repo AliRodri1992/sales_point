@@ -1,6 +1,17 @@
 en:
   admin:
     purchases:
+      document_filters:
+        search_hint: "Search by reference…"
+        help:
+          label: "Help: %{title}"
+          close: "Close help"
+          deltin_alt: "Deltín, Delta POS assistant"
+          how_to: "How to use"
+          filters:
+            purpose: "Find the purchasing documents available to you."
+            usage: "Search by reference, select a status or open advanced filters."
+            example: "Combine filters to find documents and clear filters to restore the list."
       order_ui:
         subtitle: "Manage branch replenishment from issuance through receipt."
         total_orders: "Registered orders"

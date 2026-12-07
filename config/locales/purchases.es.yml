@@ -1,6 +1,17 @@
 es:
   admin:
     purchases:
+      document_filters:
+        search_hint: "Buscar por folio…"
+        help:
+          label: "Ayuda: %{title}"
+          close: "Cerrar ayuda"
+          deltin_alt: "Deltín, asistente de Delta POS"
+          how_to: "Cómo utilizarlo"
+          filters:
+            purpose: "Localiza los documentos de compra disponibles."
+            usage: "Busca por folio, selecciona un estado o abre los filtros avanzados."
+            example: "Combina los filtros para encontrar documentos y usa Limpiar filtros para recuperar el listado."
       order_ui:
         subtitle: "Gestiona el abastecimiento de tus sucursales desde la emisión hasta la recepción."
         total_orders: "Órdenes registradas"

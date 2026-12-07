@@ -6,8 +6,12 @@ module Admin
 
     def index
       authorize PurchaseReturn.new(organization: current_organization), :index?
-      @returns = policy_scope(current_organization.purchase_returns)
-                 .includes(goods_receipt: :purchase_order).order(created_at: :desc)
+      scope = policy_scope(current_organization.purchase_returns)
+      @unfiltered_count = scope.count
+      @document_directory = Purchases::DocumentDirectory.new(scope, params)
+      filtered = @document_directory.call.includes(goods_receipt: :purchase_order).order(created_at: :desc)
+      @returns = filtered
+      @total_count = filtered.count
     end
 
     def show

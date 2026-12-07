@@ -57,6 +57,9 @@ RSpec.describe 'Purchase orders directory', type: :request do
     expect(document.at_css('#purchase_orders_per_page')).to be_present
     expect(document.css('.promotion-pagination-arrow').size).to eq(2)
     expect(document.at_css('#purchase-order-help-filters .languages-help-mascot')).to be_present
+    expect(document.at_css('#purchase-order-filters').text).to eq(I18n.t('admin.catalog_directory.search_filters_title', locale: :en))
+    expect(document.at_css('summary.delta-advanced-filter-trigger .products-filters__advanced-symbol')).to be_present
+    expect(document.at_css('summary .products-filters__advanced-count').text).to eq('3')
   end
 
   it 'offers active currencies even without orders and preserves historical currencies' do
