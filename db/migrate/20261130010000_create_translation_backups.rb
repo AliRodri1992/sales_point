@@ -37,8 +37,8 @@ class CreateTranslationBackups < ActiveRecord::Migration[8.1]
 
   def add_pending_index
     add_index :translation_backups, :language_id, unique: true,
-                                                 where: "status IN ('queued', 'running') AND deleted_at IS NULL",
-                                                 name: 'index_translation_backups_one_pending'
+              where: "status IN ('queued', 'running') AND deleted_at IS NULL",
+              name: 'index_translation_backups_one_pending'
   end
 
   def seed_permissions

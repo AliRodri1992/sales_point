@@ -59,10 +59,8 @@ RSpec.describe 'Admin::Products', type: :request do
         expect(response).to have_http_status(:ok)
         heading = Nokogiri::HTML(response.body).at_css('.products-directory .promotion-directory-title')
         trigger = heading.at_css('[aria-controls="products-help-directory"]')
-        expect(trigger['aria-label']).to eq(
-          I18n.t('admin.products.directory_help.label', locale:,
-                 title: I18n.t('admin.products.index.card_title', locale:), raise: true)
-        )
+        title = I18n.t('admin.products.index.card_title', locale:)
+        expect(trigger['aria-label']).to eq(I18n.t('admin.products.directory_help.label', locale:, title:, raise: true))
         expect(heading.at_css('#products-help-directory .languages-help-mascot')).to be_present
         expect(heading.at_css('#products-help-directory').text).to include(
           I18n.t('admin.products.directory_help.directory.purpose', locale:, raise: true)
@@ -74,8 +72,8 @@ RSpec.describe 'Admin::Products', type: :request do
         get path
         expect(response).to have_http_status(:ok)
         document = Nokogiri::HTML(response.body)
-        expect(document.at_css('.products-directory .promotion-directory-title [aria-controls="products-help-directory"]'))
-          .to be_present
+        selector = '.products-directory .promotion-directory-title [aria-controls="products-help-directory"]'
+        expect(document.at_css(selector)).to be_present
       end
     end
 

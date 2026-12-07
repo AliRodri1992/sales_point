@@ -20,18 +20,18 @@ module SatTaxRateData
   def self.seed_fixed(tax_code, values, directions)
     values.product(directions).each do |maximum, direction|
       create_rate(tax_code:, factor_type: 'Tasa', tax_type: direction, minimum_rate: nil,
-             maximum_rate: maximum, fixed_rate: true, valid_from: Date.new(2022, 1, 1))
+                  maximum_rate: maximum, fixed_rate: true, valid_from: Date.new(2022, 1, 1))
     end
   end
 
   def self.seed_ranges
     create_rate(tax_code: '002', factor_type: 'Tasa', tax_type: 'withheld', minimum_rate: '0.000000',
-           maximum_rate: '0.160000', fixed_rate: false, valid_from: Date.new(2022, 1, 1))
+                maximum_rate: '0.160000', fixed_rate: false, valid_from: Date.new(2022, 1, 1))
     create_rate(tax_code: '001', factor_type: 'Tasa', tax_type: 'withheld', minimum_rate: '0.000000',
-           maximum_rate: '0.350000', fixed_rate: false, valid_from: Date.new(2022, 1, 1))
+                maximum_rate: '0.350000', fixed_rate: false, valid_from: Date.new(2022, 1, 1))
     %w[transfer withheld].each do |direction|
       create_rate(tax_code: '003', factor_type: 'Cuota', tax_type: direction, minimum_rate: '0.000000',
-             maximum_rate: '72.160500', fixed_rate: false, valid_from: Date.new(2026, 1, 1))
+                  maximum_rate: '72.160500', fixed_rate: false, valid_from: Date.new(2026, 1, 1))
     end
   end
 

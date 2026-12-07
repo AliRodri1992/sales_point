@@ -28,7 +28,7 @@ module TranslationBackups
     def write_changes(changes)
       removed, writable = changes.partition { |row| row[:status] == 'removed' }
       removed.each_slice(500) { |batch| archive(batch) }
-      writable.each_slice(500) { |batch| write_batch(batch) }
+      writable.each_slice(500) { |batch| upsert(batch) }
     end
 
     def archive(batch)

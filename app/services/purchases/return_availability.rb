@@ -47,11 +47,16 @@ module Purchases
       physical = InventoryLot.where(goods_receipt_item_id: ids)
                              .group(:goods_receipt_item_id, :status).sum(:quantity)
       entries.each_with_object({}) do |entry, result|
-        { 'accepted' => ['available', entry.accepted_quantity],
-          'quarantined' => ['quarantined', entry.damaged_quantity] }.each do |condition, (status, original)|
-          key = [entry.id, condition]
-          result[key] = (original - used.fetch(key, 0)).clamp(0, physical.fetch([entry.id, status], 0))
-        end
+        result.merge!(entry_limits(entry, used, physical))
+      end
+    end
+
+    def entry_limits(entry, used, physical)
+      { 'accepted' => ['available', entry.accepted_quantity],
+        'quarantined' => ['quarantined', entry.damaged_quantity] }.to_h do |condition, (status, original)|
+        key = [entry.id, condition]
+        available = [physical.fetch([entry.id, status], 0), 0].max
+        [key, (original - used.fetch(key, 0)).clamp(0, available)]
       end
     end
   end
