@@ -76,6 +76,16 @@ RSpec.describe 'Admin::Categories', type: :request do
       expect(response).to have_http_status(:ok)
     end
 
+    it 'renders category filters without the redundant explanatory text' do
+      get admin_categories_path
+
+      expect(response).to have_http_status(:ok)
+      heading = Nokogiri::HTML(response.body).at_css('#categories_filters .promotion-filter-heading')
+      expect(heading.at_css('h2')).to be_present
+      expect(heading.at_css('[aria-controls="categories-help-filters"]')).to be_present
+      expect(heading.at_css('p')).to be_nil
+    end
+
     it 'filters by search query on name or code' do
       get admin_categories_path(search: 'Caja')
 

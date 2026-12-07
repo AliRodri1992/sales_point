@@ -708,3 +708,7 @@ acciones accesibles a 390×450 y guardado real. Chrome headless reportó áreas
 la altura disponible respectivamente (run 45075502414). Se ajustó el límite
 al espacio interior del overlay y se redujo el espaciado móvil sin reducir
 los controles de 44 px. Aceptación del SHA publicado pendiente de verificar.
+
+## Simplificación del texto de filtros — 2026-12-07
+
+En `/admin/categories` se retira únicamente el párrafo `admin.categories.index.filter_hint` del encabezado de filtros, en todos los locales. Se conservan la clave de traducción, el título, Deltín, campos, filtros y lógica. Base `333e9a31dc35c02c839c2de2747a33a657a7b87a`. Se añade una regresión request que comprueba el encabezado sin el párrafo y con su ayuda. Inspección estática del cambio realizada; RSpec, RuboCop, CI y revisión visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.
