@@ -20,19 +20,18 @@ module Admin
     end
 
     def new
-      @receipt = policy_scope(current_organization.goods_receipts).find(params[:goods_receipt_id])
-      @return = PurchaseReturn.new(organization: current_organization, goods_receipt: @receipt,
-                                   requested_by: current_user)
+      authorize PurchaseReturn.new(organization: current_organization), :create?
+      return select_receipt if params[:goods_receipt_id].blank?
+
+      build_return
       authorize @return
     end
 
     def create
-      @receipt = policy_scope(current_organization.goods_receipts).find(params[:goods_receipt_id])
-      @return = PurchaseReturn.new(organization: current_organization, goods_receipt: @receipt,
-                                   requested_by: current_user)
+      build_return
       authorize @return
       @return.assign_attributes(return_params)
-      if @return.save
+      if valid_return_quantities? && @return.save
         redirect_to admin_purchase_return_path(@return)
       else
         render :new, status: :unprocessable_content
@@ -50,6 +49,29 @@ module Admin
     end
 
     private
+
+    def build_return
+      @receipt = policy_scope(current_organization.goods_receipts).posted.find(params[:goods_receipt_id])
+      @return = PurchaseReturn.new(organization: current_organization, goods_receipt: @receipt,
+                                   requested_by: current_user)
+      @availability = Purchases::ReturnAvailability.new(@receipt)
+    end
+
+    def select_receipt
+      scope = policy_scope(current_organization.goods_receipts).posted
+      @origins = scope.joins(goods_receipt_items: :inventory_lots)
+                      .where(inventory_lots: { status: %w[available quarantined] })
+                      .where('inventory_lots.quantity > 0').distinct.includes(:branch, purchase_order: :supplier)
+                      .order(received_at: :desc).select { |receipt| Purchases::ReturnAvailability.new(receipt).eligible? }
+      render :select_receipt
+    end
+
+    def valid_return_quantities?
+      return true if @availability.valid_lines?(@return.purchase_return_items)
+
+      @return.errors.add(:base, I18n.t('admin.purchases.document_ui.invalid_return'))
+      false
+    end
 
     # Nested fields_for uses numeric-indexed hashes; preserve those attributes.
     def return_params

@@ -143,10 +143,10 @@ Rails.application.routes.draw do
         post :close
       end
     end
-    resources :goods_receipts, only: %i[show] do
+    resources :goods_receipts, only: %i[index new show] do
       resources :purchase_returns, only: %i[new create]
     end
-    resources :purchase_returns, only: %i[index show] do
+    resources :purchase_returns, only: %i[index new show] do
       member { post :process_return }
     end
 

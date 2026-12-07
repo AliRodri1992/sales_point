@@ -1,0 +1,4 @@
+<%= render 'admin/shared/purchase_origin_picker', module_key: 'receipts', module_icon: :goods_receipts,
+           title: t('admin.purchases.document_ui.new_receipt'), origin_label: t('admin.purchases.document_filters.sort.order_reference'),
+           choices: @origins.map { |order| ["#{order.code} · #{order.supplier.name} · #{order.branch.name}", order.id] },
+           field: :purchase_order_id, destination: new_admin_goods_receipt_path, back_path: admin_goods_receipts_path %>

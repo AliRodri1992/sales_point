@@ -1,0 +1,36 @@
+<div class="catalog-workspace">
+  <header class="catalog-header">
+    <div class="flex min-w-0 items-start gap-3">
+      <span class="catalog-icon"><%= sidebar_navigation_icon(module_icon, class_name: 'size-6') %></span>
+      <div><p class="catalog-eyebrow"><%= t("admin.purchases.#{module_key}") %></p><h1><%= title %></h1>
+        <p><%= t('admin.purchases.document_ui.origin_hint') %></p></div>
+    </div>
+    <%= link_to t('admin.purchases.back'), back_path, class: 'catalog-button' %>
+  </header>
+  <section class="catalog-card !overflow-visible">
+    <header class="catalog-card-heading"><span class="catalog-icon"><%= delta_icon('document-text', class: 'size-5') %></span>
+      <div class="min-w-0 flex-1"><h2><%= origin_label %></h2><p><%= t('admin.purchases.document_ui.origin_hint') %></p></div>
+      <%= render 'admin/shared/deltin_section_help', section: 'directory', title: origin_label,
+                 translation_scope: 'admin.purchases.document_filters.help', dom_prefix: module_icon %>
+    </header>
+    <div class="catalog-card-body">
+      <% if choices.any? %>
+        <%= form_with url: destination, method: :get, class: 'space-y-4' do %>
+          <div class="catalog-field">
+            <%= label_tag field, required_field_label(origin_label) %>
+            <div data-controller="delta-select" data-searchable="true">
+              <%= select_tag field, options_for_select(choices), include_blank: true, required: true %>
+            </div>
+          </div>
+          <div class="catalog-actions">
+            <%= link_to t('admin.purchases.cancel'), back_path, class: 'catalog-button' %>
+            <%= submit_tag t('admin.purchases.document_ui.continue'), class: 'catalog-button catalog-button-primary' %>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm"><%= t('admin.purchases.document_ui.no_origins') %></p>
+        <%= link_to t('admin.purchases.back'), back_path, class: 'catalog-button mt-4' %>
+      <% end %>
+    </div>
+  </section>
+</div>

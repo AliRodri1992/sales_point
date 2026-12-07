@@ -1,0 +1,46 @@
+# frozen_string_literal: true
+
+module Purchases
+  # Preview only. ProcessReturn rechecks quantities under locks.
+  class ReturnAvailability
+    def initialize(receipt)
+      @receipt = receipt
+    end
+
+    def eligible?
+      @receipt.posted? && @receipt.branch.operationally_active? && limits.values.any?(&:positive?)
+    end
+
+    def limits
+      @limits ||= calculate_limits
+    end
+
+    def valid_lines?(lines)
+      return false if lines.empty? || !eligible?
+
+      grouped = lines.group_by { |line| [line.goods_receipt_item_id, line.stock_disposition] }
+      grouped.all? do |key, items|
+        items.all? { |item| item.quantity&.positive? } &&
+          items.sum(&:quantity) <= limits.fetch(key, 0)
+      end
+    end
+
+    private
+
+    def calculate_limits
+      entries = @receipt.goods_receipt_items.to_a
+      used = PurchaseReturnItem.joins(:purchase_return)
+                               .where(goods_receipt_item_id: entries.map(&:id), purchase_returns: { status: 'processed' })
+                               .group(:goods_receipt_item_id, :stock_disposition).sum(:quantity)
+      physical = InventoryLot.where(goods_receipt_item_id: entries.map(&:id))
+                             .group(:goods_receipt_item_id, :status).sum(:quantity)
+      entries.each_with_object({}) do |entry, result|
+        { 'accepted' => ['available', entry.accepted_quantity],
+          'quarantined' => ['quarantined', entry.damaged_quantity] }.each do |condition, (status, original)|
+          key = [entry.id, condition]
+          result[key] = [[original - used.fetch(key, 0), physical.fetch([entry.id, status], 0)].min, 0].max
+        end
+      end
+    end
+  end
+end

@@ -16,6 +16,7 @@ module CatalogDesignHelper
     'admin/purchase_requests' => 'admin.purchases.requests',
     'admin/purchase_quotations' => 'admin.purchases.quotations',
     'admin/purchase_orders' => 'admin.purchases.orders',
+    'admin/goods_receipts' => 'admin.purchases.receipts',
     'admin/purchase_returns' => 'admin.purchases.returns',
     'admin/price_lists' => 'admin.catalog_design.price_lists',
     'admin/promotions' => 'admin.catalog_design.promotions',

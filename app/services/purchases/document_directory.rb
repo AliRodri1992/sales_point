@@ -5,6 +5,7 @@ module Purchases
     FILTERS = {
       'PurchaseRequest' => %w[branch_id needed_on],
       'PurchaseQuotation' => %w[supplier_id currency_id valid_until],
+      'GoodsReceipt' => %w[branch_id received_at],
       'PurchaseReturn' => %w[reason created_on]
     }.freeze
     SORTS = {
@@ -15,11 +16,14 @@ module Purchases
                                'status' => 'purchase_quotations.status',
                                'valid_until' => 'purchase_quotations.valid_until',
                                'created_at' => 'purchase_quotations.created_at' },
+      'GoodsReceipt' => { 'id' => 'goods_receipts.id', 'order_reference' => 'purchase_orders.code',
+                          'branch' => 'branches.name', 'status' => 'goods_receipts.status',
+                          'received_at' => 'goods_receipts.received_at', 'created_at' => 'goods_receipts.created_at' },
       'PurchaseReturn' => { 'id' => 'purchase_returns.id', 'order_reference' => 'purchase_orders.code',
                             'status' => 'purchase_returns.status', 'reason' => 'purchase_returns.reason',
                             'created_at' => 'purchase_returns.created_at' }
     }.freeze
-    DATE_KEYS = %w[needed_on valid_until created_on].freeze
+    DATE_KEYS = %w[needed_on valid_until created_on received_at].freeze
     ASSOCIATIONS = { 'branch_id' => :branch, 'supplier_id' => :supplier }.freeze
 
     def initialize(scope, params)
@@ -71,6 +75,8 @@ module Purchases
 
       pattern = "%#{scope.klass.sanitize_sql_like(term)}%"
       case scope.klass.name
+      when 'GoodsReceipt'
+        scope.where('CAST(goods_receipts.id AS TEXT) ILIKE :q OR purchase_orders.code ILIKE :q OR branches.name ILIKE :q', q: pattern)
       when 'PurchaseReturn'
         scope.where('CAST(purchase_returns.id AS TEXT) ILIKE :q OR purchase_orders.code ILIKE :q', q: pattern)
       when 'PurchaseRequest'
@@ -102,7 +108,11 @@ module Purchases
     def filter_advanced(scope)
       active_keys.each do |key|
         value = filter_value(key)
-        scope = key == 'created_on' ? scope.where(created_at: value.all_day) : scope.where(key => value)
+        scope = case key
+                when 'created_on' then scope.where(created_at: value.all_day)
+                when 'received_at' then scope.where(received_at: value.all_day)
+                else scope.where(key => value)
+                end
       end
       scope
     end

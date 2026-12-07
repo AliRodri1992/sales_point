@@ -9,6 +9,7 @@ module SidebarHelper
     purchase_requests: 'clipboard-document-list',
     purchase_quotations: 'document-magnifying-glass',
     purchase_orders: 'document-check',
+    goods_receipts: 'truck',
     purchase_returns: 'archive-box-arrow-down',
     account_payables: 'document-text',
     cash_register: 'banknotes',
@@ -42,6 +43,7 @@ module SidebarHelper
       [PurchaseRequest, 'purchase_requests', :requests],
       [PurchaseQuotation, 'purchase_quotations', :quotations],
       [PurchaseOrder, 'purchase_orders', :orders],
+      [GoodsReceipt, 'goods_receipts', :receipts],
       [PurchaseReturn, 'purchase_returns', :returns]
     ].filter_map do |model, destination, label|
       [destination, label] if policy(model.new(organization: current_organization)).index?

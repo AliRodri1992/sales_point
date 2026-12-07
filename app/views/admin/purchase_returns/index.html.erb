@@ -1,4 +1,6 @@
 <%= render 'admin/shared/purchase_document_directory', title_key: 'returns', dom_prefix: 'purchase_returns', model: PurchaseReturn,
            records: @returns, url: admin_purchase_returns_path,
            clear_path: admin_purchase_returns_path(@document_directory.query.slice('sort', 'direction', 'per_page')),
-           table_partial: 'admin/purchase_returns/table', create_path: nil, create_label: nil %>
+           table_partial: 'admin/purchase_returns/table',
+           create_path: (new_admin_purchase_return_path if policy(PurchaseReturn.new(organization: current_organization)).create?),
+           create_label: t('admin.purchases.new_return') %>

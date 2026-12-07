@@ -1,10 +1,18 @@
 en:
   admin:
     purchases:
+      document_ui:
+        new_receipt: "New goods receipt"
+        receipt: "Goods receipt"
+        continue: "Continue"
+        no_origins: "No eligible source documents. Review their status and available quantities."
+        origin_hint: "Select an authorized source document to continue."
+        invalid_return: "Select at least one valid quantity. Review stock and previous returns."
       document_filters:
         showing: "Showing %{shown} of %{total} results"
         created_on: "Registration date"
         sort:
+          received_at: "Received date"
           code: "Reference"
           branch: "Branch"
           supplier: "Supplier"
@@ -16,22 +24,27 @@ en:
           order_reference: "Purchase order"
           reason: "Reason"
         directories:
+          receipts: "Recorded goods receipts"
           requests: "Registered requests"
           quotations: "Registered quotations"
           returns: "Registered returns"
         subtitles:
+          receipts: "Review deliveries and destination branches."
           requests: "View and manage replenishment requests."
           quotations: "Review supplier offers and conditions."
           returns: "Review merchandise returned to suppliers."
         empty_titles:
+          receipts: "No goods receipts yet"
           requests: "No purchase requests yet"
           quotations: "No quotations yet"
           returns: "No supplier returns yet"
         empty_hints:
+          receipts: "Select a dispatched order with outstanding merchandise to record a receipt."
           requests: "Create a request to start replenishment."
           quotations: "Create a quotation to review an offer."
           returns: "Returns are created from an authorized goods receipt."
         search_hints:
+          goods_receipts: "Search by reference, order or branch…"
           purchase_requests: "Search reference or branch…"
           purchase_quotations: "Search reference or supplier…"
           purchase_returns: "Search return or order reference…"
@@ -241,6 +254,7 @@ en:
         lot: "Lot and expiry"
         serial: "By serial number"
       statuses:
+        reversed: "Reversed"
         draft: "Draft"
         submitted: "Submitted"
         approved: "Approved"

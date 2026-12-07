@@ -1,10 +1,18 @@
 es:
   admin:
     purchases:
+      document_ui:
+        new_receipt: "Nueva recepción"
+        receipt: "Recepción de mercancía"
+        continue: "Continuar"
+        no_origins: "No hay documentos de origen elegibles. Revisa el estado y las cantidades disponibles."
+        origin_hint: "Selecciona un documento de origen autorizado para continuar."
+        invalid_return: "Selecciona al menos una cantidad válida. Revisa las existencias y devoluciones previas."
       document_filters:
         showing: "Mostrando %{shown} de %{total} resultados"
         created_on: "Fecha de registro"
         sort:
+          received_at: "Fecha de recepción"
           code: "Folio"
           branch: "Sucursal"
           supplier: "Proveedor"
@@ -16,22 +24,27 @@ es:
           order_reference: "Orden de compra"
           reason: "Motivo"
         directories:
+          receipts: "Recepciones registradas"
           requests: "Solicitudes registradas"
           quotations: "Cotizaciones registradas"
           returns: "Devoluciones registradas"
         subtitles:
+          receipts: "Consulta las entregas y sucursales de destino."
           requests: "Consulta y administra las solicitudes de abastecimiento."
           quotations: "Consulta las ofertas y condiciones de tus proveedores."
           returns: "Consulta las devoluciones de mercancía al proveedor."
         empty_titles:
+          receipts: "Aún no hay recepciones de mercancía"
           requests: "Aún no hay solicitudes de compra"
           quotations: "Aún no hay cotizaciones"
           returns: "Aún no hay devoluciones al proveedor"
         empty_hints:
+          receipts: "Selecciona una orden enviada con mercancía pendiente para registrar una recepción."
           requests: "Registra una solicitud para iniciar el abastecimiento."
           quotations: "Registra una cotización para evaluar una oferta."
           returns: "Las devoluciones se registran desde una recepción de mercancía autorizada."
         search_hints:
+          goods_receipts: "Buscar folio, orden o sucursal…"
           purchase_requests: "Buscar folio o sucursal…"
           purchase_quotations: "Buscar folio o proveedor…"
           purchase_returns: "Buscar folio de devolución u orden…"
@@ -138,7 +151,7 @@ es:
       orders: "Órdenes de compra"
       requests: "Solicitudes de compra"
       quotations: "Cotizaciones"
-      receipts: "Recepciones"
+      receipts: "Recepciones de mercancía"
       returns: "Devoluciones al proveedor"
       new_request: "Nueva solicitud"
       quote_request: "Solicitar cotización"
@@ -241,6 +254,7 @@ es:
         lot: "Por lote y caducidad"
         serial: "Por número de serie"
       statuses:
+        reversed: "Revertida"
         draft: "Borrador"
         submitted: "Enviada"
         approved: "Aprobada"

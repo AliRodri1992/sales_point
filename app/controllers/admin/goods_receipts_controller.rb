@@ -3,14 +3,20 @@
 module Admin
   class GoodsReceiptsController < ApplicationController
     include PurchasesAccess
+    include TableListingPagination
 
     QUANTITY_FIELDS = %w[delivered_quantity accepted_quantity damaged_quantity].freeze
 
-    before_action :set_order, only: %i[index new create]
+    before_action :set_order, only: %i[index new create], if: -> { params[:purchase_order_id].present? }
 
     def index
       authorize GoodsReceipt.new(organization: current_organization), :index?
-      @receipts = @order.goods_receipts.includes(:received_by).order(created_at: :desc)
+      scope = policy_scope(current_organization.goods_receipts).joins(:purchase_order, :branch)
+      scope = scope.where(purchase_order_id: @order.id) if @order
+      @unfiltered_count = scope.count
+      @document_directory = Purchases::DocumentDirectory.new(scope, request.query_parameters.with_indifferent_access)
+      @receipts = paginate_table_listing(@document_directory.call.includes(:branch, purchase_order: :supplier),
+                                         table_key: 'goods_receipts')
     end
 
     def show
@@ -19,6 +25,11 @@ module Admin
     end
 
     def new
+      authorize GoodsReceipt.new(organization: current_organization), :create?
+      return select_order unless @order
+
+      raise ActiveRecord::RecordNotFound unless receivable_order?(@order)
+
       @receipt = @order.goods_receipts.new(organization: current_organization)
       authorize @receipt
     end
@@ -37,6 +48,18 @@ module Admin
     end
 
     private
+
+    def select_order
+      orders = policy_scope(current_organization.purchase_orders).where(status: %w[ordered partially_received])
+      @origins = orders.includes(:supplier, :branch, :purchase_order_items).order(created_at: :desc)
+                       .select { |order| receivable_order?(order) }
+      render :select_order
+    end
+
+    def receivable_order?(order)
+      order.receivable? && order.branch.operationally_active? &&
+        order.purchase_order_items.any? { |item| order.outstanding_quantity_for(item).positive? }
+    end
 
     def actual_cost_params
       names = %i[actual_freight_amount actual_insurance_amount extra_expenses_amount additional_discount_amount]

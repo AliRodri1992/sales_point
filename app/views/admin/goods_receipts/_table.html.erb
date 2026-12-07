@@ -1,0 +1,24 @@
+<div class="overflow-x-auto">
+  <table class="catalog-list-table promotion-directory-table w-full">
+    <caption class="sr-only"><%= t('admin.purchases.receipts') %></caption>
+    <thead><tr>
+      <% %w[id order_reference supplier branch received_at status].each do |key| %>
+        <th scope="col"><%= t("admin.purchases.document_filters.sort.#{key}") %></th>
+      <% end %>
+      <th scope="col" class="delta-table-actions-heading"><%= t('admin.catalog_design.actions') %></th>
+    </tr></thead>
+    <tbody>
+      <% records.each do |receipt| %>
+        <tr class="promotion-directory-row">
+          <td class="promotion-directory-identity"><%= link_to "##{receipt.id}", admin_goods_receipt_path(receipt), class: 'font-semibold text-emerald-700 hover:underline' %></td>
+          <% { order_reference: receipt.purchase_order.code, supplier: receipt.purchase_order.supplier.name,
+               branch: receipt.branch.name, received_at: l(receipt.received_at, format: :short) }.each do |key, value| %>
+            <td class="break-words"><span class="promotion-directory-mobile-label"><%= t("admin.purchases.document_filters.sort.#{key}") %></span><%= value %></td>
+          <% end %>
+          <td><span class="promotion-directory-mobile-label"><%= t('admin.purchases.status') %></span><%= render 'admin/purchase_orders/status', order: receipt %></td>
+          <td class="promotion-directory-actions"><%= render 'admin/shared/row_view_action', url: admin_goods_receipt_path(receipt), name: "##{receipt.id}" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
