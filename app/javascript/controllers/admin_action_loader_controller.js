@@ -17,6 +17,10 @@ export default class extends Controller {
       const current = new URL(location.href)
       if (next.origin !== current.origin || (next.pathname === current.pathname &&
           next.search === current.search && next.hash)) return
+      // A frame promoted to browser history is not a full-page operation.
+      const frameVisit = Array.from(document.querySelectorAll('turbo-frame[data-purchase-async-frame="true"][busy]'))
+        .some((frame) => frame.src && new URL(frame.src, location.href).href === next.href)
+      if (frameVisit) return
       this.start(this.defaultMessageValue)
     }
     this.onClick = (event) => {
@@ -79,7 +83,9 @@ export default class extends Controller {
   }
 
   shouldBlockForm(form) {
-    if (form.dataset.turboFrame || form.closest("turbo-frame")) return false
+    const frame = form.closest("turbo-frame")
+    const target = form.dataset.turboFrame || frame?.getAttribute("target") || frame?.id
+    if (target && target !== "_top") return false
     return !!form.dataset.loadingMessage ||
       (!!form.closest("[data-loading-scope]") && form.method.toLowerCase() !== "get")
   }

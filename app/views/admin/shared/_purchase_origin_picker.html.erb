@@ -1,3 +1,5 @@
+<% frame_id = "admin_#{module_icon}_origin" %>
+<%= render layout: 'admin/shared/purchase_loading_frame', locals: { frame_id: frame_id, variant: :form } do %>
 <div class="catalog-workspace">
   <header class="catalog-header">
     <div class="flex min-w-0 items-start gap-3">
@@ -15,7 +17,7 @@
     </header>
     <div class="catalog-card-body">
       <% if choices.any? %>
-        <%= form_with url: destination, method: :get, class: 'space-y-4' do %>
+        <%= form_with url: destination, method: :get, class: 'space-y-4', data: { turbo_frame: frame_id } do %>
           <div class="catalog-field">
             <%= label_tag field, required_field_label(origin_label) %>
             <div data-controller="delta-select" data-searchable="true">
@@ -34,3 +36,4 @@
     </div>
   </section>
 </div>
+<% end %>

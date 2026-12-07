@@ -1,3 +1,4 @@
+<%= render layout: 'admin/shared/purchase_loading_frame', locals: { frame_id: 'admin_purchase_quotations_origin', variant: :form } do %>
 <div class="catalog-workspace">
   <%= render 'admin/shared/purchase_page_header', module_key: 'quotations', module_icon: :purchase_quotations,
              title: t('admin.purchases.new_quotation'), subtitle: t('admin.purchases.document_ui.quotation_hint'),
@@ -5,7 +6,8 @@
   <% if @quotation.purchase_request_id.blank? && @quotation.errors.empty? %>
     <%= render 'admin/shared/purchase_optional_origin', origin_label: t('admin.purchases.request'),
                choices: policy_scope(current_organization.purchase_requests).approved.order(:code).pluck(:code, :id),
-               field: :purchase_request_id, destination: new_admin_purchase_quotation_path, dom_prefix: 'quotation-prefill' %>
+               field: :purchase_request_id, destination: new_admin_purchase_quotation_path, dom_prefix: 'quotation-prefill', frame_id: 'admin_purchase_quotations_origin' %>
   <% end %>
   <%= render 'form' %>
 </div>
+<% end %>

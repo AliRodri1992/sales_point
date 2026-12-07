@@ -3,7 +3,7 @@
     <%= render 'admin/shared/purchase_section_heading', title: origin_label, section: 'origin', icon: 'document-text', dom_prefix: dom_prefix %>
     <div class="catalog-card-body">
       <p class="mb-3 text-sm text-slate-600"><%= t('admin.purchases.document_ui.prefill_hint') %></p>
-      <%= form_with url: destination, method: :get, class: 'flex flex-wrap items-end gap-3' do %>
+      <%= form_with url: destination, method: :get, class: 'flex flex-wrap items-end gap-3', data: { turbo_frame: frame_id } do %>
         <div class="catalog-field min-w-0 flex-1">
           <%= label_tag "#{dom_prefix}-origin", origin_label %>
           <div data-controller="delta-select" data-searchable="true">

@@ -1,3 +1,4 @@
+<%= render layout: 'admin/shared/purchase_loading_frame', locals: { frame_id: 'admin_purchase_returns_origin', variant: :form } do %>
 <div class="catalog-workspace">
   <%= render 'admin/shared/purchase_page_header', module_key: 'returns', module_icon: :purchase_returns,
              title: t('admin.purchases.new_return'), subtitle: t('admin.purchases.document_ui.return_hint'), back_path: admin_purchase_returns_path %>
@@ -54,3 +55,4 @@
     <% end %>
   <% end %>
 </div>
+<% end %>

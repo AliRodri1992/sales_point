@@ -1,3 +1,4 @@
+<%= render layout: 'admin/shared/purchase_loading_frame', locals: { frame_id: 'admin_purchase_orders_origin', variant: :form } do %>
 <% content_for :title, t('admin.purchases.orders') %>
 <div class="catalog-workspace">
   <%= render 'admin/shared/purchase_page_header', module_key: 'orders', module_icon: :purchase_orders,
@@ -6,11 +7,12 @@
     <div class="grid gap-4 lg:grid-cols-2">
       <%= render 'admin/shared/purchase_optional_origin', origin_label: t('admin.purchases.request'),
                  choices: policy_scope(current_organization.purchase_requests).approved.order(:code).pluck(:code, :id),
-                 field: :purchase_request_id, destination: new_admin_purchase_order_path, dom_prefix: 'order-prefill-request' %>
+                 field: :purchase_request_id, destination: new_admin_purchase_order_path, dom_prefix: 'order-prefill-request', frame_id: 'admin_purchase_orders_origin' %>
       <%= render 'admin/shared/purchase_optional_origin', origin_label: t('admin.purchases.quotation'),
                  choices: policy_scope(current_organization.purchase_quotations).accepted.where('valid_until IS NULL OR valid_until >= ?', Date.current).order(:code).pluck(:code, :id),
-                 field: :quotation_id, destination: new_admin_purchase_order_path, dom_prefix: 'order-prefill-quotation' %>
+                 field: :quotation_id, destination: new_admin_purchase_order_path, dom_prefix: 'order-prefill-quotation', frame_id: 'admin_purchase_orders_origin' %>
     </div>
   <% end %>
   <%= render 'form' %>
 </div>
+<% end %>
