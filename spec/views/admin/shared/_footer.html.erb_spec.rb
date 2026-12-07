@@ -4,6 +4,7 @@ require 'rails_helper'
 
 RSpec.describe 'admin/shared/_footer', type: :view do
   before do
+    allow(view).to receive(:current_user).and_return(nil)
     allow(view).to receive(:authentication_document_url).with(:privacy).and_return('/privacy')
     allow(view).to receive(:authentication_document_url).with(:terms).and_return(nil)
   end

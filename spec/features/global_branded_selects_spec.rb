@@ -64,6 +64,8 @@ RSpec.describe 'Global branded select dropdowns', type: :feature, js: true do
   end
 
   scenario 'preserves account status filtering after a custom dropdown selection' do
+    SupplierBankAccount.create!(organization:, supplier:, bank_name: 'Delta Bank', holder_name: 'Supplier',
+                                clabe: '032180000118359719', currency_code: 'MXN')
     visit admin_supplier_bank_accounts_path(supplier)
 
     wrapper = enhanced_select('status')

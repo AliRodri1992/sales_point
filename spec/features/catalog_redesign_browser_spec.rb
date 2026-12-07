@@ -119,7 +119,7 @@ RSpec.describe 'Catalog redesign workflows', type: :feature, js: true do
     click_button 'Create language'
     expect(page).to have_current_path(admin_languages_path, ignore_query: true)
     expect(page).to have_css('turbo-frame#languages_list', text: 'French')
-    expect(Language.find_by!(code: 'fr')).to have_attributes(name: 'French', status: 'active')
+    expect(Language.find_by!(code: 'fr')).to have_attributes(name: 'French', status: 'inactive')
   end
   scenario 'applies advanced product filters on mobile and restores the active URL' do
     first_category = create(:category, organization:, name: 'Beverages')

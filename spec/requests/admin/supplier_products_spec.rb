@@ -270,7 +270,7 @@ RSpec.describe 'Admin supplier procurement', type: :request do
 
   it 'shows separate no-products and no-search-results states' do
     get admin_supplier_supplier_products_path(supplier)
-    expect(document.at_css('[data-product-offers-empty] img[src*="sproducts"]')).to be_present
+    expect(document.at_css('[data-product-offers-empty] svg[data-sidebar-icon="suppliers"]')).to be_present
 
     offer_for(product)
     get admin_supplier_supplier_products_path(supplier, q: 'does-not-exist')

@@ -113,8 +113,9 @@ RSpec.describe 'Onboarding screen', type: :feature, js: true do
     expect(find('#branch_address_attributes_postal_code')['required']).to eq('true')
     find('[data-field-key="country_id"] button[aria-haspopup]').click
     find('[role="option"]', text: 'Hong Kong', exact_text: true).click
-    expect(find('#branch_address_attributes_postal_code')['required']).to eq('false')
-    expect(find('#branch_address_attributes_neighborhood')['required']).to eq('false')
+    expect(page).to have_css('#branch_address_attributes_postal_code', visible: :all)
+    expect(page).to have_no_css('#branch_address_attributes_postal_code[required]', visible: :all)
+    expect(page).to have_no_css('#branch_address_attributes_neighborhood[required]', visible: :all)
     expect(find('#branch_address_attributes_city')['required']).to eq('true')
   end
 

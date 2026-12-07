@@ -30,7 +30,7 @@ RSpec.describe 'Supplier financial statement and bank accounts', type: :request 
     get admin_supplier_path(supplier, tab: 'statement')
 
     expect(response).to have_http_status(:ok)
-    expect(panel('statement').at_css('[data-finance-empty-payables] img[src*="saccountspayable"]')).to be_present
+    expect(panel('statement').at_css('[data-finance-empty-payables] svg[data-sidebar-icon="account-payables"]')).to be_present
     expect(panel('statement').at_css('[data-finance-bank-accounts]')).to be_nil
     expect(panel('statement').css('a')).to be_empty
     expect(panel('statement').text).not_to include('Manage payables')

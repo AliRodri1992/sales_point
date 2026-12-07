@@ -51,7 +51,7 @@ RSpec.describe 'Admin::Taxes', type: :request do
   end
 
   it 'keeps filters available after a literal search returns no matches' do
-    organization.taxes.create!(attributes)
+    organization.taxes.create!(attributes.merge(name: 'IVA general'))
     get admin_taxes_path(search: '%')
     document = Nokogiri::HTML(response.body)
     expect(document.at_css('#tax_search')).to be_present
@@ -62,7 +62,7 @@ RSpec.describe 'Admin::Taxes', type: :request do
     expect(trigger.at_css('.products-filters__advanced-symbol svg')).to be_present
     expect(document.at_css('#tax-help-title-filters').text)
       .to eq(I18n.t('admin.catalog_directory.search_filters_title'))
-    expect(document.at_css('.promotion-directory-empty')).to be_present
+    expect(document.at_css('.promotion-directory-empty[data-directory-state="no_matches"]')).to be_present
     expect(document.at_css('#taxes_per_page')).to be_nil
   end
 

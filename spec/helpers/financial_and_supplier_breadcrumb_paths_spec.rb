@@ -73,19 +73,20 @@ RSpec.describe 'Purchase, supplier and finance breadcrumb branches' do
     expect(view.purchase_order_breadcrumb_items.last.fetch(:label)).to eq('PO-CUSTOM')
   end
 
-  it 'renders the receipt detail with purchase order context' do
+  it 'renders the receipt detail under its independent directory' do
     order = double(id: 7, code: 'PO-77', persisted?: true, to_param: '7')
     receipt = double(persisted?: true, purchase_order: order, id: 5)
-    items = check(:goods_receipt_breadcrumb_items, action: 'show', assigns: { 'receipt' => receipt }, count: 4)
+    items = check(:goods_receipt_breadcrumb_items, action: 'show', assigns: { 'receipt' => receipt }, count: 2)
+    expect(items.first.fetch(:path)).to eq(view.admin_goods_receipts_path)
     expect(items.last.fetch(:label)).to eq('#5')
   end
 
   it 'renders receipt new and index paths' do
     order = double(id: 7, code: 'PO-77', persisted?: true, to_param: '7')
-    check(:goods_receipt_breadcrumb_items, action: 'new', assigns: { 'order' => order }, count: 4)
-    check(:goods_receipt_breadcrumb_items, action: 'index', assigns: { 'order' => order }, count: 3)
-    check(:goods_receipt_breadcrumb_items, action: 'create', assigns: { 'order' => order }, count: 3)
-    check(:goods_receipt_breadcrumb_items, action: 'index', count: 3)
+    check(:goods_receipt_breadcrumb_items, action: 'new', assigns: { 'order' => order }, count: 2)
+    check(:goods_receipt_breadcrumb_items, action: 'index', assigns: { 'order' => order }, count: 1)
+    check(:goods_receipt_breadcrumb_items, action: 'create', assigns: { 'order' => order }, count: 2)
+    check(:goods_receipt_breadcrumb_items, action: 'index', count: 1)
   end
 
   BreadcrumbCoverageCases::SUPPLIER_METHODS.each do |method|

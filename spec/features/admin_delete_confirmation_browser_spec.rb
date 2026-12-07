@@ -22,7 +22,7 @@ RSpec.describe 'Delta POS confirmation dialog', type: :feature, js: true do
     contact = create(:contact, contactable: supplier, name: 'Mariana Sales')
     visit admin_supplier_contacts_path(supplier)
 
-    find('article', text: contact.name).find('form[method="post"] button', text: 'Delete').click
+    find('article', text: contact.name).find('form[method="post"] button[aria-label="Delete"]').click
 
     expect(page).to have_css('.swal2-popup.delta-confirm-popup.delta-confirm-danger', visible: true)
     popup = find('.swal2-popup.delta-confirm-popup')
@@ -42,7 +42,7 @@ RSpec.describe 'Delta POS confirmation dialog', type: :feature, js: true do
     contact = create(:contact, contactable: supplier, name: 'Contact to archive')
     visit admin_supplier_contacts_path(supplier)
 
-    find('article', text: contact.name).find('form[method="post"] button', text: 'Delete').click
+    find('article', text: contact.name).find('form[method="post"] button[aria-label="Delete"]').click
     find('.swal2-popup.delta-confirm-popup .delta-confirm-accept').click
 
     # This action redirects to the same URL: checking the path alone does not
@@ -84,7 +84,7 @@ RSpec.describe 'Delta POS confirmation dialog', type: :feature, js: true do
     page.driver.browser.manage.window.resize_to(390, 844)
     visit admin_supplier_contacts_path(supplier)
 
-    find('article', text: contact.name).find('form[method="post"] button', text: 'Delete').click
+    find('article', text: contact.name).find('form[method="post"] button[aria-label="Delete"]').click
     expect(page).to have_css('.swal2-popup.delta-confirm-popup')
 
     # SweetAlert animates its popup; inspect layout once the animation settles.

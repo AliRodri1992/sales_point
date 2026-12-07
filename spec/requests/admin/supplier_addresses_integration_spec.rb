@@ -480,7 +480,7 @@ RSpec.describe 'Supplier address integration', type: :request do
     expect(response).to have_http_status(:ok)
     page = Nokogiri::HTML(response.body)
     empty = page.at_css('[data-address-empty="active"]')
-    expect(empty.at_css('img[src*="saddresses"]')).to be_present
+    expect(empty.at_css('svg[data-sidebar-icon="suppliers"]')).to be_present
     expect(empty.text).to include('No addresses registered yet')
     expect(empty.css('a, button')).to be_empty
     expect(page.at_css('[data-address-statistics]')).to be_nil
@@ -495,7 +495,7 @@ RSpec.describe 'Supplier address integration', type: :request do
 
     page = Nokogiri::HTML(response.body)
     empty = page.at_css('[data-address-empty="deleted"]')
-    expect(empty.at_css('img[src*="saddresses"]')).to be_present
+    expect(empty.at_css('svg[data-sidebar-icon="suppliers"]')).to be_present
     expect(empty.text).to include('No deleted addresses')
     expect(empty.css('a, button')).to be_empty
     expect(page.at_css('[data-address-statistics]')).to be_nil

@@ -382,7 +382,7 @@ RSpec.describe 'Admin users redesigned screens', type: :feature, js: true do
     expect(page).to have_css('#user_email.input-field-error')
     expect(page).to have_css('p[data-server-field-error]', text: /Email/i)
     expect(page).to have_css('#users-identity-title')
-    expect(page.evaluate_script('document.activeElement.id')).to eq('user_email')
+    expect(page).to have_css('#user_email:focus')
   end
   scenario 'deactivates a user in an accessible modal without opening another page' do
     permission = Permission.find_or_create_by!(code: 'users.destroy') do |item|
@@ -400,7 +400,7 @@ RSpec.describe 'Admin users redesigned screens', type: :feature, js: true do
     expect(page).to have_css('textarea[aria-required="true"]')
     click_button 'Confirm deactivation'
     expect(page).to have_css('#users-deactivation-errors', text: /Reason/i)
-    fill_in 'Reason for change (required)', with: 'User access ended'
+    fill_in 'users-deactivation-reason', with: 'User access ended'
     click_button 'Confirm deactivation'
 
     expect(page).to have_no_css('dialog#users-deactivation-modal[open]', visible: :all)

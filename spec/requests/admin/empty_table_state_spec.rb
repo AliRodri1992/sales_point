@@ -20,8 +20,8 @@ RSpec.describe 'Empty catalog directories', type: :request do
       [admin_languages_path(search: missing), '.languages-empty', :languages, '.languages-directory-sort'],
       [admin_promotions_path(search: missing), '.promotion-directory-empty', :promotions,
        '.promotion-directory-sort'],
-      [admin_units_of_measure_path(search: missing), '.catalog-list-empty-state', :units_of_measure,
-       '.catalog-list-mobile-sort'],
+      [admin_units_of_measure_path(search: missing), '.promotion-directory-empty', :units_of_measure,
+       '.promotion-directory-sort'],
       [admin_price_lists_path(search: missing), '.catalog-list-empty-state', :price_lists,
        '.promotion-directory-sort']
     ]
@@ -50,19 +50,16 @@ RSpec.describe 'Empty catalog directories', type: :request do
 
     expect(response).to have_http_status(:ok)
     document = Nokogiri::HTML(response.body)
-    sort = document.at_css('[data-categories-sort-control]')
-    expect(sort).to be_present
-    expect(sort['hidden']).not_to be_nil
-    expect(sort['class']).to include('hidden')
+    expect(document.at_css('.categories-directory .promotion-directory-sort')).to be_nil
     expect(document.at_css('.categories-empty-state svg[data-sidebar-icon="categories"]')).to be_present
     expect(document.at_css('.catalog-list-pagination')).to be_nil
   end
 
   it 'hides the filter panel before a catalog has its first record' do
     cases = [
-      [admin_categories_path, '.categories-filter-panel', '.categories-empty-state'],
+      [admin_categories_path, 'section[aria-labelledby="categories-filter-title"]', '.categories-empty-state'],
       [admin_products_path, '.products-filter-panel', '.catalog-list-empty-state'],
-      [admin_units_of_measure_path, '.catalog-list-filter-panel', '.catalog-list-empty-state'],
+      [admin_units_of_measure_path, '.catalog-list-filter-panel', '.promotion-directory-empty'],
       [admin_promotions_path, '.promotion-directory-filters', '.promotion-directory-empty'],
       [admin_price_lists_path, '.promotion-directory-filters', '.catalog-list-empty-state']
     ]
@@ -82,27 +79,27 @@ RSpec.describe 'Empty catalog directories', type: :request do
     get admin_categories_path(search: missing)
 
     document = Nokogiri::HTML(response.body)
-    expect(document.at_css('.categories-filter-panel')).to be_present
+    expect(document.at_css('section[aria-labelledby="categories-filter-title"]')).to be_present
     expect(document.at_css('.categories-empty-state[data-directory-state="no_matches"]')).to be_present
-    expect(document.at_css('.categories-filter-panel [data-turbo-submits-with]')).to be_present
-    expect(document.at_css('[data-categories-sort-control][hidden]')).to be_present
+    expect(document.at_css('section[aria-labelledby="categories-filter-title"] [data-turbo-submits-with]')).to be_present
+    expect(document.at_css('.categories-directory .promotion-directory-sort')).to be_nil
     expect(document.at_css('.catalog-list-pagination')).to be_nil
   end
 
   it 'adds and removes category filters when the first and last record change through Turbo' do
     get admin_categories_path
-    expect(Nokogiri::HTML(response.body).at_css('#categories_filters .categories-filter-panel')).to be_nil
+    expect(Nokogiri::HTML(response.body).at_css('#categories_filters section[aria-labelledby="categories-filter-title"]')).to be_nil
 
     post admin_categories_path(format: :turbo_stream),
          params: { category: { name: 'First category', code: 'first_category' } }
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include('target="categories_filters"', 'categories-filter-panel')
+    expect(response.body).to include('target="categories_filters"', 'categories-filter-title')
 
     category = organization.categories.find_by!(code: 'first_category')
     delete admin_category_path(category, format: :turbo_stream)
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('target="categories_filters"')
-    expect(response.body).not_to include('categories-filter-panel')
+    expect(response.body).not_to include('categories-filter-title')
   end
 
   it 'distinguishes initial inventory from an unsuccessful search' do
