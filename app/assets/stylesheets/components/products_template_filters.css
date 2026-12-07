@@ -130,6 +130,7 @@
 }
 .delta-advanced-filter-trigger .products-filters__advanced-symbol svg { width: 17px; height: 17px; }
 .delta-advanced-filter-trigger .products-filters__advanced-title { font-size: 12px; font-weight: 700; }
+.delta-advanced-filter-trigger .products-filters__advanced-count[hidden] { display: none; }
 .delta-advanced-filter-trigger .products-filters__advanced-count {
   min-width: 20px;
   min-height: 20px;

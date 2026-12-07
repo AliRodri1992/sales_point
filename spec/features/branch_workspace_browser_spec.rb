@@ -123,6 +123,9 @@ RSpec.describe 'Branch workspace interactions', type: :feature, js: true do
   scenario 'renders advanced filters and branch forms without mobile overflow and preserves validation values' do
     page.current_window.resize_to(390, 844)
     visit admin_branches_path
+    expect(page).to have_css('.promotion-filter-heading h2', text: 'Search filters', exact_text: true)
+    expect(page).to have_css('summary.delta-advanced-filter-trigger .products-filters__advanced-symbol svg')
+    expect(page).to have_css('#branch-advanced-count[hidden]', visible: :all)
     find('.branch-advanced summary').click
     choose_branch_filter('branch-filter-contact', 'Without email')
     expect(page).to have_css('#branch-filter-badges [data-filter-key="contact"]'), -> { branch_browser_state }

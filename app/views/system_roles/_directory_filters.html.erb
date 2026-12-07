@@ -1,10 +1,10 @@
 <% d = 'admin.system_roles.directory' %>
 <% criteria = { 'search' => @role_search.presence, 'role_type' => @role_type, 'status' => @role_status }.compact %>
 <%= form_with url: system_roles_path, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search',
-              aria: { label: t("#{d}.filters.title") }, data: { system_role_directory_target: 'filterForm' } do %>
+              aria: { label: t('admin.catalog_directory.search_filters_title') }, data: { system_role_directory_target: 'filterForm' } do %>
   <div class="promotion-filter-heading">
-    <h2 id="role-directory-filters-heading"><%= t("#{d}.filters.title") %></h2>
-    <%= render 'system_roles/directory_help', section: 'filters', title: t("#{d}.filters.title") %>
+    <h2 id="role-directory-filters-heading"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+    <%= render 'system_roles/directory_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %>
   </div>
   <%= hidden_field_tag :filter, 'archived' if @archived %>
   <%= hidden_field_tag :sort, @role_sort, id: nil %>
@@ -25,10 +25,9 @@
                        id: 'role_type', data: { action: 'change->system-role-directory#submitFilters' } %>
       </div>
     </div>
-    <%= tag.details class: 'promotion-directory-advanced', open: @role_status.present? do %>
-      <summary class="promotion-advanced-summary catalog-button" aria-controls="role-advanced-fields">
-        <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.catalog_design.advanced_filters') %>
-        <% if @role_status.present? %><span class="promotion-advanced-count">1</span><% end %>
+    <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: @role_status.present? do %>
+      <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="role-advanced-fields">
+        <%= render 'admin/shared/advanced_filter_trigger', count: (@role_status.present? ? 1 : 0), legacy_count_class: 'promotion-advanced-count' %>
       </summary>
     <% end %>
     <%= catalog_filter_button type: :submit, name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
@@ -45,7 +44,7 @@
     </div>
   </div>
   <% if criteria.any? %>
-    <nav class="promotion-filter-chips" aria-label="<%= t("#{d}.filters.title") %>">
+    <nav class="promotion-filter-chips" aria-label="<%= t('admin.catalog_directory.search_filters_title') %>">
       <% criteria.each do |key, value| %>
         <% label = key == 'status' ? t('admin.system_roles.new.fields.status') : t("#{d}.roles.#{key == 'search' ? 'search_chip' : 'type_chip'}") %>
         <% display = key == 'status' ? t("admin.system_roles.statuses.#{value}") : key == 'role_type' ? t("#{d}.filters.#{value}") : value %>

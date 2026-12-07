@@ -388,3 +388,7 @@ Política: [Estándar modular](../module-quality-standard.md) · [Plantilla ampl
 ### Ajuste puntual de tarjetas
 
 - **IMPLEMENTADO, PENDIENTE DE CI:** la acción de las tarjetas del directorio conserva únicamente el texto traducido «Administrar permisos» o «Ver permisos» según Pundit, sin botón SVG adicional. Se mantiene la tarjeta como enlace único, su destino y el foco accesible. Regresión incorporada en el spec del directorio. No se cambia el estándar visual de las acciones de tablas de otros módulos.
+
+### Homologación del encabezado y botón de filtros — 2026-12-07
+
+Base `1cde1cf3cfcc44b67103532d2ba144606d78f55a`, rama `feature/fixes`. Se reutilizan la clave `admin.catalog_directory.search_filters_title` (es/en/ko), el parcial compartido `admin/shared/advanced_filter_trigger` y las reglas visuales de Productos. Se mantienen condiciones de apertura, contadores, identificadores ARIA, título de Deltín, campos, consultas GET/Turbo, permisos y lógica existente. Sucursales conserva el identificador del contador incluso oculto y evita sobrescrituras CSS del botón; Impuestos admite título explícito en la ayuda sin afectar las otras secciones. Se amplían regresiones existentes del módulo. Inspección estructural realizada; RSpec, RuboCop, CI y aceptación visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.

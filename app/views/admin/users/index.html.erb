@@ -49,13 +49,13 @@
   <% if catalog_filters_visible? %>
 <section class="promotion-directory-workspace" aria-labelledby="users-filters-title">
     <%= form_with url: admin_users_path, method: :get, role: 'search',
-                  aria: { label: t('admin.users.ui.filters_title') },
+                  aria: { label: t('admin.catalog_directory.search_filters_title') },
                   data: { controller: 'users-filters', turbo_frame: '_top',
                           action: 'input->users-filters#searchChanged change->users-filters#filterChanged' },
                   class: 'catalog-card promotion-directory-filters' do %>
       <div class="promotion-filter-heading">
-        <h2 id="users-filters-title"><%= t('admin.users.ui.filters_title') %></h2>
-        <%= render 'admin/users/section_help', section: 'filters', title: t('admin.users.ui.filters_title') %>
+        <h2 id="users-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+        <%= render 'admin/users/section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %>
       </div>
       <%= hidden_field_tag :sort, params[:sort] if Admin::UsersController::SORTABLE_COLUMNS.include?(params[:sort]) %>
       <%= hidden_field_tag :direction, params[:direction] if Admin::UsersController::SORT_DIRECTIONS.include?(params[:direction]) %>
@@ -79,11 +79,9 @@
                   id: 'users-filter-status' %>
           </div>
         </div>
-        <%= tag.details class: 'promotion-directory-advanced', open: advanced_user_filters.positive? do %>
-          <summary class="promotion-advanced-summary catalog-button" aria-controls="users-advanced-fields">
-            <%= delta_icon('funnel', class: 'size-4') %>
-            <%= t('admin.catalog_design.advanced_filters') %>
-            <% if advanced_user_filters.positive? %><span class="promotion-advanced-count"><%= advanced_user_filters %></span><% end %>
+        <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: advanced_user_filters.positive? do %>
+          <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="users-advanced-fields">
+            <%= render 'admin/shared/advanced_filter_trigger', count: advanced_user_filters, legacy_count_class: 'promotion-advanced-count' %>
           </summary>
         <% end %>
         <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
@@ -120,7 +118,7 @@
         </div>
       </div>
       <% if active_user_filters.any? %>
-        <nav id="users-active-filters" class="promotion-filter-chips" aria-label="<%= t('admin.users.ui.filters_title') %>">
+        <nav id="users-active-filters" class="promotion-filter-chips" aria-label="<%= t('admin.catalog_directory.search_filters_title') %>">
           <% active_user_filters.each do |field| %>
             <% label, display = case field
                when :q then [t('admin.users.ui.search_label'), params[:q]]

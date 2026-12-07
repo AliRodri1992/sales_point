@@ -1,10 +1,10 @@
 <% advanced_count = @branch_filters.except('search', 'status').values.count(&:present?) %>
 <%= form_with url: admin_branches_path, method: :get, class: 'branch-filters catalog-card promotion-directory-filters',
-              role: :search, aria: { label: t('admin.branch_workspace.directory_filters') },
+              role: :search, aria: { label: t('admin.catalog_directory.search_filters_title') },
               data: { branch_directory_target: 'form', action: 'submit->branch-directory#submit' } do %>
   <div class="promotion-filter-heading">
-    <h2><%= t('admin.branch_workspace.directory_filters') %></h2>
-    <%= render 'directory_help', section: 'filters', title: t('admin.branch_workspace.directory_filters') %>
+    <h2><%= t('admin.catalog_directory.search_filters_title') %></h2>
+    <%= render 'directory_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %>
   </div>
   <% branch_directory_parameters.slice("sort", "direction", "per_page").each do |key, value| %>
     <%= hidden_field_tag key, value, id: nil %>
@@ -24,10 +24,9 @@
         <%= select_tag :status, options_for_select([[t('admin.catalog_design.all_statuses'), ''], *%w[preparing active suspended closed].map { |value| [t("admin.branch_lifecycle.statuses.#{value}"), value] }], @branch_filters['status']), id: 'branch-filter-status', data: { action: 'change->branch-directory#change' } %>
       </div>
     </div>
-    <%= tag.details class: 'branch-advanced-toggle promotion-directory-advanced branch-advanced', open: advanced_count.positive? do %>
-      <summary class="promotion-advanced-summary catalog-button" aria-controls="branch-advanced-fields">
-        <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.branch_workspace.advanced') %>
-        <span id="branch-advanced-count" class="promotion-advanced-count" <%= "hidden" if advanced_count.zero? %>><%= advanced_count %></span>
+    <%= tag.details class: 'branch-advanced-toggle promotion-directory-advanced branch-advanced delta-advanced-filter', open: advanced_count.positive? do %>
+      <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="branch-advanced-fields">
+        <%= render 'admin/shared/advanced_filter_trigger', count: advanced_count, legacy_count_class: 'promotion-advanced-count', count_id: 'branch-advanced-count' %>
       </summary>
     <% end %>
     <%= catalog_filter_button type: :submit, name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>

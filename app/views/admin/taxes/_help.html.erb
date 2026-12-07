@@ -1,4 +1,4 @@
-<% title = tax_text("help.#{section}.title") %>
+<% title = local_assigns.fetch(:title) { tax_text("help.#{section}.title") } %>
 <div class="promotion-help" data-controller="promotion-help" data-action="keydown.esc->promotion-help#escape click@document->promotion-help#outside">
   <button type="button" class="promotion-help-trigger" data-section-help-trigger data-promotion-help-target="trigger"
           data-action="promotion-help#toggle" aria-label="<%= title %>" aria-expanded="false"

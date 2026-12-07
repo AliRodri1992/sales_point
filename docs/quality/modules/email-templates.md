@@ -272,3 +272,7 @@
 
 - **IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN:** retirar Actualización únicamente de la tabla del catálogo y exponer como iconos directos las operaciones del menú de tres puntos. Conservar la autorización Pundit, los métodos HTTP, confirmaciones, etiquetas es/en/ko y filtros/ordenamiento por fecha de actualización. Se reutiliza el contrato de acciones de Promociones.
 - Actualizadas las regresiones de solicitud y navegador móvil. No se dispone de checkout Rails ni navegador conectado para ejecutar RSpec/RuboCop localmente; verificar CI especializado y ancho de las filas en móvil.
+
+### Homologación del encabezado y botón de filtros — 2026-12-07
+
+Base `1cde1cf3cfcc44b67103532d2ba144606d78f55a`, rama `feature/fixes`. Se reutilizan la clave `admin.catalog_directory.search_filters_title` (es/en/ko), el parcial compartido `admin/shared/advanced_filter_trigger` y las reglas visuales de Productos. Se mantienen condiciones de apertura, contadores, identificadores ARIA, título de Deltín, campos, consultas GET/Turbo, permisos y lógica existente. Sucursales conserva el identificador del contador incluso oculto y evita sobrescrituras CSS del botón; Impuestos admite título explícito en la ayuda sin afectar las otras secciones. Se amplían regresiones existentes del módulo. Inspección estructural realizada; RSpec, RuboCop, CI y aceptación visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.

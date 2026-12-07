@@ -2,6 +2,7 @@
   <%= delta_icon('adjustments-horizontal', class: 'size-5') %>
 </span>
 <span class="products-filters__advanced-title"><%= t('admin.catalog_design.advanced_filters') %></span>
-<% if count.positive? %>
-  <span class="<%= ['products-filters__advanced-count', local_assigns[:legacy_count_class]].compact.join(' ') %>"><%= count %></span>
+<% count_id = local_assigns[:count_id] %>
+<% if count.positive? || count_id.present? %>
+  <%= tag.span count, id: count_id, class: ['products-filters__advanced-count', local_assigns[:legacy_count_class]].compact.join(' '), hidden: count.zero? %>
 <% end %>

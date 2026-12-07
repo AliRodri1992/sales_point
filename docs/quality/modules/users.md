@@ -223,3 +223,7 @@ ni la autorización 403 de restauración para Administrador. El posible
 desempate insuficiente de columnas con valores repetidos conserva estado de
 riesgo no reproducido; solo se corregirá con evidencia de duplicación u omisión
 de IDs en páginas consecutivas.
+
+### Homologación del encabezado y botón de filtros — 2026-12-07
+
+Base `1cde1cf3cfcc44b67103532d2ba144606d78f55a`, rama `feature/fixes`. Se reutilizan la clave `admin.catalog_directory.search_filters_title` (es/en/ko), el parcial compartido `admin/shared/advanced_filter_trigger` y las reglas visuales de Productos. Se mantienen condiciones de apertura, contadores, identificadores ARIA, título de Deltín, campos, consultas GET/Turbo, permisos y lógica existente. Sucursales conserva el identificador del contador incluso oculto y evita sobrescrituras CSS del botón; Impuestos admite título explícito en la ayuda sin afectar las otras secciones. Se amplían regresiones existentes del módulo. Inspección estructural realizada; RSpec, RuboCop, CI y aceptación visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.

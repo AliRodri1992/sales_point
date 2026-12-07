@@ -34,3 +34,7 @@ Base `be1877b2`. El formulario separa identificación y cálculo de disponibilid
 ### TAXES-004 · Distribución y código automático
 
 Base `b7ad6dad`. Identificación y Cálculo ocupan filas completas. Vigencia y Referencia fiscal comparten la última fila en escritorio y se apilan en pantallas estrechas. El icono común representa un recibo con porcentaje. El alta asigna un consecutivo IMP por organización dentro de la transacción de inserción, contando también los registros retirados. Editar mantiene el código histórico.
+
+### Homologación del encabezado y botón de filtros — 2026-12-07
+
+Base `1cde1cf3cfcc44b67103532d2ba144606d78f55a`, rama `feature/fixes`. Se reutilizan la clave `admin.catalog_directory.search_filters_title` (es/en/ko), el parcial compartido `admin/shared/advanced_filter_trigger` y las reglas visuales de Productos. Se mantienen condiciones de apertura, contadores, identificadores ARIA, título de Deltín, campos, consultas GET/Turbo, permisos y lógica existente. Sucursales conserva el identificador del contador incluso oculto y evita sobrescrituras CSS del botón; Impuestos admite título explícito en la ayuda sin afectar las otras secciones. Se amplían regresiones existentes del módulo. Inspección estructural realizada; RSpec, RuboCop, CI y aceptación visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.

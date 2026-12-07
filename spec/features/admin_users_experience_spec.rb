@@ -30,6 +30,8 @@ RSpec.describe 'Admin users redesigned screens', type: :feature, js: true do
     visit admin_users_path
 
     expect(page).to have_css('#users-filter-search')
+    expect(page).to have_css('#users-filters-title', text: 'Search filters', exact_text: true)
+    expect(page).to have_css('summary.delta-advanced-filter-trigger .products-filters__advanced-symbol svg')
     expect(page).to have_css('section[aria-labelledby="users-results-title"]')
     expect(page).to have_css('article[data-skeleton-record]', minimum: 1)
     expect(page).to have_css('a[aria-label="View"]', minimum: 1)

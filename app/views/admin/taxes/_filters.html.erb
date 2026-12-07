@@ -1,8 +1,8 @@
 <% filters = tax_filters %>
 <% chips = filters.slice(*TaxesQuery::FILTERS.map(&:to_sym)) %>
 <% advanced_count = chips.except(:search, :status).size %>
-<%= form_with url: admin_taxes_path, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search', aria: { label: tax_text('filters') } do %>
-  <div class="promotion-filter-heading"><h2><%= tax_text('filters') %></h2><%= render 'help', section: 'filters' %></div>
+<%= form_with url: admin_taxes_path, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search', aria: { label: t('admin.catalog_directory.search_filters_title') } do %>
+  <div class="promotion-filter-heading"><h2><%= t('admin.catalog_directory.search_filters_title') %></h2><%= render 'help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %></div>
   <% %i[sort direction per_page].each do |key| %><%= hidden_field_tag key, filters[key] if filters[key].present? %><% end %>
   <div class="promotion-filter-grid">
     <div class="catalog-field promotion-filter-search">
@@ -18,10 +18,9 @@
         <%= select_tag :status, options_for_select(tax_options(:status), filters[:status]), id: 'tax_status_filter', include_blank: tax_text('all') %>
       </div>
     </div>
-    <%= tag.details class: 'promotion-directory-advanced', open: advanced_count.positive? do %>
-      <summary class="promotion-advanced-summary catalog-button" aria-controls="tax-advanced-fields">
-        <%= promotion_icon('filter', class: 'size-4') %><%= tax_text('advanced') %>
-        <% if advanced_count.positive? %><span class="promotion-advanced-count"><%= advanced_count %></span><% end %>
+    <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: advanced_count.positive? do %>
+      <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="tax-advanced-fields">
+        <%= render 'admin/shared/advanced_filter_trigger', count: advanced_count, legacy_count_class: 'promotion-advanced-count' %>
       </summary>
     <% end %>
     <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>

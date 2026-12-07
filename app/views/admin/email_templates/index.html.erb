@@ -30,14 +30,14 @@
     <% advanced_count = advanced_keys.count { |key| params[key].present? } %>
     <section class="catalog-card promotion-directory-filters" aria-labelledby="email-template-filter-title">
       <div class="promotion-filter-heading">
-        <h2 id="email-template-filter-title"><%= t('admin.email_templates.filters_title') %></h2>
-        <%= render 'admin/email_templates/section_help', section: 'directory_filters', title: t('admin.email_templates.filters_title') %>
+        <h2 id="email-template-filter-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+        <%= render 'admin/email_templates/section_help', section: 'directory_filters', title: t('admin.catalog_directory.search_filters_title') %>
       </div>
       <%= form_with url: admin_email_templates_path, method: :get,
                     data: { controller: 'email-template-filters', turbo_frame: 'email_templates_list',
                             turbo_action: 'advance',
                             action: 'input->email-template-filters#search change->email-template-filters#change' },
-                    role: 'search', aria: { label: t('admin.email_templates.filters_title') } do |f| %>
+                    role: 'search', aria: { label: t('admin.catalog_directory.search_filters_title') } do |f| %>
         <%= hidden_field_tag :sort, params[:sort] if params[:sort].present? %>
         <%= hidden_field_tag :direction, params[:direction] if params[:direction].present? %>
         <%= hidden_field_tag :per_page, params[:per_page] if params[:per_page].present? %>
@@ -58,11 +58,9 @@
                            { selected: params[:status] } %>
             </div>
           </div>
-          <details class="promotion-directory-advanced" <%= 'open' if advanced_count.positive? || @filter_errors.present? %>>
-            <summary class="promotion-advanced-summary catalog-button" aria-controls="email-template-advanced-fields">
-              <%= promotion_icon('filter', class: 'size-4') %>
-              <%= t('admin.email_templates.advanced_filters') %>
-              <% if advanced_count.positive? %><span class="promotion-advanced-count"><%= advanced_count %></span><% end %>
+          <details class="promotion-directory-advanced delta-advanced-filter" <%= 'open' if advanced_count.positive? || @filter_errors.present? %>>
+            <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="email-template-advanced-fields">
+              <%= render 'admin/shared/advanced_filter_trigger', count: advanced_count, legacy_count_class: 'promotion-advanced-count' %>
             </summary>
           </details>
           <%= catalog_filter_button type: 'submit', class: 'catalog-button catalog-button-primary promotion-filter-submit',

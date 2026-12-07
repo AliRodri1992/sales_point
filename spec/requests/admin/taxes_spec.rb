@@ -55,6 +55,12 @@ RSpec.describe 'Admin::Taxes', type: :request do
     get admin_taxes_path(search: '%')
     document = Nokogiri::HTML(response.body)
     expect(document.at_css('#tax_search')).to be_present
+    expect(document.at_css('.promotion-filter-heading h2').text).to eq(
+      I18n.t('admin.catalog_directory.search_filters_title')
+    )
+    trigger = document.at_css('summary.delta-advanced-filter-trigger[aria-controls="tax-advanced-fields"]')
+    expect(trigger.at_css('.products-filters__advanced-symbol svg')).to be_present
+    expect(document.at_css('#tax-help-title-filters').text).to eq(I18n.t('admin.catalog_directory.search_filters_title'))
     expect(document.at_css('.promotion-directory-empty')).to be_present
     expect(document.at_css('#taxes_per_page')).to be_nil
   end

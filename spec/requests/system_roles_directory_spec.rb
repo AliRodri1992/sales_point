@@ -20,7 +20,11 @@ RSpec.describe 'System roles directory redesign', type: :request do
 
     page = Nokogiri::HTML(response.body)
     expect(response).to have_http_status(:ok)
-    expect(page.at_css('#role-directory-filters-heading')).to be_present
+    expect(page.at_css('#role-directory-filters-heading').text).to eq(
+      I18n.t('admin.catalog_directory.search_filters_title', locale: :en)
+    )
+    trigger = page.at_css('summary.delta-advanced-filter-trigger[aria-controls="role-advanced-fields"]')
+    expect(trigger.at_css('.products-filters__advanced-symbol svg')).to be_present
     expect(page.at_css('#role-directory-results-heading')).to be_present
     card = page.at_css("[data-role-card][href='#{system_role_path(cashier)}']")
     expect(card).to be_present
