@@ -83,6 +83,18 @@ RSpec.describe CatalogPolicy do
       expect(allowed_actions).to be_empty
     end
 
+    it 'does not inherit administrator status from a different selected organization' do
+      other = create(:organization)
+      create(:organization_membership, organization: other, user: actor)
+      admin_role = create(:system_role, :system, code: 'administrator')
+      create(:user_role, organization: other, user: actor, system_role: admin_role)
+
+      CurrentOrganizationAccess.set(organization: other, enforce_tenant: true) do
+        access = Users::AdministrationAccess.new(actor:, organization:)
+        expect(access.company?(:index)).to be(false)
+      end
+    end
+
     it 'does not reuse global grants in another organization' do
       grant('users.access', 'users.index')
       CurrentOrganizationAccess.set(organization: create(:organization), enforce_tenant: true) do

@@ -27,7 +27,8 @@ RSpec.describe UserPermissionsHelper, type: :helper do
     role = create(:system_role, :system, code: 'administrator')
     create(:user_role, user: actor, organization:, system_role: role)
     expect(helper.allowed_user_transitions(user, organization:)).to be_empty
-    permission = Permission.find_by(code: 'users.unblock') || create(:permission, code: 'users.unblock', status: :active)
+    permission = Permission.find_by(code: 'users.unblock') ||
+                 create(:permission, code: 'users.unblock', status: :active)
     create(:system_role_permission, system_role: role, permission:)
     expect(helper.allowed_user_transitions(user, organization:)).to eq(['active'])
   end

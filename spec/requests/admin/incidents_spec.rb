@@ -19,8 +19,14 @@ RSpec.describe 'Incident reporting', type: :request do
     incident = Incident.find_by!(reporter: user)
     expect(incident.folio).to match(/\AInc\d{18}\z/)
     expect(incident.blocks_operation).to be_nil
-    get response.parsed_body.fetch('url')
+    detail_url = response.parsed_body.fetch('url')
+    get detail_url
     expect(response).to have_http_status(:ok)
+    document = Nokogiri::HTML(response.body)
+    message = I18n.t('incidents.created', locale: document.at_css('html')['lang'])
+    expect(document.at_css('turbo-frame#flash').text).to include(message)
+    get detail_url
+    expect(response.body).not_to include(message)
   end
 
   it 'returns the original folio when a browser retries a submission' do

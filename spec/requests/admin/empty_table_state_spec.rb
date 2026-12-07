@@ -81,14 +81,16 @@ RSpec.describe 'Empty catalog directories', type: :request do
     document = Nokogiri::HTML(response.body)
     expect(document.at_css('section[aria-labelledby="categories-filter-title"]')).to be_present
     expect(document.at_css('.categories-empty-state[data-directory-state="no_matches"]')).to be_present
-    expect(document.at_css('section[aria-labelledby="categories-filter-title"] [data-turbo-submits-with]')).to be_present
+    filter = document.at_css('section[aria-labelledby="categories-filter-title"]')
+    expect(filter.at_css('[data-turbo-submits-with]')).to be_present
     expect(document.at_css('.categories-directory .promotion-directory-sort')).to be_nil
     expect(document.at_css('.catalog-list-pagination')).to be_nil
   end
 
   it 'adds and removes category filters when the first and last record change through Turbo' do
     get admin_categories_path
-    expect(Nokogiri::HTML(response.body).at_css('#categories_filters section[aria-labelledby="categories-filter-title"]')).to be_nil
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('#categories_filters section[aria-labelledby="categories-filter-title"]')).to be_nil
 
     post admin_categories_path(format: :turbo_stream),
          params: { category: { name: 'First category', code: 'first_category' } }

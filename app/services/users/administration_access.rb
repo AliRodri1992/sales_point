@@ -80,7 +80,7 @@ module Users
     end
 
     def administrator?
-      @actor.admin?
+      @actor.organization_role?(SystemRole::ADMINISTRATIVE_CODES, organization:)
     end
 
     def global_codes
