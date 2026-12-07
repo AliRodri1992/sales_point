@@ -8,7 +8,8 @@ module TranslationBackups
 
     def initialize(language)
       @catalog = Catalog.new(language.code)
-      @stored = language.translates.pluck(:key, :value, :yaml_value, :yaml_digest).to_h do |key, value, baseline, digest|
+      entries = language.translates.pluck(:key, :value, :yaml_value, :yaml_digest)
+      @stored = entries.to_h do |key, value, baseline, digest|
         [key, [value, baseline, digest]]
       end
     end

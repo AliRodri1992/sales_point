@@ -24,8 +24,8 @@ For custom fetch clients, dispatch `skeleton:begin` and `skeleton:end`
 on `document`, with matching `region` and `requestId` values. Only the
 most recently started request can end the loading state.
 
-Currently integrated in seven asynchronous catalogs: suppliers, products,
-categories, languages, branches, users and clients. Supplier contact and
+The established asynchronous catalogs include suppliers, products,
+categories, languages, branches, users, clients, units of measure and email templates. Supplier contact and
 address pages also use card-shaped skeletons on cold pagination and preserve
 previous records during filter requests. Document grids likewise show a card
 skeleton only when filtering a currently empty results region.
@@ -38,6 +38,30 @@ skeletons on genuine GET requests; detail links and document mutations target
 `_top`. The admin Deltín loader covers mutations inside the purchasing loading
 scope, not frame refreshes. Server-rendered related-document sections do not
 introduce artificial loading.
+
+## Shared administrative catalog contract
+
+Use the layout partial `admin/shared/async_loading_frame` with a unique stable
+`frame_id`, the appropriate skeleton variant and the canonical directory path.
+The `catalog-frame` controller routes only same-origin, same-directory HTML
+GET requests into that frame. Explicitly target filter and sort forms; do not
+intercept downloads, mutation requests, nested modal frames or modified clicks.
+Keep the region wrapper stable so that status, recovery and focus handling
+survive a partial refresh. The browser URL must reflect applied filters.
+
+Adopted in Promotions, Price lists, Taxes, Roles, the inventory overview and
+branch inventory, Demo requests, Incidents, Accounts payable, Supplier
+invoices, Supplier payments and Supplier credit notes. Existing catalogs keep
+their specialized Turbo Stream, modal and live-search mechanisms; do not
+replace a working specialized protocol merely to standardize markup.
+
+Use the global Deltín loader for full-page navigation and non-GET business
+operations within the administrative loading scope. Custom fetch mutations
+(e.g. incident submission) dispatch `admin:action-loading` explicitly and
+clear it on failure. Local refreshes must not activate the global overlay;
+downloads and client-only interactions do not activate it. A delayed indicator
+is not a confirmation of success. Keep help contextual and translated in
+Spanish, English and Korean.
 
 ## When NOT to add one
 

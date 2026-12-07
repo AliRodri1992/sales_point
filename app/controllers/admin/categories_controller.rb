@@ -74,19 +74,25 @@ module Admin
     end
 
     def filter_scope(scope)
-      if params[:search].present?
-        q = "%#{Category.sanitize_sql_like(params[:search].to_s.strip.first(100))}%"
-        scope = scope.where('name ILIKE :q OR code ILIKE :q', q:)
-      end
-
-      if params[:code].present?
-        code = "%#{Category.sanitize_sql_like(params[:code].to_s.strip.first(20))}%"
-        scope = scope.where('code ILIKE ?', code)
-      end
-
+      scope = filter_text(scope)
       return scope unless Category.statuses.key?(params[:status].to_s)
 
       scope.where(status: params[:status])
+    end
+
+    def filter_text(scope)
+      scope = filter_search(scope)
+      return scope if params[:code].blank?
+
+      code = "%#{Category.sanitize_sql_like(params[:code].to_s.strip.first(20))}%"
+      scope.where('code ILIKE ?', code)
+    end
+
+    def filter_search(scope)
+      return scope if params[:search].blank?
+
+      q = "%#{Category.sanitize_sql_like(params[:search].to_s.strip.first(100))}%"
+      scope.where('name ILIKE :q OR code ILIKE :q', q:)
     end
 
     def apply_sorting(scope)

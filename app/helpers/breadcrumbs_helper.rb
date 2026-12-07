@@ -57,7 +57,9 @@ module BreadcrumbsHelper
   end
 
   def language_breadcrumb_items
-    return [{ label: t('admin.breadcrumbs.languages') }] unless %w[translations translation_backups].include?(action_name)
+    unless %w[translations translation_backups].include?(action_name)
+      return [{ label: t('admin.breadcrumbs.languages') }]
+    end
 
     language = controller.view_assigns['language']
     [{ label: t('admin.breadcrumbs.languages'), path: admin_languages_path },

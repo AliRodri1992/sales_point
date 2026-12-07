@@ -27,11 +27,13 @@ RSpec.describe 'Promotions-style actions across directories', type: :request do
     expect(actions['class']).to include('catalog-list-row-actions')
     controls = actions.css('a.delta-table-action, button.delta-table-action')
     expect(controls).not_to be_empty
-    controls.each do |control|
-      expect(control['aria-label']).to be_present
-      expect(control.at_css('svg')).to be_present
-      expect(control['data-tooltip'].presence || control['title'].presence).to be_present
-    end
+    controls.each { |control| expect_accessible_control(control) }
+  end
+
+  def expect_accessible_control(control)
+    expect(control['aria-label']).to be_present
+    expect(control.at_css('svg')).to be_present
+    expect(control['data-tooltip'].presence || control['title'].presence).to be_present
   end
 
   it 'reuses the same icon action component across catalog tables' do
