@@ -32,6 +32,7 @@ export default class extends Controller {
         link.hasAttribute("download") || link.dataset.turboMethod ||
         (link.target && link.target !== "_self") || !this.sameDirectory(link.href)) return
     link.dataset.turboFrame = this.element.id
+    link.dataset.turboAction = 'advance'
   }
 
   routeForm(event) {
@@ -47,5 +48,6 @@ export default class extends Controller {
     if (method.toLowerCase() !== "get" || (target && target !== "_self") ||
         !this.sameDirectory(action)) return
     form.dataset.turboFrame = this.element.id
+    form.dataset.turboAction = 'advance'
   }
 }

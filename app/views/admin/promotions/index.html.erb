@@ -44,7 +44,7 @@
                  container_class: 'promotion-directory-empty', icon_class: 'promotion-directory-empty-icon',
                  empty_title: campaign_text('directory.initial_empty_title'), empty_hint: campaign_text('directory.initial_empty_hint'),
                  filtered_title: campaign_text('directory.empty_title'), filtered_hint: campaign_text('directory.empty_hint'),
-                 clear_label: campaign_text('directory.clear_filters'), clear_path: admin_promotions_path(campaign_filters.slice(:sort, :direction, :per_page)),
+                 clear_label: campaign_text('directory.clear_filters'), clear_data: { turbo_frame: 'promotions_list' }, clear_path: admin_promotions_path(campaign_filters.slice(:sort, :direction, :per_page)),
                  create_label: campaign_text('new'), create_path: (new_admin_promotion_path if policy(Promotion).create?) %>
     <% end %>
     <% if catalog_results_visible? %>

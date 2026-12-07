@@ -35,6 +35,7 @@ test("only same-origin HTML directory navigation is routed", () => {
   const link = element()
   click(link)
   assert.equal(link.dataset.turboFrame, "promotions_list")
+  assert.equal(link.dataset.turboAction, "advance")
   for (const href of ["/admin/promotions/1", "/admin/promotions/new", "/admin/promotions?format=csv",
     "/admin/promotions#filters", "https://other.example/admin/promotions"]) {
     const candidate = element({ href })
@@ -68,6 +69,7 @@ test("only read-only forms are scoped; writes and method overrides remain untouc
   const filter = element()
   submit(filter)
   assert.equal(filter.dataset.turboFrame, "promotions_list")
+  assert.equal(filter.dataset.turboAction, "advance")
   for (const form of [element({ method: "post" }), element({ querySelector: () => ({}) }),
     element({ action: "/admin/promotions/1" })]) {
     submit(form)

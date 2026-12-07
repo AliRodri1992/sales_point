@@ -2,7 +2,7 @@
 <% selected_labels = { 'product_id' => @selected_product&.name, 'category_id' => @selected_category&.name } %>
 <% chips = filters.slice(*PromotionsHelper::CAMPAIGN_FILTERS) %>
 <% advanced_count = chips.except(:search, :status).size %>
-<%= form_with url: admin_promotions_path, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search', data: { turbo_frame: 'promotions_list' }, aria: { label: t('admin.catalog_directory.search_filters_title') } do %>
+<%= form_with url: admin_promotions_path, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search', data: { turbo_frame: 'promotions_list', turbo_action: 'advance' }, aria: { label: t('admin.catalog_directory.search_filters_title') } do %>
   <div class="promotion-filter-heading">
     <h2><%= t('admin.catalog_directory.search_filters_title') %></h2>
     <%= render 'section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %>
@@ -64,12 +64,12 @@
       <% chips.each do |field, value| %>
         <% display = campaign_filter_value(field, value, selected_labels) || campaign_text('unavailable') %>
         <% label = campaign_text("directory.chips.#{field}") %>
-        <%= link_to admin_promotions_path(filters.except(field)), class: 'promotion-filter-chip',
+        <%= link_to admin_promotions_path(filters.except(field)), class: 'promotion-filter-chip', data: { turbo_frame: 'promotions_list' },
                     aria: { label: campaign_text('remove_filter', field: label, value: display) } do %>
           <span><%= label %>: <%= display %></span><%= promotion_icon('x', class: 'size-3') %>
         <% end %>
       <% end %>
-      <%= link_to campaign_text('directory.clear_all'), admin_promotions_path(filters.slice(:sort, :direction, :per_page)), class: 'promotion-filter-clear' %>
+      <%= link_to campaign_text('directory.clear_all'), admin_promotions_path(filters.slice(:sort, :direction, :per_page)), class: 'promotion-filter-clear', data: { turbo_frame: 'promotions_list' } %>
     </nav>
   <% end %>
 <% end %>

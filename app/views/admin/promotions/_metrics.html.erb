@@ -4,7 +4,7 @@
     <% options = options.merge(status: state) unless state == 'total' %>
     <% selected = state != 'total' && campaign_filters[:status] == state %>
     <%= link_to admin_promotions_path(options), class: "promotion-metric delta-kpi-hover promotion-metric--#{state}",
-                data: { campaign_metric: state }, aria: { current: selected ? 'true' : nil } do %>
+                data: { campaign_metric: state, turbo_frame: 'promotions_list', turbo_action: 'advance' }, aria: { current: selected ? 'true' : nil } do %>
       <span class="min-w-0">
         <span class="promotion-metric-label"><%= campaign_text("metrics.#{state}") %></span>
         <strong><%= number_with_delimiter(@promotion_metrics.fetch(state)) %></strong>

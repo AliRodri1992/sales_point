@@ -148,7 +148,7 @@ RSpec.describe 'Promotion campaigns', type: :feature, js: true do
     find('summary', text: 'Advanced filters').click
     fill_in 'Search products', with: 'Cedar'
     find('#campaign-product-search-results button', text: 'Cedar soap').click
-    click_button 'Search'
+    find('form[role="search"] button.promotion-filter-submit').click
     expect(page).to have_current_path(/product_id=#{product.id}/)
     within('#campaign-results') do
       expect(page).to have_link('Soap offer')
@@ -173,7 +173,7 @@ RSpec.describe 'Promotion campaigns', type: :feature, js: true do
     expect(page).to have_current_path(/direction=desc/)
     expect(page).to have_css('.promotion-directory-row:first-child', text: 'Zulu offer')
     fill_in 'Find a promotion', with: 'No matching name'
-    click_button 'Search'
+    find('form[role="search"] button.promotion-filter-submit').click
     expect(page).to have_text('No promotions found')
     expect(page).to have_no_css('footer.catalog-list-pagination')
     expect(page).to have_no_css('.promotion-directory-sort')

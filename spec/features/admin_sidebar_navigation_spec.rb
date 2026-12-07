@@ -216,16 +216,16 @@ RSpec.describe 'Admin sidebar responsive navigation', type: :feature, js: true d
     end
   end
 
-  scenario 'shows unavailable administrative functions inside the collapsed settings flyout' do
+  scenario 'shows authorized settings links and keeps unavailable operations disabled' do
     user.update!(sidebar_collapsed: true)
     visit admin_dashboard_path
     expect(page).to have_css('#sidebarToggle[data-sidebar-ready="true"]')
 
-    summaries = all('#adminSidebar .sidebar-catalog > summary', visible: :all)
-    summaries.last.send_keys(:enter)
+    find('#adminSidebar summary[aria-label="Settings"]', visible: :all).send_keys(:enter)
     expect(page).to have_css('#adminSidebarFlyout.is-visible')
     expect_sidebar_flyout_links
-    expect(page).to have_css('#adminSidebarFlyout [aria-disabled="true"]', minimum: 1)
+    expect(page).to have_css('#adminSidebarFlyout a[href]', minimum: 1)
+    expect(page).to have_css('#adminSidebar .sidebar-disabled-option[aria-disabled="true"]', visible: :all, minimum: 1)
   end
 
   scenario 'does not attach a second toggle listener after repeated Turbo visits' do

@@ -1,6 +1,6 @@
 <% filters = campaign_filters %>
 <% direction = filters[:direction] == 'desc' ? 'desc' : 'asc' %>
-<%= form_with url: admin_promotions_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: 'promotions_list' } do %>
+<%= form_with url: admin_promotions_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: 'promotions_list', turbo_action: 'advance' } do %>
   <% filters.except(:sort, :direction).each do |field, value| %><%= hidden_field_tag field, value, id: nil %><% end %>
   <%= hidden_field_tag :direction, direction, id: nil %>
   <%= label_tag :campaign_sort, campaign_text('directory.sort_label') %>
@@ -9,7 +9,7 @@
                    id: 'campaign_sort', data: { action: 'change->promotion-directory#sort' } %>
   </div>
   <%= link_to admin_promotions_path(filters.merge(direction: direction == 'asc' ? 'desc' : 'asc')),
-              class: 'promotion-sort-direction', title: campaign_text('directory.change_order'),
+              class: 'promotion-sort-direction', data: { turbo_frame: 'promotions_list', turbo_action: 'advance' }, title: campaign_text('directory.change_order'),
               aria: { label: campaign_text("directory.order.#{direction}") } do %>
     <%= promotion_icon('sort', class: 'size-4') %>
   <% end %>
