@@ -81,3 +81,9 @@ Continuación de PURCHASES-001: se traslada la ayuda contextual de los cuatro di
 ### Títulos de pestañas — 2026-12-07
 
 Se registran los cuatro controladores de Compras en CatalogDesignHelper para usar el formato compartido Delta POS | nombre del módulo, también en alta, edición, detalle y respuestas de validación. Se reutilizan las claves traducidas es/en/ko existentes. Regresión de títulos y navegación añadida; RSpec y navegador pendientes.
+
+## Contrato de alta y continuidad documental — 2026-12-07
+
+**ESTÁNDAR APROBADO, ADECUACIONES PENDIENTES, NO VERIFICADO, NO CERRADO.** Se establece el [contrato normativo de navegación, creación y continuidad](../../modules/purchases.md#contrato-de-navegación-creación-y-continuidad-documental-2026-12-07) como criterio obligatorio para las futuras modificaciones y auditorías de Compras. Cada directorio debe permitir iniciar altas autorizadas, respetando origen obligatorio u opcional; las acciones contextuales reutilizan el mismo formulario y servicios, con precarga y persistencia explícita. Se conserva la separación de navegación y el límite de integración con Finanzas.
+
+La base de código inspeccionada se identifica en el contrato. Las adecuaciones de Recepciones, Devoluciones, trazabilidad y continuidad financiera quedan pendientes; no se modifican rutas, permisos, UI, modelos ni servicios en este registro documental. Los criterios de aceptación del contrato se añaden a los casos obligatorios de este expediente. Pruebas, navegador y CI funcional pendientes; no se cambia el dictamen ni se cierra PURCHASES-001. Para el crédito, revisar el contrato visible desde Compras y trasladar defectos propios de Finanzas a su expediente.
