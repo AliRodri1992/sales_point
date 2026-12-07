@@ -815,6 +815,15 @@ SeedConsole.track('Inventarios de sucursales', Inventory) do
   DemoOperationalExamples.seed_inventories!(organization: organization, admin: admin)
 end
 
+require_relative 'seeds/demo_request_examples'
+if Rails.env.development? || Rails.env.test?
+  SeedConsole.track('Solicitudes de demostración', DemoRequest) do
+    assignees = organization.users.where(status: :active, user_type: :employee)
+                            .where(email: (1..30).map { |number| "user#{number}@delta.com" }).order(:id).limit(3)
+    DemoRequestExamples.seed!(assignees: assignees.to_a)
+  end
+end
+
 SeedConsole.report('Direcciones', Address)
 SeedConsole.finish_run!
 

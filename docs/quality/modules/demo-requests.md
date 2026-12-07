@@ -60,3 +60,7 @@ Política: [Estándar modular](../module-quality-standard.md) · [Plantilla ampl
 ### Homologación del encabezado y botón de filtros — 2026-12-07
 
 Base `f1142e2ec4efa0653d06a3b38f0d5a86d35dfd1f`, rama `feature/fixes`. Se reutilizan la clave `admin.catalog_directory.search_filters_title` (es/en/ko), el parcial `admin/shared/advanced_filter_trigger` y los estilos de Productos. No existía panel avanzado: se separa el filtro de seguimiento ya admitido por el servidor, manteniendo búsqueda y estado y la regla de vacío inicial. No se añaden criterios de consulta. Se añaden regresiones de petición. Inspección estática realizada; RSpec, RuboCop, CI y aceptación visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.
+
+### Semillas de solicitudes de demostración — 2026-12-07
+
+Base `f2d32292b3126434a977ff26d28f0f3b96d2c002`. Se incorporan 18 solicitudes ficticias en `db/seeds/demo_request_examples.rb`, integradas con `db:seed` solo en desarrollo/pruebas. Tres por estado, cuatro giros, tres locales, asignaciones opcionales y seguimientos futuros/vencidos. Identificadores reservados por correo @example.invalid, teléfonos ficticios NANP 555-0100 a 555-0117. Se validan explícitamente los modelos antes de insertar sin callbacks de creación, evitando notificaciones, correo y recordatorios; historial sintético local creado en la misma transacción. Se conservan cambios manuales y bajas lógicas al repetir las semillas. Regresión focalizada y extensión del inventario de repetibilidad completa. RSpec, RuboCop y CI pendientes. Estado: IMPLEMENTADO, NO CERRADO.

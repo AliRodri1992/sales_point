@@ -13,7 +13,7 @@ RSpec.describe 'Full Delta POS seeds', type: :model do
       Supplier, Contact, Address, SupplierSchedule, SupplierEvent, SupplierProduct,
       SupplierProductPrice, SupplierBankAccount, Product, Inventory,
       PriceList, PriceListItem, Promotion, PromotionCondition, PromotionBenefit, PromotionRedemption,
-      Branch, Category, Client, Country, Currency, CountryCurrency,
+      Branch, Category, Client, Country, Currency, CountryCurrency, DemoRequest, DemoRequestActivity,
       ActiveStorage::Attachment, ActiveStorage::Blob, SatFiscalRegime, SatBank,
       SatCfdiUse, SatCountry, SatCurrency, SatExportType, SatFactorType,
       SatPaymentMethod, SatPaymentMethodType, SatPeriodicity, SatRelationshipType,
