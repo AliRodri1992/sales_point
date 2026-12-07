@@ -25,7 +25,7 @@ RSpec.describe 'Purchase and supplier breadcrumbs', type: :request do
   end
 
   %i[es en ko].each do |locale|
-    it "translates purchasing module breadcrumb labels in #{locale}" do
+    it "translates purchasing module breadcrumbs and browser titles in #{locale}" do
       language = Language.find_by(code: locale) || create(:language, code: locale, name: locale, flag_iso: 'mx')
       user.update!(language:)
 
@@ -39,6 +39,9 @@ RSpec.describe 'Purchase and supplier breadcrumbs', type: :request do
 
         expect(response).to have_http_status(:ok)
         expect(current_crumb).to eq(I18n.t("admin.purchases.#{key}", locale:))
+        expect(Nokogiri::HTML(response.body).at_css('head title').text).to eq(
+          "Delta POS | #{I18n.t("admin.purchases.#{key}", locale:)}"
+        )
       end
     end
   end
@@ -71,11 +74,13 @@ RSpec.describe 'Purchase and supplier breadcrumbs', type: :request do
     expect(response).to have_http_status(:ok)
     expect(previous_crumb).to eq(I18n.t('admin.purchases.requests', locale: :en))
     expect(current_crumb).to eq(I18n.t('admin.purchases.new_request', locale: :en))
+    expect(Nokogiri::HTML(response.body).at_css('head title').text).to eq('Delta POS | Purchase requests')
 
     get admin_purchase_request_path(request)
     expect(response).to have_http_status(:ok)
     expect(previous_crumb).to eq(I18n.t('admin.purchases.requests', locale: :en))
     expect(current_crumb).to eq(request.code)
+    expect(Nokogiri::HTML(response.body).at_css('head title').text).to eq('Delta POS | Purchase requests')
   end
 
   it 'translates supplier product and bank account breadcrumbs' do

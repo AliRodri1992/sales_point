@@ -77,3 +77,7 @@ Continuación de PURCHASES-001: en las cuatro rutas de Compras se elimina la var
 ### Posición de Deltín en directorios — 2026-12-07
 
 Continuación de PURCHASES-001: se traslada la ayuda contextual de los cuatro directorios desde el grupo de ordenación hasta la línea del título y contador, siguiendo Productos, Promociones y Lista de precios. Se conserva visible incluso sin registros o coincidencias. El ordenamiento sigue en su posición independiente y no se cambian los filtros, estados vacíos ni ayudas de otras secciones. Se añaden aserciones de ubicación DOM; ejecución y navegador pendientes.
+
+### Títulos de pestañas — 2026-12-07
+
+Se registran los cuatro controladores de Compras en CatalogDesignHelper para usar el formato compartido Delta POS | nombre del módulo, también en alta, edición, detalle y respuestas de validación. Se reutilizan las claves traducidas es/en/ko existentes. Regresión de títulos y navegación añadida; RSpec y navegador pendientes.

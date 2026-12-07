@@ -10,9 +10,13 @@ module CatalogDesignHelper
   }.freeze
 
   # Keep browser tabs stable across a module's index, detail and editor pages.
-  # Catalogs already use this title convention; Commercial and Configuration
-  # share it without duplicating prefixes from individual view titles.
+  # Catalogs, Commercial, Configuration and Purchasing share this convention
+  # without duplicating prefixes from individual view titles.
   SECTION_TITLE_KEYS = {
+    'admin/purchase_requests' => 'admin.purchases.requests',
+    'admin/purchase_quotations' => 'admin.purchases.quotations',
+    'admin/purchase_orders' => 'admin.purchases.orders',
+    'admin/purchase_returns' => 'admin.purchases.returns',
     'admin/price_lists' => 'admin.catalog_design.price_lists',
     'admin/promotions' => 'admin.catalog_design.promotions',
     'admin/general_settings' => 'admin.general_settings.title',

@@ -44,6 +44,19 @@ RSpec.describe 'Commercial and configuration browser tab titles', type: :request
     expect(Nokogiri::HTML(response.body).at_css('head title').text).to eq('Delta POS | Roles & Permissions')
   end
 
+  it 'retains branded purchasing titles on new forms' do
+    {
+      new_admin_purchase_request_path => 'Purchase requests',
+      new_admin_purchase_quotation_path => 'Quotations',
+      new_admin_purchase_order_path => 'Purchase orders'
+    }.each do |path, name|
+      get path
+
+      expect(response).to have_http_status(:ok)
+      expect(Nokogiri::HTML(response.body).at_css('head title').text).to eq("Delta POS | #{name}")
+    end
+  end
+
   it 'preserves the existing branded Catalogs tab format' do
     get admin_products_path
 
