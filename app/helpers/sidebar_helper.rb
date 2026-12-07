@@ -9,7 +9,7 @@ module SidebarHelper
     purchase_requests: 'clipboard-document-list',
     purchase_quotations: 'document-magnifying-glass',
     purchase_orders: 'document-check',
-    goods_receipts: 'truck',
+    goods_receipts: 'archive-box',
     purchase_returns: 'archive-box-arrow-down',
     account_payables: 'document-text',
     cash_register: 'banknotes',

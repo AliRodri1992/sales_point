@@ -81,7 +81,8 @@ module Admin
     def order_from_quotation
       return if params[:quotation_id].blank?
 
-      quotation = policy_scope(current_organization.purchase_quotations).find(params[:quotation_id])
+      quotation = policy_scope(current_organization.purchase_quotations).accepted
+                              .where('valid_until IS NULL OR valid_until >= ?', Date.current).find(params[:quotation_id])
       Purchases::BuildOrderFromQuotation.call(quotation:, requested_by: current_user)
     end
 

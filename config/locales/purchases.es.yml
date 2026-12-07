@@ -95,9 +95,9 @@ es:
           receipts: "Selecciona una orden enviada con mercancía pendiente para registrar una recepción."
           requests: "Registra una solicitud para iniciar el abastecimiento."
           quotations: "Registra una cotización para evaluar una oferta."
-          returns: "Las devoluciones se registran desde una recepción de mercancía autorizada."
+          returns: "Selecciona una recepción con mercancía disponible para registrar una devolución."
         search_hints:
-          goods_receipts: "Buscar folio, orden o sucursal…"
+          goods_receipts: "Busca folio, orden, proveedor o sucursal…"
           purchase_requests: "Buscar folio o sucursal…"
           purchase_quotations: "Buscar folio o proveedor…"
           purchase_returns: "Buscar folio de devolución u orden…"

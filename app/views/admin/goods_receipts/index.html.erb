@@ -4,6 +4,6 @@
 <% if @order %><div class="catalog-workspace mb-4"><%= link_to @order.code, admin_purchase_order_path(@order), class: 'catalog-button' %></div><% end %>
 <%= render 'admin/shared/purchase_document_directory', title_key: 'receipts', dom_prefix: 'goods_receipts', model: GoodsReceipt,
            records: @receipts, url: directory_path, clear_path: clear_path,
-           table_partial: 'admin/goods_receipts/table',
+           table_partial: 'admin/goods_receipts/table', metrics_partial: 'admin/goods_receipts/metrics',
            create_path: (new_admin_goods_receipt_path if policy(GoodsReceipt.new(organization: current_organization)).create?),
            create_label: t('admin.purchases.document_ui.new_receipt') %>

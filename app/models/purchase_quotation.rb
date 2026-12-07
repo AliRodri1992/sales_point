@@ -11,7 +11,7 @@ class PurchaseQuotation < ApplicationRecord
   belongs_to :currency
   has_many :purchase_quotation_items, dependent: :restrict_with_exception
 
-  accepts_nested_attributes_for :purchase_quotation_items, reject_if: :all_blank
+  accepts_nested_attributes_for :purchase_quotation_items, reject_if: :unused_item?
   enum :status, { draft: 'draft', submitted: 'submitted', accepted: 'accepted',
                   rejected: 'rejected', expired: 'expired' }, validate: true
 
@@ -24,6 +24,21 @@ class PurchaseQuotation < ApplicationRecord
   end
 
   private
+
+  def unused_item?(attributes)
+    return false if attributes['id'].present?
+
+    %w[product_id supplier_product_id quantity unit_price].all? { |key| attributes[key].blank? } &&
+      default_number?(attributes['units_per_package'], 1) &&
+      default_number?(attributes['discount_percent'], 0) &&
+      default_number?(attributes['lead_time_days'], 0)
+  end
+
+  def default_number?(value, default)
+    value.blank? || BigDecimal(value.to_s) == default
+  rescue ArgumentError
+    false
+  end
 
   def set_code
     self.code ||= "QT-#{SecureRandom.hex(5).upcase}"

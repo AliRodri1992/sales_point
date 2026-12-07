@@ -17,6 +17,7 @@
       <% end %>
     <% end %>
   </header>
+  <% if local_assigns[:metrics_partial] %><%= render metrics_partial %><% end %>
   <%= render 'admin/shared/purchase_document_filters', url: url, model: model, directory: directory,
              dom_prefix: dom_prefix, clear_path: clear_path if catalog_filters_visible? %>
   <section class="<%= catalog_results_visible? ? 'catalog-list-directory promotion-directory' : 'overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm' %>" aria-labelledby="<%= dom_prefix %>-directory">

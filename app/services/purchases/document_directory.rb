@@ -5,7 +5,7 @@ module Purchases
     FILTERS = {
       'PurchaseRequest' => %w[branch_id needed_on],
       'PurchaseQuotation' => %w[supplier_id currency_id valid_until],
-      'GoodsReceipt' => %w[branch_id received_at],
+      'GoodsReceipt' => %w[branch_id supplier_id received_at],
       'PurchaseReturn' => %w[reason created_on]
     }.freeze
     SORTS = {
@@ -17,7 +17,7 @@ module Purchases
                                'valid_until' => 'purchase_quotations.valid_until',
                                'created_at' => 'purchase_quotations.created_at' },
       'GoodsReceipt' => { 'id' => 'goods_receipts.id', 'order_reference' => 'purchase_orders.code',
-                          'branch' => 'branches.name', 'status' => 'goods_receipts.status',
+                          'branch' => 'branches.name', 'supplier' => 'suppliers.name', 'status' => 'goods_receipts.status',
                           'received_at' => 'goods_receipts.received_at', 'created_at' => 'goods_receipts.created_at' },
       'PurchaseReturn' => { 'id' => 'purchase_returns.id', 'order_reference' => 'purchase_orders.code',
                             'status' => 'purchase_returns.status', 'reason' => 'purchase_returns.reason',
@@ -60,6 +60,10 @@ module Purchases
     private
 
     def reference_choices(key)
+      if @scope.klass == GoodsReceipt && key == 'supplier_id'
+        return @scope.reorder(nil).distinct.pluck('suppliers.name', 'suppliers.id').sort_by(&:first)
+      end
+
       association = ASSOCIATIONS.fetch(key)
       table = @scope.klass.reflect_on_association(association).klass.table_name
       @scope.joins(association).reorder(nil).distinct.pluck("#{table}.name", "#{table}.id").sort_by(&:first)
@@ -76,7 +80,7 @@ module Purchases
       pattern = "%#{scope.klass.sanitize_sql_like(term)}%"
       case scope.klass.name
       when 'GoodsReceipt'
-        scope.where('CAST(goods_receipts.id AS TEXT) ILIKE :q OR purchase_orders.code ILIKE :q OR branches.name ILIKE :q', q: pattern)
+        scope.where('CAST(goods_receipts.id AS TEXT) ILIKE :q OR purchase_orders.code ILIKE :q OR branches.name ILIKE :q OR suppliers.name ILIKE :q', q: pattern)
       when 'PurchaseReturn'
         scope.where('CAST(purchase_returns.id AS TEXT) ILIKE :q OR purchase_orders.code ILIKE :q', q: pattern)
       when 'PurchaseRequest'
@@ -111,6 +115,7 @@ module Purchases
         scope = case key
                 when 'created_on' then scope.where(created_at: value.all_day)
                 when 'received_at' then scope.where(received_at: value.all_day)
+                when 'supplier_id' then @scope.klass == GoodsReceipt ? scope.where(purchase_orders: { supplier_id: value }) : scope.where(key => value)
                 else scope.where(key => value)
                 end
       end

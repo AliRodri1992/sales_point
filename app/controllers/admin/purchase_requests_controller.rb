@@ -25,7 +25,7 @@ module Admin
     def new
       @request = new_record
       authorize @request
-      3.times { @request.purchase_request_items.build }
+      @request.purchase_request_items.build
       load_purchase_catalogs
     end
 

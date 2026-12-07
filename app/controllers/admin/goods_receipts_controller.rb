@@ -11,9 +11,10 @@ module Admin
 
     def index
       authorize GoodsReceipt.new(organization: current_organization), :index?
-      scope = policy_scope(current_organization.goods_receipts).joins(:purchase_order, :branch)
+      scope = policy_scope(current_organization.goods_receipts).joins(:branch, purchase_order: :supplier)
       scope = scope.where(purchase_order_id: @order.id) if @order
-      @unfiltered_count = scope.count
+      @receipt_counts = scope.group(:status).count
+      @unfiltered_count = @receipt_counts.values.sum
       @document_directory = Purchases::DocumentDirectory.new(scope, request.query_parameters.with_indifferent_access)
       @receipts = paginate_table_listing(@document_directory.call.includes(:branch, purchase_order: :supplier),
                                          table_key: 'goods_receipts')
@@ -44,7 +45,10 @@ module Admin
       Purchases::Notify.call(record: @receipt, action: 'receipt_posted', user: current_user)
       redirect_to admin_goods_receipt_path(@receipt)
     rescue ActiveRecord::RecordInvalid, ArgumentError, ActiveRecord::RecordNotUnique => e
-      reject_purchase(e, new_admin_purchase_order_goods_receipt_path(@order))
+      @receipt = @order.goods_receipts.new(organization: current_organization)
+      @receipt.errors.add(:base, e.message)
+      @submitted_entries = params.fetch(:entries, {}).values.index_by { |entry| entry[:purchase_order_item_id].to_s }
+      render :new, status: :unprocessable_content
     end
 
     private

@@ -24,7 +24,7 @@ module Admin
     def new
       @quotation = quotation_from_request || new_record
       authorize @quotation
-      3.times { @quotation.purchase_quotation_items.build } if @quotation.purchase_quotation_items.empty?
+      @quotation.purchase_quotation_items.build if @quotation.purchase_quotation_items.empty?
       load_purchase_catalogs
     end
 

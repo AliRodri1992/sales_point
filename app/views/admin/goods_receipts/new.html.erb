@@ -11,13 +11,15 @@
     </div>
   </section>
   <%= form_with url: admin_purchase_order_goods_receipts_path(@order), class: 'space-y-5' do |form| %>
-    <%= hidden_field_tag :idempotency_key, SecureRandom.uuid %>
+    <%= catalog_errors(@receipt) %>
+    <%= hidden_field_tag :idempotency_key, params[:idempotency_key].presence || SecureRandom.uuid %>
     <section class="catalog-card !overflow-visible">
       <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.items'), section: 'lines', icon: 'cube', dom_prefix: 'receipt-form' %>
       <div class="catalog-card-body grid gap-4 xl:grid-cols-2">
         <% @order.purchase_order_items.includes(:product).each_with_index do |item, index| %>
           <% pending = @order.outstanding_quantity_for(item) %>
-          <% next unless pending.positive? %>
+          <% submitted = @submitted_entries&.fetch(item.id.to_s, nil) %>
+          <% next unless pending.positive? || submitted %>
           <article class="min-w-0 rounded-xl border border-slate-200 p-4">
             <div class="mb-4">
               <h3 class="break-words font-semibold"><%= item.product.name %></h3>
@@ -30,23 +32,23 @@
                 <% input_id = "entries_#{index}_#{field}" %>
                 <div class="catalog-field">
                   <%= label_tag input_id, required_field_label(t("admin.purchases.#{field}")) %>
-                  <%= number_field_tag "entries[#{index}][#{field}]", 0, id: input_id, min: 0, step: (item.product.tracking_serial? ? 1 : 0.001),
+                  <%= number_field_tag "entries[#{index}][#{field}]", submitted ? submitted[field] : 0, id: input_id, min: 0, step: (item.product.tracking_serial? ? 1 : 0.001),
                                        max: (pending if field == 'accepted_quantity'), required: true %>
                 </div>
               <% end %>
               <div class="catalog-field">
                 <%= label_tag "entries_#{index}_lot_code", (item.product.tracking_mode == 'lot' ? required_field_label(t('admin.purchases.lot_code')) : t('admin.purchases.lot_code')) %>
-                <%= text_field_tag "entries[#{index}][lot_code]", nil, id: "entries_#{index}_lot_code" %>
+                <%= text_field_tag "entries[#{index}][lot_code]", submitted&.[]('lot_code'), id: "entries_#{index}_lot_code" %>
               </div>
               <div class="catalog-field">
                 <%= label_tag "entries_#{index}_expires_on", t('admin.purchases.expires_on') %>
-                <%= date_field_tag "entries[#{index}][expires_on]", nil, id: "entries_#{index}_expires_on" %>
+                <%= date_field_tag "entries[#{index}][expires_on]", submitted&.[]('expires_on'), id: "entries_#{index}_expires_on" %>
               </div>
               <% if item.product.tracking_serial? %>
                 <% %w[serial_numbers damaged_serial_numbers].each do |field| %>
                   <div class="catalog-field sm:col-span-2">
                     <%= label_tag "entries_#{index}_#{field}", t("admin.purchases.#{field}") %>
-                    <%= text_area_tag "entries[#{index}][#{field}]", nil, id: "entries_#{index}_#{field}", rows: 3 %>
+                    <%= text_area_tag "entries[#{index}][#{field}]", submitted&.[](field), id: "entries_#{index}_#{field}", rows: 3 %>
                   </div>
                 <% end %>
               <% end %>
@@ -62,7 +64,7 @@
         <div class="catalog-fields">
           <% %w[actual_freight_amount actual_insurance_amount extra_expenses_amount additional_discount_amount].each do |field| %>
             <div class="catalog-field"><%= label_tag field, t("admin.purchases.#{field}") %>
-              <%= number_field_tag field, nil, min: 0, step: 0.0001 %></div>
+              <%= number_field_tag field, params[field], min: 0, step: 0.0001 %></div>
           <% end %>
         </div>
       </div>
@@ -70,7 +72,7 @@
     <section class="catalog-card !overflow-visible">
       <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.notes'), section: 'notes', icon: 'document-text', dom_prefix: 'receipt-form' %>
       <div class="catalog-card-body catalog-field">
-        <%= label_tag :notes, t('admin.purchases.notes') %><%= text_area_tag :notes, nil, rows: 3 %>
+        <%= label_tag :notes, t('admin.purchases.notes') %><%= text_area_tag :notes, params[:notes], rows: 3 %>
       </div>
     </section>
     <%= render 'admin/shared/purchase_form_footer', form: form, cancel_path: admin_goods_receipts_path, submit_label: t('admin.purchases.receive') %>

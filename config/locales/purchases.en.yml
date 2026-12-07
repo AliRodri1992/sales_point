@@ -95,9 +95,9 @@ en:
           receipts: "Select a dispatched order with outstanding merchandise to record a receipt."
           requests: "Create a request to start replenishment."
           quotations: "Create a quotation to review an offer."
-          returns: "Returns are created from an authorized goods receipt."
+          returns: "Select a receipt with available merchandise to record a return."
         search_hints:
-          goods_receipts: "Search by reference, order or branch…"
+          goods_receipts: "Search by reference, order, supplier or branch…"
           purchase_requests: "Search reference or branch…"
           purchase_quotations: "Search reference or supplier…"
           purchase_returns: "Search return or order reference…"

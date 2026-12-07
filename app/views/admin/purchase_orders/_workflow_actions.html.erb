@@ -19,7 +19,7 @@
       <%= link_to t('admin.purchases.new_receipt'), new_admin_purchase_order_goods_receipt_path(@order),
                   class: 'catalog-button catalog-button-primary' %>
     <% end %>
-    <% if policy(@order).receive? %>
+    <% if policy(@order).show? %>
       <%= link_to t('admin.purchases.receipts'), admin_purchase_order_goods_receipts_path(@order), class: 'catalog-button' %>
     <% end %>
     <% if @order.status.in?(%w[ordered partially_received received]) &&
