@@ -1,5 +1,5 @@
 /* Products listing filters — visual parity with Delta POS Products v9 prototype.
-   Scoped to the index filters; shared catalog and promotion components remain unchanged. */
+   Panel layout stays scoped to Products; the advanced-filter trigger is shared by opted-in directories. */
 .products-template-filters {
   position: relative;
   min-width: 0;
@@ -79,7 +79,7 @@
   border: 0;
   align-self: end;
 }
-.products-template-filters .products-template-filter-grid > .products-filters__advanced > summary {
+.delta-advanced-filter > summary.delta-advanced-filter-trigger {
   display: inline-flex;
   width: auto;
   min-height: 42px;
@@ -97,30 +97,46 @@
   font-size: 12px;
   font-weight: 700;
 }
-.products-template-filters .products-template-filter-grid > .products-filters__advanced > summary:hover,
-.products-template-filters .products-template-filter-grid > .products-filters__advanced[open] > summary {
+.delta-advanced-filter > summary.delta-advanced-filter-trigger:hover,
+.delta-advanced-filter[open] > summary.delta-advanced-filter-trigger {
   background: #d1fae5;
   border-color: #059669;
   color: #065f46;
 }
-.products-template-filters .products-filters__advanced > summary::-webkit-details-marker {
+.delta-advanced-filter > summary.delta-advanced-filter-trigger::-webkit-details-marker {
   display: none;
 }
-.products-template-filters .products-filters__advanced-symbol {
+.delta-advanced-filter > summary.delta-advanced-filter-trigger::marker { content: ''; }
+.delta-advanced-filter > summary.delta-advanced-filter-trigger:focus-visible {
+  outline: 3px solid #a7f3d0;
+  outline-offset: 1px;
+  border-color: #059669;
+}
+/* Other directories keep their existing grid tracks and fill the assigned cell. */
+.delta-advanced-filter:not(.products-filters__advanced) { min-width: 0; }
+.delta-advanced-filter:not(.products-filters__advanced) > summary.delta-advanced-filter-trigger {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+}
+.delta-advanced-filter-trigger .products-filters__advanced-title { min-width: 0; overflow-wrap: anywhere; }
+.delta-advanced-filter-trigger .products-filters__advanced-symbol {
   width: 17px;
   height: 17px;
   border: 0;
   background: transparent;
   color: currentColor;
 }
-.products-template-filters .products-filters__advanced-symbol svg { width: 17px; height: 17px; }
-.products-template-filters .products-filters__advanced-title { font-size: 12px; font-weight: 700; }
-.products-template-filters .products-filters__advanced-count {
+.delta-advanced-filter-trigger .products-filters__advanced-symbol svg { width: 17px; height: 17px; }
+.delta-advanced-filter-trigger .products-filters__advanced-title { font-size: 12px; font-weight: 700; }
+.delta-advanced-filter-trigger .products-filters__advanced-count {
   min-width: 20px;
   min-height: 20px;
   font-size: 10px;
   padding: 2px 5px;
   background: #fff;
+  line-height: inherit;
 }
 .products-template-filters .products-v9-filter-submit {
   min-height: 42px;
@@ -215,7 +231,7 @@
     grid-row: 3;
     justify-self: stretch;
   }
-  .products-template-filters .products-template-filter-grid > .products-filters__advanced > summary {
+  .delta-advanced-filter > summary.delta-advanced-filter-trigger {
     width: 100%;
     min-height: 42px;
     padding: 9px 6px;
@@ -238,6 +254,6 @@
   }
 }
 @media (max-width: 340px) {
-  .products-template-filters .products-filters__advanced-title { font-size: 10px; }
-  .products-template-filters .products-template-filter-grid > .products-filters__advanced > summary { gap: 3px; }
+  .delta-advanced-filter-trigger .products-filters__advanced-title { font-size: 10px; }
+  .delta-advanced-filter > summary.delta-advanced-filter-trigger { gap: 3px; }
 }

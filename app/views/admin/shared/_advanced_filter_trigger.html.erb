@@ -1,0 +1,7 @@
+<span class="products-filters__advanced-symbol" aria-hidden="true">
+  <%= delta_icon('adjustments-horizontal', class: 'size-5') %>
+</span>
+<span class="products-filters__advanced-title"><%= t('admin.catalog_design.advanced_filters') %></span>
+<% if count.positive? %>
+  <span class="<%= ['products-filters__advanced-count', local_assigns[:legacy_count_class]].compact.join(' ') %>"><%= count %></span>
+<% end %>

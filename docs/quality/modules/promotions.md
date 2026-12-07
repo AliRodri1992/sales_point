@@ -120,3 +120,7 @@ Evidencias de referencia: [Commercial CI #45122063844](https://github.com/AliRod
 
 ### Filtro compartido de monedas — 2026-12-02
 Se usa CurrencyFilterOptions para ofrecer monedas activas y referencias históricas de la organización, con código, nombre y símbolo SVG. No cambia la selección de monedas en creación/edición. Estado IMPLEMENTADO, NO CERRADO: CI y navegador pendientes.
+
+### Botón de filtros avanzados — homologación con Productos (2026-12-07)
+
+Base `8fe15b3ba0952640d8902670a2a6b9040c9daa21`, rama `feature/fixes`. Se comparte el contenido del botón (SVG de ajustes, etiqueta traducida y contador) mediante `admin/shared/advanced_filter_trigger` y las reglas visuales del botón de Productos. Se conservan clases de integración, condiciones de apertura, identificadores ARIA, campos, lógica GET/Turbo y disposición propia del módulo; el alcance excluye otros módulos. Se añade regresión de estilos computados y apertura/cierre por teclado a 1440/390/320 px en `spec/features/catalog_presentation_browser_spec.rb`. Inspección estática realizada; RSpec, RuboCop, CI y revisión visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.

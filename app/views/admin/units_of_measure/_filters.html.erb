@@ -28,10 +28,9 @@
                   [t('admin.units_of_measure.statuses.inactive'), 'inactive']], params[:status] || 'all'), id: 'units-status' %>
       </div>
     </div>
-    <%= tag.details class: 'promotion-directory-advanced', open: advanced_count.positive? do %>
-      <summary class="promotion-advanced-summary catalog-button" aria-controls="units-advanced-fields">
-        <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.catalog_design.advanced_filters') %>
-        <% if advanced_count.positive? %><span class="promotion-advanced-count"><%= advanced_count %></span><% end %>
+    <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: advanced_count.positive? do %>
+      <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="units-advanced-fields">
+        <%= render 'admin/shared/advanced_filter_trigger', count: advanced_count, legacy_count_class: 'promotion-advanced-count' %>
       </summary>
     <% end %>
     <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>

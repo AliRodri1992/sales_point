@@ -91,3 +91,7 @@ Se usa CurrencyFilterOptions en lugar del conjunto de todas las claves de precis
 - **Implementación:** el filtro ahora comparte `promotion-directory-filters`, `promotion-filter-grid`, `promotion-directory-advanced`, `promotion-advanced-fields`, campos y chips de Promociones. Se eliminan las reglas de disposición propias que producían la divergencia.
 - Se conservan la búsqueda de productos, estado, moneda, segmento, vigencia, filtros activos, ayudas con Deltín, permisos, ordenamiento y paginación. Las etiquetas y valores continúan siendo propios de Lista de precios.
 - Se ajustaron los contratos de request y navegador, con revisión de la expansión y disposición a 1440, 768, 390 y 320 píxeles. **Estado: implementado; pruebas del SHA pendiente de CI y evaluación visual independiente.**
+
+### Botón de filtros avanzados — homologación con Productos (2026-12-07)
+
+Base `8fe15b3ba0952640d8902670a2a6b9040c9daa21`, rama `feature/fixes`. Se comparte el contenido del botón (SVG de ajustes, etiqueta traducida y contador) mediante `admin/shared/advanced_filter_trigger` y las reglas visuales del botón de Productos. Se conservan clases de integración, condiciones de apertura, identificadores ARIA, campos, lógica GET/Turbo y disposición propia del módulo; el alcance excluye otros módulos. Se añade regresión de estilos computados y apertura/cierre por teclado a 1440/390/320 px en `spec/features/catalog_presentation_browser_spec.rb`. Inspección estática realizada; RSpec, RuboCop, CI y revisión visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.

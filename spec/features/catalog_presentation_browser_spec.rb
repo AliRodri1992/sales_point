@@ -64,6 +64,47 @@ RSpec.describe 'Unified catalog presentation', type: :feature, js: true do
     end
   end
 
+  scenario 'shares the Products advanced filter trigger across the six requested catalogs' do
+    create(:language, code: 'fr', name: 'French', flag_iso: 'fr') unless Language.exists?(code: 'fr')
+    create(:currency, code: 'MXN') unless Currency.exists?(code: 'MXN')
+    organization.promotions.create!(name: 'Shared filter promotion', currency: 'MXN')
+    organization.price_lists.create!(name: 'Shared filter price list', currency: 'MXN')
+
+    paths = [admin_products_path, admin_languages_path, admin_categories_path,
+             admin_units_of_measure_path, admin_promotions_path, admin_price_lists_path]
+    selector = 'details.delta-advanced-filter > summary.delta-advanced-filter-trigger'
+    [1440, 390, 320].each do |width|
+      page.driver.browser.manage.window.resize_to(width, 900)
+      reference = nil
+      paths.each do |path|
+        visit path
+        trigger = find(selector)
+        expect(trigger).to have_css('.products-filters__advanced-symbol svg')
+        expect(trigger).to have_css('.products-filters__advanced-title', text: 'Advanced filters')
+        panel = "##{trigger['aria-controls']}"
+        expect(page).to have_no_css(panel, visible: true)
+        trigger.send_keys(:enter)
+        expect(page).to have_css('details.delta-advanced-filter[open]')
+        expect(page).to have_css(panel, visible: true)
+        styles = page.evaluate_script(<<~JS)
+          (() => {
+            const button = document.querySelector('details.delta-advanced-filter > summary.delta-advanced-filter-trigger')
+            const style = getComputedStyle(button)
+            const icon = button.querySelector('svg')
+            const label = button.querySelector('.products-filters__advanced-title')
+            return [style.backgroundColor, style.borderTopColor, style.borderRadius,
+                    style.color, style.minHeight, getComputedStyle(label).fontSize,
+                    getComputedStyle(label).fontWeight, getComputedStyle(icon).width]
+          })()
+        JS
+        reference ||= styles
+        expect(styles).to eq(reference), "#{path} at #{width}px"
+        trigger.send_keys(:enter)
+        expect(page).to have_no_css(panel, visible: true)
+      end
+    end
+  end
+
   scenario 'keeps sorting, page navigation and page size available from the mobile cards' do
     create_list(:product, 11, organization:)
     create_list(:unit_of_measure, 11, organization:)

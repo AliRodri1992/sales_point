@@ -712,3 +712,7 @@ los controles de 44 px. Aceptación del SHA publicado pendiente de verificar.
 ## Simplificación del texto de filtros — 2026-12-07
 
 En `/admin/categories` se retira únicamente el párrafo `admin.categories.index.filter_hint` del encabezado de filtros, en todos los locales. Se conservan la clave de traducción, el título, Deltín, campos, filtros y lógica. Base `333e9a31dc35c02c839c2de2747a33a657a7b87a`. Se añade una regresión request que comprueba el encabezado sin el párrafo y con su ayuda. Inspección estática del cambio realizada; RSpec, RuboCop, CI y revisión visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.
+
+### Botón de filtros avanzados — homologación con Productos (2026-12-07)
+
+Base `8fe15b3ba0952640d8902670a2a6b9040c9daa21`, rama `feature/fixes`. Se comparte el contenido del botón (SVG de ajustes, etiqueta traducida y contador) mediante `admin/shared/advanced_filter_trigger` y las reglas visuales del botón de Productos. Se conservan clases de integración, condiciones de apertura, identificadores ARIA, campos, lógica GET/Turbo y disposición propia del módulo; el alcance excluye otros módulos. Se añade regresión de estilos computados y apertura/cierre por teclado a 1440/390/320 px en `spec/features/catalog_presentation_browser_spec.rb`. Inspección estática realizada; RSpec, RuboCop, CI y revisión visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.

@@ -32,10 +32,9 @@
                 data: { action: 'change->categories-search#submitNow' } %>
         </div>
       </div>
-      <details class="promotion-directory-advanced" <%= 'open' if params[:code].present? %>>
-        <summary class="promotion-advanced-summary catalog-button" aria-controls="categories-advanced-fields">
-          <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.catalog_design.advanced_filters') %>
-          <% if params[:code].present? %><span class="promotion-advanced-count">1</span><% end %>
+      <details class="promotion-directory-advanced delta-advanced-filter" <%= 'open' if params[:code].present? %>>
+        <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="categories-advanced-fields">
+          <%= render 'admin/shared/advanced_filter_trigger', count: (params[:code].present? ? 1 : 0), legacy_count_class: 'promotion-advanced-count' %>
         </summary>
       </details>
       <button type="submit" class="catalog-button catalog-button-primary promotion-filter-submit" data-turbo-submits-with="<%= t('admin.catalog_directory.filtering') %>">

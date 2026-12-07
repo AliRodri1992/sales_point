@@ -62,15 +62,9 @@
               ], params[:status].presence || 'all'), id: 'products_status' %>
         </div>
       </div>
-      <details class="products-filters__advanced" <%= 'open' if advanced_count.positive? %>>
-        <summary aria-controls="products-template-advanced-fields">
-          <span class="products-filters__advanced-symbol" aria-hidden="true">
-            <%= delta_icon('adjustments-horizontal', class: 'size-5') %>
-          </span>
-          <span class="products-filters__advanced-title"><%= t('admin.catalog_design.advanced_filters') %></span>
-          <% if advanced_count.positive? %>
-            <span class="products-filters__advanced-count"><%= advanced_count %></span>
-          <% end %>
+      <details class="products-filters__advanced delta-advanced-filter" <%= 'open' if advanced_count.positive? %>>
+        <summary class="delta-advanced-filter-trigger" aria-controls="products-template-advanced-fields">
+          <%= render 'admin/shared/advanced_filter_trigger', count: advanced_count %>
         </summary>
       </details>
       <%= catalog_filter_button type: :submit, name: nil,

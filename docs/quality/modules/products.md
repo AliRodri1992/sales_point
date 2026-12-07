@@ -459,3 +459,7 @@ Se sustituye la referencia directa a `SatTax` por `Tax` de la organización en e
 ### Ayuda Deltín de Productos registrados — 2026-12-07
 
 Base `687a8d8533cfd80a01810bf629a719ce870145a8`, rama `feature/fixes`. Se confirma por inspección ERB que el encabezado del directorio no invocaba una ayuda contextual. Se añade el parcial compartido junto al título, fuera de la condición de resultados, con propósito, uso y ejemplo propios en es/en/ko. Se conservan el contador textual, ordenamiento, paginación, filtros, permisos y ayudas de otras secciones. Regresiones request para los tres estados y traducciones, y navegador para apertura por teclado y retorno de foco. Inspección estática realizada; RSpec, RuboCop, I18n, CI y aceptación visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.
+
+### Botón de filtros avanzados — homologación con Productos (2026-12-07)
+
+Base `8fe15b3ba0952640d8902670a2a6b9040c9daa21`, rama `feature/fixes`. Se comparte el contenido del botón (SVG de ajustes, etiqueta traducida y contador) mediante `admin/shared/advanced_filter_trigger` y las reglas visuales del botón de Productos. Se conservan clases de integración, condiciones de apertura, identificadores ARIA, campos, lógica GET/Turbo y disposición propia del módulo; el alcance excluye otros módulos. Se añade regresión de estilos computados y apertura/cierre por teclado a 1440/390/320 px en `spec/features/catalog_presentation_browser_spec.rb`. Inspección estática realizada; RSpec, RuboCop, CI y revisión visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.

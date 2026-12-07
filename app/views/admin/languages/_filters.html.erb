@@ -32,11 +32,9 @@
                        data: { action: 'change->languages-search#submitNow' } %>
       </div>
     </div>
-    <details class="languages-filter-advanced" <%= 'open' if extra_count.positive? %>>
-      <summary class="catalog-button languages-advanced-summary" aria-controls="languages-advanced-fields">
-        <%= delta_icon('funnel', class: 'size-4', aria: { hidden: true }) %>
-        <%= t('admin.catalog_design.advanced_filters') %>
-        <% if extra_count.positive? %><span class="languages-advanced-count"><%= extra_count %></span><% end %>
+    <details class="languages-filter-advanced delta-advanced-filter" <%= 'open' if extra_count.positive? %>>
+      <summary class="catalog-button languages-advanced-summary delta-advanced-filter-trigger" aria-controls="languages-advanced-fields">
+        <%= render 'admin/shared/advanced_filter_trigger', count: extra_count, legacy_count_class: 'languages-advanced-count' %>
       </summary>
     </details>
     <%= catalog_filter_button type: :submit, name: nil, class: 'catalog-button catalog-button-primary languages-filter-submit' do %>
