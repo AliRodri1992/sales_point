@@ -4,8 +4,8 @@
               data: { turbo_frame: '_top' }, class: 'catalog-card promotion-directory-filters', role: 'search',
               aria: { labelledby: 'client-filters-title' } do %>
   <div class="promotion-filter-heading">
-    <h2 id="client-filters-title"><%= t('admin.clients.workspace.filters_title') %></h2>
-    <%= render 'section_help', section: 'filters', title: t('admin.clients.workspace.filters_title') %>
+    <h2 id="client-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+    <%= render 'section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %>
   </div>
   <% query.slice('sort', 'direction', 'per_page').each do |key, value| %>
     <%= hidden_field_tag key, value, id: nil %>
@@ -29,10 +29,9 @@
             ], params[:status] || 'all'), id: 'clients-status' %>
       </div>
     </div>
-    <%= tag.details class: 'promotion-directory-advanced', open: advanced_count.positive? do %>
-      <summary class="promotion-advanced-summary catalog-button" aria-controls="clients-advanced-fields">
-        <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.clients.workspace.advanced_filters') %>
-        <% if advanced_count.positive? %><span class="promotion-advanced-count"><%= advanced_count %></span><% end %>
+    <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: advanced_count.positive? do %>
+      <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="clients-advanced-fields">
+        <%= render 'admin/shared/advanced_filter_trigger', count: advanced_count, legacy_count_class: 'promotion-advanced-count' %>
       </summary>
     <% end %>
     <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>

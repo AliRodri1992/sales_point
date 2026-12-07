@@ -3,12 +3,12 @@
                        minimum_order_amount_max discount_percent_min discount_percent_max created_at_from created_at_to
                        updated_at_from updated_at_to] %>
 <%= form_with url: admin_suppliers_path, method: :get, role: 'search',
-              aria: { label: t('admin.supplier_directory.filters_title') },
+              aria: { label: t('admin.catalog_directory.search_filters_title') },
               data: { controller: 'supplier-search', turbo_frame: '_top', action: 'change->supplier-search#schedule input->supplier-search#schedule submit->supplier-search#submit' },
               class: 'catalog-card promotion-directory-filters' do %>
   <div class="promotion-filter-heading">
-    <h2><%= t('admin.supplier_directory.filters_title') %></h2>
-    <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.supplier_directory.filters_title'),
+    <h2><%= t('admin.catalog_directory.search_filters_title') %></h2>
+    <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title'),
                translation_scope: 'admin.supplier_directory.help', dom_prefix: 'supplier' %>
   </div>
   <%= hidden_field_tag :archived, '1' if params[:archived] == '1' %>
@@ -30,10 +30,9 @@
       <span id="supplier_status_label" class="mb-1 block text-xs font-semibold text-slate-600"><%= t('admin.suppliers.index.advanced.status') %></span>
       <%= render 'filter_dropdown', name: :status, options: [[t('admin.suppliers.index.filters.all_statuses'), 'all']] + %w[active inactive].map { |value| [t("admin.suppliers.index.advanced.options.#{value}"), value] }, selected: params[:status] || 'all' %>
     </div>
-    <%= tag.details class: 'promotion-directory-advanced', open: advanced_keys.any? { |key| params[key].present? && params[key] != 'all' }, data: { advanced_filters: true } do %>
-      <summary class="promotion-advanced-summary catalog-button" aria-controls="supplier-advanced-fields">
-        <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.suppliers.index.advanced.title') %>
-        <span class="promotion-advanced-count" data-supplier-search-target="advancedCount" hidden></span>
+    <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: advanced_keys.any? { |key| params[key].present? && params[key] != 'all' }, data: { advanced_filters: true } do %>
+      <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="supplier-advanced-fields">
+        <%= render 'admin/shared/advanced_filter_trigger', count: 0, count_data: { supplier_search_target: 'advancedCount' }, legacy_count_class: 'promotion-advanced-count' %>
       </summary>
     <% end %>
     <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit',

@@ -24,6 +24,20 @@ RSpec.describe 'Inventory overview and branch operations', type: :request do
     expect(response.body).to include(I18n.t('admin.inventory.stock_statuses.low'))
   end
 
+  it 'shares the advanced filter trigger in the general and branch inventories' do
+    create(:inventory, organization:, branch:)
+    [admin_inventory_overview_path, admin_branch_inventories_path(branch)].each do |path|
+      get path
+      expect(response).to have_http_status(:ok)
+      document = Nokogiri::HTML(response.body)
+      expect(document.at_css('.promotion-filter-heading h2').text).to eq(
+        I18n.t('admin.catalog_directory.search_filters_title')
+      )
+      trigger = document.at_css('summary.delta-advanced-filter-trigger[aria-controls="inventory-advanced-fields"]')
+      expect(trigger.at_css('.products-filters__advanced-symbol svg')).to be_present
+    end
+  end
+
   it 'never exposes another organization even with a matching search' do
     foreign = create(:organization)
     foreign_branch = create(:branch, organization: foreign)

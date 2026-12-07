@@ -2,11 +2,11 @@
 <% advanced_count = chips.except('search', 'status').size %>
 <%= form_with url: filter_path, method: :get,
               class: 'catalog-card promotion-directory-filters', role: 'search',
-              aria: { label: t('admin.inventory.filters.title') },
+              aria: { label: t('admin.catalog_directory.search_filters_title') },
               data: { controller: 'inventory-search' } do %>
   <div class="promotion-filter-heading">
-    <h2><%= t('admin.inventory.filters.title') %></h2>
-    <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.inventory.filters.title'),
+    <h2><%= t('admin.catalog_directory.search_filters_title') %></h2>
+    <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title'),
                translation_scope: 'admin.inventory.directory_help', dom_prefix: 'inventory' %>
   </div>
   <%= hidden_field_tag :sort, filters['sort'], id: nil %>
@@ -29,10 +29,9 @@
                        id: 'inventory-status', data: { action: 'change->inventory-search#change' } %>
       </div>
     </div>
-    <%= tag.details class: 'promotion-directory-advanced', open: advanced_count.positive? do %>
-      <summary class="promotion-advanced-summary catalog-button" aria-controls="inventory-advanced-fields">
-        <%= promotion_icon('filter', class: 'size-4') %><%= t('admin.inventory.filters.advanced') %>
-        <% if advanced_count.positive? %><span class="promotion-advanced-count"><%= advanced_count %></span><% end %>
+    <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: advanced_count.positive? do %>
+      <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="inventory-advanced-fields">
+        <%= render 'admin/shared/advanced_filter_trigger', count: advanced_count, legacy_count_class: 'promotion-advanced-count' %>
       </summary>
     <% end %>
     <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>

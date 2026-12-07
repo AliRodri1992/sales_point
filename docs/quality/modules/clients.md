@@ -74,3 +74,7 @@ Se reutiliza el contexto CSS de Promociones, filtros avanzados (crédito, RFC, r
 - **Corrección IMPLEMENTADA:** el helper se reubicó dentro de `.promotion-directory-title`, junto a `#clients-directory-title` y al contador. El selector `_directory_sort` continúa independiente y conserva el contrato de visibilidad en estados vacíos.
 - No se cambió el partial `admin/shared/deltin_section_help`, sus traducciones ni su controlador JavaScript.
 - **Regresión agregada:** prueba de request para verificar el parentesco del helper con el título, presencia única y estado sin coincidencias; escenario de navegador a 1440/390/320 px y apertura con Deltín. Pendiente verificar el resultado de CI y revisión visual en el SHA de aceptación.
+
+### Homologación del encabezado y botón de filtros — 2026-12-07
+
+Base `f1142e2ec4efa0653d06a3b38f0d5a86d35dfd1f`, rama `feature/fixes`. Se reutilizan la clave `admin.catalog_directory.search_filters_title` (es/en/ko), el parcial `admin/shared/advanced_filter_trigger` y los estilos de Productos. Se conservan campos y chips de crédito, RFC y régimen fiscal. Se añaden regresiones de petición. Inspección estática realizada; RSpec, RuboCop, CI y aceptación visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.

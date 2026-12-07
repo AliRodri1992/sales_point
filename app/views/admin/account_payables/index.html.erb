@@ -30,6 +30,41 @@
       </div>
     <% end %>
   </div>
+  <% if @total_payables.positive? || @supplier.present? %>
+    <%= form_with url: admin_account_payables_path, method: :get, role: 'search',
+                  class: 'catalog-card promotion-directory-filters', aria: { labelledby: 'payables-filters-title' } do %>
+      <div class="promotion-filter-heading">
+        <h2 id="payables-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+      </div>
+      <%= hidden_field_tag :per_page, params[:per_page], id: nil if params[:per_page].present? %>
+      <div class="flex flex-wrap items-center gap-3">
+        <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: @supplier.present? do %>
+          <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="payables-advanced-fields">
+            <%= render 'admin/shared/advanced_filter_trigger', count: (@supplier.present? ? 1 : 0), legacy_count_class: 'promotion-advanced-count' %>
+          </summary>
+        <% end %>
+        <%= catalog_filter_button type: :submit, name: nil, class: 'catalog-button catalog-button-primary' do %>
+          <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
+        <% end %>
+        <div id="payables-advanced-fields" class="promotion-advanced-fields w-full">
+          <div class="catalog-field">
+            <%= label_tag :payables_supplier_id, t('admin.accounts_payable.supplier') %>
+            <% supplier_options = (@payable_suppliers + (@supplier ? [[@supplier.name, @supplier.id]] : [])).uniq %>
+            <div data-controller="delta-select" data-searchable="true">
+              <%= select_tag :supplier_id, options_for_select([[t('admin.catalog_design.all_options'), '']] + supplier_options, @supplier&.id),
+                             id: 'payables_supplier_id' %>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% if @supplier %>
+        <div class="promotion-filter-chips">
+          <%= link_to t('admin.catalog_directory.clear_filters'), admin_account_payables_path(request.query_parameters.slice('per_page')),
+                      class: 'promotion-filter-clear' %>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
   <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
     <% if @payables.any? %>
   <table class="min-w-full text-left text-sm">

@@ -32,9 +32,19 @@ RSpec.describe 'Supplier-filtered accounts payable', type: :request do
 
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('SUP-001', supplier.name)
-    expect(response.body).not_to include('OTHER-001', other_supplier.name)
+    expect(response.body).not_to include('OTHER-001')
     expect(response.body).to include(admin_supplier_path(supplier, tab: 'statement'))
-    expect(Nokogiri::HTML(response.body).at_css('tbody').css('tr').size).to eq(1)
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('#payables-filters-title').text).to eq(
+      I18n.t('admin.catalog_directory.search_filters_title')
+    )
+    trigger = document.at_css('summary.delta-advanced-filter-trigger[aria-controls="payables-advanced-fields"]')
+    expect(trigger.at_css('.products-filters__advanced-symbol svg')).to be_present
+    expect(trigger.parent['open']).to be_present
+    expect(trigger.at_css('.products-filters__advanced-count').text).to eq('1')
+    expect(document.at_css('tbody').text).not_to include(other_supplier.name)
+    expect(document.at_css('tbody').css('tr').size).to eq(1)
+    expect(document.at_css('#payables_supplier_id option[selected]')['value']).to eq(supplier.id.to_s)
   end
 
   it 'retains all suppliers in the independent global finance list' do

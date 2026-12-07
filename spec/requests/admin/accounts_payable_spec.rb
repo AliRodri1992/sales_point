@@ -47,6 +47,7 @@ RSpec.describe 'Accounts payable finance screens', type: :request do
       document = Nokogiri::HTML(response.body)
       expect(document.at_css(pagination)).to be_nil
       expect(document.at_css('select[name="per_page"]')).to be_nil
+      expect(document.at_css('#payables-filters-title')).to be_nil if path == admin_account_payables_path
     end
   end
 

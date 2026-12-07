@@ -59,6 +59,19 @@ RSpec.describe 'Supplier advanced catalog filters', type: :request do
     end
   end
 
+  it 'uses the shared filter heading and preserves the dynamic advanced counter' do
+    get admin_suppliers_path
+
+    expect(response).to have_http_status(:ok)
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('.promotion-filter-heading h2').text).to eq(
+      I18n.t('admin.catalog_directory.search_filters_title')
+    )
+    trigger = document.at_css('summary.delta-advanced-filter-trigger[aria-controls="supplier-advanced-fields"]')
+    expect(trigger.at_css('.products-filters__advanced-symbol svg')).to be_present
+    expect(trigger.at_css('[data-supplier-search-target="advancedCount"][hidden]')).to be_present
+  end
+
   it 'filters by the actual supplier currency' do
     get admin_suppliers_path, params: { currency: supplier.currency.code.downcase }
     expect(response).to have_http_status(:ok)

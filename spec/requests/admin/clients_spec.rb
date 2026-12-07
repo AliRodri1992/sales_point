@@ -46,6 +46,19 @@ RSpec.describe 'Admin clients', type: :request do
       expect(response.body).not_to include('Deleted Client')
     end
 
+    it 'uses the shared search filters heading and advanced trigger' do
+      create(:client, organization:)
+      get admin_clients_path
+
+      expect(response).to have_http_status(:ok)
+      document = Nokogiri::HTML(response.body)
+      expect(document.at_css('#client-filters-title').text).to eq(
+        I18n.t('admin.catalog_directory.search_filters_title')
+      )
+      trigger = document.at_css('summary.delta-advanced-filter-trigger[aria-controls="clients-advanced-fields"]')
+      expect(trigger.at_css('.products-filters__advanced-symbol svg')).to be_present
+    end
+
     it 'filters clients by search term' do
       matching = create(:client, organization:, name: 'Acme Retail')
       create(:client, organization:, name: 'Other Business')

@@ -35,6 +35,8 @@ module Admin
 
     def scoped_payables
       scope = policy_scope(current_organization.account_payables)
+      @payable_suppliers = current_organization.suppliers.not_deleted.where(id: scope.select(:supplier_id))
+                                               .order(:name).pluck(:name, :id)
       @supplier ? scope.where(supplier_id: @supplier.id) : scope
     end
 

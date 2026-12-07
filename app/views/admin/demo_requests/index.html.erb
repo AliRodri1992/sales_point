@@ -6,36 +6,52 @@
     <p class="mt-1 text-sm text-slate-500"><%= t('admin.demo_requests.index.subtitle') %></p>
   </div>
 
-  <% if catalog_filters_visible?(@metrics.fetch(:total)) %>
-  <%= form_with url: admin_demo_requests_path, method: :get, class: 'flex flex-col gap-2 sm:flex-row' do %>
-    <%= text_field_tag :search, params[:search],
-                       placeholder: t('admin.demo_requests.index.search_placeholder'),
-                       class: 'min-w-56 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
-    <%= select_tag :follow_up,
-                   options_for_select(
-                     [
-                       [t('admin.demo_requests.filters.follow_up_all'), ''],
-                       [t('admin.demo_requests.filters.follow_up_overdue'), 'overdue'],
-                       [t('admin.demo_requests.filters.follow_up_upcoming'), 'upcoming']
-                     ],
-                     params[:follow_up]
-                   ),
-                   class: 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
-    <%= select_tag :status,
-                   options_for_select(
-                     [[t('admin.demo_requests.filters.all'), '']] +
-                     DemoRequest.statuses.keys.map { |status| [t("admin.demo_requests.statuses.#{status}"), status] },
-                     params[:status]
-                   ),
-                   class: 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
-    <%= catalog_filter_button type: 'submit',
-                   class: 'inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800' do %>
-      <%= delta_icon('funnel', class: 'size-4') %>
-      <%= t('admin.catalog_design.filter') %>
-    <% end %>
-  <% end %>
-  <% end %>
 </div>
+
+<% if catalog_filters_visible?(@metrics.fetch(:total)) %>
+  <% advanced_count = %w[overdue upcoming].include?(params[:follow_up]) ? 1 : 0 %>
+  <div class="promotion-directory-workspace mb-6">
+    <%= form_with url: admin_demo_requests_path, method: :get, class: 'catalog-card promotion-directory-filters',
+                  role: 'search', aria: { labelledby: 'demo-filters-title' } do %>
+      <div class="promotion-filter-heading">
+        <h2 id="demo-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+      </div>
+      <div class="promotion-filter-grid">
+        <div class="catalog-field promotion-filter-search">
+          <%= label_tag :search, t('admin.catalog_design.search') %>
+          <div class="promotion-search-wrap">
+            <%= promotion_icon('search', class: 'size-4') %>
+            <%= search_field_tag :search, params[:search], placeholder: t('admin.demo_requests.index.search_placeholder') %>
+          </div>
+        </div>
+        <div class="catalog-field promotion-filter-status">
+          <%= label_tag :status, t('admin.demo_requests.index.columns.status') %>
+          <%= select_tag :status, options_for_select(
+                [[t('admin.demo_requests.filters.all'), '']] +
+                DemoRequest.statuses.keys.map { |status| [t("admin.demo_requests.statuses.#{status}"), status] },
+                params[:status]) %>
+        </div>
+        <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: advanced_count.positive? do %>
+          <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="demo-advanced-fields">
+            <%= render 'admin/shared/advanced_filter_trigger', count: advanced_count, legacy_count_class: 'promotion-advanced-count' %>
+          </summary>
+        <% end %>
+        <%= catalog_filter_button type: :submit, name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
+          <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
+        <% end %>
+        <div id="demo-advanced-fields" class="promotion-advanced-fields">
+          <div class="catalog-field">
+            <%= label_tag :follow_up, t('admin.demo_requests.show.workflow_title') %>
+            <%= select_tag :follow_up, options_for_select(
+                  [[t('admin.demo_requests.filters.follow_up_all'), ''],
+                   [t('admin.demo_requests.filters.follow_up_overdue'), 'overdue'],
+                   [t('admin.demo_requests.filters.follow_up_upcoming'), 'upcoming']], params[:follow_up]) %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>
 
 <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
   <% [

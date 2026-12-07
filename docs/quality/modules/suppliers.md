@@ -64,3 +64,7 @@ Política: [Estándar modular](../module-quality-standard.md) · [Plantilla ampl
 
 ### Filtro compartido de monedas — 2026-12-02
 Se usa CurrencyFilterOptions sobre el ámbito autorizado del directorio, respetando permisos comerciales y archivo. Las opciones incorporan código, nombre y símbolo SVG; las monedas históricas se admiten en la consulta y se conserva el símbolo al seleccionar o limpiar. Estado IMPLEMENTADO, NO CERRADO: CI y navegador pendientes.
+
+### Homologación del encabezado y botón de filtros — 2026-12-07
+
+Base `f1142e2ec4efa0653d06a3b38f0d5a86d35dfd1f`, rama `feature/fixes`. Se reutilizan la clave `admin.catalog_directory.search_filters_title` (es/en/ko), el parcial `admin/shared/advanced_filter_trigger` y los estilos de Productos. Se conserva el target dinámico advancedCount de supplier-search incluso sin filtros; el cálculo de su contador sigue en Stimulus. Se añaden regresiones de petición. Inspección estática realizada; RSpec, RuboCop, CI y aceptación visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.

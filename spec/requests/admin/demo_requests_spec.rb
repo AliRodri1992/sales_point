@@ -23,6 +23,23 @@ RSpec.describe 'Admin demo requests', type: :request do
       expect(response.body).to include(demo_request.name, demo_request.company)
     end
 
+    it 'uses the shared advanced trigger and retains the follow-up criterion' do
+      demo_request
+      get admin_demo_requests_path, params: { follow_up: 'upcoming' }
+
+      expect(response).to have_http_status(:ok)
+      document = Nokogiri::HTML(response.body)
+      expect(document.at_css('#demo-filters-title').text).to eq(
+        I18n.t('admin.catalog_directory.search_filters_title')
+      )
+      trigger = document.at_css('summary.delta-advanced-filter-trigger[aria-controls="demo-advanced-fields"]')
+      expect(trigger.at_css('.products-filters__advanced-symbol svg')).to be_present
+      expect(trigger.parent['open']).to be_present
+      expect(trigger.at_css('.products-filters__advanced-count').text).to eq('1')
+      expect(document.at_css('#demo-advanced-fields select[name="follow_up"] option[selected]').attribute('value').value)
+        .to eq('upcoming')
+    end
+
     it 'filters by status' do
       demo_request.update!(
         status: :contacted,
