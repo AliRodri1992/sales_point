@@ -25,14 +25,12 @@
         <div class="promotion-directory-title">
           <h2 id="<%= dom_prefix %>-directory"><%= directory_title %></h2>
           <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
+          <%= render 'admin/shared/deltin_section_help', section: 'directory', title: directory_title,
+                     translation_scope: 'admin.purchases.document_filters.help', dom_prefix: dom_prefix %>
         </div>
         <p aria-live="polite" data-purchase-results><%= t('admin.purchases.document_filters.showing', shown: records.size, total: @total_count) %></p>
       </div>
-      <div class="flex min-w-0 flex-wrap items-center justify-end gap-2">
-        <%= render 'admin/shared/purchase_document_sort', directory: directory, url: url, dom_prefix: dom_prefix if catalog_results_visible? %>
-        <%= render 'admin/shared/deltin_section_help', section: 'directory', title: directory_title,
-                   translation_scope: 'admin.purchases.document_filters.help', dom_prefix: dom_prefix %>
-      </div>
+      <%= render 'admin/shared/purchase_document_sort', directory: directory, url: url, dom_prefix: dom_prefix if catalog_results_visible? %>
     </header>
     <% if catalog_results_visible? %>
       <%= render table_partial, records: records %>

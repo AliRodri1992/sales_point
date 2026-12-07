@@ -73,3 +73,7 @@ Continuación de PURCHASES-001: encabezados, tablas adaptables, ayuda Deltín de
 ### Paridad visual del estado vacío con Solicitudes de demostración — 2026-12-07
 
 Continuación de PURCHASES-001: en las cuatro rutas de Compras se elimina la variante visual de Promociones para el estado vacío y se usa el parcial compartido con sus clases predeterminadas y la misma tarjeta de Solicitudes de demo. Se conservan el encabezado del directorio y su ayuda Deltín, el SVG propio, mensajes traducidos, altas autorizadas y recuperación por limpieza de filtros. La presentación con registros no cambia. Regresiones de estructura y clases añadidas en los specs existentes. Validación de navegador y ejecución de RSpec/RuboCop pendientes.
+
+### Posición de Deltín en directorios — 2026-12-07
+
+Continuación de PURCHASES-001: se traslada la ayuda contextual de los cuatro directorios desde el grupo de ordenación hasta la línea del título y contador, siguiendo Productos, Promociones y Lista de precios. Se conserva visible incluso sin registros o coincidencias. El ordenamiento sigue en su posición independiente y no se cambian los filtros, estados vacíos ni ayudas de otras secciones. Se añaden aserciones de ubicación DOM; ejecución y navegador pendientes.

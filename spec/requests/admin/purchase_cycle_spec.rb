@@ -234,6 +234,8 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
     expect(document.at_css("a[href='#{admin_purchase_return_path(record)}']")).to be_present
     expect(document.at_css('#purchase_returns_sort')).to be_present
     expect(document.at_css('#purchase_returns_per_page')).to be_present
+    expect(document.at_css('.promotion-directory-title > .promotion-help #purchase_returns-help-directory'))
+      .to be_present
     expect(document.at_css('#purchase_returns-help-directory .languages-help-mascot')).to be_present
     expect(document.at_css('summary.delta-advanced-filter-trigger .products-filters__advanced-count').text).to eq('1')
 
@@ -250,6 +252,7 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
       expect(empty_state).to be_present
       expect(empty_state.at_css('.catalog-list-empty-icon svg')).to be_present
       expect(empty_state.parent['class'].split).to include('rounded-xl', 'border-slate-200', 'shadow-sm')
+      expect(document.at_css(".promotion-directory-title > .promotion-help ##{key}-help-directory")).to be_present
       expect(document.at_css("##{key}-help-directory .languages-help-mascot")).to be_present
       expect(document.at_css('.promotion-directory-filters')).to be_nil
       expect(document.at_css("##{key}_sort")).to be_nil
@@ -273,6 +276,8 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
     expect(document.at_css('[data-purchase-results]')).to be_present
     expect(document.at_css('summary .products-filters__advanced-count').text).to eq('2')
     expect(document.at_css('#purchase_requests_per_page')).to be_present
+    expect(document.at_css('.promotion-directory-title > .promotion-help #purchase_requests-help-directory'))
+      .to be_present
     next_link = document.at_css('a.promotion-pagination-arrow')
     expect(next_link).to be_present
     query = Rack::Utils.parse_query(URI.parse(next_link['href']).query)
@@ -292,6 +297,8 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
     expect(document.css('tbody tr td:first-child a').map(&:text)).to eq([quotation.code])
     expect(document.at_css('#purchase_quotations_sort')).to be_present
     expect(document.at_css('#purchase_quotations_per_page')).to be_present
+    expect(document.at_css('.promotion-directory-title > .promotion-help #purchase_quotations-help-directory'))
+      .to be_present
 
     get admin_purchase_quotations_path, params: { valid_until: Date.yesterday.iso8601 }
     document = Nokogiri::HTML(response.body)

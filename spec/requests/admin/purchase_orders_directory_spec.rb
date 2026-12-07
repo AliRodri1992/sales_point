@@ -28,6 +28,7 @@ RSpec.describe 'Purchase orders directory', type: :request do
     expect(empty_state).to be_present
     expect(empty_state.at_css('.catalog-list-empty-icon svg')).to be_present
     expect(empty_state.parent['class'].split).to include('rounded-xl', 'border-slate-200', 'shadow-sm')
+    expect(document.at_css('.promotion-directory-title > .promotion-help #purchase-order-help-directory')).to be_present
     expect(document.at_css('.promotion-directory-filters')).to be_nil
     expect(document.at_css('#purchase_order_sort')).to be_nil
     expect(document.at_css('#purchase_orders_per_page')).to be_nil
@@ -43,6 +44,7 @@ RSpec.describe 'Purchase orders directory', type: :request do
     expect(empty_state).to be_present
     expect(empty_state.at_css('.catalog-list-empty-icon svg')).to be_present
     expect(empty_state.parent['class'].split).to include('rounded-xl', 'border-slate-200', 'shadow-sm')
+    expect(document.at_css('.promotion-directory-title > .promotion-help #purchase-order-help-directory')).to be_present
     expect(document.at_css('.promotion-directory-filters')).to be_present
     expect(document.at_css('#purchase_order_sort')).to be_nil
     expect(document.at_css('#purchase_orders_per_page')).to be_nil
@@ -62,6 +64,7 @@ RSpec.describe 'Purchase orders directory', type: :request do
     expect(document.css('tbody tr td:first-child a').map(&:text)).to eq(%w[PO-ALPHA PO-ZULU])
     expect(document.at_css('#purchase_orders_per_page')).to be_present
     expect(document.at_css('[data-purchase-results]')).to be_present
+    expect(document.at_css('.promotion-directory-title > .promotion-help #purchase-order-help-directory')).to be_present
     expect(document.at_css('#purchase-order-help-directory .languages-help-mascot')).to be_present
     expect(document.css('.promotion-pagination-arrow').size).to eq(2)
     expect(document.at_css('#purchase-order-help-filters .languages-help-mascot')).to be_present
