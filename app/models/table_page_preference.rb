@@ -7,7 +7,8 @@ class TablePagePreference < ApplicationRecord
     suppliers categories languages translations translation_backups units_of_measure products clients branches users
     email_templates demo_requests system_roles
     account_payables supplier_invoices supplier_payments supplier_credit_notes
-    purchase_orders purchase_requests purchase_quotations goods_receipts purchase_returns price_lists promotions taxes product_price_history
+    purchase_orders purchase_requests purchase_quotations goods_receipts purchase_returns
+    price_lists promotions taxes product_price_history
     inventories branch_inventories
   ].freeze
 

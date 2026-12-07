@@ -34,18 +34,23 @@ module Purchases
       product && (!product.tracking_serial? || item.quantity.frac.zero?)
     end
 
+    def processed_quantities(ids)
+      PurchaseReturnItem.joins(:purchase_return)
+                        .where(goods_receipt_item_id: ids, purchase_returns: { status: 'processed' })
+                        .group(:goods_receipt_item_id, :stock_disposition).sum(:quantity)
+    end
+
     def calculate_limits
       entries = @receipt.goods_receipt_items.includes(purchase_order_item: :product).to_a
-      used = PurchaseReturnItem.joins(:purchase_return)
-                               .where(goods_receipt_item_id: entries.map(&:id), purchase_returns: { status: 'processed' })
-                               .group(:goods_receipt_item_id, :stock_disposition).sum(:quantity)
-      physical = InventoryLot.where(goods_receipt_item_id: entries.map(&:id))
+      ids = entries.map(&:id)
+      used = processed_quantities(ids)
+      physical = InventoryLot.where(goods_receipt_item_id: ids)
                              .group(:goods_receipt_item_id, :status).sum(:quantity)
       entries.each_with_object({}) do |entry, result|
         { 'accepted' => ['available', entry.accepted_quantity],
           'quarantined' => ['quarantined', entry.damaged_quantity] }.each do |condition, (status, original)|
           key = [entry.id, condition]
-          result[key] = [[original - used.fetch(key, 0), physical.fetch([entry.id, status], 0)].min, 0].max
+          result[key] = (original - used.fetch(key, 0)).clamp(0, physical.fetch([entry.id, status], 0))
         end
       end
     end

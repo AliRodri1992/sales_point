@@ -18,7 +18,8 @@ module Admin
 
     def show
       authorize @request
-      @related_quotations = policy_scope(@request.purchase_quotations).includes(:supplier, :currency, :purchase_quotation_items)
+      @related_quotations = policy_scope(@request.purchase_quotations)
+                            .includes(:supplier, :currency, :purchase_quotation_items)
       @related_orders = policy_scope(@request.purchase_orders).includes(:supplier)
     end
 

@@ -20,7 +20,8 @@ RSpec.describe 'Admin sidebar navigation icons', type: :request do
     expect(sidebar).to be_present
 
     names = %w[
-      purchases purchase-requests purchase-quotations purchase-orders goods-receipts purchase-returns accounts-payable cash-register
+      purchases purchase-requests purchase-quotations purchase-orders goods-receipts
+      purchase-returns accounts-payable cash-register
       demo-requests suppliers price-lists promotions
     ]
     names.each do |name|
@@ -70,7 +71,7 @@ RSpec.describe 'Admin sidebar navigation icons', type: :request do
       sidebar = Nokogiri::HTML(response.body).at_css('#adminSidebar')
       group = sidebar.at_css('#sidebarPurchases')
       expect(group['data-section-active']).to eq('true')
-      expect(group['open']).to be_present
+      expect(group.has_attribute?('open')).to be(true)
       expect(group.css('.sidebar-submenu a').pluck('href')).to eq(destinations)
       content = Nokogiri::HTML(response.body).at_css('#adminDashboardContent')
       expect(content.css('nav:not([aria-label]) a').pluck('href') & destinations).to be_empty

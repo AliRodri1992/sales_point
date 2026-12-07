@@ -11,8 +11,7 @@ module Admin
 
     def index
       authorize GoodsReceipt.new(organization: current_organization), :index?
-      scope = policy_scope(current_organization.goods_receipts).joins(:branch, purchase_order: :supplier)
-      scope = scope.where(purchase_order_id: @order.id) if @order
+      scope = receipt_scope
       @receipt_counts = scope.group(:status).count
       @unfiltered_count = @receipt_counts.values.sum
       @document_directory = Purchases::DocumentDirectory.new(scope, request.query_parameters.with_indifferent_access)
@@ -37,21 +36,33 @@ module Admin
 
     def create
       authorize GoodsReceipt.new(organization: current_organization), :create?
-      entries = receiving_entries
-      @receipt = Purchases::Receive.call(
-        order: @order, user: current_user, idempotency_key: params.require(:idempotency_key),
-        entries:, notes: params[:notes], actual_costs: actual_cost_params
-      )
+      @receipt = post_receipt
       Purchases::Notify.call(record: @receipt, action: 'receipt_posted', user: current_user)
       redirect_to admin_goods_receipt_path(@receipt)
     rescue ActiveRecord::RecordInvalid, ArgumentError, ActiveRecord::RecordNotUnique => e
-      @receipt = @order.goods_receipts.new(organization: current_organization)
-      @receipt.errors.add(:base, e.message)
-      @submitted_entries = params.fetch(:entries, {}).values.index_by { |entry| entry[:purchase_order_item_id].to_s }
-      render :new, status: :unprocessable_content
+      render_receipt_error(e)
     end
 
     private
+
+    def receipt_scope
+      scope = policy_scope(current_organization.goods_receipts).joins(:branch, purchase_order: :supplier)
+      @order ? scope.where(purchase_order_id: @order.id) : scope
+    end
+
+    def post_receipt
+      Purchases::Receive.call(
+        order: @order, user: current_user, idempotency_key: params.require(:idempotency_key),
+        entries: receiving_entries, notes: params[:notes], actual_costs: actual_cost_params
+      )
+    end
+
+    def render_receipt_error(error)
+      @receipt = @order.goods_receipts.new(organization: current_organization)
+      @receipt.errors.add(:base, error.message)
+      @submitted_entries = params.fetch(:entries, {}).values.index_by { |entry| entry[:purchase_order_item_id].to_s }
+      render :new, status: :unprocessable_content
+    end
 
     def select_order
       orders = policy_scope(current_organization.purchase_orders).where(status: %w[ordered partially_received])

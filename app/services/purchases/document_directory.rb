@@ -17,7 +17,8 @@ module Purchases
                                'valid_until' => 'purchase_quotations.valid_until',
                                'created_at' => 'purchase_quotations.created_at' },
       'GoodsReceipt' => { 'id' => 'goods_receipts.id', 'order_reference' => 'purchase_orders.code',
-                          'branch' => 'branches.name', 'supplier' => 'suppliers.name', 'status' => 'goods_receipts.status',
+                          'branch' => 'branches.name', 'supplier' => 'suppliers.name',
+                          'status' => 'goods_receipts.status',
                           'received_at' => 'goods_receipts.received_at', 'created_at' => 'goods_receipts.created_at' },
       'PurchaseReturn' => { 'id' => 'purchase_returns.id', 'order_reference' => 'purchase_orders.code',
                             'status' => 'purchase_returns.status', 'reason' => 'purchase_returns.reason',
@@ -80,7 +81,8 @@ module Purchases
       pattern = "%#{scope.klass.sanitize_sql_like(term)}%"
       case scope.klass.name
       when 'GoodsReceipt'
-        scope.where('CAST(goods_receipts.id AS TEXT) ILIKE :q OR purchase_orders.code ILIKE :q OR branches.name ILIKE :q OR suppliers.name ILIKE :q', q: pattern)
+        scope.where('CAST(goods_receipts.id AS TEXT) ILIKE :q OR purchase_orders.code ILIKE :q OR ' \
+                    'branches.name ILIKE :q OR suppliers.name ILIKE :q', q: pattern)
       when 'PurchaseReturn'
         scope.where('CAST(purchase_returns.id AS TEXT) ILIKE :q OR purchase_orders.code ILIKE :q', q: pattern)
       when 'PurchaseRequest'
@@ -115,16 +117,24 @@ module Purchases
         scope = case key
                 when 'created_on' then scope.where(created_at: value.all_day)
                 when 'received_at' then scope.where(received_at: value.all_day)
-                when 'supplier_id' then @scope.klass == GoodsReceipt ? scope.where(purchase_orders: { supplier_id: value }) : scope.where(key => value)
+                when 'supplier_id' then filter_supplier(scope, value)
                 else scope.where(key => value)
                 end
       end
       scope
     end
 
+    def filter_supplier(scope, value)
+      return scope.where(purchase_orders: { supplier_id: value }) if @scope.klass == GoodsReceipt
+
+      scope.where(supplier_id: value)
+    end
+
     def sorted(scope)
-      column = SORTS.fetch(@scope.klass.name).fetch(sort_key)
-      scope.reorder(Arel.sql("#{column} #{direction.upcase} NULLS LAST"), id: :desc)
+      table, name = SORTS.fetch(@scope.klass.name).fetch(sort_key).split('.')
+      column = Arel::Table.new(table)[name]
+      ordering = direction == 'asc' ? column.asc : column.desc
+      scope.reorder(ordering.nulls_last, id: :desc)
     end
   end
 end

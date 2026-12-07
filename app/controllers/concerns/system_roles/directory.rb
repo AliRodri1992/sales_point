@@ -15,9 +15,13 @@ module SystemRoles
       @archived = params[:filter] == 'archived'
       @role_search = params[:search].to_s.strip.slice(0, 100)
       @role_type = params[:role_type].presence_in(%w[system branch])
+      load_directory_sort
+      @role_status = params[:status].presence_in(@archived ? %w[deprecated] : %w[active inactive])
+    end
+
+    def load_directory_sort
       @role_sort = params[:sort].presence_in(%w[name code recent]) || 'name'
       @role_direction = params[:direction].presence_in(%w[asc desc]) || (@role_sort == 'recent' ? 'desc' : 'asc')
-      @role_status = params[:status].presence_in(@archived ? %w[deprecated] : %w[active inactive])
     end
 
     def load_directory_records

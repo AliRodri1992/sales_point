@@ -14,11 +14,12 @@ module Admin
       scope = policy_scope(current_organization.purchase_orders)
       @order_counts = scope.group(:status).count
       @unfiltered_count = @order_counts.values.sum
-      @order_filter_choices = Purchases::OrderDirectory.new(scope, order_directory_params).choices
-      filtered = Purchases::OrderDirectory.new(scope, order_directory_params).call
+      directory = Purchases::OrderDirectory.new(scope, order_directory_params)
+      @order_filter_choices = directory.choices
+      filtered = directory.call
       @orders = paginate_table_listing(filtered.includes(:branch, :supplier, :currency, :purchase_order_items),
                                        table_key: 'purchase_orders')
-      @order_currency_codes = Currency.with_deleted.where(id: @orders.map(&:currency_id)).pluck(:id, :code).to_h
+      load_order_currency_codes
     end
 
     def show
@@ -70,6 +71,10 @@ module Admin
 
     private
 
+    def load_order_currency_codes
+      @order_currency_codes = Currency.with_deleted.where(id: @orders.map(&:currency_id)).pluck(:id, :code).to_h
+    end
+
     def order_directory_params
       request.query_parameters.slice(*Purchases::OrderDirectory::PARAMETERS)
     end
@@ -81,8 +86,8 @@ module Admin
     def order_from_quotation
       return if params[:quotation_id].blank?
 
-      quotation = policy_scope(current_organization.purchase_quotations).accepted
-                              .where('valid_until IS NULL OR valid_until >= ?', Date.current).find(params[:quotation_id])
+      quotations = policy_scope(current_organization.purchase_quotations).accepted
+      quotation = quotations.where('valid_until IS NULL OR valid_until >= ?', Date.current).find(params[:quotation_id])
       Purchases::BuildOrderFromQuotation.call(quotation:, requested_by: current_user)
     end
 

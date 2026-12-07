@@ -32,24 +32,25 @@ module CatalogDesignHelper
     'admin/email_sender_settings' => 'admin.email_templates.title'
   }.freeze
 
-  def catalog_directory_state(unfiltered_count: @unfiltered_count, total_count: @total_count)
+  def catalog_directory_state(unfiltered_count: controller.view_assigns['unfiltered_count'],
+                              total_count: controller.view_assigns['total_count'])
     CatalogDirectoryState.new(unfiltered_count:, total_count:)
   end
 
-  def catalog_filters_visible?(unfiltered_count = @unfiltered_count)
+  def catalog_filters_visible?(unfiltered_count = controller.view_assigns['unfiltered_count'])
     catalog_directory_state(unfiltered_count:, total_count: 0).filters_visible?
   end
 
-  def catalog_results_visible?(total_count = @total_count)
+  def catalog_results_visible?(total_count = controller.view_assigns['total_count'])
     catalog_directory_state(unfiltered_count: total_count, total_count:).results?
   end
 
   # Turbo disables the submitter and restores its label after a GET finishes.
   # Preserve module-specific data attributes (including Turbo Frame targets).
-  def catalog_filter_button(content = nil, **options, &block)
+  def catalog_filter_button(content = nil, **options, &)
     data = options.delete(:data) || {}
     button_tag(content || t('admin.catalog_design.filter'),
-               options.merge(data: data.merge(turbo_submits_with: t('admin.catalog_directory.filtering'))), &block)
+               options.merge(data: data.merge(turbo_submits_with: t('admin.catalog_directory.filtering'))), &)
   end
 
   def catalog_module_page_title

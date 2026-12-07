@@ -24,16 +24,24 @@ module Inventories
     end
 
     def self.order(scope, filters, include_branch: false)
-      direction = sort_direction(filters['sort'], filters['direction']).upcase
-      columns = case filters['sort']
-                when 'stock', 'stock_asc', 'stock_desc' then ["inventories.stock #{direction}", 'products.name ASC']
-                when 'updated' then ["inventories.updated_at #{direction}"]
-                when 'branch' then include_branch ? ["branches.name #{direction}", 'products.name ASC'] : ["products.name #{direction}"]
-                else ["products.name #{direction}"]
-                end
-      columns << 'branches.name ASC' if include_branch && filters['sort'] == 'product'
-      columns << 'inventories.id ASC'
-      scope.order(Arel.sql(columns.join(', ')))
+      direction = sort_direction(filters['sort'], filters['direction'])
+      columns = ordering_columns(filters['sort'], direction, include_branch)
+      columns << Branch.arel_table[:name].asc if include_branch && filters['sort'] == 'product'
+      scope.order(*columns, Inventory.arel_table[:id].asc)
+    end
+
+    def self.ordering_columns(sort, direction, include_branch)
+      products = Product.arel_table
+      inventory = Inventory.arel_table
+      column = case sort
+               when 'stock', 'stock_asc', 'stock_desc' then inventory[:stock]
+               when 'updated' then inventory[:updated_at]
+               when 'branch' then include_branch ? Branch.arel_table[:name] : products[:name]
+               else products[:name]
+               end
+      columns = [direction == 'desc' ? column.desc : column.asc]
+      columns << products[:name].asc if column != products[:name] && sort != 'updated'
+      columns
     end
 
     def self.summary(scope)

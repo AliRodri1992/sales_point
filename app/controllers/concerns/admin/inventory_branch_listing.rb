@@ -18,13 +18,13 @@ module Admin
     end
 
     def normalized_inventory_filters
-      sort = %w[product stock stock_asc stock_desc updated].include?(params[:sort]) ? params[:sort] : 'product'
+      sort = params[:sort].presence_in(%w[product stock stock_asc stock_desc updated]) || 'product'
       {
         'sort' => sort,
         'direction' => Inventories::Directory.sort_direction(sort, params[:direction]),
         'search' => params[:search].to_s.strip.first(120),
-        'status' => Inventories::Directory::STOCK_STATUSES.include?(params[:status]) ? params[:status] : '',
-        'tracking' => Inventories::Directory::TRACKING_MODES.include?(params[:tracking]) ? params[:tracking] : ''
+        'status' => params[:status].presence_in(Inventories::Directory::STOCK_STATUSES) || '',
+        'tracking' => params[:tracking].presence_in(Inventories::Directory::TRACKING_MODES) || ''
       }
     end
 

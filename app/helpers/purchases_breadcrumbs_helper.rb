@@ -21,15 +21,18 @@ module PurchasesBreadcrumbsHelper
     base = { label: t('admin.purchases.receipts'), path: admin_goods_receipts_path }
     return [base.except(:path)] if params[:action] == 'index' && params[:purchase_order_id].blank?
 
-    receipt = controller.view_assigns['receipt']
-    order = controller.view_assigns['order']
-    return [base, { label: "##{receipt.id}" }] if receipt&.persisted?
-    return [base, { label: t('admin.purchases.new_receipt') }] if params[:action].in?(%w[new create])
-
-    [base, { label: order&.code || t('admin.purchases.receipts') }]
+    [base, { label: goods_receipt_breadcrumb_label }]
   end
 
   private
+
+  def goods_receipt_breadcrumb_label
+    receipt = controller.view_assigns['receipt']
+    return "##{receipt.id}" if receipt&.persisted?
+    return t('admin.purchases.new_receipt') if params[:action].in?(%w[new create])
+
+    controller.view_assigns['order']&.code || t('admin.purchases.receipts')
+  end
 
   def purchase_breadcrumb_items(section, path, record_name, new_key)
     base = { label: t("admin.purchases.#{section}"), path: }
