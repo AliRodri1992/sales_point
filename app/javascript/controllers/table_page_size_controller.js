@@ -18,7 +18,12 @@ export default class extends Controller {
       const url = new URL(window.location.href)
       url.searchParams.set("per_page", select.value)
       url.searchParams.delete("page")
-      Turbo.visit(url.toString())
+      const frame = select.closest('turbo-frame[data-purchase-catalog-frame="true"]')
+      if (frame) {
+        Turbo.visit(url.toString(), { frame: frame.id, action: "advance" })
+      } else {
+        Turbo.visit(url.toString())
+      }
     } catch (error) {
       console.warn("Table page size was not saved", error)
       const locale = document.documentElement.lang?.toLowerCase().slice(0, 2)

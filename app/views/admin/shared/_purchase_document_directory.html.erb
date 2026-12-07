@@ -17,9 +17,11 @@
       <% end %>
     <% end %>
   </header>
-  <% if local_assigns[:metrics_partial] %><%= render metrics_partial %><% end %>
+  <% frame_id = "admin_#{dom_prefix}_list" %>
+  <%= render layout: 'admin/shared/purchase_loading_frame', locals: { frame_id: frame_id, variant: :table } do %>
+  <% if local_assigns[:metrics_partial] %><%= render metrics_partial, frame_id: frame_id %><% end %>
   <%= render 'admin/shared/purchase_document_filters', url: url, model: model, directory: directory,
-             dom_prefix: dom_prefix, clear_path: clear_path if catalog_filters_visible? %>
+             dom_prefix: dom_prefix, clear_path: clear_path, frame_id: frame_id if catalog_filters_visible? %>
   <section class="<%= catalog_results_visible? ? 'catalog-list-directory promotion-directory' : 'overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm' %>" aria-labelledby="<%= dom_prefix %>-directory">
     <header class="promotion-directory-titlebar">
       <div class="min-w-0">
@@ -31,16 +33,17 @@
         </div>
         <p aria-live="polite" data-purchase-results><%= t('admin.purchases.document_filters.showing', shown: records.size, total: @total_count) %></p>
       </div>
-      <%= render 'admin/shared/purchase_document_sort', directory: directory, url: url, dom_prefix: dom_prefix if catalog_results_visible? %>
+      <%= render 'admin/shared/purchase_document_sort', directory: directory, url: url, dom_prefix: dom_prefix, frame_id: frame_id if catalog_results_visible? %>
     </header>
     <% if catalog_results_visible? %>
       <%= render table_partial, records: records %>
-      <%= render 'admin/shared/catalog_pagination', key: dom_prefix, total_pages: @total_pages, current_page: @current_page, frame: '_top' %>
+      <%= render 'admin/shared/catalog_pagination', key: dom_prefix, total_pages: @total_pages, current_page: @current_page, frame: frame_id %>
     <% else %>
       <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: dom_prefix.to_sym,
                  empty_title: t("admin.purchases.document_filters.empty_titles.#{title_key}"),
                  empty_hint: t("admin.purchases.document_filters.empty_hints.#{title_key}"),
-                 clear_path: clear_path, create_path: create_path, create_label: create_label %>
+                 clear_path: clear_path, clear_data: { turbo_frame: frame_id }, create_path: create_path, create_label: create_label %>
     <% end %>
   </section>
+  <% end %>
 </div>

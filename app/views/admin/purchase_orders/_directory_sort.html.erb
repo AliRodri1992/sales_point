@@ -1,7 +1,7 @@
 <% sort = params[:sort].presence_in(Purchases::OrderDirectory::SORTS.keys) || 'created_at' %>
 <% direction = params[:direction] == 'asc' ? 'asc' : 'desc' %>
 <% query = order_directory_params.except('sort', 'direction') %>
-<%= form_with url: admin_purchase_orders_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory' } do %>
+<%= form_with url: admin_purchase_orders_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: frame_id } do %>
   <% query.each do |key, value| %><%= hidden_field_tag key, value, id: nil %><% end %>
   <%= hidden_field_tag :direction, direction, id: nil %>
   <%= label_tag :purchase_order_sort, t('admin.purchases.order_ui.sort') %>
@@ -10,7 +10,7 @@
                    id: 'purchase_order_sort', data: { action: 'change->promotion-directory#sort' } %>
   </div>
   <%= link_to admin_purchase_orders_path(query.merge('sort' => sort, 'direction' => direction == 'asc' ? 'desc' : 'asc')),
-              class: 'promotion-sort-direction', aria: { label: t('admin.purchases.order_ui.reverse_sort') }, title: t('admin.purchases.order_ui.reverse_sort') do %>
+              class: 'promotion-sort-direction', data: { turbo_frame: frame_id }, aria: { label: t('admin.purchases.order_ui.reverse_sort') }, title: t('admin.purchases.order_ui.reverse_sort') do %>
     <%= promotion_icon('sort', class: 'size-4') %>
   <% end %>
   <noscript><%= button_tag t('admin.catalog_design.filter'), name: nil, class: 'catalog-button' %></noscript>

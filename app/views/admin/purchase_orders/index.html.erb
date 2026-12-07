@@ -14,11 +14,13 @@
       <% end %>
     <% end %>
   </header>
+  <% frame_id = 'admin_purchase_orders_list' %>
+  <%= render layout: 'admin/shared/purchase_loading_frame', locals: { frame_id: frame_id, variant: :table } do %>
   <div class="promotion-metrics">
     <% { 'all' => ['total_orders', 'clipboard-document-list'], 'draft' => ['draft', 'pencil-square'],
            'pending_approval' => ['pending_approval', 'clock'], 'partially_received' => ['partially_received', 'truck'] }.each do |status, (key, icon)| %>
       <%= link_to admin_purchase_orders_path(order_directory_params.except('status').merge(status == 'all' ? {} : { status: status })),
-                  class: 'promotion-metric delta-kpi-hover', aria: { current: (status == 'all' ? params[:status].blank? : params[:status] == status) ? 'true' : nil } do %>
+                  class: 'promotion-metric delta-kpi-hover', data: { turbo_frame: frame_id }, aria: { current: (status == 'all' ? params[:status].blank? : params[:status] == status) ? 'true' : nil } do %>
         <span class="min-w-0">
           <span class="promotion-metric-label"><%= status == 'all' ? t('admin.purchases.order_ui.total_orders') : t("admin.purchases.statuses.#{key}") %></span>
           <strong><%= number_with_delimiter(status == 'all' ? @unfiltered_count : @order_counts.fetch(status, 0)) %></strong>
@@ -27,7 +29,7 @@
       <% end %>
     <% end %>
   </div>
-  <%= render 'filters' if catalog_filters_visible? %>
+  <%= render 'filters', frame_id: frame_id if catalog_filters_visible? %>
   <section class="<%= catalog_results_visible? ? 'catalog-list-directory promotion-directory' : 'overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm' %>" aria-labelledby="purchase-orders-directory">
     <header class="promotion-directory-titlebar">
       <div class="min-w-0">
@@ -38,17 +40,19 @@
         </div>
         <p aria-live="polite" data-purchase-results><%= t('admin.purchases.document_filters.showing', shown: @orders.size, total: @total_count) %></p>
       </div>
-      <%= render 'directory_sort' if catalog_results_visible? %>
+      <%= render 'directory_sort', frame_id: frame_id if catalog_results_visible? %>
     </header>
     <% if catalog_results_visible? %>
       <%= render 'table' %>
-      <%= render 'admin/shared/catalog_pagination', key: 'purchase_orders', total_pages: @total_pages, current_page: @current_page, frame: '_top' %>
+      <%= render 'admin/shared/catalog_pagination', key: 'purchase_orders', total_pages: @total_pages, current_page: @current_page, frame: frame_id %>
     <% else %>
       <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :purchase_orders,
                  empty_title: t('admin.purchases.order_ui.empty'), empty_hint: t('admin.purchases.order_ui.empty_hint'),
                  clear_path: admin_purchase_orders_path(order_directory_params.slice('sort', 'direction', 'per_page')),
+                 clear_data: { turbo_frame: frame_id },
                  create_path: (new_admin_purchase_order_path if policy(PurchaseOrder.new(organization: current_organization)).create?),
                  create_label: t('admin.purchases.new_order') %>
     <% end %>
   </section>
+  <% end %>
 </div>

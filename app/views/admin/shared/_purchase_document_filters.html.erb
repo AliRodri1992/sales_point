@@ -1,7 +1,7 @@
 <% heading_id = "#{dom_prefix}-filters-heading" %>
 <% fields_id = "#{dom_prefix}-advanced-fields" %>
 <% count = directory.active_keys.size %>
-<%= form_with url: url, method: :get, class: 'catalog-card promotion-directory-filters', role: :search, aria: { labelledby: heading_id } do %>
+<%= form_with url: url, method: :get, class: 'catalog-card promotion-directory-filters', role: :search, data: { turbo_frame: frame_id }, aria: { labelledby: heading_id } do %>
   <div class="promotion-filter-heading">
     <h2 id="<%= heading_id %>"><%= t('admin.catalog_directory.search_filters_title') %></h2>
     <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title'),
@@ -53,7 +53,7 @@
   </div>
   <% if count.positive? || params[:search].present? || model.statuses.key?(params[:status].to_s) %>
     <div class="promotion-filter-chips justify-end">
-      <%= link_to t('admin.catalog_directory.clear_filters'), clear_path, class: 'promotion-filter-clear' %>
+      <%= link_to t('admin.catalog_directory.clear_filters'), clear_path, class: 'promotion-filter-clear', data: { turbo_frame: frame_id } %>
     </div>
   <% end %>
 <% end %>
