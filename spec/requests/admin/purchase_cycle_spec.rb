@@ -217,7 +217,8 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
     expect(document.at_css('summary.delta-advanced-filter-trigger .products-filters__advanced-count').text).to eq('1')
 
     get admin_purchase_quotations_path, params: { status: 'accepted' }
-    expect(Nokogiri::HTML(response.body).at_css('.catalog-list-empty-state[data-directory-state="no_matches"]')).to be_present
+    expect(Nokogiri::HTML(response.body).at_css('.catalog-list-empty-state[data-directory-state="no_matches"]'))
+      .to be_present
   end
 
   it 'filters returns by reason and order reference' do
@@ -240,7 +241,8 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
     expect(document.at_css('summary.delta-advanced-filter-trigger .products-filters__advanced-count').text).to eq('1')
 
     get admin_purchase_returns_path, params: { reason: 'surplus' }
-    expect(Nokogiri::HTML(response.body).at_css('.catalog-list-empty-state[data-directory-state="no_matches"]')).to be_present
+    expect(Nokogiri::HTML(response.body).at_css('.catalog-list-empty-state[data-directory-state="no_matches"]'))
+      .to be_present
   end
 
   it 'keeps directory help but hides filters and pagination in all initially empty directories' do
@@ -393,7 +395,8 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
 
     post admin_goods_receipt_purchase_returns_path(receipt), params: {
       purchase_return: { reason: 'damaged', purchase_return_items_attributes: {
-        '0' => { goods_receipt_item_id: receipt.goods_receipt_items.first.id, quantity: 3, stock_disposition: 'accepted' }
+        '0' => { goods_receipt_item_id: receipt.goods_receipt_items.first.id,
+                 quantity: 3, stock_disposition: 'accepted' }
       } }
     }
     expect(response).to have_http_status(:unprocessable_content)

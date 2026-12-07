@@ -20,7 +20,7 @@ RSpec.describe DemoRequestExamples, type: :model do
     expect(examples.distinct.pluck(:locale)).to match_array(%w[es en ko])
     expect(examples.all?(&:valid?)).to be(true)
     expect(examples.scheduled.where('scheduled_at > ?', Time.current).count).to eq(3)
-    expect(examples.where('next_follow_up_at < ?', Time.current).count).to eq(3)
+    expect(examples.where(next_follow_up_at: ...Time.current).count).to eq(3)
     expect(examples.where('next_follow_up_at > ?', Time.current).count).to eq(3)
     expect(examples.where(assigned_to: assignee)).to exist
     expect(examples.where(assigned_to: nil)).to exist

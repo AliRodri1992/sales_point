@@ -14,7 +14,7 @@ module DemoRequestExamples
 
   class << self
     def seed!(assignees: [])
-      return unless Rails.env.development? || Rails.env.test?
+      return unless Rails.env.local?
 
       now = Time.current
       eligible = assignees.select { |user| user.employee? && user.active? }
@@ -61,7 +61,7 @@ module DemoRequestExamples
     def lifecycle_attributes(request, index, now)
       case request.status
       when 'contacted' then follow_up_attributes(index, now)
-      when 'scheduled' then { scheduled_at: now + (index % 3 + 2).days }.merge(follow_up_attributes(index, now))
+      when 'scheduled' then { scheduled_at: now + ((index % 3) + 2).days }.merge(follow_up_attributes(index, now))
       when 'completed' then completed_attributes(index, now).merge(follow_up_attributes(index, now))
       when 'converted'
         completed_attributes(index, now).merge(converted_at: now - 1.day, demo_outcome: 'very_interested')

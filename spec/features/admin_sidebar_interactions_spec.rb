@@ -61,7 +61,8 @@ RSpec.describe 'Admin sidebar interactions', type: :feature, js: true do
     find('#adminSidebar summary', text: I18n.t('admin.shared.sidebar.catalogs', locale: :en), visible: :all).click
     expect(page).to have_css('#adminSidebarFlyout.is-visible')
     expect_sidebar_flyout_links
-    expect(find('#adminSidebar summary', text: I18n.t('admin.shared.sidebar.catalogs', locale: :en), visible: :all)['aria-expanded']).to eq('true')
+    summary = find('#adminSidebar summary', text: I18n.t('admin.shared.sidebar.catalogs', locale: :en), visible: :all)
+    expect(summary['aria-expanded']).to eq('true')
     expect(page).to have_css('#adminSidebarFlyout.is-visible')
 
     find('body').send_keys(:escape)

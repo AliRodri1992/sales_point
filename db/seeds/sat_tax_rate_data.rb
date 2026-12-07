@@ -19,23 +19,23 @@ module SatTaxRateData
 
   def self.seed_fixed(tax_code, values, directions)
     values.product(directions).each do |maximum, direction|
-      insert(tax_code:, factor_type: 'Tasa', tax_type: direction, minimum_rate: nil,
+      create_rate(tax_code:, factor_type: 'Tasa', tax_type: direction, minimum_rate: nil,
              maximum_rate: maximum, fixed_rate: true, valid_from: Date.new(2022, 1, 1))
     end
   end
 
   def self.seed_ranges
-    insert(tax_code: '002', factor_type: 'Tasa', tax_type: 'withheld', minimum_rate: '0.000000',
+    create_rate(tax_code: '002', factor_type: 'Tasa', tax_type: 'withheld', minimum_rate: '0.000000',
            maximum_rate: '0.160000', fixed_rate: false, valid_from: Date.new(2022, 1, 1))
-    insert(tax_code: '001', factor_type: 'Tasa', tax_type: 'withheld', minimum_rate: '0.000000',
+    create_rate(tax_code: '001', factor_type: 'Tasa', tax_type: 'withheld', minimum_rate: '0.000000',
            maximum_rate: '0.350000', fixed_rate: false, valid_from: Date.new(2022, 1, 1))
     %w[transfer withheld].each do |direction|
-      insert(tax_code: '003', factor_type: 'Cuota', tax_type: direction, minimum_rate: '0.000000',
+      create_rate(tax_code: '003', factor_type: 'Cuota', tax_type: direction, minimum_rate: '0.000000',
              maximum_rate: '72.160500', fixed_rate: false, valid_from: Date.new(2026, 1, 1))
     end
   end
 
-  def self.insert(**attributes)
+  def self.create_rate(**attributes)
     tax = SatTax.current.find_by(code: attributes[:tax_code])
     return unless tax && SatFactorType.current.exists?(code: attributes[:factor_type])
 
@@ -50,9 +50,9 @@ module SatTaxRateData
   def self.equivalent?(attributes)
     scope = SatTaxRate.with_deleted.where(attributes.except(:minimum_rate, :valid_from))
     minimum = attributes[:minimum_rate]
-    return scope.where(minimum_rate: minimum).exists? unless attributes[:fixed_rate]
+    return scope.exists?(minimum_rate: minimum) unless attributes[:fixed_rate]
 
-    scope.where(minimum_rate: [nil, attributes[:maximum_rate]]).exists?
+    scope.exists?(minimum_rate: [nil, attributes[:maximum_rate]])
   end
 
   def self.catalog_key(attributes)
@@ -60,5 +60,5 @@ module SatTaxRateData
     fields.compact.join('/')
   end
 
-  private_class_method :seed_fixed, :seed_ranges, :insert, :equivalent?, :catalog_key
+  private_class_method :seed_fixed, :seed_ranges, :create_rate, :equivalent?, :catalog_key
 end

@@ -279,9 +279,10 @@ RSpec.describe 'Branch workspace interactions', type: :feature, js: true do
     end
     expect(page).to have_no_css('#branch-help-filters', visible: true)
 
+    sections = %w[identity contact location notes setup retention]
     [new_admin_branch_path, edit_admin_branch_path(central)].each do |path|
       visit path
-      %w[identity contact location notes setup retention].each do |section|
+      sections.each do |section|
         expect(page).to have_css("[aria-controls='branch-help-#{section}']")
       end
     end

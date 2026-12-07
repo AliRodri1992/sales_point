@@ -36,7 +36,8 @@ RSpec.describe 'Admin demo requests', type: :request do
       expect(trigger.at_css('.products-filters__advanced-symbol svg')).to be_present
       expect(trigger.parent['open']).to be_present
       expect(trigger.at_css('.products-filters__advanced-count').text).to eq('1')
-      expect(document.at_css('#demo-advanced-fields select[name="follow_up"] option[selected]').attribute('value').value)
+      selected = document.at_css('#demo-advanced-fields select[name="follow_up"] option[selected]')
+      expect(selected.attribute('value').value)
         .to eq('upcoming')
     end
 

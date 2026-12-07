@@ -73,9 +73,9 @@ RSpec.describe 'Admin::Products', type: :request do
       [admin_products_path, admin_products_path(search: 'no matching product 000')].each do |path|
         get path
         expect(response).to have_http_status(:ok)
-        expect(Nokogiri::HTML(response.body).at_css(
-          '.products-directory .promotion-directory-title [aria-controls="products-help-directory"]'
-        )).to be_present
+        document = Nokogiri::HTML(response.body)
+        expect(document.at_css('.products-directory .promotion-directory-title [aria-controls="products-help-directory"]'))
+          .to be_present
       end
     end
 

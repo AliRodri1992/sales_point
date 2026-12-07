@@ -84,7 +84,8 @@ RSpec.describe 'Admin email templates', type: :request do
     create_template(organization:)
     get admin_email_templates_path
     catalog = Nokogiri::HTML(response.body)
-    expect(catalog.at_css('#email-template-filter-title').text).to eq(I18n.t('admin.catalog_directory.search_filters_title'))
+    expect(catalog.at_css('#email-template-filter-title').text)
+      .to eq(I18n.t('admin.catalog_directory.search_filters_title'))
     trigger = catalog.at_css('summary.delta-advanced-filter-trigger[aria-controls="email-template-advanced-fields"]')
     expect(trigger.at_css('.products-filters__advanced-symbol svg')).to be_present
     %w[directory_filters directory_list].each do |section|

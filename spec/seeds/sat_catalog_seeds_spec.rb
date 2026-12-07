@@ -39,7 +39,7 @@ RSpec.describe 'SAT catalog seeds', type: :model do
     rule = SatTaxRate.find_by!(catalog_key: '002/Tasa/transfer/0.160000')
     rule.destroy!
 
-    expect { SatCatalogSeeds.seed! }.not_to change { SatTaxRate.with_deleted.count }
+    expect { SatCatalogSeeds.seed! }.not_to(change { SatTaxRate.with_deleted.count })
     expect(SatTaxRate.find_by(id: rule.id)).to be_nil
   end
 

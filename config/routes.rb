@@ -60,7 +60,8 @@ Rails.application.routes.draw do
         post :import_translations
         get :export_translations
         get :translation_backups
-        get 'translation_backups/:backup_id/download', action: :restore_translation_backup, as: :restore_translation_backup
+        get 'translation_backups/:backup_id/download', action: :restore_translation_backup,
+                                                       as: :restore_translation_backup
       end
     end
     resources :categories do

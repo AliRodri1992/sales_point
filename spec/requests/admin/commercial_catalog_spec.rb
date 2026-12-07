@@ -32,7 +32,8 @@ RSpec.describe 'Commercial catalog administration', type: :request do
     historical.update!(active: false)
     excluded = create(:currency, active: false)
 
-    { admin_price_lists_path => '#price_lists_currency', admin_promotions_path => '#campaign_currency' }.each do |url, selector|
+    selectors = { admin_price_lists_path => '#price_lists_currency', admin_promotions_path => '#campaign_currency' }
+    selectors.each do |url, selector|
       get url, params: { currency: unused.code }
       options = Nokogiri::HTML(response.body).css("#{selector} option").index_by { |option| option['value'] }
 
