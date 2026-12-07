@@ -84,6 +84,7 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
   end
 
   scenario 'keeps compact advanced filters and explains inverted prices on mobile' do
+    create(:product, organization:)
     page.current_window.resize_to(390, 844)
     visit admin_products_path
 
@@ -91,7 +92,7 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
     find('details.products-filters__advanced summary').click
     fill_in 'products_min_price', with: '200'
     fill_in 'products_max_price', with: '100'
-    click_button 'Search'
+    within('.products-v9-filters') { click_button 'Filter' }
 
     expect(page).to have_css('#products_price_range_error', visible: true)
     expect(page).to have_css('#products_min_price[aria-invalid="true"]')

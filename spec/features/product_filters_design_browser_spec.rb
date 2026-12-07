@@ -26,7 +26,7 @@ RSpec.describe 'Advanced product filter design', type: :feature, js: true do
       summary = find('.products-filters__advanced > summary')
       summary.send_keys(:enter)
       expect(page).to have_css('.products-filters__advanced[open]')
-      expect(page).to have_css('.products-v9-filter-grid button.products-v9-filter-submit', text: 'Search')
+      expect(page).to have_css('.products-v9-filter-grid button.products-v9-filter-submit', text: 'Filter')
       expect(page.evaluate_script(<<~JS)).to be(true)
         (() => {
           const panel = document.querySelector('.products-filter-panel')

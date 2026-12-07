@@ -2,7 +2,7 @@
 <% selected_labels = { 'product_id' => @selected_product&.name, 'category_id' => @selected_category&.name } %>
 <% chips = filters.slice(*PromotionsHelper::CAMPAIGN_FILTERS) %>
 <% advanced_count = chips.except(:search, :status).size %>
-<%= form_with url: admin_promotions_path, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search', data: { turbo_frame: 'promotions_list', turbo_action: 'advance' }, aria: { label: t('admin.catalog_directory.search_filters_title') } do %>
+<%= form_with url: admin_promotions_path, method: :get, class: 'catalog-card promotion-directory-filters', html: { role: 'search', aria: { label: t('admin.catalog_directory.search_filters_title') } }, data: { turbo_frame: 'promotions_list', turbo_action: 'advance' } do %>
   <div class="promotion-filter-heading">
     <h2><%= t('admin.catalog_directory.search_filters_title') %></h2>
     <%= render 'section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %>

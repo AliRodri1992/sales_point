@@ -28,7 +28,7 @@ module TranslationBackups
     def write_changes(changes)
       removed, writable = changes.partition { |row| row[:status] == 'removed' }
       removed.each_slice(500) { |batch| archive(batch) }
-      writable.each_slice(500) { |batch| upsert(batch) }
+      writable.each_slice(500) { |batch| write_batch(batch) }
     end
 
     def archive(batch)
@@ -37,7 +37,7 @@ module TranslationBackups
       @backup.language.translates.where(key: batch.pluck(:key)).update_all(deleted_at: now, updated_at: now)
     end
 
-    def upsert(batch)
+    def write_batch(batch)
       records = batch.map do |row|
         { language_id: @backup.language_id, key: row[:key], value: row[:value],
           yaml_value: row[:value], yaml_digest: row[:digest] }
