@@ -1,13 +1,16 @@
 <% content_for :title, t('admin.purchases.orders') %>
 <div class="catalog-workspace">
-  <header class="catalog-header">
-    <div><p class="catalog-eyebrow"><%= t('admin.purchases.orders') %></p>
-      <h1><%= t('admin.purchases.order_ui.create_order') %></h1>
-      <p><%= t('admin.purchases.order_ui.form_hint') %></p>
+  <%= render 'admin/shared/purchase_page_header', module_key: 'orders', module_icon: :purchase_orders,
+             title: t('admin.purchases.order_ui.create_order'), subtitle: t('admin.purchases.order_ui.form_hint'), back_path: admin_purchase_orders_path %>
+  <% if @order.purchase_request_id.blank? && @order.purchase_quotation_id.blank? && @order.errors.empty? %>
+    <div class="grid gap-4 lg:grid-cols-2">
+      <%= render 'admin/shared/purchase_optional_origin', origin_label: t('admin.purchases.request'),
+                 choices: policy_scope(current_organization.purchase_requests).approved.order(:code).pluck(:code, :id),
+                 field: :purchase_request_id, destination: new_admin_purchase_order_path, dom_prefix: 'order-prefill-request' %>
+      <%= render 'admin/shared/purchase_optional_origin', origin_label: t('admin.purchases.quotation'),
+                 choices: policy_scope(current_organization.purchase_quotations).accepted.where('valid_until IS NULL OR valid_until >= ?', Date.current).order(:code).pluck(:code, :id),
+                 field: :quotation_id, destination: new_admin_purchase_order_path, dom_prefix: 'order-prefill-quotation' %>
     </div>
-    <%= link_to admin_purchase_orders_path, class: 'catalog-button' do %>
-      <%= promotion_icon('chevron-left', class: 'size-4') %><%= t('admin.purchases.back') %>
-    <% end %>
-  </header>
+  <% end %>
   <%= render 'form' %>
 </div>

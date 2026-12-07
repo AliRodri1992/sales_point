@@ -13,8 +13,8 @@
     <section class="catalog-card !overflow-visible">
       <%= render 'heading', section: 'references', icon: 'document-text', title: t('admin.purchases.order_ui.references'), subtitle: t('admin.purchases.order_ui.references_hint') %>
       <div class="catalog-card-body space-y-4">
-        <%= render 'reference_field', form: form, field: :purchase_request_id, collection: current_organization.purchase_requests.approved, display: :code, label: t('admin.purchases.request') %>
-        <%= render 'reference_field', form: form, field: :purchase_quotation_id, collection: current_organization.purchase_quotations.accepted, display: :code, label: t('admin.purchases.quotation') %>
+        <%= render 'reference_field', form: form, field: :purchase_request_id, collection: policy_scope(current_organization.purchase_requests).approved, display: :code, label: t('admin.purchases.request') %>
+        <%= render 'reference_field', form: form, field: :purchase_quotation_id, collection: policy_scope(current_organization.purchase_quotations).accepted.where('valid_until IS NULL OR valid_until >= ?', Date.current), display: :code, label: t('admin.purchases.quotation') %>
       </div>
     </section>
   </div>
@@ -51,7 +51,7 @@
     <section class="catalog-card !overflow-visible">
       <%= render 'heading', section: 'notes', icon: 'document-text', title: t('admin.purchases.notes'), subtitle: t('admin.purchases.order_ui.notes_hint') %>
       <div class="catalog-card-body">
-        <%= catalog_field form, :notes, type: :text_area, label: t('admin.purchases.notes'), rows: 4 %>
+        <%= catalog_field form, :note_body, type: :text_area, label: t('admin.purchases.notes'), name: form.field_name(:notes), id: form.field_id(:notes), rows: 4 %>
       </div>
     </section>
   </div>

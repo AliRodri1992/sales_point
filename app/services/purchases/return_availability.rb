@@ -20,15 +20,22 @@ module Purchases
 
       grouped = lines.group_by { |line| [line.goods_receipt_item_id, line.stock_disposition] }
       grouped.all? do |key, items|
-        items.all? { |item| item.quantity&.positive? } &&
+        items.all? { |item| valid_quantity?(item) } &&
           items.sum(&:quantity) <= limits.fetch(key, 0)
       end
     end
 
     private
 
+    def valid_quantity?(item)
+      return false unless item.quantity&.positive?
+
+      product = item.goods_receipt_item&.purchase_order_item&.product
+      product && (!product.tracking_serial? || item.quantity.frac.zero?)
+    end
+
     def calculate_limits
-      entries = @receipt.goods_receipt_items.to_a
+      entries = @receipt.goods_receipt_items.includes(purchase_order_item: :product).to_a
       used = PurchaseReturnItem.joins(:purchase_return)
                                .where(goods_receipt_item_id: entries.map(&:id), purchase_returns: { status: 'processed' })
                                .group(:goods_receipt_item_id, :stock_disposition).sum(:quantity)

@@ -1,34 +1,72 @@
-<section class="space-y-5 rounded-2xl border border-slate-200 bg-white p-6">
-  <h1 class="font-jakarta text-2xl font-bold"><%= t('admin.purchases.receipts') %> #<%= @receipt.id %></h1>
-  <p><%= link_to @receipt.purchase_order.code, admin_purchase_order_path(@receipt.purchase_order),
-                class: 'text-emerald-700 hover:underline' %>
-    · <%= @receipt.branch.name %> · <%= l(@receipt.received_at, format: :short) %></p>
-  <div class="grid gap-3 text-sm md:grid-cols-4">
-    <% %w[actual_freight_amount actual_insurance_amount extra_expenses_amount additional_discount_amount].each do |field| %>
-      <div class="rounded-xl bg-slate-50 p-3">
-        <p class="text-slate-500"><%= t("admin.purchases.#{field}") %></p>
-        <strong><%= @receipt.public_send(field) || '—' %></strong>
+<div class="catalog-workspace space-y-5">
+  <%= render 'admin/shared/purchase_page_header', module_key: 'receipts', module_icon: :goods_receipts,
+             title: "##{@receipt.id}", subtitle: @receipt.purchase_order.code, record: @receipt, back_path: admin_goods_receipts_path %>
+  <% items = @receipt.goods_receipt_items.includes(purchase_order_item: :product, inventory_lots: :inventory_serials).to_a %>
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <% { delivered_quantity: items.sum(&:delivered_quantity), accepted_quantity: items.sum(&:accepted_quantity),
+         damaged_quantity: items.sum(&:damaged_quantity), unclassified_quantity: items.sum(&:delivered_quantity) - items.sum(&:accepted_quantity) - items.sum(&:damaged_quantity) }.each do |key, value| %>
+      <div class="delta-kpi-hover rounded-xl border border-slate-200 bg-white p-4">
+        <p class="text-xs font-semibold text-slate-500"><%= t("admin.purchases.#{key}") %></p>
+        <p class="mt-2 break-words font-jakarta text-xl font-bold tabular-nums"><%= value %></p>
       </div>
     <% end %>
   </div>
-  <table class="min-w-full text-left text-sm">
-    <thead><tr><% %w[product delivered_quantity accepted_quantity damaged_quantity unclassified_quantity landed_unit_cost lot_code expires_on].each do |key| %>
-      <th class="p-3"><%= t("admin.purchases.#{key}") %></th><% end %></tr></thead><tbody>
-    <% @receipt.goods_receipt_items.includes(purchase_order_item: :product).each do |item| %>
-      <tr class="border-t border-slate-100">
-        <td class="p-3"><%= item.purchase_order_item.product.name %></td>
-        <td class="p-3"><%= item.delivered_quantity %></td>
-        <td class="p-3"><%= item.accepted_quantity %></td>
-        <td class="p-3"><%= item.damaged_quantity %></td>
-        <td class="p-3"><%= item.delivered_quantity - item.accepted_quantity - item.damaged_quantity %></td>
-        <td class="p-3"><%= item.landed_unit_cost %></td>
-        <td class="p-3"><%= item.lot_code %></td>
-        <td class="p-3"><%= item.expires_on %></td>
-      </tr>
-    <% end %></tbody>
-  </table>
-  <% if policy(PurchaseReturn.new(organization: current_organization, goods_receipt: @receipt)).create? %>
-    <%= link_to t('admin.purchases.new_return'), new_admin_goods_receipt_purchase_return_path(@receipt),
-                class: 'inline-flex rounded-xl border border-emerald-200 px-5 py-3 font-semibold text-emerald-700' %>
-  <% end %>
-</section>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.document_ui.identity'), section: 'origin', icon: 'document-text', dom_prefix: 'receipt-detail' %>
+    <div class="catalog-card-body">
+      <%= render 'admin/shared/purchase_definition', fields: {
+        t('admin.purchases.document_filters.sort.order_reference') => link_to(@receipt.purchase_order.code, admin_purchase_order_path(@receipt.purchase_order), class: 'text-emerald-700 hover:underline'),
+        t('admin.purchases.supplier') => @receipt.purchase_order.supplier.name, t('admin.purchases.branch') => @receipt.branch.name,
+        t('admin.purchases.received_at') => l(@receipt.received_at, format: :short), t('admin.purchases.document_ui.received_by') => @receipt.received_by.display_name,
+        t('admin.purchases.notes') => @receipt.notes } %>
+    </div>
+  </section>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.items'), section: 'lines', icon: 'cube', dom_prefix: 'receipt-detail' %>
+    <div class="catalog-card-body grid gap-4 xl:grid-cols-2">
+      <% items.each do |item| %>
+        <article class="min-w-0 rounded-xl border border-slate-200 p-4">
+          <h3 class="mb-4 break-words font-semibold"><%= item.purchase_order_item.product.name %></h3>
+          <%= render 'admin/shared/purchase_definition', fields: {
+            t('admin.purchases.delivered_quantity') => item.delivered_quantity, t('admin.purchases.accepted_quantity') => item.accepted_quantity,
+            t('admin.purchases.damaged_quantity') => item.damaged_quantity, t('admin.purchases.unclassified_quantity') => item.delivered_quantity - item.accepted_quantity - item.damaged_quantity,
+            t('admin.purchases.landed_unit_cost') => item.landed_unit_cost, t('admin.purchases.lot_code') => item.lot_code, t('admin.purchases.expires_on') => item.expires_on } %>
+          <% if item.inventory_lots.any? %>
+            <div class="mt-4 space-y-3 border-t border-slate-200 pt-3">
+              <h4 class="text-sm font-semibold"><%= t('admin.purchases.lot_traceability') %></h4>
+              <% item.inventory_lots.each do |lot| %>
+                <div class="rounded-lg bg-slate-50 p-3 text-sm">
+                  <div class="flex flex-wrap justify-between gap-2"><strong class="break-all"><%= lot.code %></strong><span><%= t("admin.purchases.lot_statuses.#{lot.status}") %></span></div>
+                  <p><%= t('admin.purchases.quantity') %>: <%= lot.quantity %></p>
+                  <% if lot.inventory_serials.any? %><p class="mt-2 break-all text-xs"><%= lot.inventory_serials.map(&:serial_number).join(', ') %></p><% end %>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+  </section>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.actual_costs'), section: 'costs', icon: 'calculator', dom_prefix: 'receipt-detail' %>
+    <div class="catalog-card-body">
+      <%= render 'admin/shared/purchase_definition', fields: %w[actual_freight_amount actual_insurance_amount extra_expenses_amount additional_discount_amount].to_h { |field| [t("admin.purchases.#{field}"), @receipt.public_send(field)] } %>
+    </div>
+  </section>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.returns'), section: 'related', icon: 'archive-box-arrow-down', dom_prefix: 'receipt-detail' %>
+    <div class="catalog-card-body space-y-4">
+      <% if policy(PurchaseReturn.new(organization: current_organization, goods_receipt: @receipt)).create? && Purchases::ReturnAvailability.new(@receipt).eligible? %>
+        <%= link_to t('admin.purchases.new_return'), new_admin_goods_receipt_purchase_return_path(@receipt), class: 'catalog-button catalog-button-primary' %>
+      <% end %>
+      <% returns = policy_scope(@receipt.purchase_returns).order(created_at: :desc) %>
+      <% returns.each do |record| %>
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-3">
+          <%= link_to "##{record.id}", admin_purchase_return_path(record), class: 'font-semibold text-emerald-700 hover:underline' %>
+          <%= render 'admin/purchase_orders/status', order: record %>
+        </div>
+      <% end %>
+      <% if returns.empty? %><p class="text-sm text-slate-500"><%= t('admin.purchases.document_ui.no_related') %></p><% end %>
+    </div>
+  </section>
+</div>

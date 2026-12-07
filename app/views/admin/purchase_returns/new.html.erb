@@ -1,34 +1,56 @@
-<h1 class="mb-6 font-jakarta text-2xl font-bold"><%= t('admin.purchases.new_return') %></h1>
-<%= form_with model: [:admin, @receipt, @return], class: 'space-y-5' do |form| %>
-  <% if @return.errors.any? %>
-    <p class="rounded-xl bg-rose-50 p-3 text-sm text-rose-700"><%= @return.errors.full_messages.to_sentence %></p>
-  <% end %>
-  <section class="rounded-2xl border border-slate-200 bg-white p-6">
-    <%= form.label :reason, t('admin.purchases.reason'), class: 'mb-2 block font-semibold' %>
-    <%= form.select :reason, PurchaseReturn.reasons.keys.map { |key| [t("admin.purchases.reasons.#{key}"), key] },
-                    {}, class: 'w-full rounded-xl border border-slate-200 p-3' %>
-    <%= form.label :notes, t('admin.purchases.notes'), class: 'mb-2 mt-4 block font-semibold' %>
-    <%= form.text_area :note_body, name: "#{form.object_name}[notes]", class: 'w-full rounded-xl border border-slate-200 p-3' %>
-  </section>
-  <section class="rounded-2xl border border-slate-200 bg-white p-6">
-    <% @receipt.goods_receipt_items.includes(purchase_order_item: :product).each_with_index do |entry, index| %>
-      <div class="mb-4 grid gap-3 md:grid-cols-2">
-        <%= hidden_field_tag "purchase_return[purchase_return_items_attributes][#{index}][goods_receipt_item_id]", entry.id %>
-        <div><strong><%= entry.purchase_order_item.product.name %></strong>
-          <p class="text-sm text-slate-500"><%= t('admin.purchases.received') %>: <%= entry.accepted_quantity %> · <%= t('admin.purchases.quarantined_merchandise') %>: <%= entry.damaged_quantity %></p></div>
-        <div>
-          <%= label_tag "return_disposition_#{index}", t('admin.purchases.return_stock_disposition'), class: 'mb-1 block text-sm' %>
-          <%= select_tag "purchase_return[purchase_return_items_attributes][#{index}][stock_disposition]",
-                         options_for_select([[t('admin.purchases.accepted_merchandise'), 'accepted'],
-                                             [t('admin.purchases.quarantined_merchandise'), 'quarantined']]),
-                         class: 'w-full rounded-xl border border-slate-200 p-2' %>
+<div class="catalog-workspace">
+  <%= render 'admin/shared/purchase_page_header', module_key: 'returns', module_icon: :purchase_returns,
+             title: t('admin.purchases.new_return'), subtitle: t('admin.purchases.document_ui.return_hint'), back_path: admin_purchase_returns_path %>
+  <%= form_with model: [:admin, @receipt, @return], html: { novalidate: true }, class: 'space-y-5' do |form| %>
+    <%= catalog_errors(@return) %>
+    <section class="catalog-card !overflow-visible">
+      <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.document_ui.identity'), section: 'origin', icon: 'document-text', dom_prefix: 'return' %>
+      <div class="catalog-card-body space-y-5">
+        <%= render 'admin/shared/purchase_definition', fields: { t('admin.purchases.document_ui.receipt') => link_to("##{@receipt.id}", admin_goods_receipt_path(@receipt), class: 'text-emerald-700 hover:underline'),
+          t('admin.purchases.document_filters.sort.order_reference') => @receipt.purchase_order.code,
+          t('admin.purchases.supplier') => @receipt.purchase_order.supplier.name, t('admin.purchases.branch') => @receipt.branch.name } %>
+        <div class="catalog-field">
+          <%= form.label :reason, required_field_label(t('admin.purchases.reason')) %>
+          <div data-controller="delta-select"><%= form.select :reason, PurchaseReturn.reasons.keys.map { |key| [t("admin.purchases.reasons.#{key}"), key] }, { include_blank: true }, aria: { required: true, invalid: @return.errors[:reason].any?, describedby: ('return_reason_error' if @return.errors[:reason].any?) } %></div>
+          <%= error_message_for(@return, :reason, error_id: 'return_reason_error') %>
         </div>
-        <div><%= label_tag "return_quantity_#{index}", t('admin.purchases.quantity'), class: 'mb-1 block text-sm' %>
-          <%= number_field_tag "purchase_return[purchase_return_items_attributes][#{index}][quantity]", nil,
-                               min: 0.001, max: entry.accepted_quantity + entry.damaged_quantity, step: 0.001,
-                               class: 'w-full rounded-xl border border-slate-200 p-2' %></div>
+        <%= catalog_field form, :note_body, type: :text_area, label: t('admin.purchases.notes'), name: form.field_name(:notes), id: form.field_id(:notes), rows: 3 %>
       </div>
+    </section>
+    <section class="catalog-card !overflow-visible">
+      <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.items'), section: 'lines', icon: 'cube', dom_prefix: 'return' %>
+      <div class="catalog-card-body grid gap-4 xl:grid-cols-2">
+        <% @receipt.goods_receipt_items.includes(purchase_order_item: :product).each_with_index do |entry, index| %>
+          <% next unless %w[accepted quarantined].any? { |condition| @availability.limits.fetch([entry.id, condition], 0).positive? } %>
+          <article class="min-w-0 rounded-xl border border-slate-200 p-4">
+            <h3 class="mb-4 break-words font-semibold"><%= entry.purchase_order_item.product.name %></h3>
+            <div class="space-y-4">
+              <% %w[accepted quarantined].each_with_index do |condition, offset| %>
+                <% available = @availability.limits.fetch([entry.id, condition], 0) %>
+                <% row = @return.purchase_return_items.find { |line| line.goods_receipt_item_id == entry.id && line.stock_disposition == condition } %>
+                <% next if available.zero? && row.nil? %>
+                <% field_index = index * 2 + offset %>
+                <% field_name = "purchase_return[purchase_return_items_attributes][#{field_index}]" %>
+                <div class="catalog-field">
+                  <%= hidden_field_tag "#{field_name}[goods_receipt_item_id]", entry.id, id: nil %>
+                  <%= hidden_field_tag "#{field_name}[stock_disposition]", condition, id: nil %>
+                  <%= label_tag "return_quantity_#{field_index}", t(condition == 'accepted' ? 'admin.purchases.accepted_merchandise' : 'admin.purchases.quarantined_merchandise') %>
+                  <p class="mb-2 text-xs text-slate-500" id="return_available_<%= field_index %>"><%= t('admin.purchases.document_ui.available_quantity') %>: <%= available %></p>
+                  <%= number_field_tag "#{field_name}[quantity]", row&.quantity, id: "return_quantity_#{field_index}", min: (entry.purchase_order_item.product.tracking_serial? ? 1 : 0.001),
+                                       max: available, step: (entry.purchase_order_item.product.tracking_serial? ? 1 : 0.001), aria: { describedby: "return_available_#{field_index}" } %>
+                  <% if row&.errors&.any? %><p class="mt-1 text-xs text-rose-700"><%= row.errors.full_messages.to_sentence %></p><% end %>
+                </div>
+              <% end %>
+            </div>
+          </article>
+        <% end %>
+        <% unless @availability.eligible? %><p class="text-sm text-slate-600"><%= t('admin.purchases.document_ui.no_origins') %></p><% end %>
+      </div>
+    </section>
+    <% if @availability.eligible? %>
+      <%= render 'admin/shared/purchase_form_footer', form: form, cancel_path: admin_purchase_returns_path, submit_label: t('admin.purchases.save') %>
+    <% else %>
+      <%= link_to t('admin.purchases.back'), admin_purchase_returns_path, class: 'catalog-button' %>
     <% end %>
-  </section>
-  <%= form.submit t('admin.purchases.create'), class: 'rounded-xl bg-emerald-600 px-5 py-3 text-white' %>
-<% end %>
+  <% end %>
+</div>

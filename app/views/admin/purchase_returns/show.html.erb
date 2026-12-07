@@ -1,17 +1,39 @@
-<section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
-  <h1 class="font-jakarta text-2xl font-bold"><%= t('admin.purchases.returns') %> #<%= @return.id %></h1>
-  <p><%= t("admin.purchases.statuses.#{@return.status}") %> ·
-    <%= t("admin.purchases.reasons.#{@return.reason}") %></p>
-  <p><%= link_to @return.goods_receipt.purchase_order.code,
-                 admin_purchase_order_path(@return.goods_receipt.purchase_order),
-                 class: 'text-emerald-700' %></p>
-  <% @return.purchase_return_items.includes(goods_receipt_item: { purchase_order_item: :product }).each do |item| %>
-    <p><%= item.goods_receipt_item.purchase_order_item.product.name %>: <%= item.quantity %>
-      (<%= t(item.stock_quarantined? ? 'admin.purchases.quarantined_merchandise' : 'admin.purchases.accepted_merchandise') %>)</p>
-  <% end %>
-  <% if @return.draft? && policy(@return).process? %>
-    <%= button_to t('admin.purchases.process_return'), process_return_admin_purchase_return_path(@return),
-                  class: 'rounded-xl bg-emerald-600 px-5 py-3 text-white',
-                  form: { data: { turbo_confirm: t('admin.purchases.process_return') } } %>
-  <% end %>
-</section>
+<div class="catalog-workspace space-y-5">
+  <%= render 'admin/shared/purchase_page_header', module_key: 'returns', module_icon: :purchase_returns,
+             title: "##{@return.id}", subtitle: t("admin.purchases.reasons.#{@return.reason}"), record: @return, back_path: admin_purchase_returns_path %>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.document_ui.identity'), section: 'origin', icon: 'document-text', dom_prefix: 'return-detail' %>
+    <div class="catalog-card-body">
+      <%= render 'admin/shared/purchase_definition', fields: {
+        t('admin.purchases.document_ui.receipt') => link_to("##{@return.goods_receipt.id}", admin_goods_receipt_path(@return.goods_receipt), class: 'text-emerald-700 hover:underline'),
+        t('admin.purchases.document_filters.sort.order_reference') => link_to(@return.goods_receipt.purchase_order.code, admin_purchase_order_path(@return.goods_receipt.purchase_order), class: 'text-emerald-700 hover:underline'),
+        t('admin.purchases.supplier') => @return.goods_receipt.purchase_order.supplier.name,
+        t('admin.purchases.branch') => @return.goods_receipt.branch.name, t('admin.purchases.requested_by') => @return.requested_by.display_name,
+        t('admin.purchases.date') => l(@return.created_at, format: :short), t('admin.purchases.notes') => @return.notes } %>
+    </div>
+  </section>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.items'), section: 'lines', icon: 'cube', dom_prefix: 'return-detail' %>
+    <div class="catalog-card-body grid gap-4 xl:grid-cols-2">
+      <% @return.purchase_return_items.includes(goods_receipt_item: { purchase_order_item: :product }).each do |item| %>
+        <article class="min-w-0 rounded-xl border border-slate-200 p-4">
+          <h3 class="mb-3 break-words font-semibold"><%= item.goods_receipt_item.purchase_order_item.product.name %></h3>
+          <%= render 'admin/shared/purchase_definition', fields: { t('admin.purchases.quantity') => item.quantity,
+            t('admin.purchases.return_stock_disposition') => t(item.stock_quarantined? ? 'admin.purchases.quarantined_merchandise' : 'admin.purchases.accepted_merchandise') } %>
+        </article>
+      <% end %>
+    </div>
+  </section>
+  <section class="catalog-card !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: t('admin.purchases.order_ui.workflow'), section: 'workflow', icon: 'clock', dom_prefix: 'return-detail' %>
+    <div class="catalog-card-body space-y-4">
+      <% if @return.draft? && policy(@return).process? %>
+        <p class="text-sm text-slate-600"><%= t('admin.purchases.document_ui.return_hint') %></p>
+        <%= button_to t('admin.purchases.process_return'), process_return_admin_purchase_return_path(@return), class: 'catalog-button catalog-button-primary',
+                      form: { data: { controller: 'swal-confirm', turbo_confirm: t('admin.purchases.process_return') } } %>
+      <% elsif @return.processed_at %>
+        <p class="text-sm"><%= l(@return.processed_at, format: :short) %></p>
+      <% end %>
+    </div>
+  </section>
+</div>

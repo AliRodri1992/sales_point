@@ -19,8 +19,9 @@
       <%= link_to t('admin.purchases.new_receipt'), new_admin_purchase_order_goods_receipt_path(@order),
                   class: 'catalog-button catalog-button-primary' %>
     <% end %>
-    <%= link_to t('admin.purchases.receipts'), admin_purchase_order_goods_receipts_path(@order),
-                class: 'catalog-button' %>
+    <% if policy(@order).receive? %>
+      <%= link_to t('admin.purchases.receipts'), admin_purchase_order_goods_receipts_path(@order), class: 'catalog-button' %>
+    <% end %>
     <% if @order.status.in?(%w[ordered partially_received received]) &&
           @order.goods_receipts.exists? && policy(@order).close? %>
       <%= button_to t('admin.purchases.close_with_differences'), close_admin_purchase_order_path(@order),

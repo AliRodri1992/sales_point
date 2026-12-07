@@ -82,7 +82,7 @@ module Admin
 
     def set_order
       @order = policy_scope(current_organization.purchase_orders).find(params[:purchase_order_id])
-      authorize @order, :receive?
+      authorize @order, action_name == 'index' ? :show? : :receive?
     end
   end
 end
