@@ -314,12 +314,14 @@ RSpec.describe 'Units of measure modal and responsive flows', type: :feature, js
     visit admin_units_of_measure_path
     expect(page).to have_no_css('#units-of-measure-filters')
     expect(page).to have_no_css('.promotion-directory-sort')
+    expect(page).to have_css(".promotion-directory-title > .promotion-help > [aria-controls='units-help-directory']")
     expect(page).to have_no_css('#units_of_measure_per_page')
 
     create(:unit_of_measure, organization:, sat_unit_key: sat_key, code: 'UI_REF')
     visit admin_units_of_measure_path
     expect(page).to have_css('.promotion-directory-workspace .promotion-directory-filters')
-    expect(page).to have_css('.promotion-directory-sort')
+    expect(page).to have_css('.promotion-directory-titlebar > .promotion-directory-sort')
+    expect(page).to have_css(".promotion-directory-title > .promotion-help > [aria-controls='units-help-directory']")
     expect(page).to have_css('.promotion-pagination-arrow', count: 2)
     expect(page).to have_no_css('#units-advanced-fields', visible: true)
     find('.promotion-advanced-summary').click
@@ -331,6 +333,7 @@ RSpec.describe 'Units of measure modal and responsive flows', type: :feature, js
     expect(page).to have_css('[data-directory-state="no_matches"]')
     expect(page).to have_css('#units-of-measure-filters')
     expect(page).to have_no_css('.promotion-directory-sort')
+    expect(page).to have_css(".promotion-directory-title > .promotion-help > [aria-controls='units-help-directory']")
     expect(page).to have_no_css('#units_of_measure_per_page')
   end
 end

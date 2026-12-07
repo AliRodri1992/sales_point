@@ -247,3 +247,7 @@ Categorías ejecuta también los contratos compartidos y helpers de navegación.
 
 ## Homologación de controles y ayudas Deltín — 2026-12-02
 Alcance: directorio y ayudas contextuales en las pantallas propias de Unidades de medida. Se reutilizan las clases reales de Promociones, el SVG de orden y su parcial de paginación, así como el parcial compartido de Deltín (textos exclusivos es/en/ko). Se mantienen las reglas catalog_filters_visible?/catalog_results_visible?, icono de sidebar, búsqueda inmediata, chips, alcance organizacional y contexto CRUD Turbo. Escape dentro de una ayuda se consume para no cerrar el modal anfitrión. Sin cambios de permisos, esquema ni negocio. Estado IMPLEMENTADO, NO CERRADO; CI y comprobación visual pendientes.
+
+### Posición de Deltín en el directorio — 2026-12-07
+
+Base: `fc4ec1f9e1319b694675750891d67968a036d68a`, rama `feature/fixes`. La inspección de `app/views/admin/units_of_measure/_list.html.erb` confirma que la ayuda estaba agrupada con el ordenamiento. Se traslada junto al título y contador, como en Sucursales y Promociones, fuera de la condición de resultados. El ordenamiento queda como hijo directo del encabezado y reutiliza sus reglas responsive. Se conserva el parcial Deltín, sus traducciones, controles, filtros, permisos y lógica. Se amplía `spec/features/units_of_measure_browser_spec.rb` para comprobar la ubicación en los tres estados del directorio. Contrato estructural comprobado antes/después; RSpec, RuboCop, CI y revisión visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.
