@@ -1,7 +1,7 @@
 <% filters = params.permit(:search, :status, :currency, :customer_segment, :validity, :product_id, :per_page).to_h.compact_blank %>
 <% column = columns.key?(params[:sort]) ? params[:sort] : 'name' %>
 <% direction = params[:direction] == 'desc' ? 'desc' : 'asc' %>
-<%= form_with url: admin_price_lists_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: '_top' } do %>
+<%= form_with url: admin_price_lists_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: 'price_lists_list' } do %>
   <% filters.each do |field, value| %><%= hidden_field_tag field, value, id: nil %><% end %>
   <%= hidden_field_tag :direction, direction, id: nil %>
   <%= label_tag :price_lists_sort, t('admin.catalog_directory.sort_by') %>

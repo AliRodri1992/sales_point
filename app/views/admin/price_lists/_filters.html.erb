@@ -6,7 +6,7 @@
 <%= form_with url: admin_price_lists_path, method: :get,
               class: 'catalog-card promotion-directory-filters pl-filter-panel',
               role: 'search', aria: { labelledby: 'price-lists-filter-title' },
-              data: { turbo_frame: '_top' } do %>
+              data: { turbo_frame: 'price_lists_list' } do %>
   <div class="promotion-filter-heading">
     <h2 id="price-lists-filter-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
     <%= render 'admin/shared/deltin_section_help', section: 'filters',

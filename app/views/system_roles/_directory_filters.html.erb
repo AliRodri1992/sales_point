@@ -1,7 +1,7 @@
 <% d = 'admin.system_roles.directory' %>
 <% criteria = { 'search' => @role_search.presence, 'role_type' => @role_type, 'status' => @role_status }.compact %>
 <%= form_with url: system_roles_path, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search',
-              aria: { label: t('admin.catalog_directory.search_filters_title') }, data: { system_role_directory_target: 'filterForm' } do %>
+              aria: { label: t('admin.catalog_directory.search_filters_title') }, data: { system_role_directory_target: 'filterForm', turbo_frame: 'system_roles_list' } do %>
   <div class="promotion-filter-heading">
     <h2 id="role-directory-filters-heading"><%= t('admin.catalog_directory.search_filters_title') %></h2>
     <%= render 'system_roles/directory_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %>

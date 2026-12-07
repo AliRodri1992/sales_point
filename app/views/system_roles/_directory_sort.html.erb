@@ -1,6 +1,6 @@
 <% d = 'admin.system_roles.directory' %>
 <% filters = request.query_parameters.slice('filter', 'search', 'role_type', 'status', 'per_page') %>
-<%= form_with url: system_roles_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory' } do %>
+<%= form_with url: system_roles_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: 'system_roles_list' } do %>
   <% filters.each do |key, value| %><%= hidden_field_tag key, value, id: nil %><% end %>
   <%= hidden_field_tag :direction, @role_direction, id: nil %>
   <%= label_tag :role_sort, t("#{d}.filters.sort") %>

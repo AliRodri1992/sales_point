@@ -13,7 +13,7 @@
   <% advanced_count = %w[overdue upcoming].include?(params[:follow_up]) ? 1 : 0 %>
   <div class="promotion-directory-workspace mb-6">
     <%= form_with url: admin_demo_requests_path, method: :get, class: 'catalog-card promotion-directory-filters',
-                  role: 'search', aria: { labelledby: 'demo-filters-title' } do %>
+                  role: 'search', data: { turbo_frame: 'demo_requests_list' }, aria: { labelledby: 'demo-filters-title' } do %>
       <div class="promotion-filter-heading">
         <h2 id="demo-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
         <%= render 'admin/shared/deltin_section_help', section: 'demo_filters', title: t('admin.catalog_directory.search_filters_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'demo-requests' %>
@@ -179,4 +179,5 @@
                empty_title: t('admin.demo_requests.index.empty_title'), empty_hint: t('admin.demo_requests.index.empty_subtitle'),
                clear_path: admin_demo_requests_path %>
   <% end %>
-</div><% end %>
+</div>
+<% end %>

@@ -108,8 +108,8 @@
                  clear_label: t("#{d}.filters.clear"), clear_path: system_roles_path(filter: @archived ? 'archived' : nil) %>
     <% end %>
     <%= render 'system_roles/directory_pagination' if catalog_results_visible? %>
-  <% end %>
   </section>
+  <% end %>
 
   <%= render 'system_roles/create_modal', role: @new_system_role, open: false if @new_system_role %>
 </div>

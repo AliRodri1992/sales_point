@@ -3,7 +3,7 @@
 <%= form_with url: filter_path, method: :get,
               class: 'catalog-card promotion-directory-filters', role: 'search',
               aria: { label: t('admin.catalog_directory.search_filters_title') },
-              data: { controller: 'inventory-search' } do %>
+              data: { controller: 'inventory-search', turbo_frame: (show_branch ? 'inventory_overview_list' : 'branch_inventories_list') } do %>
   <div class="promotion-filter-heading">
     <h2><%= t('admin.catalog_directory.search_filters_title') %></h2>
     <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title'),

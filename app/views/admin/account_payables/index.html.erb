@@ -33,7 +33,7 @@
     <% end %>
   </div>
   <% if @total_payables.positive? || @supplier.present? %>
-    <%= form_with url: admin_account_payables_path, method: :get, role: 'search',
+    <%= form_with url: admin_account_payables_path, method: :get, role: 'search', data: { turbo_frame: 'account_payables_list' },
                   class: 'catalog-card promotion-directory-filters', aria: { labelledby: 'payables-filters-title' } do %>
       <div class="promotion-filter-heading">
         <h2 id="payables-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
@@ -108,7 +108,8 @@
     <div data-account-payables-pagination>
       <%= render 'admin/shared/catalog_pagination', key: 'account_payables', total_pages: @pages, current_page: @page, total_count: @total_payables, per_page_label: t('admin.general_settings.unit'), frame: 'account_payables_list' %>
     </div>
-  <% end %><% end %>
+  <% end %>
+<% end %>
 
 </section>
 

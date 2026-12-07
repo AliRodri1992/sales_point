@@ -2,7 +2,7 @@
 <% selected = %w[stock_asc stock_desc].include?(filters['sort']) ? 'stock' : filters['sort'] %>
 <% columns = %w[product stock updated] %>
 <% columns.insert(1, 'branch') if local_assigns[:show_branch] %>
-<%= form_with url: listing_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory' } do %>
+<%= form_with url: listing_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: (show_branch ? 'inventory_overview_list' : 'branch_inventories_list') } do %>
   <% filters.except('sort', 'direction').each do |key, value| %>
     <%= hidden_field_tag key, value, id: nil if value.present? %>
   <% end %>

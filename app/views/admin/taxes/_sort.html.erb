@@ -1,6 +1,6 @@
 <% filters = tax_filters %>
 <% direction = filters[:direction] == 'desc' ? 'desc' : 'asc' %>
-<%= form_with url: admin_taxes_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory' } do %>
+<%= form_with url: admin_taxes_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: 'taxes_list' } do %>
   <% filters.except(:sort, :direction).each do |key, value| %><%= hidden_field_tag key, value, id: nil %><% end %>
   <%= hidden_field_tag :direction, direction, id: nil %>
   <%= label_tag :tax_sort, tax_text('sort') %>

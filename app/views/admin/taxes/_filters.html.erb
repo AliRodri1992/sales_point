@@ -1,7 +1,7 @@
 <% filters = tax_filters %>
 <% chips = filters.slice(*TaxesQuery::FILTERS.map(&:to_sym)) %>
 <% advanced_count = chips.except(:search, :status).size %>
-<%= form_with url: admin_taxes_path, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search', aria: { label: t('admin.catalog_directory.search_filters_title') } do %>
+<%= form_with url: admin_taxes_path, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search', data: { turbo_frame: 'taxes_list' }, aria: { label: t('admin.catalog_directory.search_filters_title') } do %>
   <div class="promotion-filter-heading"><h2><%= t('admin.catalog_directory.search_filters_title') %></h2><%= render 'help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %></div>
   <% %i[sort direction per_page].each do |key| %><%= hidden_field_tag key, filters[key] if filters[key].present? %><% end %>
   <div class="promotion-filter-grid">

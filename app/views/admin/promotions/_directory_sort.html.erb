@@ -1,6 +1,6 @@
 <% filters = campaign_filters %>
 <% direction = filters[:direction] == 'desc' ? 'desc' : 'asc' %>
-<%= form_with url: admin_promotions_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory' } do %>
+<%= form_with url: admin_promotions_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: 'promotions_list' } do %>
   <% filters.except(:sort, :direction).each do |field, value| %><%= hidden_field_tag field, value, id: nil %><% end %>
   <%= hidden_field_tag :direction, direction, id: nil %>
   <%= label_tag :campaign_sort, campaign_text('directory.sort_label') %>
