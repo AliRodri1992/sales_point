@@ -24,11 +24,13 @@ RSpec.describe 'Purchase quotation validation and protected transitions', type: 
     end
   end
 
-  it 'prepares three empty item rows when creating a quotation without a request' do
+  it 'prepares one editable item and a dynamic template when creating a quotation without a request' do
     get new_admin_purchase_quotation_path
 
     expect(response).to have_http_status(:ok)
-    expect(Nokogiri::HTML(response.body).css('input[name*="[quantity]"]').length).to eq(3)
+    document = Nokogiri::HTML(response.body)
+    expect(document.css('[data-nested-catalog-rows] input[name*="[quantity]"]').length).to eq(1)
+    expect(document.at_css('template [data-nested-catalog-row]')).to be_present
   end
 
   it 'rejects editing a quotation after submission' do

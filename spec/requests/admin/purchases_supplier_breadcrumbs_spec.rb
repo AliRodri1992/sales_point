@@ -33,6 +33,7 @@ RSpec.describe 'Purchase and supplier breadcrumbs', type: :request do
         admin_purchase_orders_path => 'orders',
         admin_purchase_requests_path => 'requests',
         admin_purchase_quotations_path => 'quotations',
+        admin_goods_receipts_path => 'receipts',
         admin_purchase_returns_path => 'returns'
       }.each do |path, key|
         get path

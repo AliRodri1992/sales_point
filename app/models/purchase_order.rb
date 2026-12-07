@@ -21,7 +21,7 @@ class PurchaseOrder < ApplicationRecord
   has_many :goods_receipts, dependent: :restrict_with_exception
   has_many :supplier_invoices, dependent: :restrict_with_exception
 
-  accepts_nested_attributes_for :purchase_order_items, reject_if: :all_blank
+  accepts_nested_attributes_for :purchase_order_items, reject_if: :unused_item?
   enum :status, { draft: 'draft', pending_approval: 'pending_approval',
                   approved: 'approved', ordered: 'ordered', partially_received: 'partially_received',
                   received: 'received', closed: 'closed', rejected: 'rejected',
@@ -57,6 +57,21 @@ class PurchaseOrder < ApplicationRecord
   end
 
   private
+
+  def unused_item?(attributes)
+    return false if attributes['id'].present?
+
+    %w[product_id supplier_product_id quantity unit_price].all? { |key| attributes[key].blank? } &&
+      default_number?(attributes['units_per_package'], 1) &&
+      default_number?(attributes['discount_percent'], 0) &&
+      default_number?(attributes['nonrecoverable_tax'], 0)
+  end
+
+  def default_number?(value, default)
+    value.blank? || BigDecimal(value.to_s) == default
+  rescue ArgumentError
+    false
+  end
 
   def set_code
     self.code ||= "PO-#{SecureRandom.hex(5).upcase}"

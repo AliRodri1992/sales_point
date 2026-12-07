@@ -62,3 +62,7 @@ docker compose -f docker-compose.dev.yml exec web bundle exec rubocop
 Pruebas principales: `spec/services/purchases/receive_spec.rb`, `process_return_spec.rb`, `costing_spec.rb`, `purchase_workflow_spec.rb`, `spec/requests/admin/purchase_cycle_spec.rb` y `spec/requests/admin/purchase_requests_integration_spec.rb`.
 
 En el despliegue de una organización, conceder sólo los permisos necesarios a compradores, autorizadores, receptores y responsables de devoluciones. No fusionar ni desplegar si GitHub Actions detecta errores.
+
+### Avance de implementación del contrato (2026-12-07)
+
+La rama activa contiene el destino independiente de Recepciones, los dos accesos de alta de Recepciones y Devoluciones, la precarga de órdenes desde solicitudes aprobadas y la presentación de documentos relacionados. Las cifras de cotizaciones se presentan en la moneda de cada oferta; no se realiza una selección automática. La recepción exige registro explícito de cantidades, conserva su idempotencia y las devoluciones muestran disponibilidad física por condición antes de guardar. El procesamiento mantiene la validación transaccional de inventario. Pendientes: verificación de navegador/CI, prueba exhaustiva de permisos por sucursal y continuidad contextual a nota de crédito según contrato de Finanzas. Consultar el expediente de calidad para el estado de aceptación.

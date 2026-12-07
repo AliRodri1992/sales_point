@@ -244,7 +244,7 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
   end
 
   it 'keeps directory help but hides filters and pagination in all initially empty directories' do
-    %w[purchase_requests purchase_quotations purchase_returns].each do |key|
+    %w[purchase_requests purchase_quotations goods_receipts purchase_returns].each do |key|
       get public_send("admin_#{key}_path")
       document = Nokogiri::HTML(response.body)
       expect(response).to have_http_status(:ok)
@@ -306,6 +306,99 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
     expect(document.at_css('.promotion-directory-filters')).to be_present
     expect(document.at_css('#purchase_quotations_sort')).to be_nil
     expect(document.at_css('#purchase_quotations_per_page')).to be_nil
+  end
+
+  it 'prefills an order from an approved request without creating another document' do
+    request_record = PurchaseRequest.create!(organization:, branch:, requested_by: user, status: :approved)
+    request_record.purchase_request_items.create!(product:, quantity: 9)
+
+    get new_admin_purchase_order_path(purchase_request_id: request_record.id)
+
+    expect(response).to have_http_status(:ok)
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('#purchase_order_branch_id option[selected]')['value']).to eq(branch.id.to_s)
+    expect(document.at_css('[data-nested-catalog-rows] input[name*="[quantity]"]')['value'].to_d).to eq(9)
+    expect(organization.purchase_orders.count).to eq(0)
+  end
+
+  it 'offers the receiving form from the global catalogue and from an eligible order' do
+    order = submitted_order
+    get admin_goods_receipts_path
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(new_admin_goods_receipt_path)
+
+    get new_admin_goods_receipt_path
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(order.code)
+
+    get new_admin_goods_receipt_path, params: { purchase_order_id: order.id }
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(admin_purchase_order_goods_receipts_path(order))
+    expect(order.goods_receipts.count).to eq(0)
+
+    get new_admin_purchase_order_goods_receipt_path(order)
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(admin_purchase_order_goods_receipts_path(order))
+  end
+
+  it 'filters global receipts by supplier and branch while excluding unrelated orders' do
+    order = submitted_order
+    receipt = Purchases::Receive.call(
+      order:, user:, idempotency_key: 'global-receipt-directory',
+      entries: [{ purchase_order_item_id: order.purchase_order_items.first.id,
+                  delivered_quantity: 2, accepted_quantity: 2, damaged_quantity: 0 }]
+    )
+    get admin_goods_receipts_path, params: { supplier_id: supplier.id, branch_id: branch.id }
+    document = Nokogiri::HTML(response.body)
+    expect(response).to have_http_status(:ok)
+    expect(document.at_css("tbody a[href='#{admin_goods_receipt_path(receipt)}']")).to be_present
+    expect(document.at_css('#goods_receipts_sort')).to be_present
+    expect(document.at_css('#goods_receipts_per_page')).to be_present
+
+    get admin_goods_receipts_path, params: { search: '%' }
+    expect(Nokogiri::HTML(response.body).at_css('[data-directory-state="no_matches"]')).to be_present
+  end
+
+  it 'rejects over-receiving and preserves submitted notes and the operation key' do
+    order = submitted_order
+    post admin_purchase_order_goods_receipts_path(order), params: {
+      idempotency_key: 'invalid-receiving-preview', notes: 'Delivery note',
+      entries: { '0' => { purchase_order_item_id: order.purchase_order_items.first.id,
+                          delivered_quantity: 5, accepted_quantity: 5, damaged_quantity: 0 } }
+    }
+
+    expect(response).to have_http_status(:unprocessable_content)
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('input[name="idempotency_key"]')['value']).to eq('invalid-receiving-preview')
+    expect(document.at_css('textarea[name="notes"]').text).to include('Delivery note')
+    expect(order.goods_receipts.count).to eq(0)
+    expect(Inventory.where(branch:, product:)).to be_empty
+  end
+
+  it 'previews return quantities without moving inventory and rejects excess quantities' do
+    order = submitted_order
+    receipt = Purchases::Receive.call(
+      order:, user:, idempotency_key: 'return-origin-picker',
+      entries: [{ purchase_order_item_id: order.purchase_order_items.first.id,
+                  delivered_quantity: 2, accepted_quantity: 2, damaged_quantity: 0 }]
+    )
+    get new_admin_purchase_return_path
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(order.code)
+
+    get new_admin_purchase_return_path, params: { goods_receipt_id: receipt.id }
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(admin_goods_receipt_purchase_returns_path(receipt))
+    expect(receipt.purchase_returns.count).to eq(0)
+
+    post admin_goods_receipt_purchase_returns_path(receipt), params: {
+      purchase_return: { reason: 'damaged', purchase_return_items_attributes: {
+        '0' => { goods_receipt_item_id: receipt.goods_receipt_items.first.id, quantity: 3, stock_disposition: 'accepted' }
+      } }
+    }
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(receipt.purchase_returns.count).to eq(0)
+    expect(Inventory.find_by!(branch:, product:).stock).to eq(2)
   end
 
   it 'allows saving a separate returns page size' do
