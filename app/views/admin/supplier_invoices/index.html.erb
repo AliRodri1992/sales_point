@@ -6,6 +6,7 @@
       <%= link_to t('admin.accounts_payable.new_invoice'), new_admin_supplier_invoice_path, class: 'inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800' %>
     <% end %>
   </div>
+<%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'supplier_invoices_list', variant: :table, catalog: true, directory_path: admin_supplier_invoices_path, frame_class: 'block min-w-0 space-y-5' } do %>
   <%= render 'admin/financials/filters', path: admin_supplier_invoices_path, statuses: SupplierInvoice.statuses.keys if catalog_filters_visible? %>
   <div class="overflow-x-auto rounded-xl border border-slate-200"><% if @invoices.any? %>
   <table data-financial-table="invoices" class="w-full min-w-[760px] text-left text-sm">
@@ -29,6 +30,7 @@
   <% end %>
 </div>
   
-  <%= render 'admin/financials/pagination' if @invoices.any? %>
+  <%= render 'admin/financials/pagination' if @invoices.any? %><% end %>
+
 </section>
 

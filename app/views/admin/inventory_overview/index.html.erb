@@ -17,6 +17,7 @@
     <% end %>
   </header>
 
+<%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'inventory_overview_list', variant: :table, catalog: true, directory_path: admin_inventory_overview_path, frame_class: 'block min-w-0 space-y-6' } do %>
   <section aria-label="<%= t('admin.inventory.metrics.title') %>" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
     <% [
       ['records', @summary[:records], 'cube', 'slate'],
@@ -79,7 +80,7 @@
                 <td class="px-5 py-4">
                   <div class="catalog-list-row-actions promotion-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.inventory.columns.actions') %>">
                     <%= link_to admin_branch_inventories_path(inventory.branch), class: 'catalog-list-icon-button delta-table-action',
-                                data: { tooltip: t('admin.inventory.actions.manage'), turbo_frame: '_top' },
+                                data: { tooltip: t('admin.inventory.actions.manage'), turbo_frame: 'inventory_overview_list' },
                                 aria: { label: t('admin.inventory.actions.manage') } do %>
                       <%= promotion_icon('edit', class: 'size-4') %>
                     <% end %>
@@ -98,6 +99,7 @@
                  clear_label: t('admin.inventory.actions.clear'), clear_path: admin_inventory_overview_path %>
     <% end %>
     <%= render 'admin/shared/catalog_pagination', key: 'inventories', total_pages: @total_pages,
-               current_page: @current_page, per_page_label: t('admin.inventory.directory_help.rows_per_page'), frame: '_top' if catalog_results_visible? %>
-  </section>
+               current_page: @current_page, per_page_label: t('admin.inventory.directory_help.rows_per_page'), frame: 'inventory_overview_list' if catalog_results_visible? %>
+  </section><% end %>
+
 </div>

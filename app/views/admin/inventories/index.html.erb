@@ -18,6 +18,7 @@
     </div>
   </header>
 
+<%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'branch_inventories_list', variant: :table, catalog: true, directory_path: admin_branch_inventories_path(@branch), frame_class: 'block min-w-0 space-y-6' } do %>
   <section aria-label="<%= t('admin.inventory.metrics.title') %>" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
     <% [['records', @inventory_totals[:records]], ['stock', number_with_delimiter(@inventory_totals[:stock])], ['low', @inventory_totals[:low]], ['out', @inventory_totals[:out]]].each do |key, value| %>
       <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -37,7 +38,7 @@
         <p class="mb-4 text-sm text-slate-600"><%= t('admin.inventory.form_description') %></p>
         <%= form_with model: (@new_inventory || Inventory.new), scope: :inventory,
                       url: admin_branch_inventories_path(@branch),
-                      html: { novalidate: true }, class: 'grid gap-4 sm:grid-cols-2 xl:grid-cols-4' do |form| %>
+                      html: { novalidate: true }, data: { turbo_frame: '_top' }, class: 'grid gap-4 sm:grid-cols-2 xl:grid-cols-4' do |form| %>
           <div class="sm:col-span-2">
             <%= form.label :product_id, branch_required_label(t('admin.inventory.product')), class: 'mb-1 block text-sm font-semibold text-slate-700' %>
             <div data-controller="delta-select" data-searchable="true">
@@ -121,7 +122,7 @@
                   <div class="catalog-list-row-actions promotion-row-actions delta-table-actions" role="group" aria-label="<%= t('admin.inventory.columns.actions') %>">
                     <%= link_to admin_branch_inventory_inventory_lots_path(@branch, inventory),
                                 class: 'catalog-list-icon-button delta-table-action',
-                                data: { tooltip: t('admin.purchases.lot_traceability'), turbo_frame: '_top' },
+                                data: { tooltip: t('admin.purchases.lot_traceability'), turbo_frame: 'branch_inventories_list' },
                                 aria: { label: t('admin.purchases.lot_traceability') } do %>
                       <%= promotion_icon('eye', class: 'size-4') %>
                     <% end %>
@@ -133,7 +134,7 @@
                             <%= promotion_icon('edit', class: 'size-4') %>
                           </summary>
                         <%= form_with url: admin_branch_inventory_path(@branch, inventory), method: :patch,
-                                      scope: :inventory, html: { novalidate: true },
+                                      scope: :inventory, html: { novalidate: true }, data: { turbo_frame: '_top' },
                                       class: 'mt-3 grid gap-2 rounded-xl border border-slate-200 bg-white p-3' do |form| %>
                           <% %i[min_stock max_stock].each do |field| %>
                             <div>
@@ -224,6 +225,7 @@
                  clear_label: t('admin.inventory.actions.clear'), clear_path: admin_branch_inventories_path(@branch) %>
     <% end %>
     <%= render 'admin/shared/catalog_pagination', key: 'branch_inventories', total_pages: @total_pages,
-               current_page: @current_page, per_page_label: t('admin.inventory.directory_help.rows_per_page'), frame: '_top' if catalog_results_visible? %>
-  </section>
+               current_page: @current_page, per_page_label: t('admin.inventory.directory_help.rows_per_page'), frame: 'branch_inventories_list' if catalog_results_visible? %>
+  </section><% end %>
+
 </div>

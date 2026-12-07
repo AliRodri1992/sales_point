@@ -1,5 +1,6 @@
 <% content_for :title, t(@team ? 'incidents.team' : 'incidents.mine') %>
 <div class="incident-card"><header class="mb-4 flex items-center justify-between"><h1 class="font-jakarta text-2xl font-bold"><%= t(@team ? 'incidents.team' : 'incidents.mine') %></h1><%= link_to t('incidents.new'), new_admin_incident_path, class: 'incident-secondary' %></header>
+<%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'incidents_list', variant: :list, catalog: true, directory_path: admin_incidents_path, frame_class: 'block min-w-0' } do %>
 <% if @can_manage %>
   <nav class="mb-4 flex gap-3">
     <%= link_to t('incidents.mine'), admin_incidents_path, class: 'incident-secondary' %>
@@ -12,5 +13,7 @@
     <p class="text-sm text-slate-600"><%= t('incidents.empty') %></p>
   </div>
 <% end %>
-<ul class="divide-y divide-slate-200"><% @incidents.each do |incident| %><li class="flex flex-wrap items-center justify-between gap-2 py-3"><%= link_to incident.folio, admin_incident_path(incident), class: 'font-semibold text-emerald-700 underline' %><span><%= incident.description.truncate(70) %></span><span><%= t("incidents.choices.#{incident.status}") %></span></li><% end %></ul>
-<% if @incidents.any? %><nav class="flex gap-3"><%= link_to '←', admin_incidents_path(view: ('team' if @team), page: @page - 1), aria: { label: t('incidents.prev') } if @page > 1 %><%= link_to '→', admin_incidents_path(view: ('team' if @team), page: @page + 1), aria: { label: t('incidents.next') } if @more %></nav><% end %></div>
+<ul class="divide-y divide-slate-200"><% @incidents.each do |incident| %><li data-skeleton-record class="flex flex-wrap items-center justify-between gap-2 py-3"><%= link_to incident.folio, admin_incident_path(incident), class: 'font-semibold text-emerald-700 underline' %><span><%= incident.description.truncate(70) %></span><span><%= t("incidents.choices.#{incident.status}") %></span></li><% end %></ul>
+<% if @incidents.any? %><nav class="flex gap-3"><%= link_to '←', admin_incidents_path(view: ('team' if @team), page: @page - 1), aria: { label: t('incidents.prev') } if @page > 1 %><%= link_to '→', admin_incidents_path(view: ('team' if @team), page: @page + 1), aria: { label: t('incidents.next') } if @more %></nav><% end %>
+<% end %>
+</div>

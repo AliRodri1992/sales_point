@@ -16,6 +16,7 @@
       <%= link_to t('admin.accounts_payable.new_invoice'), new_admin_supplier_invoice_path, class: 'rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700' %>
     <% end %>
   </div>
+<%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'account_payables_list', variant: :table, catalog: true, directory_path: admin_account_payables_path, frame_class: 'block min-w-0 space-y-6' } do %>
   <div class="grid gap-4 sm:grid-cols-3">
     <div class="delta-kpi-hover rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <p class="text-xs font-semibold uppercase tracking-wide text-slate-500"><%= t('admin.accounts_payable.open_count') %></p>
@@ -103,8 +104,9 @@
   </div>
   <% if @payables.any? %>
     <div data-account-payables-pagination>
-      <%= render 'admin/shared/catalog_pagination', key: 'account_payables', total_pages: @pages, current_page: @page, total_count: @total_payables, per_page_label: t('admin.general_settings.unit'), frame: '_top' %>
+      <%= render 'admin/shared/catalog_pagination', key: 'account_payables', total_pages: @pages, current_page: @page, total_count: @total_payables, per_page_label: t('admin.general_settings.unit'), frame: 'account_payables_list' %>
     </div>
-  <% end %>
+  <% end %><% end %>
+
 </section>
 
