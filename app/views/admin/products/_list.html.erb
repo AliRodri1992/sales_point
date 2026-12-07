@@ -7,7 +7,11 @@
 <section class="catalog-list-directory products-directory products-v9-directory" aria-labelledby="products-directory-title">
   <header class="catalog-list-directory-heading">
     <div>
-      <h2 id="products-directory-title"><%= t('admin.products.index.card_title') %></h2>
+      <div class="promotion-directory-title">
+        <h2 id="products-directory-title"><%= t('admin.products.index.card_title') %></h2>
+        <%= render 'admin/shared/deltin_section_help', section: 'directory', title: t('admin.products.index.card_title'),
+                   translation_scope: 'admin.products.directory_help', dom_prefix: 'products' %>
+      </div>
       <p aria-live="polite"><%= t('admin.products.index.total_count', count: total_count) %></p>
     </div>
     <% if catalog_results_visible?(total_count) %>

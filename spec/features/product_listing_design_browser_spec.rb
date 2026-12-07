@@ -47,6 +47,20 @@ RSpec.describe 'Product listing information design', type: :feature, js: true do
     end
   end
 
+  scenario 'opens the directory Deltin help and restores keyboard focus on Escape' do
+    visit admin_products_path
+
+    within('.products-directory .promotion-directory-title') do
+      trigger = find('[aria-controls="products-help-directory"]')
+      trigger.send_keys(:enter)
+      expect(page).to have_css('#products-help-directory .languages-help-mascot', visible: true)
+      expect(page).to have_css('#products-help-directory .promotion-help-example', visible: true)
+      find('#products-help-directory .promotion-help-close').send_keys(:escape)
+      expect(page).to have_no_css('#products-help-directory', visible: true)
+      expect(page).to have_css('[aria-controls="products-help-directory"]:focus')
+    end
+  end
+
   scenario 'toggles header arrows with keyboard while retaining filters and resetting the page' do
     create_list(:product, 10, organization:, name: 'Compact coffee', price: 20)
     create(:product, organization:, name: 'Compact low price', price: 5)

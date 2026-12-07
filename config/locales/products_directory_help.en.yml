@@ -1,0 +1,12 @@
+en:
+  admin:
+    products:
+      directory_help:
+        label: "Help: %{title}"
+        close: "Close help"
+        deltin_alt: "Deltín"
+        how_to: "How to use it"
+        directory:
+          purpose: "View your organization's registered products, prices, stock and status."
+          usage: "Use filters and sorting to find products. Use the available actions according to your permissions."
+          example: "Example: sort by stock and open a product to view its details."

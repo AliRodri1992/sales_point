@@ -455,3 +455,7 @@ El selector fiscal consulta configuraciones internas activas aplicables a produc
 ## Integración con Impuestos — 2026-11-29
 
 Se sustituye la referencia directa a `SatTax` por `Tax` de la organización en el formulario y modelo de Productos. Se conserva el diseño y el desplegable existente. La asignación de impuestos de otros tenants se rechaza en el modelo y la base. Esta etapa presupone reconstrucción de la base; no es una actualización compatible con datos anteriores. Pendientes: ejecución de migraciones, semillas, RSpec, RuboCop, CI y navegador.
+
+### Ayuda Deltín de Productos registrados — 2026-12-07
+
+Base `687a8d8533cfd80a01810bf629a719ce870145a8`, rama `feature/fixes`. Se confirma por inspección ERB que el encabezado del directorio no invocaba una ayuda contextual. Se añade el parcial compartido junto al título, fuera de la condición de resultados, con propósito, uso y ejemplo propios en es/en/ko. Se conservan el contador textual, ordenamiento, paginación, filtros, permisos y ayudas de otras secciones. Regresiones request para los tres estados y traducciones, y navegador para apertura por teclado y retorno de foco. Inspección estática realizada; RSpec, RuboCop, I18n, CI y aceptación visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.

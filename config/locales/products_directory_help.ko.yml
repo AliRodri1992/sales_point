@@ -1,0 +1,12 @@
+ko:
+  admin:
+    products:
+      directory_help:
+        label: "도움말: %{title}"
+        close: "도움말 닫기"
+        deltin_alt: "델틴"
+        how_to: "사용 방법"
+        directory:
+          purpose: "조직에 등록된 상품의 가격, 재고 및 상태를 확인하세요."
+          usage: "필터와 정렬을 사용하여 상품을 찾고, 권한에 따라 사용 가능한 작업을 실행하세요."
+          example: "예: 재고순으로 정렬한 후 상품을 열어 상세 정보를 확인하세요."

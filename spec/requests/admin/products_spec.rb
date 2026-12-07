@@ -51,6 +51,34 @@ RSpec.describe 'Admin::Products', type: :request do
       end
     end
 
+    it 'keeps the localized directory help available with or without results' do
+      %w[es en ko].each do |locale|
+        language = Language.find_by(code: locale) || create(:language, code: locale)
+        user.update!(language:)
+        get admin_products_path
+        expect(response).to have_http_status(:ok)
+        heading = Nokogiri::HTML(response.body).at_css('.products-directory .promotion-directory-title')
+        trigger = heading.at_css('[aria-controls="products-help-directory"]')
+        expect(trigger['aria-label']).to eq(
+          I18n.t('admin.products.directory_help.label', locale:,
+                 title: I18n.t('admin.products.index.card_title', locale:), raise: true)
+        )
+        expect(heading.at_css('#products-help-directory .languages-help-mascot')).to be_present
+        expect(heading.at_css('#products-help-directory').text).to include(
+          I18n.t('admin.products.directory_help.directory.purpose', locale:, raise: true)
+        )
+      end
+
+      create(:product, organization:, name: 'Directory coffee', code: 'DIR-COFFEE')
+      [admin_products_path, admin_products_path(search: 'no matching product 000')].each do |path|
+        get path
+        expect(response).to have_http_status(:ok)
+        expect(Nokogiri::HTML(response.body).at_css(
+          '.products-directory .promotion-directory-title [aria-controls="products-help-directory"]'
+        )).to be_present
+      end
+    end
+
     it 'omits empty SKU and featured decorations from an ordinary product' do
       create(:product, organization:, name: 'Plain coffee', code: 'PLAIN-COFFEE', sku: nil, featured: false)
       get admin_products_path(search: 'PLAIN-COFFEE')

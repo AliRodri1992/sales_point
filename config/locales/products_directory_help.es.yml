@@ -1,0 +1,12 @@
+es:
+  admin:
+    products:
+      directory_help:
+        label: "Ayuda: %{title}"
+        close: "Cerrar ayuda"
+        deltin_alt: "Deltín"
+        how_to: "Cómo utilizarlo"
+        directory:
+          purpose: "Consulta los productos registrados de tu organización, sus precios, existencias y estado."
+          usage: "Usa los filtros y el ordenamiento para localizar productos. Utiliza las acciones disponibles según tus permisos."
+          example: "Ejemplo: ordena por existencias y abre un producto para consultar sus detalles."
