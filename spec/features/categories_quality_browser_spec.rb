@@ -234,19 +234,21 @@ RSpec.describe 'Categories modal workflows', type: :feature, js: true do
     page.driver.browser.manage.window.resize_to(390, 844)
     visit admin_categories_path
 
-    expect(page).to have_css('.categories-mobile-sort-field', visible: true)
-    expect(page).to have_no_css('details.categories-advanced')
-    within('.categories-mobile-sort-field') do
+    expect(page).to have_css('.promotion-directory-sort', visible: true)
+    expect(page).to have_css('details.delta-advanced-filter')
+    within('.promotion-directory-sort') do
       find('button[aria-haspopup="listbox"]').click
-      find('[role="option"]', text: 'Code · Descending').click
+      find('[role="option"]', text: 'Code', exact_text: true).click
     end
+    expect(page).to have_select('categories_directory_sort', selected: 'Code', visible: :all)
+    within('.promotion-directory-sort') { find('a.promotion-sort-direction').click }
 
     expect(page).to have_css('input#category_sort[value="code"]', visible: :all, wait: 10)
     expect(page).to have_css('input#category_direction[value="desc"]', visible: :all, wait: 10)
     expect(page).to have_css('turbo-frame#categories_list .categories-filter-chip', text: 'Descending', wait: 10)
 
     page.driver.browser.manage.window.resize_to(768, 900)
-    expect(page).to have_css('.categories-mobile-sort-field', visible: true)
+    expect(page).to have_css('.promotion-directory-sort', visible: true)
   end
 
   scenario 'resets an outdated page query when changing filters within a Turbo Frame' do

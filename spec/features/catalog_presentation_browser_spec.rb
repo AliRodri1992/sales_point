@@ -125,8 +125,9 @@ RSpec.describe 'Unified catalog presentation', type: :feature, js: true do
           find("a.promotion-sort-direction[href*='direction=asc'][href*='sort=#{sort}']").click
         end
       else
-        find('.catalog-list-mobile-sort summary').send_keys(:enter)
-        within('.catalog-list-mobile-sort') { find("a[href*='direction=asc'][href*='sort=#{sort}']").click }
+        within('.promotion-directory-sort') do
+          find("a.promotion-sort-direction[href*='direction=asc'][href*='sort=#{sort}']").click
+        end
       end
       expect(page).to have_current_path(/sort=#{Regexp.escape(sort)}/)
       expect(page.current_url).to include('per_page=5', 'direction=asc')

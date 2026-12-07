@@ -78,9 +78,9 @@ RSpec.describe 'Branch workspace interactions', type: :feature, js: true do
       expect(page).to have_no_link(central.name, exact: true)
     end
     expect(page).to have_css('#branch-results-announcement', text: '1', visible: :all)
-    expect(find('#branch-results-announcement', visible: :all).text(:all))
-      .to eq(find('#branches-result-title').text)
-    expect(find('#branches-result-title').text).to include('1')
+    count = find('.branch-results-titlebar .promotion-directory-count')
+    expect(count.text).to eq('1')
+    expect(find('#branch-results-announcement', visible: :all).text(:all)).to eq(count['aria-label'])
     expect(page).to have_css('#branch-search:focus')
   end
 

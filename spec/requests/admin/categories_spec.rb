@@ -83,7 +83,7 @@ RSpec.describe 'Admin::Categories', type: :request do
       heading = Nokogiri::HTML(response.body).at_css('#categories_filters .promotion-filter-heading')
       expect(heading.at_css('h2')).to be_present
       expect(heading.at_css('[aria-controls="categories-help-filters"]')).to be_present
-      expect(heading.at_css('p')).to be_nil
+      expect(heading.xpath('./p')).to be_empty
     end
 
     it 'filters by search query on name or code' do
@@ -385,12 +385,11 @@ RSpec.describe 'Admin::Categories', type: :request do
 
       expect(response).to have_http_status(:ok)
       document = Nokogiri::HTML(response.body)
-      expect(document.at_css('section.categories-filter-panel')).to be_present
+      expect(document.at_css("section[aria-labelledby='categories-filter-title']")).to be_present
       expect(document.at_css('input#category_search')).to be_present
       expect(document.at_css('select#category_status')).to be_present
-      expect(document.at_css('select#category_mobile_sort')).to be_present
-      expect(document.at_css('select#category_mobile_sort')['name']).to be_nil
-      expect(document.at_css('details.categories-advanced')).to be_nil
+      expect(document.at_css('select#categories_directory_sort[name="sort"]')).to be_present
+      expect(document.at_css('details.delta-advanced-filter')).to be_present
       expect(document.at_css('input#category_sort[type="hidden"]')).to be_present
       expect(document.at_css('input#category_direction[type="hidden"]')).to be_present
       expect(document.css('table.categories-table thead th').size).to eq(5)

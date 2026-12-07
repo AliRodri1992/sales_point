@@ -138,7 +138,8 @@ RSpec.describe ApplicationHelper, type: :helper do
 
     it 'keeps nested purchase workflows in the purchasing section' do
       allow(helper).to receive(:controller_name).and_return('goods_receipts')
-      expect(helper.sidebar_item_active?('purchase_orders')).to be(true)
+      expect(helper.sidebar_item_active?('goods_receipts')).to be(true)
+      expect(helper.sidebar_item_active?('purchase_orders')).to be(false)
     end
 
     it 'marks the current link using Delta Emerald, without invalid classes' do

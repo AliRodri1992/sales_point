@@ -130,7 +130,7 @@ RSpec.describe 'Admin clients', type: :request do
       create(:client, organization:)
       get admin_clients_path
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include(I18n.t('admin.clients.workspace.filters_title'), 'clients-fiscal-regime')
+      expect(response.body).to include(I18n.t('admin.catalog_directory.search_filters_title'), 'clients-fiscal-regime')
 
       get new_admin_client_path
       expect(response).to have_http_status(:ok)

@@ -80,7 +80,7 @@ RSpec.describe 'Admin::Branches', type: :request do
       get admin_branches_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include('table-per-page-branches')
+      expect(response.body).to include('branches_per_page')
       expect(response.body).to include('Sucursal 9')
     end
 
@@ -90,7 +90,7 @@ RSpec.describe 'Admin::Branches', type: :request do
       get admin_branches_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include('table-per-page-branches')
+      expect(response.body).to include('branches_per_page')
       expect(response.body).to include('Sucursal 10')
     end
 
@@ -100,7 +100,7 @@ RSpec.describe 'Admin::Branches', type: :request do
       get admin_branches_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include('table-per-page-branches')
+      expect(response.body).to include('branches_per_page')
       expect(listed_branch_names.size).to eq(10)
       expect(response.body).to include('aria-current="page">1</span>')
 
@@ -142,7 +142,7 @@ RSpec.describe 'Admin::Branches', type: :request do
 
       expect(response).to have_http_status(:ok)
       expect(listed_branch_names.size).to eq(5)
-      expect(response.body).to include('table-per-page-branches')
+      expect(response.body).to include('branches_per_page')
 
       get admin_branches_path, params: { per_page: 5, page: 2 }
 

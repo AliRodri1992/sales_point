@@ -27,8 +27,9 @@ RSpec.describe 'Catalog pagination links', type: :request do
   after { sign_out user }
 
   def expect_pagination_labels(body, frame)
-    link_pattern = %r{<a[^>]*data-turbo-frame="#{frame}"[^>]*>([^<]*)</a>}
-    labels = body.scan(link_pattern).flatten
+    document = Nokogiri::HTML(body)
+    links = document.css("nav.catalog-list-pagination-links a[data-turbo-frame='#{frame}']")
+    labels = links.map { |link| link['aria-label'].presence || link.text.strip }
 
     expect(labels).to include('2', '3', 'Next')
     expect(labels).not_to include('')
