@@ -9,6 +9,7 @@
       <% end %>
     <% end %>
   </header>
+  <%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'promotions_list', variant: :table, catalog: true, directory_path: admin_promotions_path, frame_class: 'block min-w-0 space-y-5' } do %>
   <%= render 'metrics' %>
   <%= render 'filters' if catalog_filters_visible? %>
   <section id="campaign-results" class="catalog-list-directory promotion-directory" aria-labelledby="campaign-results-title">
@@ -48,7 +49,8 @@
     <% end %>
     <% if catalog_results_visible? %>
       <%= render 'admin/shared/catalog_pagination', key: 'promotions', total_pages: @total_pages,
-               current_page: @current_page, per_page_label: campaign_text('directory.rows_per_page'), frame: '_top' %>
+               current_page: @current_page, per_page_label: campaign_text('directory.rows_per_page'), frame: 'promotions_list' %>
     <% end %>
   </section>
+  <% end %>
 </div>

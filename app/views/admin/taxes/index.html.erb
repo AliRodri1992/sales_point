@@ -11,6 +11,7 @@
       <% end %>
     <% end %>
   </header>
+  <%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'taxes_list', variant: :table, catalog: true, directory_path: admin_taxes_path, frame_class: 'block min-w-0 space-y-5' } do %>
   <%= render 'filters' if catalog_filters_visible? %>
   <section class="catalog-list-directory promotion-directory" aria-labelledby="tax-results-title">
     <header class="promotion-directory-titlebar">
@@ -37,7 +38,7 @@
         </tbody>
       </table>
       <%= render 'admin/shared/catalog_pagination', key: 'taxes', total_pages: @total_pages,
-                 current_page: @current_page, per_page_label: tax_text('rows_per_page'), frame: '_top' %>
+                 current_page: @current_page, per_page_label: tax_text('rows_per_page'), frame: 'taxes_list' %>
     <% else %>
       <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :taxes,
                  container_class: 'promotion-directory-empty', icon_class: 'promotion-directory-empty-icon',
@@ -47,4 +48,5 @@
                  create_path: (new_admin_tax_path if policy(Tax).create?), create_label: tax_text('new') %>
     <% end %>
   </section>
+  <% end %>
 </div>

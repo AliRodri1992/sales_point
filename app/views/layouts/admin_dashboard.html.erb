@@ -34,7 +34,7 @@
     <%= render "admin/shared/topbar" %>
     <%= render "admin/shared/breadcrumbs" %>
 
-    <main class="flex-1 px-4 py-6 lg:px-6"<% if %w[admin/purchase_requests admin/purchase_quotations admin/purchase_orders admin/goods_receipts admin/purchase_returns].include?(controller_path) && action_name != 'index' %> data-loading-scope="purchases"<% end %>>
+    <main class="flex-1 px-4 py-6 lg:px-6" data-loading-scope="<%= %w[admin/purchase_requests admin/purchase_quotations admin/purchase_orders admin/goods_receipts admin/purchase_returns].include?(controller_path) && action_name != 'index' ? 'purchases' : 'admin' %>">
       <%= turbo_frame_tag "flash" do %>
         <%= render "admin/shared/flash" %>
       <% end %>

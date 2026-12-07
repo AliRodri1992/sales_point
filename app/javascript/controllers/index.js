@@ -263,3 +263,6 @@ application.register("branch-address", BranchAddressController)
 
 import IncidentFormController from "./incident_form_controller"
 application.register("incident-form", IncidentFormController)
+
+import CatalogFrameController from "./catalog_frame_controller"
+application.register("catalog-frame", CatalogFrameController)

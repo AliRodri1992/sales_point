@@ -15,6 +15,7 @@
     <% end %>
   </header>
 
+  <%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'system_roles_list', variant: :card, catalog: true, directory_path: system_roles_path, frame_class: 'block min-w-0 space-y-5' } do %>
   <section class="role-directory-stats" aria-label="<%= t("#{d}.stats.total") %>">
     <% [
       ['total', 'shield-check', 'slate'],
@@ -29,8 +30,8 @@
         </div>
         <span class="role-directory-stat-icon"><%= delta_icon(icon, class: 'size-5') %></span>
       </div>
-    <% end %>
-  </section>
+    </section>
+  <% end %>
 
   <%= render 'system_roles/directory_filters' if catalog_filters_visible? %>
 
@@ -107,6 +108,7 @@
                  clear_label: t("#{d}.filters.clear"), clear_path: system_roles_path(filter: @archived ? 'archived' : nil) %>
     <% end %>
     <%= render 'system_roles/directory_pagination' if catalog_results_visible? %>
+  <% end %>
   </section>
 
   <%= render 'system_roles/create_modal', role: @new_system_role, open: false if @new_system_role %>

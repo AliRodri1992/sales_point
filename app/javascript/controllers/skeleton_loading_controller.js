@@ -38,7 +38,7 @@ export default class extends Controller {
 
     if (!this.hasContentTarget || !this.hasPlaceholderTarget) return
     const hasRecords = this.contentTarget.querySelector(
-      "tbody tr, [data-supplier-mobile-card], [data-skeleton-record]"
+      "tbody tr, [data-supplier-mobile-card], [data-skeleton-record], [data-role-card], .catalog-list-mobile-card"
     )
     this.showTimer = window.setTimeout(() => {
       if (!this.loading) return

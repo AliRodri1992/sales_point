@@ -21,6 +21,7 @@
     <% end %>
   </header>
 
+  <%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'price_lists_list', variant: :table, catalog: true, directory_path: admin_price_lists_path, frame_class: 'block min-w-0 space-y-5' } do %>
   <section class="pl-kpi-grid" aria-label="<%= t('admin.price_lists_ui.directory') %>">
     <% [
       [t('admin.price_lists_ui.matching'), @total_count, 'document-text', 'total'],
@@ -34,8 +35,8 @@
         </div>
         <span class="pl-kpi-icon" aria-hidden="true"><%= delta_icon(icon, class: 'size-5') %></span>
       </div>
-    <% end %>
-  </section>
+    </section>
+  <% end %>
 
   <%= render 'admin/price_lists/filters', filters: filters if catalog_filters_visible? %>
 
@@ -115,7 +116,7 @@
         <% end %>
       </ul>
       <%= render 'admin/shared/catalog_pagination', key: 'price_lists', total_pages: @total_pages,
-                 current_page: @current_page, per_page_label: t('admin.price_lists_ui.rows_per_page'), frame: '_top' %>
+                 current_page: @current_page, per_page_label: t('admin.price_lists_ui.rows_per_page'), frame: 'price_lists_list' %>
     <% else %>
       <div class="pl-empty-wrap">
         <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :price_lists,
@@ -124,5 +125,6 @@
                    create_label: t('admin.price_lists_ui.create'), create_path: (new_admin_price_list_path if policy(PriceList).create?) %>
       </div>
     <% end %>
+  <% end %>
   </section>
 </div>
