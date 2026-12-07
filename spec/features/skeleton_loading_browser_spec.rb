@@ -99,6 +99,27 @@ RSpec.describe 'Scoped skeleton loading', type: :feature, js: true do
     expect(page).to have_css('#admin-action-loader[hidden]', visible: :all)
   end
 
+  scenario 'refreshes commercial directories without replacing the dashboard' do
+    create(:currency, code: 'MXN') unless Currency.exists?(code: 'MXN')
+    organization.promotions.create!(name: 'Scoped coffee promotion', currency: 'MXN')
+    organization.promotions.create!(name: 'Scoped tea promotion', currency: 'MXN')
+    visit admin_promotions_path
+
+    frame = '#promotions_list'
+    expect(page).to have_css("#{frame} tbody", text: 'Scoped tea promotion')
+    page.execute_script("document.querySelector('#adminDashboardContent').dataset.catalogTest = 'preserved'")
+    within(frame) do
+      fill_in 'campaign_search', with: 'Scoped coffee promotion'
+      find('button.promotion-filter-submit').click
+    end
+
+    expect(page).to have_css("#{frame} tbody", text: 'Scoped coffee promotion')
+    expect(page).to have_no_css("#{frame} tbody", text: 'Scoped tea promotion')
+    expect(page).to have_css('#adminDashboardContent[data-catalog-test="preserved"]')
+    expect(page).to have_css('#admin-action-loader[hidden]', visible: :all)
+    expect(page).to have_css('[data-skeleton-loading-region-value="promotions_list"][aria-busy="false"]')
+  end
+
   scenario 'targets product searches to their own Turbo Frame' do
     create(:product, organization:, name: 'Ground coffee')
     create(:product, organization:, name: 'Herbal tea')

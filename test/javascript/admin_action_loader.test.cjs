@@ -129,7 +129,7 @@ test("prevented visits do not show a full-screen overlay", () => {
   app.controller.disconnect()
 })
 
-test("promoted purchase frame navigation does not show the global overlay", () => {
+test("promoted catalog frame navigation does not show the global overlay", () => {
   const url = "https://delta.example/admin/purchase_orders?status=draft"
   const app = setup([{ src: url }])
   app.listeners.get("turbo:before-visit")({ defaultPrevented: false, detail: { url } })

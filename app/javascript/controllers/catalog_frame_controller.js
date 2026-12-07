@@ -12,7 +12,7 @@ export default class extends Controller {
       const directory = new URL(this.pathValue, window.location.href)
       return target.origin === window.location.origin &&
         target.origin === directory.origin && target.pathname === directory.pathname &&
-        !target.hash
+        !target.hash && (!target.searchParams.has('format') || target.searchParams.get('format') === 'html')
     } catch {
       return false
     }
@@ -20,7 +20,7 @@ export default class extends Controller {
 
   canRoute(element) {
     const target = element.dataset.turboFrame
-    return (!target || target === "_top" || target === this.element.id) &&
+    return element.closest('turbo-frame') === this.element && (!target || target === "_top" || target === this.element.id) &&
       !element.closest('[data-turbo="false"]') && !element.hasAttribute("data-turbo-stream")
   }
 
@@ -39,6 +39,8 @@ export default class extends Controller {
     const form = event.target
     if (!form.matches("form") || !this.canRoute(form) ||
         form.querySelector('input[name="_method"]')) return
+    const explicitTarget = event.submitter?.dataset?.turboFrame
+    if (explicitTarget && explicitTarget !== "_top" && explicitTarget !== this.element.id) return
     const method = event.submitter?.getAttribute("formmethod") || form.method
     const target = event.submitter?.getAttribute("formtarget") || form.target
     const action = event.submitter?.getAttribute("formaction") || form.action
