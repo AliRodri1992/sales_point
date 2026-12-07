@@ -2,6 +2,59 @@ en:
   admin:
     purchases:
       document_ui:
+        identity: "Document identification"
+        received_by: "Received by"
+        receipt_count: "Recorded receipts"
+        filtered_count: "Search results"
+        prefill_hint: "You can load a source document before entering information."
+        load_origin: "Load document"
+        edit_request: "Edit purchase request"
+        edit_quotation: "Edit quotation"
+        request_hint: "Record a branch's purchasing needs."
+        quotation_hint: "Record the commercial terms of a supplier offer."
+        identity_hint: "Review or enter references and general information."
+        lines_hint: "Review products and quantities in base units."
+        costs_hint: "Review amounts and commercial terms."
+        notes_hint: "Record relevant notes."
+        workflow_hint: "Continue according to status and permissions."
+        related_hint: "Review related documents and their status."
+        return_hint: "A draft does not change inventory. Processing checks and deducts the relevant stock."
+        available_quantity: "Quantity available to return"
+        self_approval: "The requester cannot approve or reject their own request."
+        no_related: "No related records."
+        help:
+          label: "Help: %{title}"
+          close: "Close help"
+          deltin_alt: "Deltín, Delta POS assistant"
+          how_to: "How to use it"
+          identity:
+            purpose: "Review or enter references and general information."
+            usage: "Review or enter references and general information."
+            example: "Review or enter references and general information."
+          origin:
+            purpose: "Review or enter references and general information."
+            usage: "You can load a source document before entering information."
+            example: "Review or enter references and general information."
+          lines:
+            purpose: "Review products and quantities in base units."
+            usage: "Review products and quantities in base units."
+            example: "Review products and quantities in base units."
+          costs:
+            purpose: "Review amounts and commercial terms."
+            usage: "Review amounts and commercial terms."
+            example: "Review amounts and commercial terms."
+          notes:
+            purpose: "Record relevant notes."
+            usage: "Record relevant notes."
+            example: "Record relevant notes."
+          workflow:
+            purpose: "Continue according to status and permissions."
+            usage: "Continue according to status and permissions."
+            example: "A draft does not change inventory. Processing checks and deducts the relevant stock."
+          related:
+            purpose: "Review related documents and their status."
+            usage: "Review related documents and their status."
+            example: "Review related documents and their status."
         new_receipt: "New goods receipt"
         receipt: "Goods receipt"
         continue: "Continue"

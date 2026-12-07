@@ -1,0 +1,18 @@
+<header class="catalog-header">
+  <div class="flex min-w-0 items-start gap-3">
+    <span class="catalog-icon"><%= sidebar_navigation_icon(module_icon, class_name: 'size-6') %></span>
+    <div class="min-w-0">
+      <p class="catalog-eyebrow"><%= t("admin.purchases.#{module_key}") %></p>
+      <div class="flex flex-wrap items-center gap-2">
+        <h1><%= title %></h1>
+        <% if local_assigns[:record]&.respond_to?(:status) %>
+          <%= render 'admin/purchase_orders/status', order: record %>
+        <% end %>
+      </div>
+      <p><%= subtitle %></p>
+    </div>
+  </div>
+  <%= link_to back_path, class: 'catalog-button' do %>
+    <%= promotion_icon('chevron-left', class: 'size-4') %><%= t('admin.purchases.back') %>
+  <% end %>
+</header>

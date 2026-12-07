@@ -1,8 +1,8 @@
 <% tone = case order.status
-          when 'approved', 'received', 'closed' then 'bg-emerald-50 text-emerald-800'
-          when 'pending_approval', 'partially_received' then 'bg-amber-50 text-amber-800'
+          when 'approved', 'received', 'closed', 'accepted', 'posted', 'processed' then 'bg-emerald-50 text-emerald-800'
+          when 'pending_approval', 'partially_received', 'submitted' then 'bg-amber-50 text-amber-800'
           when 'ordered' then 'bg-sky-50 text-sky-800'
-          when 'rejected', 'cancelled' then 'bg-rose-50 text-rose-800'
+          when 'rejected', 'cancelled', 'expired', 'reversed' then 'bg-rose-50 text-rose-800'
           else 'bg-slate-100 text-slate-700'
           end %>
 <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold <%= tone %>">

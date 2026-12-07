@@ -2,6 +2,59 @@ es:
   admin:
     purchases:
       document_ui:
+        identity: "Identificación del documento"
+        received_by: "Recibido por"
+        receipt_count: "Recepciones registradas"
+        filtered_count: "Resultados de búsqueda"
+        prefill_hint: "Puedes cargar un documento de origen antes de capturar la información."
+        load_origin: "Cargar documento"
+        edit_request: "Editar solicitud de compra"
+        edit_quotation: "Editar cotización"
+        request_hint: "Registra las necesidades de abastecimiento de una sucursal."
+        quotation_hint: "Registra las condiciones comerciales de una oferta del proveedor."
+        identity_hint: "Consulta o captura las referencias y datos generales."
+        lines_hint: "Revisa los productos y cantidades en unidades base."
+        costs_hint: "Revisa los importes y condiciones comerciales."
+        notes_hint: "Registra observaciones pertinentes."
+        workflow_hint: "Continúa el proceso según el estado y los permisos."
+        related_hint: "Consulta los documentos relacionados y su estado."
+        return_hint: "El borrador no modifica inventario. Al procesar se verifican y descuentan las existencias correspondientes."
+        available_quantity: "Cantidad disponible para devolver"
+        self_approval: "La persona solicitante no puede aprobar ni rechazar su propia solicitud."
+        no_related: "No hay registros relacionados."
+        help:
+          label: "Ayuda: %{title}"
+          close: "Cerrar ayuda"
+          deltin_alt: "Deltín, asistente de Delta POS"
+          how_to: "Cómo utilizarlo"
+          identity:
+            purpose: "Consulta o captura las referencias y datos generales."
+            usage: "Consulta o captura las referencias y datos generales."
+            example: "Consulta o captura las referencias y datos generales."
+          origin:
+            purpose: "Consulta o captura las referencias y datos generales."
+            usage: "Puedes cargar un documento de origen antes de capturar la información."
+            example: "Consulta o captura las referencias y datos generales."
+          lines:
+            purpose: "Revisa los productos y cantidades en unidades base."
+            usage: "Revisa los productos y cantidades en unidades base."
+            example: "Revisa los productos y cantidades en unidades base."
+          costs:
+            purpose: "Revisa los importes y condiciones comerciales."
+            usage: "Revisa los importes y condiciones comerciales."
+            example: "Revisa los importes y condiciones comerciales."
+          notes:
+            purpose: "Registra observaciones pertinentes."
+            usage: "Registra observaciones pertinentes."
+            example: "Registra observaciones pertinentes."
+          workflow:
+            purpose: "Continúa el proceso según el estado y los permisos."
+            usage: "Continúa el proceso según el estado y los permisos."
+            example: "El borrador no modifica inventario. Al procesar se verifican y descuentan las existencias correspondientes."
+          related:
+            purpose: "Consulta los documentos relacionados y su estado."
+            usage: "Consulta los documentos relacionados y su estado."
+            example: "Consulta los documentos relacionados y su estado."
         new_receipt: "Nueva recepción"
         receipt: "Recepción de mercancía"
         continue: "Continuar"

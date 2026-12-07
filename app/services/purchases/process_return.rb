@@ -8,6 +8,7 @@ module Purchases
         receipt.with_lock do
           purchase_return.with_lock do
             raise ArgumentError, 'Return already finalized' unless purchase_return.draft?
+            raise ArgumentError, 'Receipt must be posted' unless receipt.posted?
             raise ArgumentError, 'Return requires items' if purchase_return.purchase_return_items.empty?
 
             purchase_return.purchase_return_items.each { |entry| return_line!(entry, user:) }

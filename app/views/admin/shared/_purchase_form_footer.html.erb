@@ -1,0 +1,7 @@
+<footer class="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-4">
+  <p class="text-xs text-slate-500"><span class="text-rose-600" aria-hidden="true">*</span> <%= t('admin.purchases.order_ui.required') %></p>
+  <div class="catalog-actions">
+    <%= link_to t('admin.purchases.cancel'), cancel_path, class: 'catalog-button' %>
+    <%= form.submit submit_label, class: 'catalog-button catalog-button-primary' %>
+  </div>
+</footer>

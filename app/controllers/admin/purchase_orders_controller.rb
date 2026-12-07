@@ -27,7 +27,7 @@ module Admin
     end
 
     def new
-      @order = order_from_quotation || new_record
+      @order = order_from_quotation || order_from_request || new_record
       authorize @order
       @order.purchase_order_items.build if @order.purchase_order_items.empty?
       load_purchase_catalogs
@@ -81,8 +81,15 @@ module Admin
     def order_from_quotation
       return if params[:quotation_id].blank?
 
-      quotation = current_organization.purchase_quotations.find(params[:quotation_id])
+      quotation = policy_scope(current_organization.purchase_quotations).find(params[:quotation_id])
       Purchases::BuildOrderFromQuotation.call(quotation:, requested_by: current_user)
+    end
+
+    def order_from_request
+      return if params[:purchase_request_id].blank?
+
+      request = policy_scope(current_organization.purchase_requests).approved.find(params[:purchase_request_id])
+      Purchases::BuildOrderFromRequest.call(request:, requested_by: current_user)
     end
 
     def set_order

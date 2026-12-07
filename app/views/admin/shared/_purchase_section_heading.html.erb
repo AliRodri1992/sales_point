@@ -1,0 +1,6 @@
+<header class="catalog-card-heading items-start">
+  <span class="catalog-icon" aria-hidden="true"><%= delta_icon(icon, class: 'size-5') %></span>
+  <div class="min-w-0 flex-1"><h2><%= title %></h2><p><%= t("admin.purchases.document_ui.#{section}_hint") %></p></div>
+  <%= render 'admin/shared/deltin_section_help', section: section, title: title,
+             translation_scope: 'admin.purchases.document_ui.help', dom_prefix: dom_prefix %>
+</header>

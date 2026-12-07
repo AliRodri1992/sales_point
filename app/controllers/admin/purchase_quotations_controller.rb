@@ -18,6 +18,7 @@ module Admin
 
     def show
       authorize @quotation
+      @related_orders = policy_scope(current_organization.purchase_orders).where(purchase_quotation_id: @quotation.id)
     end
 
     def new
@@ -83,7 +84,7 @@ module Admin
     def quotation_from_request
       return if params[:purchase_request_id].blank?
 
-      request = current_organization.purchase_requests.find(params[:purchase_request_id])
+      request = policy_scope(current_organization.purchase_requests).approved.find(params[:purchase_request_id])
       Purchases::BuildQuotationFromRequest.call(request:)
     end
 

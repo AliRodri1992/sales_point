@@ -2,6 +2,59 @@ ko:
   admin:
     purchases:
       document_ui:
+        identity: "문서 정보"
+        received_by: "입고 담당자"
+        receipt_count: "등록된 입고"
+        filtered_count: "검색 결과"
+        prefill_hint: "정보를 입력하기 전에 원본 문서를 불러올 수 있습니다."
+        load_origin: "문서 불러오기"
+        edit_request: "구매 요청 수정"
+        edit_quotation: "견적 수정"
+        request_hint: "지점의 구매 필요 사항을 등록하세요."
+        quotation_hint: "공급업체의 거래 조건을 등록하세요."
+        identity_hint: "참조 및 기본 정보를 확인하거나 입력하세요."
+        lines_hint: "상품 및 기본 단위 수량을 확인하세요."
+        costs_hint: "금액과 거래 조건을 확인하세요."
+        notes_hint: "관련 메모를 기록하세요."
+        workflow_hint: "상태와 권한에 따라 진행하세요."
+        related_hint: "관련 문서 및 상태를 확인하세요."
+        return_hint: "초안은 재고를 변경하지 않습니다. 처리 시 재고를 확인하고 차감합니다."
+        available_quantity: "반품 가능 수량"
+        self_approval: "요청자는 자신의 요청을 승인하거나 거절할 수 없습니다."
+        no_related: "관련 기록이 없습니다."
+        help:
+          label: "도움말: %{title}"
+          close: "도움말 닫기"
+          deltin_alt: "Delta POS 도우미 델틴"
+          how_to: "사용 방법"
+          identity:
+            purpose: "참조 및 기본 정보를 확인하거나 입력하세요."
+            usage: "참조 및 기본 정보를 확인하거나 입력하세요."
+            example: "참조 및 기본 정보를 확인하거나 입력하세요."
+          origin:
+            purpose: "참조 및 기본 정보를 확인하거나 입력하세요."
+            usage: "정보를 입력하기 전에 원본 문서를 불러올 수 있습니다."
+            example: "참조 및 기본 정보를 확인하거나 입력하세요."
+          lines:
+            purpose: "상품 및 기본 단위 수량을 확인하세요."
+            usage: "상품 및 기본 단위 수량을 확인하세요."
+            example: "상품 및 기본 단위 수량을 확인하세요."
+          costs:
+            purpose: "금액과 거래 조건을 확인하세요."
+            usage: "금액과 거래 조건을 확인하세요."
+            example: "금액과 거래 조건을 확인하세요."
+          notes:
+            purpose: "관련 메모를 기록하세요."
+            usage: "관련 메모를 기록하세요."
+            example: "관련 메모를 기록하세요."
+          workflow:
+            purpose: "상태와 권한에 따라 진행하세요."
+            usage: "상태와 권한에 따라 진행하세요."
+            example: "초안은 재고를 변경하지 않습니다. 처리 시 재고를 확인하고 차감합니다."
+          related:
+            purpose: "관련 문서 및 상태를 확인하세요."
+            usage: "관련 문서 및 상태를 확인하세요."
+            example: "관련 문서 및 상태를 확인하세요."
         new_receipt: "새 입고"
         receipt: "상품 입고"
         continue: "계속"

@@ -1,0 +1,17 @@
+<% if choices.any? %>
+  <section class="catalog-card mb-5 !overflow-visible">
+    <%= render 'admin/shared/purchase_section_heading', title: origin_label, section: 'origin', icon: 'document-text', dom_prefix: dom_prefix %>
+    <div class="catalog-card-body">
+      <p class="mb-3 text-sm text-slate-600"><%= t('admin.purchases.document_ui.prefill_hint') %></p>
+      <%= form_with url: destination, method: :get, class: 'flex flex-wrap items-end gap-3' do %>
+        <div class="catalog-field min-w-0 flex-1">
+          <%= label_tag "#{dom_prefix}-origin", origin_label %>
+          <div data-controller="delta-select" data-searchable="true">
+            <%= select_tag field, options_for_select(choices), include_blank: true, id: "#{dom_prefix}-origin", required: true %>
+          </div>
+        </div>
+        <%= submit_tag t('admin.purchases.document_ui.load_origin'), class: 'catalog-button' %>
+      <% end %>
+    </div>
+  </section>
+<% end %>
