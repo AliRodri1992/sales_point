@@ -3,11 +3,11 @@
 <% extra_count += 1 if %w[yes no].include?(params[:default_only]) %>
 <%= form_with url: admin_languages_path, method: :get,
               class: 'catalog-card languages-filters languages-filter-form', role: :search,
-              aria: { label: t("#{d}.filters_title") },
+              aria: { label: t('admin.catalog_directory.search_filters_title') },
               data: { controller: 'languages-search', turbo_frame: 'languages_list', turbo_action: 'advance' } do %>
   <div class="languages-filter-heading">
-    <h2><%= t("#{d}.filters_title") %></h2>
-    <%= render 'section_help', section: 'filters', title: t("#{d}.filters_title") %>
+    <h2><%= t('admin.catalog_directory.search_filters_title') %></h2>
+    <%= render 'section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %>
   </div>
   <% %i[sort direction per_page].each do |field| %>
     <%= hidden_field_tag field, params[field], id: "languages_filter_#{field}" if params[field].present? %>

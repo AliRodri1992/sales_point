@@ -16,10 +16,10 @@
          aria-labelledby="products-filters-heading">
   <div class="products-filter-panel__heading">
     <div>
-      <h2 id="products-filters-heading"><%= t('admin.catalog_design.product_filters_title') %></h2>
+      <h2 id="products-filters-heading"><%= t('admin.catalog_directory.search_filters_title') %></h2>
       <p><%= t('admin.catalog_design.product_filters_hint') %></p>
     </div>
-    <%= render 'section_help', section: 'filters', title: t('admin.catalog_design.product_filters_title'),
+    <%= render 'section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title'),
                hint: t('admin.catalog_design.product_filters_hint') %>
     <% if active_filters.any? %>
       <span class="products-filters__count"><%= t('admin.catalog_design.product_filters_applied', count: active_filters.size) %></span>

@@ -78,6 +78,8 @@ RSpec.describe 'Unified catalog presentation', type: :feature, js: true do
       reference = nil
       paths.each do |path|
         visit path
+        expect(page).to have_css('.languages-filter-heading h2, .promotion-filter-heading h2, #products-filters-heading',
+                                 text: 'Search filters', exact_text: true)
         trigger = find(selector)
         expect(trigger).to have_css('.products-filters__advanced-symbol svg')
         expect(trigger).to have_css('.products-filters__advanced-title', text: 'Advanced filters')

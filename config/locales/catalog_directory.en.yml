@@ -9,6 +9,7 @@ en:
       asc: Ascending
       desc: Descending
       filters_title: Explore catalog
+      search_filters_title: "Search filters"
       filters_hint: Find records by name, code and status.
       no_matches_title: "No matches found"
       no_matches_hint: "Change the criteria or clear filters to view other records."

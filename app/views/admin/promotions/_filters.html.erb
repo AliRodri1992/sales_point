@@ -2,10 +2,10 @@
 <% selected_labels = { 'product_id' => @selected_product&.name, 'category_id' => @selected_category&.name } %>
 <% chips = filters.slice(*PromotionsHelper::CAMPAIGN_FILTERS) %>
 <% advanced_count = chips.except(:search, :status).size %>
-<%= form_with url: admin_promotions_path, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search', aria: { label: campaign_text('filter_title') } do %>
+<%= form_with url: admin_promotions_path, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search', aria: { label: t('admin.catalog_directory.search_filters_title') } do %>
   <div class="promotion-filter-heading">
-    <h2><%= campaign_text('filter_title') %></h2>
-    <%= render 'section_help', section: 'filters', title: campaign_text('filter_title') %>
+    <h2><%= t('admin.catalog_directory.search_filters_title') %></h2>
+    <%= render 'section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %>
   </div>
   <% %i[sort direction per_page].each do |field| %>
     <%= hidden_field_tag field, filters[field] if filters[field].present? %>

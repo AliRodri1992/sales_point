@@ -4,8 +4,8 @@
               data: { turbo_frame: '_top', controller: 'categories-search', action: 'change->categories-search#submitNow' },
               class: 'catalog-card promotion-directory-filters', role: 'search', aria: { labelledby: 'units-filter-title' } do %>
   <div class="promotion-filter-heading">
-    <h2 id="units-filter-title"><%= t('admin.catalog_directory.filters_title') %></h2>
-    <%= render 'section_help', section: 'filters', title: t('admin.catalog_directory.filters_title') %>
+    <h2 id="units-filter-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+    <%= render 'section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title') %>
   </div>
   <% %i[sort direction per_page].each do |field| %>
     <%= hidden_field_tag field, params[field], id: "units_filter_#{field}" %>

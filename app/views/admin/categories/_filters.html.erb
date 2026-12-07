@@ -1,7 +1,7 @@
 <section class="catalog-card promotion-directory-filters" aria-labelledby="categories-filter-title">
     <div class="promotion-filter-heading">
-      <h2 id="categories-filter-title"><%= t('admin.categories.index.search_label') %></h2>
-        <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.categories.index.search_label'), translation_scope: 'admin.categories.contextual_help', dom_prefix: 'categories' %>
+      <h2 id="categories-filter-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+        <%= render 'admin/shared/deltin_section_help', section: 'filters', title: t('admin.catalog_directory.search_filters_title'), translation_scope: 'admin.categories.contextual_help', dom_prefix: 'categories' %>
     </div>
     <%= form_with url: admin_categories_path, method: :get,
                   data: { turbo_frame: 'categories_list', controller: 'categories-search' },
