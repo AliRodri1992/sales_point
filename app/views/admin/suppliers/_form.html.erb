@@ -75,7 +75,8 @@
     <div class="flex min-w-0 flex-col">
       <div class="min-w-0 min-h-0">
       <section data-supplier-form-target="step" class="pb-8 sm:pb-10" aria-label="<%= t('admin.suppliers.onboarding.steps.step_1') %>">
-        <div class="mb-6 border-b border-slate-100 pb-4"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.suppliers.onboarding.steps.step_1') %></h2><p class="mt-1 text-sm text-slate-500"><%= t('admin.suppliers.onboarding.subtitles.step_1') %></p></div>
+        <div class="mb-6 border-b border-slate-100 pb-4"><div class="flex min-w-0 items-start justify-between gap-2"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.suppliers.onboarding.steps.step_1') %></h2>
+<%= render 'admin/shared/deltin_section_help', section: 'supplier_step_1', title: t('admin.suppliers.onboarding.steps.step_1'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'supplier-form' %></div><p class="mt-1 text-sm text-slate-500"><%= t('admin.suppliers.onboarding.subtitles.step_1') %></p></div>
         <div class="grid gap-x-6 gap-y-6 md:grid-cols-2">
     <div>
       <%= form.label :code, t('admin.suppliers.form.code'), class: 'mb-2 block text-sm font-semibold text-slate-700' %>
@@ -118,7 +119,8 @@
         </div>
       </section>
       <section data-supplier-form-target="step" data-controller="supplier-tax-residency" data-action="change->supplier-tax-residency#update" hidden class="hidden pb-8 sm:pb-10" aria-label="<%= t('admin.suppliers.onboarding.steps.step_2') %>">
-        <div class="mb-6 border-b border-slate-100 pb-4"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.suppliers.onboarding.steps.step_2') %></h2><p class="mt-1 text-sm text-slate-500"><%= t('admin.suppliers.onboarding.subtitles.step_2') %></p></div>
+        <div class="mb-6 border-b border-slate-100 pb-4"><div class="flex min-w-0 items-start justify-between gap-2"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.suppliers.onboarding.steps.step_2') %></h2>
+<%= render 'admin/shared/deltin_section_help', section: 'supplier_step_2', title: t('admin.suppliers.onboarding.steps.step_2'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'supplier-form' %></div><p class="mt-1 text-sm text-slate-500"><%= t('admin.suppliers.onboarding.subtitles.step_2') %></p></div>
         <div class="grid gap-x-6 gap-y-6 md:grid-cols-2">
     <div>
       <%= form.label :person_type, class: 'mb-2 flex items-center gap-1 text-sm font-semibold text-slate-700' do %><%= t('admin.supplier_dossier.fields.person_type') %><span class="text-rose-600" aria-hidden="true">*</span><% end %>
@@ -168,7 +170,8 @@
         </div>
       </section>
       <section data-supplier-form-target="step" hidden class="hidden pb-8 sm:pb-10" aria-label="<%= t('admin.suppliers.onboarding.steps.step_3') %>">
-        <div class="mb-6 border-b border-slate-100 pb-4"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.suppliers.onboarding.steps.step_3') %></h2><p class="mt-1 text-sm text-slate-500"><%= t('admin.suppliers.onboarding.subtitles.step_3') %></p></div>
+        <div class="mb-6 border-b border-slate-100 pb-4"><div class="flex min-w-0 items-start justify-between gap-2"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.suppliers.onboarding.steps.step_3') %></h2>
+<%= render 'admin/shared/deltin_section_help', section: 'supplier_step_3', title: t('admin.suppliers.onboarding.steps.step_3'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'supplier-form' %></div><p class="mt-1 text-sm text-slate-500"><%= t('admin.suppliers.onboarding.subtitles.step_3') %></p></div>
         <div data-controller="supplier-nested" class="space-y-4">
           <% primary_contacts = supplier.persisted? ? supplier.contacts.to_a.select { |contact| contact.primary? && contact.deleted_at.nil? } : supplier.contacts.to_a %>
           <% primary_contacts << supplier.contacts.build(primary: true) if primary_contacts.empty? %>
@@ -185,7 +188,8 @@
         </div>
       </section>
       <section data-supplier-form-target="step"  hidden class="hidden pb-8 sm:pb-10" aria-label="<%= t('admin.suppliers.onboarding.steps.step_5') %>">
-        <div class="mb-6 border-b border-slate-100 pb-4"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.suppliers.onboarding.steps.step_5') %></h2><p class="mt-1 text-sm text-slate-500"><%= t('admin.suppliers.onboarding.subtitles.step_5') %></p></div>
+        <div class="mb-6 border-b border-slate-100 pb-4"><div class="flex min-w-0 items-start justify-between gap-2"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.suppliers.onboarding.steps.step_5') %></h2>
+<%= render 'admin/shared/deltin_section_help', section: 'supplier_step_5', title: t('admin.suppliers.onboarding.steps.step_5'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'supplier-form' %></div><p class="mt-1 text-sm text-slate-500"><%= t('admin.suppliers.onboarding.subtitles.step_5') %></p></div>
         <div class="grid gap-x-6 gap-y-6 md:grid-cols-2">
     <div>
       <%= form.label :currency_id, t('admin.supplier_dossier.fields.currency'), class: 'mb-2 block text-sm font-semibold text-slate-700' %>
@@ -215,7 +219,8 @@
         </div>
       </section>
       <section data-supplier-form-target="step"  hidden class="hidden pb-8 sm:pb-10" aria-label="<%= t('admin.suppliers.onboarding.steps.step_6') %>">
-        <div class="mb-6 border-b border-slate-100 pb-4"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.suppliers.onboarding.steps.step_6') %></h2><p class="mt-1 text-sm text-slate-500"><%= t('admin.suppliers.onboarding.subtitles.step_6') %></p></div>
+        <div class="mb-6 border-b border-slate-100 pb-4"><div class="flex min-w-0 items-start justify-between gap-2"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.suppliers.onboarding.steps.step_6') %></h2>
+<%= render 'admin/shared/deltin_section_help', section: 'supplier_step_6', title: t('admin.suppliers.onboarding.steps.step_6'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'supplier-form' %></div><p class="mt-1 text-sm text-slate-500"><%= t('admin.suppliers.onboarding.subtitles.step_6') %></p></div>
         <div class="grid gap-x-6 gap-y-6 md:grid-cols-2">
     <div>
       <%= form.label :responsible_user_id, t('admin.supplier_dossier.responsible'), class: 'mb-2 block text-sm font-semibold text-slate-700' %>
@@ -287,7 +292,8 @@
         </div>
       </section>
       <section data-supplier-form-target="step"  hidden class="hidden pb-8 sm:pb-10" aria-label="<%= t('admin.suppliers.onboarding.steps.step_7') %>">
-        <div class="mb-6 border-b border-slate-100 pb-4"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.suppliers.onboarding.steps.step_7') %></h2><p class="mt-1 text-sm text-slate-500"><%= t('admin.suppliers.onboarding.subtitles.step_7') %></p></div>
+        <div class="mb-6 border-b border-slate-100 pb-4"><div class="flex min-w-0 items-start justify-between gap-2"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.suppliers.onboarding.steps.step_7') %></h2>
+<%= render 'admin/shared/deltin_section_help', section: 'supplier_step_7', title: t('admin.suppliers.onboarding.steps.step_7'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'supplier-form' %></div><p class="mt-1 text-sm text-slate-500"><%= t('admin.suppliers.onboarding.subtitles.step_7') %></p></div>
         <div class="grid gap-x-6 gap-y-6 md:grid-cols-2">
     <div class="sm:col-span-2">
       <% if supplier.persisted? %>

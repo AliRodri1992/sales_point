@@ -1,0 +1,87 @@
+ko:
+  admin:
+    contextual_loading_help:
+      label: "도움말: %{title}"
+      close: "도움말 닫기"
+      deltin_alt: "Delta POS 도우미 델틴"
+      how_to: "사용 방법"
+      demo_filters:
+        purpose: "정보, 상태 또는 후속 조치로 요청을 찾으세요."
+        usage: "필터를 적용하고 처리할 요청을 여세요."
+        example: "예: 기한이 지난 후속 조치를 확인하세요."
+      demo_request:
+        purpose: "잠재 고객이 제출한 정보를 확인하세요."
+        usage: "응답하기 전에 연락처와 요구 사항을 확인하세요."
+        example: "예: 회사와 요청 시간을 확인하세요."
+      demo_workflow:
+        purpose: "요청의 영업 후속 조치를 관리하세요."
+        usage: "상태, 담당자, 연락 및 다음 후속 조치를 기록하세요."
+        example: "예: 시연을 예약하고 변경 사항을 저장하세요."
+      demo_activity:
+        purpose: "기록된 변경과 연락 내역을 확인하세요."
+        usage: "각 활동의 담당자와 날짜를 확인하세요."
+        example: "예: 전화하기 전에 마지막 연락을 확인하세요."
+      incidents_directory:
+        purpose: "본인 및 권한이 있는 팀의 문제를 확인하세요."
+        usage: "번호를 열어 상태와 후속 조치를 확인하세요."
+        example: "예: 검토 중인 문제를 확인하세요."
+      incidents_detail:
+        purpose: "문제 설명, 증거 및 후속 조치를 확인하세요."
+        usage: "변경하기 전에 관련 이벤트와 파일을 확인하세요."
+        example: "예: 해결 내용이 기록되었는지 확인하세요."
+      incidents_followup:
+        purpose: "관리 권한이 있으면 후속 조치를 업데이트하세요."
+        usage: "진단에 따라 상태, 우선순위 및 해결 내용을 기록하세요."
+        example: "예: 해결됨으로 표시하기 전에 해결책을 기록하세요."
+      supplier_detail:
+        purpose: "권한이 있는 공급업체 기록을 확인하세요."
+        usage: "사용 가능한 섹션에서 정보, 연락처, 문서 및 작업을 확인하세요."
+        example: "예: 구매 담당자를 확인하려면 연락처를 여세요."
+      inventory_lots:
+        purpose: "로트, 유효기간, 일련번호 및 기록된 재고를 확인하세요."
+        usage: "재고 결정을 내리기 전에 로트와 상태를 확인하세요."
+        example: "예: 로트의 유효기간을 확인하세요."
+      payables_directory:
+        purpose: "공급업체와 통화별 미결제 채무와 잔액을 확인하세요."
+        usage: "공급업체로 필터링하고 채무를 열어 만기일과 잔액을 확인하세요."
+        example: "예: 통화를 혼합하지 않고 연체 잔액을 확인하세요."
+      payables_detail:
+        purpose: "채무 잔액과 관련 거래를 확인하세요."
+        usage: "같은 통화의 원금, 지급액, 대변 및 잔액을 비교하세요."
+        example: "예: 잔액을 줄인 적용 내역을 확인하세요."
+      payments_detail:
+        purpose: "등록된 지급과 적용 내역을 확인하세요."
+        usage: "지급을 등록하거나 적용하기 전에 공급업체, 통화, 금액 및 상태를 확인하세요."
+        example: "예: 지급이 적용될 채무를 확인하세요."
+      credits_detail:
+        purpose: "대변과 채무 적용 내역을 확인하세요."
+        usage: "대변 적용 전에 공급업체, 통화, 금액 및 가용 잔액을 확인하세요."
+        example: "예: 조정의 근거가 되는 작업과 대변을 연결하세요."
+      financial_filters:
+        purpose: "사용 가능한 필터로 재무 문서를 찾으세요."
+        usage: "검색 또는 상태를 적용하고 확인할 문서를 여세요."
+        example: "예: 처리 대기 중인 문서를 확인하세요."
+      supplier_step_1:
+        purpose: "공급업체와 기본 정보를 식별하세요."
+        usage: "요청된 정보를 입력하고 해당 공급업체의 정보인지 확인하세요."
+        example: "예: 계속하기 전에 이름을 확인하세요."
+      supplier_step_2:
+        purpose: "세금 정보와 해당 주소를 등록하세요."
+        usage: "국가에 따른 세금 정보와 주소를 확인하세요."
+        example: "예: 세금 주소를 확인하세요."
+      supplier_step_3:
+        purpose: "권한이 있는 공급업체 연락처를 등록하세요."
+        usage: "정보와 연락 수단을 확인하세요."
+        example: "예: 영업 담당자를 추가하세요."
+      supplier_step_5:
+        purpose: "이 기록 단계의 조건을 완료하세요."
+        usage: "공급업체에 해당하는 필드와 옵션을 확인하세요."
+        example: "예: 계속하기 전에 정보를 확인하세요."
+      supplier_step_6:
+        purpose: "이 단계의 정보와 참조를 확인하세요."
+        usage: "권한이 있고 최신인 정보만 입력하세요."
+        example: "예: 공급업체 문서와 정보를 대조하세요."
+      supplier_step_7:
+        purpose: "등록을 완료하기 전에 정보를 확인하세요."
+        usage: "저장하기 전에 누락되거나 잘못된 정보를 수정하세요."
+        example: "예: 완료한 섹션을 확인하세요."

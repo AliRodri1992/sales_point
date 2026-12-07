@@ -1,0 +1,87 @@
+es:
+  admin:
+    contextual_loading_help:
+      label: "Ayuda: %{title}"
+      close: "Cerrar ayuda"
+      deltin_alt: "Deltín, asistente de Delta POS"
+      how_to: "Cómo utilizarlo"
+      demo_filters:
+        purpose: "Localiza solicitudes por sus datos, estado o seguimiento."
+        usage: "Aplica los filtros y abre la solicitud que necesitas atender."
+        example: "Ejemplo: consulta los seguimientos vencidos."
+      demo_request:
+        purpose: "Consulta los datos que envió el prospecto."
+        usage: "Revisa sus datos de contacto y necesidades antes de responder."
+        example: "Ejemplo: confirma la empresa y el horario solicitado."
+      demo_workflow:
+        purpose: "Gestiona el seguimiento comercial de la solicitud."
+        usage: "Registra estado, responsable, contacto y próximo seguimiento."
+        example: "Ejemplo: programa la demostración y guarda los cambios."
+      demo_activity:
+        purpose: "Consulta los cambios y contactos registrados."
+        usage: "Revisa el responsable y fecha de cada actividad."
+        example: "Ejemplo: identifica el último contacto antes de llamar."
+      incidents_directory:
+        purpose: "Consulta tus incidencias y las de tu equipo cuando tengas permiso."
+        usage: "Abre un folio para revisar su estado y seguimiento."
+        example: "Ejemplo: consulta una incidencia que está en revisión."
+      incidents_detail:
+        purpose: "Consulta la descripción, evidencias y seguimiento de la incidencia."
+        usage: "Revisa los eventos y archivos asociados antes de realizar cambios."
+        example: "Ejemplo: comprueba si se documentó una resolución."
+      incidents_followup:
+        purpose: "Actualiza el seguimiento si tienes permisos de gestión."
+        usage: "Registra el estado, prioridad y resolución conforme al diagnóstico."
+        example: "Ejemplo: documenta la solución antes de marcar como resuelta."
+      supplier_detail:
+        purpose: "Consulta el expediente autorizado del proveedor."
+        usage: "Utiliza las secciones disponibles para revisar datos, contactos, documentos y operaciones."
+        example: "Ejemplo: abre los contactos para comprobar quién atiende las compras."
+      inventory_lots:
+        purpose: "Consulta lotes, caducidad, series y existencia registrada."
+        usage: "Identifica el lote y comprueba su condición antes de tomar una decisión de inventario."
+        example: "Ejemplo: revisa la fecha de caducidad de un lote."
+      payables_directory:
+        purpose: "Consulta obligaciones y saldos pendientes por proveedor y moneda."
+        usage: "Filtra por proveedor y abre la obligación para revisar su vencimiento y saldo."
+        example: "Ejemplo: revisa un saldo vencido sin mezclar monedas."
+      payables_detail:
+        purpose: "Consulta el saldo de una obligación y sus movimientos relacionados."
+        usage: "Contrasta el importe original, pagos, créditos y saldo de la misma moneda."
+        example: "Ejemplo: verifica qué aplicaciones redujeron el saldo."
+      payments_detail:
+        purpose: "Consulta los pagos registrados y sus aplicaciones."
+        usage: "Verifica proveedor, moneda, importe y estado antes de registrar o aplicar un pago."
+        example: "Ejemplo: confirma la obligación que recibe el pago."
+      credits_detail:
+        purpose: "Consulta créditos y aplicaciones a obligaciones."
+        usage: "Comprueba proveedor, moneda, importe y saldo disponible antes de aplicar un crédito."
+        example: "Ejemplo: vincula el crédito con la operación que justifica el ajuste."
+      financial_filters:
+        purpose: "Localiza documentos financieros por los filtros disponibles."
+        usage: "Aplica la búsqueda o el estado y abre el documento que deseas consultar."
+        example: "Ejemplo: consulta los documentos pendientes de procesamiento."
+      supplier_step_1:
+        purpose: "Identifica al proveedor y sus datos generales."
+        usage: "Captura la información solicitada y comprueba que corresponda al proveedor."
+        example: "Ejemplo: verifica el nombre antes de continuar."
+      supplier_step_2:
+        purpose: "Registra los datos fiscales y el domicilio correspondiente."
+        usage: "Verifica las referencias fiscales y la dirección según el país."
+        example: "Ejemplo: comprueba el domicilio fiscal."
+      supplier_step_3:
+        purpose: "Registra los contactos autorizados del proveedor."
+        usage: "Comprueba sus datos y medios de contacto."
+        example: "Ejemplo: añade el contacto comercial."
+      supplier_step_5:
+        purpose: "Completa las condiciones de esta etapa del expediente."
+        usage: "Revisa los campos y las opciones que correspondan al proveedor."
+        example: "Ejemplo: confirma los datos antes de continuar."
+      supplier_step_6:
+        purpose: "Revisa la información y referencias de esta etapa."
+        usage: "Captura únicamente datos autorizados y vigentes."
+        example: "Ejemplo: comprueba los datos con la documentación del proveedor."
+      supplier_step_7:
+        purpose: "Revisa los datos antes de finalizar el registro."
+        usage: "Corrige los datos pendientes o incorrectos antes de guardar."
+        example: "Ejemplo: verifica las secciones completadas."

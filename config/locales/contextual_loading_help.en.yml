@@ -1,0 +1,87 @@
+en:
+  admin:
+    contextual_loading_help:
+      label: "Help: %{title}"
+      close: "Close help"
+      deltin_alt: "Deltín, Delta POS assistant"
+      how_to: "How to use it"
+      demo_filters:
+        purpose: "Find requests by their details, status or follow-up."
+        usage: "Apply filters and open the request you need to handle."
+        example: "Example: review overdue follow-ups."
+      demo_request:
+        purpose: "Review the information submitted by the prospect."
+        usage: "Check contact details and needs before responding."
+        example: "Example: confirm the company and requested time."
+      demo_workflow:
+        purpose: "Manage the sales follow-up for the request."
+        usage: "Record status, assignee, contact and next follow-up."
+        example: "Example: schedule a demo and save the changes."
+      demo_activity:
+        purpose: "Review recorded changes and contacts."
+        usage: "Check the owner and date of each activity."
+        example: "Example: identify the last contact before calling."
+      incidents_directory:
+        purpose: "Review your incidents and your team's incidents when authorized."
+        usage: "Open a reference to review its status and follow-up."
+        example: "Example: review an incident under investigation."
+      incidents_detail:
+        purpose: "Review the incident description, evidence and follow-up."
+        usage: "Check associated events and files before making changes."
+        example: "Example: check whether a resolution was recorded."
+      incidents_followup:
+        purpose: "Update follow-up when you have management permission."
+        usage: "Record status, priority and resolution according to the diagnosis."
+        example: "Example: document the fix before marking it resolved."
+      supplier_detail:
+        purpose: "Review the authorized supplier dossier."
+        usage: "Use available sections to review details, contacts, documents and operations."
+        example: "Example: open contacts to check who handles purchases."
+      inventory_lots:
+        purpose: "Review lots, expiry dates, serials and recorded stock."
+        usage: "Identify the lot and check its condition before an inventory decision."
+        example: "Example: check a lot's expiry date."
+      payables_directory:
+        purpose: "Review outstanding obligations and balances by supplier and currency."
+        usage: "Filter by supplier and open an obligation to check its due date and balance."
+        example: "Example: review an overdue balance without combining currencies."
+      payables_detail:
+        purpose: "Review an obligation balance and related movements."
+        usage: "Compare the original amount, payments, credits and balance in the same currency."
+        example: "Example: check which applications reduced the balance."
+      payments_detail:
+        purpose: "Review recorded payments and their applications."
+        usage: "Verify supplier, currency, amount and status before recording or applying a payment."
+        example: "Example: confirm the obligation receiving the payment."
+      credits_detail:
+        purpose: "Review credits and applications to obligations."
+        usage: "Check supplier, currency, amount and available balance before applying a credit."
+        example: "Example: link the credit to the operation justifying the adjustment."
+      financial_filters:
+        purpose: "Find financial documents using the available filters."
+        usage: "Apply search or status and open the document you want to review."
+        example: "Example: review documents awaiting processing."
+      supplier_step_1:
+        purpose: "Identify the supplier and its general details."
+        usage: "Enter the requested information and check that it belongs to the supplier."
+        example: "Example: verify the name before continuing."
+      supplier_step_2:
+        purpose: "Record tax details and the corresponding address."
+        usage: "Verify tax references and the address according to the country."
+        example: "Example: check the tax address."
+      supplier_step_3:
+        purpose: "Record authorized supplier contacts."
+        usage: "Check their details and contact channels."
+        example: "Example: add the sales contact."
+      supplier_step_5:
+        purpose: "Complete the conditions for this dossier stage."
+        usage: "Review fields and options that apply to the supplier."
+        example: "Example: confirm the information before continuing."
+      supplier_step_6:
+        purpose: "Review the information and references for this stage."
+        usage: "Enter only authorized and current information."
+        example: "Example: check details against the supplier documentation."
+      supplier_step_7:
+        purpose: "Review the details before completing registration."
+        usage: "Correct missing or incorrect details before saving."
+        example: "Example: review completed sections."

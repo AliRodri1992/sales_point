@@ -16,6 +16,7 @@
                   role: 'search', aria: { labelledby: 'demo-filters-title' } do %>
       <div class="promotion-filter-heading">
         <h2 id="demo-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+        <%= render 'admin/shared/deltin_section_help', section: 'demo_filters', title: t('admin.catalog_directory.search_filters_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'demo-requests' %>
       </div>
       <div class="promotion-filter-grid">
         <div class="catalog-field promotion-filter-search">

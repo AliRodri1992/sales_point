@@ -2,7 +2,8 @@
 <section class="space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h1 class="font-jakarta text-2xl font-bold text-slate-900"><%= t('admin.accounts_payable.title') %></h1>
+      <div class="flex min-w-0 items-start justify-between gap-2"><h1 class="font-jakarta text-2xl font-bold text-slate-900"><%= t('admin.accounts_payable.title') %></h1>
+<%= render 'admin/shared/deltin_section_help', section: 'payables_directory', title: t('admin.accounts_payable.title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'payables-heading' %></div>
       <p class="mt-1 text-sm text-slate-500"><%= t('admin.accounts_payable.description') %></p>
       <% if @supplier %>
         <div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
@@ -36,6 +37,7 @@
                   class: 'catalog-card promotion-directory-filters', aria: { labelledby: 'payables-filters-title' } do %>
       <div class="promotion-filter-heading">
         <h2 id="payables-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+        <%= render 'admin/shared/deltin_section_help', section: 'payables_directory', title: t('admin.catalog_directory.search_filters_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'payables' %>
       </div>
       <%= hidden_field_tag :per_page, params[:per_page], id: nil if params[:per_page].present? %>
       <div class="flex flex-wrap items-center gap-3">

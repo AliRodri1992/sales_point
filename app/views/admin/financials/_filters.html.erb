@@ -1,5 +1,7 @@
 <%= form_with url: path, method: :get,
               class: 'mb-5 flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4' do %>
+  <div class="flex w-full items-center justify-between gap-2"><h2 class="text-sm font-semibold"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+    <%= render 'admin/shared/deltin_section_help', section: 'financial_filters', title: t('admin.catalog_directory.search_filters_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'financial-filters' %></div>
   <div class="relative min-w-[12rem] flex-1">
     <label for="financial-listing-search" class="sr-only"><%= t('admin.accounts_payable.filter_search') %></label>
     <%= delta_icon('magnifying-glass', class: 'pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400') %>

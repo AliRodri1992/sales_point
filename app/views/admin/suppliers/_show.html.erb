@@ -22,7 +22,8 @@
       </span>
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-3">
-          <h1 class="font-jakarta text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"><%= supplier.name %></h1>
+          <div class="flex min-w-0 items-start justify-between gap-2"><h1 class="font-jakarta text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"><%= supplier.name %></h1>
+<%= render 'admin/shared/deltin_section_help', section: 'supplier_detail', title: supplier.name, translation_scope: 'admin.contextual_loading_help', dom_prefix: 'supplier-dossier' %></div>
           <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold <%= supplier.active? ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600' %>"><%= t("admin.suppliers.statuses.#{supplier.status}") %></span>
         </div>
         <p class="mt-1 text-sm text-slate-500">
