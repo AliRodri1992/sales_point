@@ -303,15 +303,10 @@
 .branch-overview-heading { margin-bottom:.5rem; }
 .branch-overview-heading h2 { font:700 .875rem var(--font-jakarta); color:#0f172a; margin-bottom:.25rem; }
 .branch-overview-heading .branch-overview-caption { margin-bottom:0; }
-.branch-directory-help-tools { display:flex; align-items:center; justify-content:flex-end; gap:.75rem; min-width:0; }
 .branch-workspace .languages-help-intro { display:flex; align-items:center; gap:.5rem; }
 .branch-workspace .languages-help-intro p { flex:1; min-width:0; }
 .branch-workspace .languages-help-mascot { width:64px; height:64px; object-fit:contain; flex:none; }
 .branch-workspace :is(.branch-form-section,.branch-detail-card,.branch-lifecycle-panel,.branch-form-aside .catalog-card,.branch-detail-aside .catalog-card,.catalog-card:has(#branch-changes-title)) { overflow:visible; }
-@container promotion-index (max-width:760px) {
-  .branch-directory-help-tools { width:100%; justify-content:space-between; }
-  .branch-directory-help-tools .promotion-directory-sort { flex:1; min-width:0; }
-}
 @media(max-width:639px) {
   .branch-workspace .branch-help-heading .catalog-icon { width:36px; height:36px; }
 }

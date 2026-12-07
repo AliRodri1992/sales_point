@@ -406,3 +406,10 @@ Se conserva el servicio de consulta postal y la política de país compartidos c
 - **Tratamiento:** reutiliza `delta-kpi-hover`, patrón de Idiomas, con `border-color: #34d399` y `background-color: #f7fefb` al hover/focus visible; conserva sus estados seleccionados y sus permisos/navegación existentes.
 - **Accesibilidad y UI:** las tarjetas que antes no eran interactivas no se convierten en enlaces; respeta `prefers-reduced-motion`. Incluido en `spec/views/shared/delta_kpi_hover_spec.rb`.
 - **Estado:** IMPLEMENTADO EN CÓDIGO; validación en CI y comprobación visual responsive pendientes del SHA definitivo.
+
+### Posición de la ayuda del directorio — 2026-12-07
+
+- **Alcance:** `/admin/branches`, encabezado del directorio. Base: `fdaa6a9cbe0a60d596b9175e42e8e637f25cffde`.
+- **Causa raíz:** la ayuda de directorio estaba en el contenedor del ordenamiento, en lugar de seguir al contador de resultados como en Promociones e Idiomas. Confirmado por inspección de ERB y CSS, no por ejecución de navegador.
+- **Adecuación:** la ayuda compartida permanece visible fuera de la condición de resultados, junto al título y contador; el formulario de orden usa el layout responsive compartido. Se eliminan estilos exclusivos del contenedor anterior. Sin cambios en traducciones, permisos ni lógica del listado.
+- **Regresión:** `spec/features/branch_workspace_browser_spec.rb` comprueba la ubicación de la ayuda con registros y sin coincidencias, y el ordenamiento independiente. Comprobación estructural de la plantilla realizada antes/después; RSpec, RuboCop, CI y aceptación visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.

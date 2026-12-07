@@ -247,6 +247,8 @@ RSpec.describe 'Branch workspace interactions', type: :feature, js: true do
     expect(page).to have_css('.promotion-directory-sort')
     expect(page).to have_css('.branch-pagination .promotion-pagination-arrow')
     expect(page).to have_css('.promotion-directory-filters')
+    expect(page).to have_css(".promotion-directory-title > .promotion-help > [aria-controls='branch-help-directory']")
+    expect(page).to have_css('.branch-results-titlebar > .promotion-directory-sort')
     find('[data-branch-metric="suspended"]').click
     expect(page).to have_css('[data-branch-metric="suspended"][aria-current="true"]')
     choose_branch_filter('branch_sort', 'Internal code')
@@ -257,6 +259,7 @@ RSpec.describe 'Branch workspace interactions', type: :feature, js: true do
     expect(page).to have_no_css('.promotion-directory-sort')
     expect(page).to have_no_css('.branch-pagination')
     expect(page).to have_css('.promotion-directory-empty')
+    expect(page).to have_css(".promotion-directory-title > .promotion-help > [aria-controls='branch-help-directory']")
   end
 
   scenario 'displays the complete Deltin help on the directory, forms and branch detail' do
