@@ -93,14 +93,21 @@ export default class extends Controller {
     const body = new FormData(this.element)
     body.delete(this.pickerTarget.name)
     this.files.forEach(file => body.append(this.pickerTarget.name, file))
+    let navigating = false
+    document.dispatchEvent(new CustomEvent("admin:action-loading", { detail: { active: true } }))
     try {
       const response = await fetch(this.element.action, { method: "POST", body, headers: { Accept: "application/json" } })
       const data = await response.json()
-      if (response.ok && data.url) { window.location.assign(data.url); return }
+      if (response.ok && data.url) {
+        window.location.assign(data.url)
+        navigating = true
+        return
+      }
       this.errorTarget.textContent = (data.errors || [this.failureValue]).join(" · ")
     } catch {
       this.errorTarget.textContent = this.failureValue
     } finally {
+      if (!navigating) document.dispatchEvent(new CustomEvent("admin:action-loading", { detail: { active: false } }))
       this.sending = false
       button.disabled = false
     }

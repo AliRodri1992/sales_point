@@ -3,7 +3,7 @@
   <div class="flex min-w-0 items-start justify-between gap-2"><h1 class="font-jakarta text-2xl font-bold"><%= t('admin.accounts_payable.credit') %> <%= @credit.folio.presence || "##{@credit.id}" %></h1>
 <%= render 'admin/shared/deltin_section_help', section: 'credits_detail', title: t('admin.accounts_payable.credit'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'supplier-credit-notes-show' %></div>
   <% if @credit.xml_document.attached? %>
-    <%= link_to t('admin.accounts_payable.download_xml'), download_xml_admin_supplier_credit_note_path(@credit), class: 'inline-flex rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-emerald-700' %>
+    <%= link_to t('admin.accounts_payable.download_xml'), download_xml_admin_supplier_credit_note_path(@credit), download: true, data: { turbo: false }, class: 'inline-flex rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-emerald-700' %>
   <% end %>
   <p class="text-sm text-slate-600"><%= @credit.supplier.name %> · <%= @credit.currency.code %> · <%= t("admin.accounts_payable.states.#{@credit.status}") %></p>
   <div class="grid gap-4 sm:grid-cols-2">

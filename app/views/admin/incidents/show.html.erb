@@ -14,7 +14,7 @@
      expected_result: @incident.expected_result, operation_reference: @incident.operation_reference,
      occurred_at: (@incident.occurred_at && l(@incident.occurred_at, format: :short)) }.each do |key, value| %>
 <% if value.present? %><div><dt class="text-xs text-slate-500"><%= t("incidents.fields.#{key}") %></dt><dd><%= value %></dd></div><% end %><% end %></dl>
-<ul><% @incident.attachments.each do |file| %><li><%= link_to file.filename, attachment_admin_incident_path(@incident, attachment_id: file.id), class: 'text-emerald-700 underline' %></li><% end %></ul>
+<ul><% @incident.attachments.each do |file| %><li><%= link_to file.filename, attachment_admin_incident_path(@incident, attachment_id: file.id), download: true, data: { turbo: false }, class: 'text-emerald-700 underline' %></li><% end %></ul>
 <% @incident.incident_events.order(:created_at).each do |event| %><p class="my-2"><%= l(event.created_at, format: :short) %> · <%= event.actor.display_name %> · <%= t("incidents.choices.#{event.kind}") %> <%= event.body %></p><% end %>
 <% if policy(@incident).manage? %>
 <%= link_to 'GitHub', @incident.github_issue_url, class: 'incident-secondary' if @incident.github_issue_url.present? %>

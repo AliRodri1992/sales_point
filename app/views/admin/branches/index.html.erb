@@ -35,7 +35,7 @@
         <% end %>
       </div>
     </div>
-    <%= turbo_frame_tag 'branches_list' do %>
+    <%= turbo_frame_tag 'branches_list', data: { delta_async_frame: true } do %>
       <%= render 'list', branches: @branches, total_count: @total_count, total_pages: @total_pages, current_page: @current_page, per_page: @per_page, can_manage_branches: @can_manage_branches %>
     <% end %>
   </section>

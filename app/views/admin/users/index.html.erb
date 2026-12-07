@@ -149,7 +149,7 @@
     <span class="sr-only" role="status" aria-live="polite" hidden data-skeleton-loading-target="status"><%= t('admin.action_loader.processing') %></span>
     <div class="delta-skeleton-region__progress" data-skeleton-loading-target="indicator" hidden aria-hidden="true"><span></span></div>
     <div data-skeleton-loading-target="content">
-      <%= turbo_frame_tag 'users_list' do %>
+      <%= turbo_frame_tag 'users_list', data: { delta_async_frame: true } do %>
         <%= render 'list', users: @users, total_count: @total_count, total_pages: @total_pages,
                    current_page: @current_page, per_page: @per_page, can_manage_users: @can_manage_users %>
       <% end %>
