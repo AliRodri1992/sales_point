@@ -68,3 +68,7 @@ Se usa CurrencyFilterOptions sobre el ámbito autorizado del directorio, respeta
 ### Homologación del encabezado y botón de filtros — 2026-12-07
 
 Base `f1142e2ec4efa0653d06a3b38f0d5a86d35dfd1f`, rama `feature/fixes`. Se reutilizan la clave `admin.catalog_directory.search_filters_title` (es/en/ko), el parcial `admin/shared/advanced_filter_trigger` y los estilos de Productos. Se conserva el target dinámico advancedCount de supplier-search incluso sin filtros; el cálculo de su contador sigue en Stimulus. Se añaden regresiones de petición. Inspección estática realizada; RSpec, RuboCop, CI y aceptación visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.
+
+### Estándar transversal de carga y asistencia — 2026-12-07
+
+**IMPLEMENTADO EN CÓDIGO, NO CERRADO.** Aplicar el [estándar de calidad](../module-quality-standard.md) y la [guía de carga](../../skeleton-loading.md). Se amplía la ayuda contextual con Deltín y se conserva el mecanismo de carga apropiado al flujo existente; no introducir skeletons en contenido síncrono. Cargador global para operaciones administrativas aplicables; ayuda contextual es/en/ko. Regresiones añadidas. Base de implementación y correcciones: `e88f45861d87b666262ffe988124fa423e7b3af0`. La ejecución previa de CI mostró infracciones RuboCop, advertencias Brakeman y regresiones de navegador; se publicaron correcciones, pendientes de confirmación en el nuevo SHA. No se certifica cobertura exhaustiva, ni auditoría visual móvil/escritorio, ni cierre de hallazgos.
