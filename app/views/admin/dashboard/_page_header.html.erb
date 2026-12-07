@@ -1,6 +1,7 @@
 <div class="dashboard-page-header">
   <div>
-    <h1 id="dashboard-title" class="font-jakarta text-2xl font-bold text-slate-900"><%= t('admin.dashboard.page_header.title') %></h1>
+    <div class="flex min-w-0 items-start justify-between gap-2"><h1 id="dashboard-title" class="font-jakarta text-2xl font-bold text-slate-900"><%= t('admin.dashboard.page_header.title') %></h1>
+<%= render 'admin/shared/deltin_section_help', section: 'dashboard', title: t('admin.dashboard.page_header.title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'dashboard' %></div>
     <p class="mt-1 text-sm text-slate-600"><%= t('admin.dashboard.experience.subtitle') %></p>
   </div>
   <div class="dashboard-page-actions">

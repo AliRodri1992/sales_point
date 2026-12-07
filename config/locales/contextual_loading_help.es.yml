@@ -129,3 +129,27 @@ es:
         purpose: "Aplica el crédito disponible a una obligación elegible."
         usage: "Revisa proveedor, moneda, saldo del crédito y saldo de la obligación."
         example: "Ejemplo: verifica el importe antes de confirmar la aplicación."
+      dashboard:
+        purpose: "Consulta los indicadores y accesos disponibles para tu operación."
+        usage: "Revisa los datos del periodo y personaliza la distribución cuando esté habilitada."
+        example: "Ejemplo: abre el acceso rápido a Productos si tienes permiso."
+      settings:
+        purpose: "Configura las preferencias generales de la organización."
+        usage: "Revisa moneda, zona horaria y opciones disponibles antes de guardar."
+        example: "Ejemplo: define la cantidad predeterminada de filas por página."
+      profile:
+        purpose: "Consulta y actualiza tus datos personales."
+        usage: "Revisa los campos editables y guarda los cambios."
+        example: "Ejemplo: actualiza tu información de contacto."
+      profile_roles:
+        purpose: "Consulta los roles asociados a tu cuenta."
+        usage: "Revisa las asignaciones; solicita cambios al administrador autorizado."
+        example: "Ejemplo: identifica el rol que tienes asignado."
+      organization_contacts:
+        purpose: "Consulta los contactos registrados de la organización."
+        usage: "Agrega o actualiza contactos cuando corresponda y revisa los registros eliminados."
+        example: "Ejemplo: verifica el contacto principal."
+      organization_contact_form:
+        purpose: "Registra la información de contacto de la organización."
+        usage: "Verifica nombre, correo, teléfono y condición de contacto principal antes de guardar."
+        example: "Ejemplo: actualiza el teléfono de un contacto."

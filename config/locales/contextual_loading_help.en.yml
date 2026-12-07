@@ -129,3 +129,27 @@ en:
         purpose: "Apply available credit to an eligible obligation."
         usage: "Review supplier, currency, credit balance and obligation balance."
         example: "Example: verify the amount before confirming the application."
+      dashboard:
+        purpose: "Review available operational indicators and shortcuts."
+        usage: "Check the period's data and customize the layout when enabled."
+        example: "Example: open the Products shortcut if authorized."
+      settings:
+        purpose: "Configure the organization's general preferences."
+        usage: "Review currency, time zone and available options before saving."
+        example: "Example: set the default number of rows per page."
+      profile:
+        purpose: "Review and update your personal details."
+        usage: "Check editable fields and save your changes."
+        example: "Example: update your contact details."
+      profile_roles:
+        purpose: "Review roles associated with your account."
+        usage: "Check assignments; request changes from an authorized administrator."
+        example: "Example: identify your assigned role."
+      organization_contacts:
+        purpose: "Review the organization's registered contacts."
+        usage: "Add or update contacts when appropriate and review deleted records."
+        example: "Example: verify the primary contact."
+      organization_contact_form:
+        purpose: "Record organization contact information."
+        usage: "Verify name, email, phone and primary contact status before saving."
+        example: "Example: update a contact's phone number."

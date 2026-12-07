@@ -1,1 +1,2 @@
-<div class="rounded-2xl border bg-white p-6"><h1 class="mb-4 text-xl font-bold"><%= t('admin.supplier_details.add_contact') %></h1><%= render 'form' %></div>
+<div class="rounded-2xl border bg-white p-6"><div class="flex min-w-0 items-start justify-between gap-2"><h1 class="mb-4 text-xl font-bold"><%= t('admin.supplier_details.add_contact') %></h1>
+<%= render 'admin/shared/deltin_section_help', section: 'organization_contact_form', title: t('admin.supplier_details.add_contact'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'organization-contact' %></div><%= render 'form' %></div>
