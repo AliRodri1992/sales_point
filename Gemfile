@@ -19,7 +19,8 @@ gem 'geocoder'
 gem 'groupdate'
 gem 'i18n'
 gem 'i18n-tasks', require: false
-gem 'image_processing', '~> 1.2'
+# Image Processing 2.x no longer installs its processor adapters automatically.
+gem 'image_processing', '~> 2.0', '>= 2.0.3'
 gem 'jbuilder'
 gem 'jsbundling-rails'
 # json 3.x breaks rack-session 2.1.2 (JSON.parse arity); 2.21.2 includes the
@@ -27,6 +28,7 @@ gem 'jsbundling-rails'
 gem 'json', '~> 2.21'
 gem 'kamal', require: false
 gem 'kredis'
+gem 'mini_magick', '~> 5.3', require: false
 gem 'money'
 gem 'name_of_person'
 # Keep the transitive SSH client above the patched 7.3.6 security baseline.
@@ -39,6 +41,8 @@ gem 'phonelib', '~> 0.10'
 gem 'propshaft'
 gem 'puma', '>= 5.0'
 gem 'pundit'
+# Security baseline for Rack 3.2.
+gem 'rack', '~> 3.2.9', require: false
 gem 'rack-attack'
 gem 'rails', '~> 8.1.4', '>= 8.1.4.1'
 gem 'rails-i18n'
@@ -58,6 +62,8 @@ gem 'turbo-rails'
 gem 'tzinfo-data'
 gem 'valid_email2', '~> 7.0'
 gem 'view_component'
+# Keep the Action Cable WebSocket driver above the patched baseline.
+gem 'websocket-driver', '>= 0.9.2', '< 1', require: false
 gem 'wicked'
 gem 'wicked_pdf'
 
