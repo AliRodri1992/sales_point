@@ -85,3 +85,47 @@ es:
         purpose: "Revisa los datos antes de finalizar el registro."
         usage: "Corrige los datos pendientes o incorrectos antes de guardar."
         example: "Ejemplo: verifica las secciones completadas."
+      invoice_directory:
+        purpose: "Consulta las facturas de proveedores y su estado."
+        usage: "Busca por referencia o proveedor y abre el documento para verificarlo."
+        example: "Ejemplo: consulta las facturas en borrador antes de contabilizarlas."
+      invoice_form:
+        purpose: "Registra los datos fiscales y comerciales de la factura."
+        usage: "Comprueba proveedor, moneda, importes y vencimiento; adjunta el CFDI cuando corresponda."
+        example: "Ejemplo: contrasta el total con el comprobante antes de guardar."
+      invoice_detail:
+        purpose: "Consulta los importes y referencias de la factura."
+        usage: "Revisa el estado y los documentos antes de contabilizar o cancelar."
+        example: "Ejemplo: verifica las recepciones asociadas antes de contabilizar."
+      invoice_lines:
+        purpose: "Consulta las partidas documentadas de la factura."
+        usage: "Contrasta descripciones, cantidades e importes con el comprobante."
+        example: "Ejemplo: identifica una partida que necesita revisión."
+      invoice_match:
+        purpose: "Relaciona las recepciones de la orden con la factura en borrador."
+        usage: "Selecciona únicamente las recepciones que corresponden a este documento."
+        example: "Ejemplo: vincula la entrega que realmente fue facturada."
+      payment_directory:
+        purpose: "Consulta pagos a proveedores y su estado."
+        usage: "Filtra los registros y abre el pago para revisar sus aplicaciones."
+        example: "Ejemplo: consulta un pago contabilizado antes de conciliarlo."
+      payment_form:
+        purpose: "Registra un pago con su proveedor, moneda e importe."
+        usage: "Selecciona una cuenta autorizada cuando corresponda y verifica la referencia."
+        example: "Ejemplo: comprueba que el importe y la moneda coincidan con el pago real."
+      payment_apply:
+        purpose: "Relaciona el pago con las obligaciones correspondientes."
+        usage: "Comprueba los saldos y la moneda antes de confirmar la aplicación."
+        example: "Ejemplo: aplica solo el importe que corresponde a cada obligación."
+      credit_directory:
+        purpose: "Consulta las notas de crédito y sus saldos."
+        usage: "Filtra los documentos y abre uno para revisar su origen y aplicaciones."
+        example: "Ejemplo: consulta un crédito disponible de un proveedor."
+      credit_form:
+        purpose: "Registra el ajuste económico documentado por el proveedor."
+        usage: "Comprueba moneda, importe y documentos de origen cuando correspondan."
+        example: "Ejemplo: relaciona la devolución que justifica la nota de crédito."
+      credit_apply:
+        purpose: "Aplica el crédito disponible a una obligación elegible."
+        usage: "Revisa proveedor, moneda, saldo del crédito y saldo de la obligación."
+        example: "Ejemplo: verifica el importe antes de confirmar la aplicación."

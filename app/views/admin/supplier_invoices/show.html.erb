@@ -1,7 +1,8 @@
 <%= render 'admin/financials/navigation' %>
 <section class="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
   <div class="flex flex-wrap justify-between gap-3">
-    <div><h1 class="font-jakarta text-2xl font-bold"><%= t('admin.accounts_payable.invoice') %> <%= @invoice.folio.presence || "##{@invoice.id}" %></h1>
+    <div><div class="flex min-w-0 items-start justify-between gap-2"><h1 class="font-jakarta text-2xl font-bold"><%= t('admin.accounts_payable.invoice') %> <%= @invoice.folio.presence || "##{@invoice.id}" %></h1>
+<%= render 'admin/shared/deltin_section_help', section: 'invoice_detail', title: t('admin.accounts_payable.invoice'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'supplier-invoices-show' %></div>
       <p class="mt-1 text-sm text-slate-500"><%= @invoice.supplier.name %> · <%= t("admin.accounts_payable.states.#{@invoice.status}") %></p></div>
     <div class="flex flex-wrap gap-3">
       <% if @invoice.xml_document.attached? %>
@@ -26,7 +27,8 @@
     <% end %>
   </dl>
   <% if @invoice.supplier_invoice_lines.any? %>
-    <h2 class="font-bold"><%= t('admin.accounts_payable.line_items') %></h2>
+    <div class="flex min-w-0 items-start justify-between gap-2"><h2 class="font-bold"><%= t('admin.accounts_payable.line_items') %></h2>
+<%= render 'admin/shared/deltin_section_help', section: 'invoice_lines', title: t('admin.accounts_payable.line_items'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'invoice-detail' %></div>
     <% @invoice.supplier_invoice_lines.each do |line| %>
       <div class="flex justify-between border-b border-slate-100 py-2 text-sm"><span><%= line.description %> (<%= line.quantity %>)</span><span><%= number_to_currency(line.amount, unit: '') %></span></div>
     <% end %>
@@ -34,7 +36,8 @@
   <% if @invoice.draft? && @invoice.purchase_order_id && policy(@invoice).update? %>
     <%= form_with url: match_receipts_admin_supplier_invoice_path(@invoice),
                   class: 'space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4' do %>
-      <h2 class="text-sm font-semibold"><%= t('admin.accounts_payable.match_receipts') %></h2>
+      <div class="flex min-w-0 items-start justify-between gap-2"><h2 class="text-sm font-semibold"><%= t('admin.accounts_payable.match_receipts') %></h2>
+<%= render 'admin/shared/deltin_section_help', section: 'invoice_match', title: t('admin.accounts_payable.match_receipts'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'invoice-detail' %></div>
       <div class="grid gap-2 sm:grid-cols-2">
         <% @invoice.purchase_order.goods_receipts.order(received_at: :asc).each do |receipt| %>
           <label class="flex items-center gap-2 text-sm text-slate-700">

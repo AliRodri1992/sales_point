@@ -85,3 +85,47 @@ en:
         purpose: "Review the details before completing registration."
         usage: "Correct missing or incorrect details before saving."
         example: "Example: review completed sections."
+      invoice_directory:
+        purpose: "Review supplier invoices and their status."
+        usage: "Search by reference or supplier and open a document to verify it."
+        example: "Example: review draft invoices before posting."
+      invoice_form:
+        purpose: "Record the tax and commercial details of an invoice."
+        usage: "Check supplier, currency, amounts and due date; attach the CFDI when applicable."
+        example: "Example: compare the total with the source document before saving."
+      invoice_detail:
+        purpose: "Review invoice amounts and references."
+        usage: "Check the status and documents before posting or cancelling."
+        example: "Example: verify associated receipts before posting."
+      invoice_lines:
+        purpose: "Review the documented invoice lines."
+        usage: "Compare descriptions, quantities and amounts with the source document."
+        example: "Example: identify a line requiring review."
+      invoice_match:
+        purpose: "Match order receipts to the draft invoice."
+        usage: "Select only receipts corresponding to this document."
+        example: "Example: match the delivery that was actually invoiced."
+      payment_directory:
+        purpose: "Review supplier payments and their status."
+        usage: "Filter records and open a payment to review its applications."
+        example: "Example: review a posted payment before reconciliation."
+      payment_form:
+        purpose: "Record a payment with supplier, currency and amount."
+        usage: "Select an authorized account when applicable and verify the reference."
+        example: "Example: check that amount and currency match the actual payment."
+      payment_apply:
+        purpose: "Apply the payment to corresponding obligations."
+        usage: "Check balances and currency before confirming the application."
+        example: "Example: apply only the amount corresponding to each obligation."
+      credit_directory:
+        purpose: "Review credit notes and their balances."
+        usage: "Filter documents and open one to review its origin and applications."
+        example: "Example: review an available supplier credit."
+      credit_form:
+        purpose: "Record the documented supplier adjustment."
+        usage: "Check currency, amount and source documents when applicable."
+        example: "Example: link the return justifying the credit note."
+      credit_apply:
+        purpose: "Apply available credit to an eligible obligation."
+        usage: "Review supplier, currency, credit balance and obligation balance."
+        example: "Example: verify the amount before confirming the application."
