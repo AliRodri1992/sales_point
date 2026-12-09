@@ -29,6 +29,9 @@ RSpec.describe 'Catalog headings and browser titles', type: :request do
     end
   end
 
+  catalog_records = %i[category language product unit_of_measure].freeze
+  catalog_actions = %i[index new edit show].freeze
+
   {
     'es' => ['Catálogos', 'Categorías', 'Idiomas', 'Productos', 'Unidades de medida'],
     'en' => ['Catalogs', 'Categories', 'Languages', 'Products', 'Units of measure'],
@@ -40,8 +43,8 @@ RSpec.describe 'Catalog headings and browser titles', type: :request do
           create(:language, code: locale, name: locale, flag_iso: locale, status: :active)
       end
 
-      %i[category language product unit_of_measure].each_with_index do |record_name, index|
-        %i[index new edit show].each do |action|
+      catalog_records.each_with_index do |record_name, index|
+        catalog_actions.each do |action|
           it "keeps the #{locale} #{record_name} module title on #{action}" do
             path = catalog_path(public_send(record_name), action)
             get path
