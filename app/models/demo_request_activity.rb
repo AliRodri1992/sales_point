@@ -12,10 +12,17 @@ class DemoRequestActivity < ApplicationRecord
     converted
     reminder_sent
     confirmation_sent
+    communication_pending
+    communication_completed
+    communication_skipped
   ].freeze
 
   belongs_to :demo_request
   belongs_to :user, optional: true
+
+  INTERNAL_ACTIONS = %w[communication_pending communication_completed communication_skipped].freeze
+
+  scope :visible_history, -> { where.not(action: INTERNAL_ACTIONS) }
 
   validates :action, presence: true, inclusion: { in: ACTIONS }
 end

@@ -36,6 +36,5 @@ module Admin
       else false
       end
     end
-
   end
 end

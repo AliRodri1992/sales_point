@@ -11,7 +11,7 @@ RSpec.describe 'Admin demo requests', type: :request do
     create(:organization_membership, user: admin, organization: platform, account_status: :active)
     allow(DemoRequests::Access).to receive(:organization).and_return(platform)
     role = create(:system_role, :system, code: 'administrator')
-    create(:user_role, user: admin, system_role: role)
+    create(:user_role, user: admin, organization: platform, system_role: role)
     sign_in admin
   end
 
@@ -109,7 +109,7 @@ RSpec.describe 'Admin demo requests', type: :request do
       expect(response).to redirect_to(admin_demo_request_path(demo_request))
       expect(demo_request.reload.status).to eq('scheduled')
       expect(demo_request.activities.where(action: 'status_changed')).to exist
-      expect(demo_request.activities.where(action: 'confirmation_sent')).to exist
+      expect(demo_request.activities.where(action: 'communication_pending')).to exist
     end
 
     it 'adds an internal note' do
@@ -199,7 +199,9 @@ RSpec.describe 'Admin demo requests', type: :request do
       new_date = 4.days.from_now.change(usec: 0)
       expect do
         patch admin_demo_request_path(demo_request), params: { demo_request: { scheduled_at: new_date } }
-      end.to have_enqueued_job(DemoRequestReminderJob).with(demo_request.id, 'twenty_four_hours', new_date.to_i)
+      end.to have_enqueued_job(DemoRequestCommunicationJob)
+      intents = demo_request.activities.where(action: 'communication_pending').map { |entry| JSON.parse(entry.details) }
+      expect(intents).to include(a_hash_including('kind' => 'twenty_four_hours', 'scheduled_at' => new_date.to_i))
       expect(demo_request.reload.reminder_24h_sent_at).to be_nil
       expect(response).to redirect_to(admin_demo_request_path(demo_request))
     end

@@ -24,10 +24,10 @@ module Admin
 
     def update
       authorize @demo_request
-      workflow = persist_workflow
-      return handle_failed_update unless workflow
+      delivery_plan = persist_workflow
+      return handle_failed_update unless delivery_plan
 
-      workflow.dispatch
+      delivery_plan.enqueue
       redirect_to admin_demo_request_path(@demo_request, directory_parameters),
                   notice: t('admin.demo_requests.updated'), status: :see_other
     end
@@ -42,13 +42,19 @@ module Admin
       @demo_request.with_lock do
         workflow = DemoRequests::Workflow.new(@demo_request, current_user, @demo_request.status,
                                               @demo_request.assigned_to_id)
-        @demo_request.assign_attributes(demo_request_params)
-        @demo_request.note_author = current_user
-        next unless valid_assignee_selection? && @demo_request.save
+        delivery_plan = DemoRequests::DeliveryPlan.new(@demo_request, current_user)
+        next unless save_workflow_changes
 
+        delivery_plan.record
         workflow.record
-        workflow
+        delivery_plan
       end
+    end
+
+    def save_workflow_changes
+      @demo_request.assign_attributes(demo_request_params)
+      @demo_request.note_author = current_user
+      valid_assignee_selection? && @demo_request.save
     end
 
     def valid_assignee_selection?
@@ -75,11 +81,15 @@ module Admin
 
     def setup_detail
       @users = DemoRequests::Access.assignees
-      scope = @demo_request.activities.includes(:user).order(created_at: :desc, id: :desc)
+      setup_activity_pagination
+      @directory_parameters = directory_parameters
+    end
+
+    def setup_activity_pagination
+      scope = @demo_request.activities.visible_history.includes(:user).order(created_at: :desc, id: :desc)
       @activity_pages = [(scope.count / ACTIVITY_PAGE_SIZE.to_f).ceil, 1].max
       @activity_page = params[:activity_page].to_i.clamp(1, @activity_pages)
       @activities = scope.limit(ACTIVITY_PAGE_SIZE).offset((@activity_page - 1) * ACTIVITY_PAGE_SIZE)
-      @directory_parameters = directory_parameters
     end
 
     def directory_parameters

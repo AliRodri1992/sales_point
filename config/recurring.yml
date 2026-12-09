@@ -23,3 +23,6 @@ production:
     # 14:00 UTC = 08:00 America/Mexico_City (the financial team's daily review)
     schedule: "0 14 * * *"
 
+  demo_request_communication_recovery:
+    class: DemoRequestCommunicationRecoveryJob
+    schedule: every 5 minutes

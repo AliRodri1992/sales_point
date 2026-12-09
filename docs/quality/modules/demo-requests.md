@@ -1,6 +1,6 @@
 # Registro de calidad — Solicitudes de demostración
 
-**Estado:** ADECUACIONES IMPLEMENTADAS PARCIALMENTE, NO VERIFICADO, NO CERRADO.  
+**Estado:** ADECUACIONES IMPLEMENTADAS, NO VERIFICADO, NO CERRADO.  
 **Rutas propias:** `GET /demo_requests/new · POST /demo_requests · GET /admin/demo_requests · GET/PATCH /admin/demo_requests/:id`
 **Código de entrada confirmado/por comprobar al auditar:** `app/controllers/demo_requests_controller.rb; app/controllers/admin/demo_requests_controller.rb`
 **SHA de aceptación:** PENDIENTE · **Responsable/revisor:** por asignar · **Inicio de registro:** 2026-11-08
@@ -39,7 +39,7 @@ No se han trasladado ni inventado hallazgos en esta apertura. **Esto no signific
 | DEMO_REQUESTS-001 | P1 | PROPIO | Bandeja global sin frontera de organización. Política y Access: organización de plataforma y roles administrativos; responsables internos. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
 | DEMO_REQUESTS-002 | P1 | PROPIO | Reagenda perdía el cambio de fecha. Servicio conserva cambio y reinicia avisos; job bloquea la fila. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
 | DEMO_REQUESTS-003 | P1 | PROPIO | Detalle buscado dentro de frame de catálogo. Enlaces _top en escritorio y móvil. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
-| DEMO_REQUESTS-004 | P1 | PROPIO | Cambios y comunicaciones inconsistentes. Transacción para cambio e historial; envío posterior al commit; recuperación durable pendiente. | Regresión focalizada/inspección; CI pendiente | PARCIAL |
+| DEMO_REQUESTS-004 | P1 | PROPIO | Cambios y comunicaciones inconsistentes. Transacción para cambio, historial e intenciones; jobs idempotentes por intención y recuperación periódica. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
 | DEMO_REQUESTS-005 | P2 | PROPIO | Scheduled At / Conversion Rate en español. Claves y traducciones es/en/ko. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
 | DEMO_REQUESTS-006 | P2 | PROPIO | Estados sin jerarquía visual. Insignias semánticas. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
 | DEMO_REQUESTS-007 | P2 | PROPIO | Seguimiento no visible por registro. Fecha y próxima acción en tabla y tarjeta. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
@@ -91,4 +91,8 @@ Base `f2d32292b3126434a977ff26d28f0f3b96d2c002`. Se incorporan 18 solicitudes fi
 - Base de trabajo: `214b0113334bec3a48e3847410468489fd72f202`; se conserva el trabajo concurrente.
 - Decisión de seguridad: bandeja global de prospectos exclusiva de administradores/superadministradores de la organización de plataforma. Configurar `DELTA_POS_DEMO_ORGANIZATION_ID` con su ID real en producción; sin configuración se deniega el acceso. En desarrollo se permite el fallback exclusivo al RFC de la semilla Delta POS. No se infiere una organización por orden de creación. No se modifican permisos de otros módulos.
 - Solicitud pública: máximo cinco POST por minuto/IP; reenvíos idénticos normalizados dentro de diez minutos reutilizan el resultado sin generar otra solicitud ni otra confirmación. No constituye protección absoluta contra abuso distribuido.
-- Fases 1, 3–7 implementadas en código; fase 2 parcial (entrega durable pendiente); fase 8 pendiente de ejecución. No hay validación visual real ni resultados de RSpec/RuboCop/Brakeman/SimpleCov de este SHA todavía. Revisión independiente y despliegue pendientes.
+- Fases 1–7 implementadas en código; fase 8 pendiente de ejecución. No hay validación visual real ni resultados de RSpec/RuboCop/Brakeman/SimpleCov de este SHA todavía. Revisión independiente y despliegue pendientes.
+
+- Comunicaciones administrativas: intenciones persistidas junto con la actualización; se ocultan de la bitácora comercial, se procesan bajo bloqueo y se recuperan cada cinco minutos en producción (Solid Queue). En desarrollo puede ejecutarse `bin/rails runner 'DemoRequestCommunicationRecoveryJob.perform_now'`. La entrega SMTP externa es al menos una vez: un fallo entre la aceptación del correo y la confirmación en BD puede causar reenvío. No se promete exactamente una vez. No se envían avisos de agendas vencidas o reemplazadas ni a responsables fuera de la organización autorizada.
+
+- Verificación focalizada: `.github/workflows/demo-requests-ci.yml` ejecuta RuboCop y RSpec con PostgreSQL, Redis y Chrome; se incorporan escenarios de navegación administrativa a 1400 y 390 px. La ejecución, capturas manuales y aceptación responsive continúan pendientes.
