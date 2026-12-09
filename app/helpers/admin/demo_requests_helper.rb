@@ -2,7 +2,13 @@
 
 module Admin
   module DemoRequestsHelper
+    include DemoRequestPresentationHelper
+
     def demo_request_activity_description(activity)
+      return activity.details if activity.action == 'note_added' && activity.details.present?
+      return activity_translation(activity.action) if activity.action == 'confirmation_sent'
+      return activity_translation('reminder_sent', window: '—') if activity.action == 'reminder_sent'
+
       values = activity_detail_values(activity.details)
       return activity.details if values.nil? && activity.details.is_a?(String) && activity.details.present?
       return activity_translation(activity.action) if values.nil?

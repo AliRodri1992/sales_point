@@ -67,6 +67,17 @@ RSpec.describe 'Demo requests', type: :request do
       )
     end
 
+    it 'accepts an identical retry without creating a second lead or confirmation' do
+      attributes = attributes_for(:demo_request)
+      post demo_requests_path, params: { demo_request: attributes }
+
+      expect do
+        post demo_requests_path, params: { demo_request: attributes }
+      end.not_to change(DemoRequest, :count)
+      expect(response).to redirect_to(new_demo_request_path)
+      expect(DemoRequestMailer).to have_received(:with).once
+    end
+
     it 'renders the form when the request is invalid' do
       post demo_requests_path, params: {
         demo_request: {

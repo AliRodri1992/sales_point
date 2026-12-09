@@ -1,7 +1,7 @@
 # Registro de calidad — Solicitudes de demostración
 
-**Estado:** INVENTARIADO, NO VERIFICADO, NO CERRADO.  
-**Rutas propias:** `/demo_requests/new · /demo_requests · /admin/demo_requests`
+**Estado:** ADECUACIONES IMPLEMENTADAS PARCIALMENTE, NO VERIFICADO, NO CERRADO.  
+**Rutas propias:** `GET /demo_requests/new · POST /demo_requests · GET /admin/demo_requests · GET/PATCH /admin/demo_requests/:id`
 **Código de entrada confirmado/por comprobar al auditar:** `app/controllers/demo_requests_controller.rb; app/controllers/admin/demo_requests_controller.rb`
 **SHA de aceptación:** PENDIENTE · **Responsable/revisor:** por asignar · **Inicio de registro:** 2026-11-08
 
@@ -36,7 +36,24 @@ No se han trasladado ni inventado hallazgos en esta apertura. **Esto no signific
 
 | ID | Prioridad | Clase | Evidencia/causa raíz | Prueba | Estado |
 |---|---|---|---|---|---|
-| — | — | — | Registro inicial; pendiente de auditoría | NO EJECUTADA | PENDIENTE |
+| DEMO_REQUESTS-001 | P1 | PROPIO | Bandeja global sin frontera de organización. Política y Access: organización de plataforma y roles administrativos; responsables internos. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-002 | P1 | PROPIO | Reagenda perdía el cambio de fecha. Servicio conserva cambio y reinicia avisos; job bloquea la fila. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-003 | P1 | PROPIO | Detalle buscado dentro de frame de catálogo. Enlaces _top en escritorio y móvil. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-004 | P1 | PROPIO | Cambios y comunicaciones inconsistentes. Transacción para cambio e historial; envío posterior al commit; recuperación durable pendiente. | Regresión focalizada/inspección; CI pendiente | PARCIAL |
+| DEMO_REQUESTS-005 | P2 | PROPIO | Scheduled At / Conversion Rate en español. Claves y traducciones es/en/ko. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-006 | P2 | PROPIO | Estados sin jerarquía visual. Insignias semánticas. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-007 | P2 | PROPIO | Seguimiento no visible por registro. Fecha y próxima acción en tabla y tarjeta. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-008 | P2 | PROPIO | Prioridad incluía terminales. Excluir convertidas/canceladas. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-009 | P2 | PROPIO | Alerta global arrastraba filtros. Abrir vencidos sin filtros incompatibles. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-010 | P2 | PROPIO | Ayudas con identificadores duplicados. Ayuda independiente de directorio. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-011 | P3 | PROPIO | Sin KPI de pendientes. KPI de solicitudes nuevas. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-012 | P2 | PROPIO | Detalle con distribución desequilibrada. Resumen, datos y edición por bloques responsive. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-013 | P2 | PROPIO | Selectores sin homologar. delta-select. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-014 | P2 | PROPIO | Errores sin asociación a campos. Mensajes inline, estado ARIA. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-015 | P2 | PROPIO | Obligatoriedad condicional invisible. Asteriscos dinámicos y leyenda. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-016 | P2 | PROPIO | Historial omitía cambios y actor. Eventos independientes, actor y paginación. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-017 | P3 | PROPIO | Volver perdía filtros. Parámetros permitidos en navegación y edición. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
+| DEMO_REQUESTS-018 | P2 | PROPIO | Envíos públicos repetidos. Límite de solicitudes, bloqueo de identidad y ventana de duplicados. | Regresión focalizada/inspección; CI pendiente | IMPLEMENTADO |
 
 ## Verificaciones y dictamen
 
@@ -68,3 +85,10 @@ Base `f2d32292b3126434a977ff26d28f0f3b96d2c002`. Se incorporan 18 solicitudes fi
 ### Estándar transversal de carga y asistencia — 2026-12-07
 
 **IMPLEMENTADO EN CÓDIGO, NO CERRADO.** Aplicar el [estándar de calidad](../module-quality-standard.md) y la [guía de carga](../../skeleton-loading.md). El directorio utiliza una región de carga localizada para las consultas de lectura; conservar estados vacíos, historial, permisos y acciones de página completa. Cargador global para operaciones administrativas aplicables; ayuda contextual es/en/ko. Regresiones añadidas. Base de implementación y correcciones: `e88f45861d87b666262ffe988124fa423e7b3af0`. La ejecución previa de CI mostró infracciones RuboCop, advertencias Brakeman y regresiones de navegador; se publicaron correcciones, pendientes de confirmación en el nuevo SHA. No se certifica cobertura exhaustiva, ni auditoría visual móvil/escritorio, ni cierre de hallazgos.
+
+## Adecuaciones de auditoría — 2026-12-08
+
+- Base de trabajo: `214b0113334bec3a48e3847410468489fd72f202`; se conserva el trabajo concurrente.
+- Decisión de seguridad: bandeja global de prospectos exclusiva de administradores/superadministradores de la organización de plataforma. Configurar `DELTA_POS_DEMO_ORGANIZATION_ID` con su ID real en producción; sin configuración se deniega el acceso. En desarrollo se permite el fallback exclusivo al RFC de la semilla Delta POS. No se infiere una organización por orden de creación. No se modifican permisos de otros módulos.
+- Solicitud pública: máximo cinco POST por minuto/IP; reenvíos idénticos normalizados dentro de diez minutos reutilizan el resultado sin generar otra solicitud ni otra confirmación. No constituye protección absoluta contra abuso distribuido.
+- Fases 1, 3–7 implementadas en código; fase 2 parcial (entrega durable pendiente); fase 8 pendiente de ejecución. No hay validación visual real ni resultados de RSpec/RuboCop/Brakeman/SimpleCov de este SHA todavía. Revisión independiente y despliegue pendientes.

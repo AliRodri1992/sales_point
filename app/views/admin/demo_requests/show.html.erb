@@ -1,24 +1,36 @@
 <% content_for :title, t('admin.demo_requests.show.page_title') %>
 
-<div class="mb-7 flex items-start justify-between gap-4">
-  <div>
-    <h1 class="font-jakarta text-2xl font-bold text-slate-900"><%= @demo_request.name %></h1>
-    <p class="mt-1 text-sm text-slate-500"><%= @demo_request.company %> · <%= @demo_request.email %></p>
+<header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+  <div class="min-w-0">
+    <p class="mb-1 text-xs font-semibold text-slate-500"><%= t('admin.demo_requests.show.request_title') %> · #<%= @demo_request.id %></p>
+    <h1 class="break-words font-jakarta text-2xl font-bold text-slate-900"><%= @demo_request.name %></h1>
+    <p class="mt-1 break-words text-sm text-slate-600"><%= @demo_request.company %> · <%= @demo_request.email %></p>
+    <div class="mt-3"><%= demo_status_badge(@demo_request.status_in_database) %></div>
   </div>
-  <%= link_to admin_demo_requests_path,
-              class: 'inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50' do %>
+  <%= link_to admin_demo_requests_path(@directory_parameters), class: 'catalog-button catalog-button-secondary shrink-0' do %>
     <%= delta_icon('arrow-left', class: 'size-4') %>
     <%= t('admin.demo_requests.show.back') %>
   <% end %>
+</header>
+
+<div class="mb-6 grid gap-4 sm:grid-cols-3">
+  <% [[t('admin.demo_requests.show.assigned_to'), @demo_request.assigned_to&.display_name || t('admin.demo_requests.index.unassigned')],
+       [t('admin.demo_requests.index.columns.scheduled_at'), @demo_request.scheduled_at ? l(@demo_request.scheduled_at, format: :short) : '—'],
+       [t('admin.demo_requests.index.columns.follow_up'), demo_follow_up_label(@demo_request)]].each do |label, value| %>
+    <div class="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
+      <p class="text-xs font-semibold text-slate-600"><%= label %></p>
+      <p class="mt-2 break-words font-semibold text-slate-900"><%= value %></p>
+    </div>
+  <% end %>
 </div>
 
-<div class="grid gap-6 lg:grid-cols-3">
-  <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white lg:col-span-2">
+<div class="space-y-6">
+  <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
     <div class="border-b border-slate-100 px-6 py-5">
       <div class="flex min-w-0 items-start justify-between gap-2"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.demo_requests.show.request_title') %></h2>
 <%= render 'admin/shared/deltin_section_help', section: 'demo_request', title: t('admin.demo_requests.show.request_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'demo-detail' %></div>
     </div>
-    <dl class="grid gap-x-8 px-6 sm:grid-cols-2">
+    <dl class="grid gap-x-8 px-6 sm:grid-cols-2 xl:grid-cols-4">
       <% [
         ['name', @demo_request.name],
         ['email', @demo_request.email],
@@ -30,117 +42,67 @@
         ['message', @demo_request.message.presence || '—']
       ].each do |key, value| %>
         <div class="border-b border-slate-100 py-4 <%= key == 'message' ? 'sm:col-span-2' : '' %>">
-          <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400"><%= t("admin.demo_requests.show.fields.#{key}") %></dt>
+          <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600"><%= t("admin.demo_requests.show.fields.#{key}") %></dt>
           <dd class="mt-1 break-words text-sm font-medium text-slate-900"><%= value %></dd>
         </div>
       <% end %>
     </dl>
   </section>
 
-  <section class="rounded-2xl border border-slate-200 bg-white">
-    <div class="border-b border-slate-100 px-6 py-5">
-      <div class="flex min-w-0 items-start justify-between gap-2"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.demo_requests.show.workflow_title') %></h2>
-<%= render 'admin/shared/deltin_section_help', section: 'demo_workflow', title: t('admin.demo_requests.show.workflow_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'demo-detail' %></div>
-    </div>
-    <%= form_with model: [:admin, @demo_request], class: 'space-y-5 p-6' do |f| %>
-      <div>
-        <%= f.label :status, t('admin.demo_requests.show.status'), class: 'block text-sm font-semibold text-slate-700' %>
-        <%= f.select :status,
-                     DemoRequest.statuses.keys.map { |status| [t("admin.demo_requests.statuses.#{status}"), status] },
-                     {},
-                     class: 'mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
-      </div>
 
-      <div>
-        <%= f.label :scheduled_at, t('admin.demo_requests.show.scheduled_at'), class: 'block text-sm font-semibold text-slate-700' %>
-        <%= f.datetime_local_field :scheduled_at,
-                                   class: 'mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
-        <p class="mt-1 text-xs text-slate-500"><%= t('admin.demo_requests.show.scheduled_hint') %></p>
-      </div>
-
-      <div>
-        <%= f.label :assigned_to_id, t('admin.demo_requests.show.assigned_to'), class: 'block text-sm font-semibold text-slate-700' %>
-        <%= f.select :assigned_to_id,
-                     [[t('admin.demo_requests.index.unassigned'), '']] + @users.map { |user| [user.display_name, user.id] },
-                     {},
-                     class: 'mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
-      </div>
-
-      <div>
-        <%= f.label :contacted_at, t('admin.demo_requests.show.fields.contacted_at'), class: 'block text-sm font-semibold text-slate-700' %>
-        <%= f.datetime_local_field :contacted_at,
-                                   value: @demo_request.contacted_at&.strftime('%Y-%m-%dT%H:%M'),
-                                   class: 'mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
-      </div>
-
-      <div class="grid gap-5 sm:grid-cols-2">
-        <div>
-          <%= f.label :contact_channel, t('admin.demo_requests.show.fields.contact_channel'), class: 'block text-sm font-semibold text-slate-700' %>
-          <%= f.select :contact_channel,
-                       [[t('admin.demo_requests.filters.select_option'), '']] +
-                       DemoRequest::CONTACT_CHANNELS.map { |value| [t("admin.demo_requests.contact_channels.#{value}"), value] },
-                       {},
-                       class: 'mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
+  <div class="min-w-0">
+    <%= form_with model: [:admin, @demo_request], url: admin_demo_request_path(@demo_request, @directory_parameters),
+                  html: { novalidate: true }, data: { controller: 'demo-workflow', action: 'input->demo-workflow#refresh change->demo-workflow#refresh' },
+                  class: 'space-y-5' do |f| %>
+      <%= catalog_errors(@demo_request) %>
+      <div class="grid items-start gap-5 xl:grid-cols-2">
+      <section class="rounded-2xl border border-slate-200 bg-white">
+        <div class="flex items-start justify-between gap-2 border-b border-slate-100 px-5 py-4">
+          <h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.demo_requests.show.workflow_title') %></h2>
+          <%= render 'admin/shared/deltin_section_help', section: 'demo_workflow', title: t('admin.demo_requests.show.workflow_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'demo-detail' %>
         </div>
-        <div>
-          <%= f.label :contact_outcome, t('admin.demo_requests.show.fields.contact_outcome'), class: 'block text-sm font-semibold text-slate-700' %>
-          <%= f.select :contact_outcome,
-                       [[t('admin.demo_requests.filters.select_option'), '']] +
-                       DemoRequest::CONTACT_OUTCOMES.map { |value| [t("admin.demo_requests.contact_outcomes.#{value}"), value] },
-                       {},
-                       class: 'mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
+        <div class="grid gap-4 p-5 sm:grid-cols-2">
+          <%= render 'admin/demo_requests/workflow_field', form: f, attribute: :status, label: t('admin.demo_requests.show.status'),
+                     choices: DemoRequest.statuses.keys.map { |status| [t("admin.demo_requests.statuses.#{status}"), status] } %>
+          <%= render 'admin/demo_requests/workflow_field', form: f, attribute: :assigned_to_id, label: t('admin.demo_requests.show.assigned_to'),
+                     choices: [[t('admin.demo_requests.index.unassigned'), '']] + @users.map { |user| [user.display_name, user.id] } %>
+          <%= render 'admin/demo_requests/workflow_field', form: f, attribute: :scheduled_at, label: t('admin.demo_requests.show.scheduled_at'),
+                     type: :datetime_local_field, hint: t('admin.demo_requests.show.scheduled_hint') %>
+          <%= render 'admin/demo_requests/workflow_field', form: f, attribute: :contacted_at, label: t('admin.demo_requests.show.fields.contacted_at'), type: :datetime_local_field %>
+          <% { contact_channel: DemoRequest::CONTACT_CHANNELS, contact_outcome: DemoRequest::CONTACT_OUTCOMES, demo_outcome: DemoRequest::DEMO_OUTCOMES }.each do |attribute, values| %>
+            <%= render 'admin/demo_requests/workflow_field', form: f, attribute:, label: t("admin.demo_requests.show.fields.#{attribute}"),
+                       choices: [[t('admin.demo_requests.filters.select_option'), '']] + values.map { |value| [t("admin.demo_requests.#{attribute}s.#{value}"), value] } %>
+          <% end %>
         </div>
-      </div>
-
-      <div class="border-t border-slate-100 pt-5">
-        <p class="text-sm font-semibold text-slate-700"><%= t('admin.demo_requests.show.fields.follow_up_title') %></p>
-        <div class="mt-3 space-y-4">
-          <div>
-            <%= f.label :next_follow_up_at, t('admin.demo_requests.show.fields.next_follow_up_at'), class: 'block text-sm font-semibold text-slate-700' %>
-            <%= f.datetime_local_field :next_follow_up_at,
-                                       value: @demo_request.next_follow_up_at&.strftime('%Y-%m-%dT%H:%M'),
-                                       class: 'mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
-          </div>
-          <div>
-            <%= f.label :next_action, t('admin.demo_requests.show.fields.next_action'), class: 'block text-sm font-semibold text-slate-700' %>
-            <%= f.text_field :next_action,
-                             maxlength: 120,
-                             placeholder: t('admin.demo_requests.show.fields.next_action_placeholder'),
-                             class: 'mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
+      </section>
+      <section class="rounded-2xl border border-slate-200 bg-white">
+        <div class="flex items-start justify-between gap-2 border-b border-slate-100 px-5 py-4">
+          <h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.demo_requests.show.fields.follow_up_title') %></h2>
+          <%= render 'admin/shared/deltin_section_help', section: 'demo_workflow', title: t('admin.demo_requests.show.fields.follow_up_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'demo-follow-up' %>
+        </div>
+        <div class="grid gap-4 p-5 sm:grid-cols-2">
+          <%= render 'admin/demo_requests/workflow_field', form: f, attribute: :next_follow_up_at, label: t('admin.demo_requests.show.fields.next_follow_up_at'), type: :datetime_local_field %>
+          <%= render 'admin/demo_requests/workflow_field', form: f, attribute: :next_action, label: t('admin.demo_requests.show.fields.next_action'), type: :text_field, options: { maxlength: 120 } %>
+          <div class="sm:col-span-2">
+            <%= render 'admin/demo_requests/workflow_field', form: f, attribute: :note, label: t('admin.demo_requests.show.note'), type: :text_area,
+                       options: { rows: 3, maxlength: 2000 }, hint: t('admin.demo_requests.show.note_hint') %>
           </div>
         </div>
+      </section>
       </div>
-
-      <div>
-        <%= f.label :demo_outcome, t('admin.demo_requests.show.fields.demo_outcome'), class: 'block text-sm font-semibold text-slate-700' %>
-        <%= f.select :demo_outcome,
-                     [[t('admin.demo_requests.filters.select_option'), '']] +
-                     DemoRequest::DEMO_OUTCOMES.map { |value| [t("admin.demo_requests.demo_outcomes.#{value}"), value] },
-                     {},
-                     class: 'mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
-      </div>
-
-      <div>
-        <%= f.label :note, t('admin.demo_requests.show.note'), class: 'block text-sm font-semibold text-slate-700' %>
-        <%= f.text_area :note,
-                        rows: 4,
-                        placeholder: t('admin.demo_requests.show.note_placeholder'),
-                        class: 'mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500' %>
-        <p class="mt-1 text-xs text-slate-500"><%= t('admin.demo_requests.show.note_hint') %></p>
-      </div>
-
-      <% if @demo_request.errors.any? %>
-        <div role="alert" class="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
-          <%= @demo_request.errors.full_messages.to_sentence %>
+      <footer class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-xs text-slate-600"><span class="text-rose-600" aria-hidden="true">*</span> <%= t('demo_requests.form.required_hint') %></p>
+        <div class="flex flex-wrap gap-2">
+          <%= link_to t('admin.demo_requests.show.back'), admin_demo_requests_path(@directory_parameters), class: 'catalog-button catalog-button-secondary' %>
+          <%= f.submit t('admin.demo_requests.show.save'), class: 'catalog-button catalog-button-primary' %>
         </div>
-      <% end %>
-
-      <%= f.submit t('admin.demo_requests.show.save'),
-                   class: 'w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700' %>
+      </footer>
     <% end %>
-  </section>
+  </div>
+</div>
 
-  <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white lg:col-span-3">
+<div class="mt-6">
+  <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
     <div class="border-b border-slate-100 px-6 py-5">
       <div class="flex min-w-0 items-start justify-between gap-2"><h2 class="font-jakarta text-lg font-bold text-slate-900"><%= t('admin.demo_requests.show.activity_title') %></h2>
 <%= render 'admin/shared/deltin_section_help', section: 'demo_activity', title: t('admin.demo_requests.show.activity_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'demo-detail' %></div>
@@ -153,7 +115,7 @@
               <%= delta_icon('clock', class: 'size-4') %>
             </div>
             <div class="min-w-0">
-              <p class="text-sm font-medium text-slate-800">
+              <p class="break-words text-sm font-medium text-slate-800">
                 <%= demo_request_activity_description(activity) %>
               </p>
               <p class="mt-1 text-xs text-slate-400">
@@ -167,5 +129,15 @@
         <p class="px-6 py-8 text-sm text-slate-500"><%= t('admin.demo_requests.show.no_activity') %></p>
       <% end %>
     </div>
+    <% if @activity_pages > 1 %>
+      <nav class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 p-4" aria-label="<%= t('admin.demo_requests.show.activity_title') %>">
+        <span class="text-sm text-slate-600"><%= t('admin.catalog_directory.page', page: @activity_page, total: @activity_pages) %></span>
+        <div class="flex gap-2">
+          <% if @activity_page > 1 %><%= link_to t('admin.demo_requests.index.pagination.prev'), admin_demo_request_path(@demo_request, @directory_parameters.merge(activity_page: @activity_page - 1)), class: 'catalog-button catalog-button-secondary' %><% end %>
+          <% if @activity_page < @activity_pages %><%= link_to t('admin.demo_requests.index.pagination.next'), admin_demo_request_path(@demo_request, @directory_parameters.merge(activity_page: @activity_page + 1)), class: 'catalog-button catalog-button-secondary' %><% end %>
+        </div>
+      </nav>
+    <% end %>
   </section>
+
 </div>

@@ -8,11 +8,12 @@ class DemoRequestsController < ApplicationController
   def create
     @demo_request = DemoRequest.new(demo_request_params.merge(locale: I18n.locale.to_s))
 
-    if @demo_request.save
+    submission = DemoRequests::Submission.new(@demo_request)
+    if submission.save
       DemoRequestMailer
         .with(demo_request: @demo_request, locale: I18n.locale.to_s)
         .confirmation
-        .deliver_later
+        .deliver_later unless submission.duplicate?
 
       redirect_to new_demo_request_path, notice: t('.success')
     else

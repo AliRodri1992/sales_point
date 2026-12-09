@@ -9,7 +9,7 @@ class DemoRequest < ApplicationRecord
 
   belongs_to :assigned_to, class_name: 'User', optional: true
 
-  attr_accessor :note
+  attr_accessor :note, :note_author
 
   has_many :activities, class_name: 'DemoRequestActivity', dependent: :destroy
 
@@ -64,7 +64,7 @@ class DemoRequest < ApplicationRecord
   end
 
   def follow_up_due?
-    next_follow_up_at.present? && next_follow_up_at <= Time.current
+    !converted? && !cancelled? && next_follow_up_at.present? && next_follow_up_at <= Time.current
   end
 
   def self.workflow_handler(demo_request:, current_user:, previous_status:, previous_assignee:)
@@ -98,8 +98,8 @@ class DemoRequest < ApplicationRecord
   end
 
   def validate_assigned_to
-    return if assigned_to.blank?
-    return if assigned_to.employee? && assigned_to.active?
+    return if assigned_to_id.blank?
+    return if assigned_to&.employee? && assigned_to.active?
 
     errors.add(:assigned_to, :invalid)
   end
@@ -130,6 +130,7 @@ class DemoRequest < ApplicationRecord
 
   def scheduled_at_must_be_future_when_scheduled
     return unless scheduled? && scheduled_at.present?
+    return unless new_record? || will_save_change_to_status? || will_save_change_to_scheduled_at?
     return if scheduled_at > Time.current
 
     errors.add(:scheduled_at, :in_future)
@@ -140,7 +141,7 @@ class DemoRequest < ApplicationRecord
   end
 
   def record_note_activity
-    activities.create!(action: 'note_added', details: note) if note.present?
+    activities.create!(action: 'note_added', details: note, user: note_author) if note.present?
   end
 
   def notify_demo_request

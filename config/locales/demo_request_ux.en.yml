@@ -1,6 +1,7 @@
 en:
   demo_requests:
     form:
+      required_hint: Fields marked with * are required.
       title: Request a demonstration
       contact_step: Contact
       business_step: Business

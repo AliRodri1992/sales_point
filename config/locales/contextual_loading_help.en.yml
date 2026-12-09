@@ -9,6 +9,10 @@ en:
         purpose: "Find requests by their details, status or follow-up."
         usage: "Apply filters and open the request you need to handle."
         example: "Example: review overdue follow-ups."
+      demo_directory:
+        purpose: "Review the registered demo requests."
+        usage: "Open a request to manage its follow-up."
+        example: "Example: review its owner and next action."
       demo_request:
         purpose: "Review the information submitted by the prospect."
         usage: "Check contact details and needs before responding."

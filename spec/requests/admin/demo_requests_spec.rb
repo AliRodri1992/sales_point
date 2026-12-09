@@ -4,10 +4,12 @@ require 'rails_helper'
 
 RSpec.describe 'Admin demo requests', type: :request do
   let(:admin) { create(:user) }
+  let(:platform) { create(:organization) }
   let(:demo_request) { create(:demo_request) }
 
   before do
-    create(:organization_membership, user: admin)
+    create(:organization_membership, user: admin, organization: platform, account_status: :active)
+    allow(DemoRequests::Access).to receive(:organization).and_return(platform)
     role = create(:system_role, :system, code: 'administrator')
     create(:user_role, user: admin, system_role: role)
     sign_in admin
@@ -58,6 +60,18 @@ RSpec.describe 'Admin demo requests', type: :request do
       expect(document.at_css('#demo_requests_per_page')).to be_nil
     end
 
+    it 'opens details outside the list frame and uses unique help identifiers' do
+      demo_request
+      get admin_demo_requests_path, params: { search: demo_request.name, sort: 'name' }
+
+      document = Nokogiri::HTML(response.body)
+      links = document.css("a[href^='#{admin_demo_request_path(demo_request)}']")
+      expect(links).not_to be_empty
+      expect(links.pluck('data-turbo-frame').uniq).to eq(['_top'])
+      ids = document.css('#demo_requests_list [id]').pluck('id')
+      expect(ids).to eq(ids.uniq)
+    end
+
     it 'filters by status' do
       demo_request.update!(
         status: :contacted,
@@ -105,7 +119,7 @@ RSpec.describe 'Admin demo requests', type: :request do
 
       expect(response).to redirect_to(admin_demo_request_path(demo_request))
       expect(demo_request.reload.activities.where(action: 'note_added',
-                                                  details: 'Call the prospect tomorrow morning.')).to exist
+                                                  details: 'Call the prospect tomorrow morning.', user: admin)).to exist
     end
 
     it 'records a contact and follow-up' do
@@ -155,10 +169,44 @@ RSpec.describe 'Admin demo requests', type: :request do
 
       expect(response).to have_http_status(:unprocessable_content)
       expect(demo_request.reload.status).to eq('pending')
+      expect(Nokogiri::HTML(response.body).at_css('#demo_request_scheduled_at_error')).to be_present
+    end
+
+    it 'rejects an employee from another organization' do
+      outsider = create(:user)
+      create(:organization_membership, user: outsider, account_status: :active)
+
+      patch admin_demo_request_path(demo_request), params: { demo_request: { assigned_to_id: outsider.id } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(demo_request.reload.assigned_to_id).to be_nil
+      expect(Nokogiri::HTML(response.body).at_css('#demo_request_assigned_to_id_error')).to be_present
+    end
+
+    it 'records both changes when assigning and scheduling together' do
+      assignee = create(:user)
+      create(:organization_membership, user: assignee, organization: platform, account_status: :active)
+      patch admin_demo_request_path(demo_request), params: {
+        demo_request: { assigned_to_id: assignee.id, status: 'scheduled', scheduled_at: 3.days.from_now }
+      }
+
+      expect(response).to redirect_to(admin_demo_request_path(demo_request))
+      expect(demo_request.activities.pluck(:action)).to include('assigned', 'status_changed')
+    end
+
+    it 'reschedules a previously scheduled lead and clears reminder timestamps' do
+      demo_request.update!(status: :scheduled, scheduled_at: 2.days.from_now, reminder_24h_sent_at: Time.current)
+      new_date = 4.days.from_now.change(usec: 0)
+      expect do
+        patch admin_demo_request_path(demo_request), params: { demo_request: { scheduled_at: new_date } }
+      end.to have_enqueued_job(DemoRequestReminderJob).with(demo_request.id, 'twenty_four_hours', new_date.to_i)
+      expect(demo_request.reload.reminder_24h_sent_at).to be_nil
+      expect(response).to redirect_to(admin_demo_request_path(demo_request))
     end
 
     it 'assigns a responsible user and records the change' do
       assignee = create(:user)
+      create(:organization_membership, user: assignee, organization: platform, account_status: :active)
 
       patch admin_demo_request_path(demo_request), params: {
         demo_request: { assigned_to_id: assignee.id }

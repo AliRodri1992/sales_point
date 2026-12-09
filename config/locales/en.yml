@@ -163,6 +163,8 @@ en:
         empty_title: No demo requests
         empty_subtitle: New demo requests will appear here.
         columns:
+          scheduled_at: "Demo date"
+          follow_up: "Follow-up"
           prospect: Prospect
           company: Company
           status: Status
@@ -206,6 +208,8 @@ en:
           scheduled_at: Demo date and time
           message: Message
       metrics:
+        conversion_rate: "Conversion rate"
+        pending: "New"
         total: "Total requests"
         contacted: "Contacted"
         scheduled: "Demos scheduled"

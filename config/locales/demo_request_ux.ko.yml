@@ -1,6 +1,7 @@
 ko:
   demo_requests:
     form:
+      required_hint: '* 표시가 있는 필드는 필수입니다.'
       title: 데모 신청
       contact_step: 연락처
       business_step: 사업 정보

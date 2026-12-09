@@ -8,9 +8,9 @@ module DemoRequests
     end
 
     def reset_if_rescheduled
-      return unless @demo_request.saved_change_to_scheduled_at?
+      return unless schedule_changed?
 
-      @demo_request.update!(
+      @demo_request.update_columns( # rubocop:disable Rails/SkipsModelValidations
         reminder_24h_sent_at: nil,
         reminder_1h_sent_at: nil
       )
@@ -19,7 +19,7 @@ module DemoRequests
     def schedule(previous_status)
       return unless @demo_request.scheduled?
       return if @demo_request.scheduled_at.blank?
-      return if previous_status == 'scheduled' && !@demo_request.saved_change_to_scheduled_at?
+      return if previous_status == 'scheduled' && !schedule_changed?
 
       schedule_reminder('twenty_four_hours', 24.hours)
       schedule_reminder('one_hour', 1.hour)
@@ -27,13 +27,19 @@ module DemoRequests
 
     def send_confirmation(previous_status)
       return unless @demo_request.scheduled?
-      return if previous_status == 'scheduled' && !@demo_request.saved_change_to_scheduled_at?
+      return if previous_status == 'scheduled' && !schedule_changed?
 
       send_scheduled_email
       record_confirmation_activity
     end
 
     private
+
+    def schedule_changed?
+      return @schedule_changed if defined?(@schedule_changed)
+
+      @schedule_changed = @demo_request.saved_change_to_scheduled_at?
+    end
 
     def schedule_reminder(window, interval)
       run_at = @demo_request.scheduled_at - interval

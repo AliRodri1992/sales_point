@@ -10,9 +10,11 @@ class DemoRequestReminderJob < ApplicationJob
 
   def perform(demo_request_id, reminder_window, scheduled_at_timestamp)
     demo_request = DemoRequest.find_by(id: demo_request_id)
-    return unless valid_reminder?(demo_request, scheduled_at_timestamp)
+    return unless demo_request
 
-    send_reminder(demo_request, reminder_window)
+    demo_request.with_lock do
+      send_reminder(demo_request, reminder_window) if valid_reminder?(demo_request, scheduled_at_timestamp)
+    end
   end
 
   private
@@ -21,6 +23,7 @@ class DemoRequestReminderJob < ApplicationJob
     demo_request&.available_for_notification? &&
       demo_request.scheduled? &&
       demo_request.scheduled_at.present? &&
+      demo_request.scheduled_at.future? &&
       demo_request.scheduled_at.to_i == scheduled_at_timestamp.to_i
   end
 

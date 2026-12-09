@@ -8,6 +8,7 @@ RSpec.describe 'Admin sidebar navigation icons', type: :request do
 
   before do
     create(:organization_membership, user:, organization:)
+    allow(DemoRequests::Access).to receive(:organization).and_return(organization)
     create(:user_role, user:, system_role: create(:system_role, :system, code: 'administrator'))
     sign_in user
   end

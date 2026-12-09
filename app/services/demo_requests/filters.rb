@@ -21,14 +21,14 @@ module DemoRequests
       counts = scope.group(:status).count
 
       {
-        total: scope.count,
+        total: counts.values.sum,
         pending: counts.fetch('pending', 0),
         contacted: counts.fetch('contacted', 0),
         scheduled: counts.fetch('scheduled', 0),
         completed: counts.fetch('completed', 0),
         converted: counts.fetch('converted', 0),
         overdue_follow_ups: overdue_follow_ups_count(scope),
-        conversion_rate: conversion_rate(scope, counts)
+        conversion_rate: conversion_rate(counts)
       }
     end
 
@@ -50,7 +50,7 @@ module DemoRequests
     private
 
     def policy_scope
-      DemoRequest
+      DemoRequestPolicy::Scope.new(@current_user, DemoRequest.all).resolve
     end
 
     def apply_filters(scope)
@@ -119,7 +119,7 @@ module DemoRequests
     end
 
     def apply_ordering(scope)
-      priority_sql = 'CASE WHEN next_follow_up_at IS NOT NULL ' \
+      priority_sql = "CASE WHEN status NOT IN ('converted', 'cancelled') " \
                      'AND next_follow_up_at <= NOW() THEN 0 ELSE 1 END'
       column = @params[:sort].presence_in(SORT_COLUMNS)
       direction = @params[:direction] == 'asc' ? :asc : :desc
@@ -138,8 +138,9 @@ module DemoRequests
            .where.not(status: %w[converted cancelled]).count
     end
 
-    def conversion_rate(scope, counts)
-      scope.none? ? 0 : ((counts.fetch('converted', 0).to_f / scope.count) * 100).round(1)
+    def conversion_rate(counts)
+      total = counts.values.sum
+      total.zero? ? 0 : ((counts.fetch('converted', 0).to_f / total) * 100).round(1)
     end
   end
 end

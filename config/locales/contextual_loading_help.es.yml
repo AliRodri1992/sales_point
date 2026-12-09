@@ -9,6 +9,10 @@ es:
         purpose: "Localiza solicitudes por sus datos, estado o seguimiento."
         usage: "Aplica los filtros y abre la solicitud que necesitas atender."
         example: "Ejemplo: consulta los seguimientos vencidos."
+      demo_directory:
+        purpose: "Consulta las solicitudes registradas."
+        usage: "Abre una solicitud para gestionar su seguimiento."
+        example: "Ejemplo: revisa el responsable y la próxima acción."
       demo_request:
         purpose: "Consulta los datos que envió el prospecto."
         usage: "Revisa sus datos de contacto y necesidades antes de responder."

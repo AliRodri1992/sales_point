@@ -31,7 +31,7 @@
         <% [['name', 'user'], ['email', 'envelope'], ['phone', 'phone']].each do |attribute, icon_name| %>
           <% field = attribute.to_sym %>
           <div>
-            <%= f.label field, demo_field_label(field), class: 'demo-field-label' %>
+            <%= f.label field, class: 'demo-field-label' do %><%= demo_field_label(field) %> <span class="text-rose-600" aria-hidden="true">*</span><% end %>
             <% if field == :phone %>
               <div class="mt-1.5" data-controller="international-phone">
                 <%= f.telephone_field field, **field_options(field, data: { international_phone_target: 'input' }), class: field_classes(field), autocomplete: 'tel', inputmode: 'tel' %>
@@ -53,19 +53,19 @@
           <p class="mt-2 text-sm leading-6 text-slate-600"><%= t('demo_requests.new.business_description') %></p>
         </div>
         <div>
-          <%= f.label :business_type, demo_field_label(:business_type), for: 'demo_business_type', class: 'demo-field-label' %>
+          <%= f.label :business_type, for: 'demo_business_type', class: 'demo-field-label' do %><%= demo_field_label(:business_type) %> <span class="text-rose-600" aria-hidden="true">*</span><% end %>
           <%= f.select :business_type, DemoRequest::BUSINESS_TYPES.map { |sector| [t("demo_requests.new.business_types.#{sector}"), sector] },
             { prompt: t('demo_requests.new.business_type_placeholder') },
             field_options(:business_type).merge(id: 'demo_business_type', class: "#{field_classes(:business_type)} mt-1.5") %>
           <div id="demo_request_business_type_error" class="demo-field-error <%= 'hidden' if demo_request.errors[:business_type].empty? %>" role="alert"><%= error_for(:business_type) %></div>
         </div>
         <div>
-          <%= f.label :company, demo_field_label(:company), class: 'demo-field-label' %>
+          <%= f.label :company, class: 'demo-field-label' do %><%= demo_field_label(:company) %> <span class="text-rose-600" aria-hidden="true">*</span><% end %>
           <%= f.text_field :company, **field_options(:company), class: "#{field_classes(:company)} mt-1.5", placeholder: t('demo_requests.new.company_placeholder'), autocomplete: 'organization' %>
           <div id="demo_request_company_error" class="demo-field-error <%= 'hidden' if demo_request.errors[:company].empty? %>" role="alert"><%= error_for(:company) %></div>
         </div>
         <div>
-          <%= f.label :branches, demo_field_label(:branches), class: 'demo-field-label' %>
+          <%= f.label :branches, class: 'demo-field-label' do %><%= demo_field_label(:branches) %> <span class="text-rose-600" aria-hidden="true">*</span><% end %>
           <%= f.number_field :branches, **field_options(:branches), min: 1, max: DemoRequest::MAX_BRANCHES, step: 1, class: "#{field_classes(:branches)} mt-1.5" %>
           <div id="demo_request_branches_error" class="demo-field-error <%= 'hidden' if demo_request.errors[:branches].empty? %>" role="alert"><%= error_for(:branches) %></div>
         </div>
@@ -79,12 +79,13 @@
           <div class="flex items-start gap-3">
             <%= f.check_box :terms_accepted, field_options(:terms_accepted).merge(class: 'demo-consent-checkbox') %>
             <label for="demo_request_terms_accepted" class="text-sm leading-6 text-slate-600">
-              <%= t('demo_requests.new.privacy') %>
+              <span class="text-rose-600" aria-hidden="true">*</span> <%= t('demo_requests.new.privacy') %>
               <%= link_to t('demo_requests.new.privacy_link'), helpers.authentication_document_url(:privacy), target: '_blank', rel: 'noopener noreferrer', class: 'demo-link underline underline-offset-2' %>.
             </label>
           </div>
           <div id="demo_request_terms_accepted_error" class="demo-field-error <%= 'hidden' if demo_request.errors[:terms_accepted].empty? %>" role="alert"><%= error_for(:terms_accepted) %></div>
         </div>
+        <p class="text-xs text-slate-600"><span class="text-rose-600" aria-hidden="true">*</span> <%= t('demo_requests.form.required_hint') %></p>
         <div class="grid grid-cols-2 gap-3">
           <button type="button" data-action="demo-request-wizard#back" class="demo-secondary-button"><%= t('demo_requests.new.back_step') %></button>
           <%= f.submit t('demo_requests.new.submit'), class: 'btn-delta-gradient demo-primary-button', data: { turbo_submits_with: t('demo_requests.form.sending') } %>

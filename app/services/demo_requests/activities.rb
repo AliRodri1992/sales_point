@@ -8,13 +8,18 @@ module DemoRequests
     end
 
     def record_all
-      record_contact if @demo_request.saved_change_to_contacted_at?
+      record_contact if contact_changed?
       record_follow_up if follow_up_scheduled?
       record_outcome if @demo_request.saved_change_to_demo_outcome?
       record_conversion if converted?
     end
 
     private
+
+    def contact_changed?
+      @demo_request.saved_change_to_contacted_at? || @demo_request.saved_change_to_contact_channel? ||
+        @demo_request.saved_change_to_contact_outcome?
+    end
 
     def record_contact
       @demo_request.activities.create!(

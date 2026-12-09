@@ -1,0 +1,21 @@
+<% error_attribute = attribute == :assigned_to_id && form.object.errors[:assigned_to].any? ? :assigned_to : attribute %>
+<% invalid = form.object.errors[error_attribute].any? %>
+<% error_id = "#{form.field_id(attribute)}_error" %>
+<% mandatory = demo_field_required?(form.object, attribute) %>
+<% hint = local_assigns[:hint] %>
+<% hint_id = "#{form.field_id(attribute)}_hint" %>
+<% aria = { invalid: invalid, required: mandatory, describedby: [(error_id if invalid), (hint_id if hint)].compact.join(' ') } %>
+<div class="catalog-field min-w-0" data-demo-workflow-field="<%= attribute %>">
+  <%= form.label attribute do %>
+    <%= label %> <span data-demo-workflow-required class="text-rose-600" aria-hidden="true" <%= 'hidden' unless mandatory %>>*</span>
+  <% end %>
+  <% if local_assigns[:choices] %>
+    <div class="relative" data-controller="delta-select">
+      <%= form.select attribute, choices, {}, aria: aria %>
+    </div>
+  <% else %>
+    <%= form.public_send(local_assigns.fetch(:type, :text_field), attribute, **local_assigns.fetch(:options, {}), aria: aria) %>
+  <% end %>
+  <% if hint %><p id="<%= hint_id %>" class="text-xs text-slate-600"><%= hint %></p><% end %>
+  <%= error_message_for(form.object, error_attribute, label:, error_id:) %>
+</div>

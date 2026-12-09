@@ -163,6 +163,8 @@ ko:
         empty_title: 데모 신청이 없습니다
         empty_subtitle: 새로운 데모 신청이 이곳에 표시됩니다.
         columns:
+          scheduled_at: "데모 날짜"
+          follow_up: "후속 조치"
           prospect: 신청자
           company: 회사
           status: 상태
@@ -206,6 +208,8 @@ ko:
           scheduled_at: 데모 날짜 및 시간
           message: 메시지
       metrics:
+        conversion_rate: "전환율"
+        pending: "신규"
         total: "전체 요청"
         contacted: "연락 완료"
         scheduled: "예약된 데모"

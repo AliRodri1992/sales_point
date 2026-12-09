@@ -1,6 +1,7 @@
 es:
   demo_requests:
     form:
+      required_hint: Los campos marcados con * son obligatorios.
       title: Solicitar demostración
       contact_step: Contacto
       business_step: Comercio

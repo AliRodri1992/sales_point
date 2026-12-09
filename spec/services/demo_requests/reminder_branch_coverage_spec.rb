@@ -9,15 +9,15 @@ RSpec.describe 'Demo reminder lifecycle decision paths', type: :service do
 
   it 'does not reset reminders if the schedule was unchanged' do
     allow(request).to receive(:saved_change_to_scheduled_at?).and_return(false)
-    expect(request).not_to receive(:update!)
+    expect(request).not_to receive(:update_columns)
     service.reset_if_rescheduled
   end
 
   it 'resets both reminder timestamps when rescheduled' do
     allow(request).to receive(:saved_change_to_scheduled_at?).and_return(true)
-    allow(request).to receive(:update!)
+    allow(request).to receive(:update_columns)
     service.reset_if_rescheduled
-    expect(request).to have_received(:update!).with(reminder_24h_sent_at: nil, reminder_1h_sent_at: nil)
+    expect(request).to have_received(:update_columns).with(reminder_24h_sent_at: nil, reminder_1h_sent_at: nil)
   end
 
   it 'skips scheduling for draft requests' do

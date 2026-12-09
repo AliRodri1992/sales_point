@@ -7,6 +7,8 @@ RSpec.describe DemoRequests::Filters do
 
   let(:params) { { page: '1', per_page: '10' } }
 
+  before { allow(DemoRequests::Access).to receive(:allowed?).and_return(true) }
+
   describe '#call' do
     it 'returns requests matching a valid status' do
       matching = create(:demo_request, name: 'Pending prospect', status: :pending)

@@ -163,6 +163,8 @@ es:
         empty_title: No hay solicitudes
         empty_subtitle: Las nuevas solicitudes de demostración aparecerán aquí.
         columns:
+          scheduled_at: "Fecha de demostración"
+          follow_up: "Seguimiento"
           prospect: Prospecto
           company: Empresa
           status: Estado
@@ -206,6 +208,8 @@ es:
           scheduled_at: Fecha y hora de la demostración
           message: Mensaje
       metrics:
+        conversion_rate: "Tasa de conversión"
+        pending: "Nuevas"
         total: "Total de solicitudes"
         contacted: "Contactadas"
         scheduled: "Demos agendadas"

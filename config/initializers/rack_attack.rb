@@ -26,6 +26,10 @@ class Rack::Attack
     end
   end
 
+  throttle('public demo submissions', limit: 5, period: 1.minute) do |request|
+    request.ip if request.post? && request.path == '/demo_requests'
+  end
+
   throttle('supplier geocoding', limit: 20, period: 1.minute) do |request|
     if request.post? && request.path.match?(%r{\A/admin/suppliers/\d+/address_location_suggestion\z})
       admin_discriminator(request)

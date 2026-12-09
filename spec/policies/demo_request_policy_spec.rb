@@ -3,53 +3,35 @@
 require 'rails_helper'
 
 RSpec.describe DemoRequestPolicy, type: :policy do
-  subject(:policy) { described_class.new(user, demo_request) }
-
-  let(:demo_request) { build(:demo_request) }
+  let(:platform) { create(:organization) }
   let(:user) { create(:user) }
+  let(:role) { create(:system_role, :system, code: 'administrator') }
 
-  context 'when the user is an administrator' do
-    before do
-      role = create(:system_role, :system, code: 'administrator', status: 'active')
-      user.system_roles << role
+  before { allow(DemoRequests::Access).to receive(:organization).and_return(platform) }
+
+  it 'allows administrators in the configured platform organization' do
+    create(:organization_membership, organization: platform, user:, account_status: :active)
+    create(:user_role, user:, system_role: role, organization: platform)
+    CurrentOrganizationAccess.set(organization: platform, enforce_tenant: true) do
+      policy = described_class.new(user, DemoRequest)
+      expect([policy.index?, policy.show?, policy.update?]).to eq([true, true, true])
+      expect(described_class::Scope.new(user, DemoRequest.all).resolve).to eq(DemoRequest.all)
     end
-
-    it { expect(policy).to be_present }
-    it { expect(policy.index?).to be true }
-    it { expect(policy.show?).to be true }
-    it { expect(policy.update?).to be true }
   end
 
-  context 'when the user is nil' do
-    let(:user) { nil }
-
-    it { expect(policy.index?).to be_nil }
-    it { expect(policy.show?).to be_nil }
-    it { expect(policy.update?).to be_nil }
+  it 'denies customer administrators' do
+    customer = create(:organization)
+    create(:organization_membership, organization: customer, user:, account_status: :active)
+    create(:user_role, user:, system_role: role, organization: customer)
+    CurrentOrganizationAccess.set(organization: customer, enforce_tenant: true) do
+      expect(described_class.new(user, DemoRequest).index?).to be false
+      expect(described_class::Scope.new(user, DemoRequest.all).resolve).to be_empty
+    end
   end
 
-  context 'when the user is not an administrator' do
-    it { expect(policy.index?).to be false }
-    it { expect(policy.show?).to be false }
-    it { expect(policy.update?).to be false }
-  end
-end
-RSpec.describe DemoRequestPolicy::Scope do
-  let(:scope) { DemoRequest.all }
-
-  it 'returns no records for a non-administrator' do
-    expect(described_class.new(create(:user), scope).resolve).to be_empty
-  end
-
-  it 'returns the complete scope for an administrator' do
-    admin = create(:user)
-    role = create(:system_role, :system, code: 'administrator', status: 'active')
-    admin.system_roles << role
-
-    expect(described_class.new(admin, scope).resolve).to equal(scope)
-  end
-
-  it 'returns no records when the user is nil' do
-    expect(described_class.new(nil, scope).resolve).to be_empty
+  it 'denies unauthenticated users and fails closed without a configured organization' do
+    expect(described_class.new(nil, DemoRequest).index?).to be false
+    allow(DemoRequests::Access).to receive(:organization).and_return(nil)
+    expect(described_class.new(user, DemoRequest).index?).to be false
   end
 end

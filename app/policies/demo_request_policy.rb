@@ -2,28 +2,22 @@
 
 class DemoRequestPolicy < ApplicationPolicy
   def index?
-    admin?
+    DemoRequests::Access.allowed?(user)
   end
 
   def show?
-    admin?
+    index?
   end
 
   def update?
-    admin?
+    index?
   end
 
   class Scope < ApplicationPolicy::Scope
     def resolve
-      return scope.none unless user&.admin?
+      return scope.none unless DemoRequests::Access.allowed?(user)
 
       scope
     end
-  end
-
-  private
-
-  def admin?
-    user&.admin?
   end
 end

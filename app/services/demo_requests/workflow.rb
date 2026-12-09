@@ -10,25 +10,35 @@ module DemoRequests
     end
 
     def call
+      record
+      dispatch
+    end
+
+    def record
       record_workflow_activity
       record_commercial_activity
-      Reminders.new(@demo_request, @current_user).reset_if_rescheduled
-      Reminders.new(@demo_request, @current_user).schedule(@previous_status)
-      Reminders.new(@demo_request, @current_user).send_confirmation(@previous_status)
+      reminders.reset_if_rescheduled
+    end
+
+    def dispatch
+      reminders.schedule(@previous_status)
+      reminders.send_confirmation(@previous_status)
       notify_assignee
     end
 
     private
 
-    def record_workflow_activity
-      return if @previous_status == @demo_request.status && @previous_assignee == @demo_request.assigned_to_id
+    def reminders
+      @reminders ||= Reminders.new(@demo_request, @current_user)
+    end
 
-      action = @previous_assignee == @demo_request.assigned_to_id ? 'status_changed' : 'assigned'
-      @demo_request.activities.create!(
-        user: @current_user,
-        action:,
-        details: build_details(action)
-      )
+    def record_workflow_activity
+      record_activity('status_changed') if @previous_status != @demo_request.status
+      record_activity('assigned') if @previous_assignee != @demo_request.assigned_to_id
+    end
+
+    def record_activity(action)
+      @demo_request.activities.create!(user: @current_user, action:, details: build_details(action))
     end
 
     def build_details(action)
@@ -46,6 +56,7 @@ module DemoRequests
 
     def notify_assignee
       return if @demo_request.assigned_to.blank?
+      return if @previous_status == @demo_request.status && @previous_assignee == @demo_request.assigned_to_id
 
       action = @previous_assignee == @demo_request.assigned_to_id ? 'status_changed' : 'assigned'
       DemoRequestMailer.with(

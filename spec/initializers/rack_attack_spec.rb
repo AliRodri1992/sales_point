@@ -55,6 +55,14 @@ RSpec.describe Rack::Attack do
     expect(request('/admin/suppliers', user_id: 10)).to eq(200)
   end
 
+  it 'limits public demo submissions separately from other requests' do
+    5.times { expect(request('/demo_requests', method: :post)).to eq(200) }
+
+    expect(request('/demo_requests', method: :post)).to eq(429)
+    expect(request('/demo_requests/new')).to eq(200)
+    expect(request('/demo_requests', method: :post, address: '203.0.113.9')).to eq(200)
+  end
+
   it 'keeps login attempts limited to five per minute' do
     5.times { expect(request('/users/sign_in', method: :post)).to eq(200) }
 
