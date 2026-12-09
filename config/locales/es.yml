@@ -851,87 +851,6 @@ es:
         branch: Rol de sucursal
         system: Rol del sistema
     users:
-      actions:
-        delete: "Eliminar"
-        edit: "Editar"
-        view: "Ver"
-      cannot_delete_self: "La cuenta en uso no puede eliminarse desde aquí. Utiliza otra cuenta autorizada."
-      confirm:
-        cancel: Cancelar
-      confirm_delete: "¿Estás seguro de que deseas eliminar al usuario %{name}?"
-      created: "El usuario se registró y ya aparece en la lista. Revisa sus roles y permisos antes de que comience a utilizar el sistema."
-      destroyed: Usuario eliminado correctamente.
-      form:
-        buttons:
-          back: "Volver"
-          create: Crear usuario
-          update: "Guardar cambios"
-        edit_title: "Editar usuario"
-        fields:
-          email: Correo electrónico
-          language: Idioma
-          language_placeholder: Selecciona un idioma
-          password: Contraseña
-          password_confirmation: Confirmar contraseña
-          status: Estado
-          status_placeholder: Selecciona un estado
-          system_roles: "Roles"
-          theme: Tema
-          user_type: Tipo de usuario
-          user_type_placeholder: "Selecciona un tipo"
-          username: Nombre de usuario
-        new_title: Nuevo usuario
-        password_hint: "Déjalo en blanco para mantener la contraseña actual."
-        subtitle: "Completa la información del usuario."
-      index:
-        columns:
-          actions: Acciones
-          created_at: Creado
-          email: "Correo"
-          roles: Roles
-          status: Estado
-          user_type: "Tipo"
-          username: Usuario
-        empty:
-          subtitle: "Aún no hay usuarios registrados."
-          title: "Sin usuarios"
-        filters:
-          all_roles: Todos los roles
-          all_statuses: Todos los estados
-          all_types: Todos los tipos
-          apply: "Filtrar"
-          reset: "Limpiar"
-          search_placeholder: "Buscar por correo o nombre de usuario..."
-        new: Nuevo usuario
-        no_data: "—"
-        no_roles: Sin roles
-        page_title: "Usuarios"
-        pagination:
-          navigation: "Navegación de usuarios"
-          next: Siguiente
-          per_page_label: Mostrar
-          prev: Anterior
-        subtitle: "Administra los usuarios del sistema."
-        title: Usuarios
-      show:
-        access_title: "Acceso y seguridad"
-        email: Correo electrónico
-        identity_title: "Información de la cuenta"
-        language: Idioma
-        last_sign_in_at: Último acceso
-        never: Nunca
-        no_roles: Sin roles asignados
-        roles: Roles
-        sign_in_count: Inicios de sesión
-        status: Estado
-        theme: Tema
-        user_type: Tipo de usuario
-        username: Nombre de usuario
-      statuses:
-        active: Activo
-        blocked: Bloqueado
-        deleted: Eliminado
-        suspended: Suspendido
       themes:
         theme-candy-pink: Rosa dulce
         theme-commercial-orange: Naranja comercial
@@ -953,11 +872,6 @@ es:
         theme-supermarket-red: Rojo supermercado
         theme-tech-purple: Púrpura tecnológico
         theme-wheat-yellow: Amarillo trigo
-      updated: "Los datos del usuario se guardaron. Revisa su información y los accesos asignados para confirmar los cambios."
-      user_types:
-        customer: Cliente
-        employee: Empleado
-        supplier: Proveedor
   app:
     description: 'Delta POS: sistema de punto de venta inteligente para ventas, inventario
       y operación comercial.'

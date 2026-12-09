@@ -41,6 +41,18 @@ RSpec.describe 'Locale coverage', type: :model do
     end
   end
 
+  it 'keeps user catalog definitions separate from the shared theme translations' do
+    LOCALES.each do |locale|
+      base = YAML.safe_load_file(Rails.root.join('config', 'locales', "#{locale}.yml"), aliases: true)
+      catalog = YAML.safe_load_file(Rails.root.join('config', 'locales', "users.#{locale}.yml"), aliases: true)
+      base_users = base.fetch(locale).fetch('admin').fetch('users')
+      catalog_users = catalog.fetch(locale).fetch('admin').fetch('users')
+      expect(flatten_keys(base_users) & flatten_keys(catalog_users)).to be_empty
+      expect(base_users.fetch('themes')).to be_present
+      expect(catalog_users).to include('actions', 'confirm', 'created', 'updated', 'form', 'index', 'show', 'statuses')
+    end
+  end
+
   it 'does not contain the retired NEXO POS branding in locale files' do
     LOCALES.each do |locale|
       path = Rails.root.join('config', 'locales', "#{locale}.yml")

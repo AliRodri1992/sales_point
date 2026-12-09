@@ -846,87 +846,6 @@ en:
         branch: Branch role
         system: System role
     users:
-      actions:
-        delete: "Delete"
-        edit: "Edit"
-        view: "View"
-      cannot_delete_self: "The account in use cannot be deleted here. Use another authorized account."
-      confirm:
-        cancel: Cancel
-      confirm_delete: "Are you sure you want to delete the user %{name}?"
-      created: "The user was registered and is now listed. Review their roles and permissions before they start using the system."
-      destroyed: User deleted successfully.
-      form:
-        buttons:
-          back: "Back"
-          create: Create user
-          update: "Save changes"
-        edit_title: "Edit user"
-        fields:
-          email: "Email address"
-          language: Language
-          language_placeholder: Select a language
-          password: Password
-          password_confirmation: Confirm password
-          status: Status
-          status_placeholder: Select a status
-          system_roles: "Roles"
-          theme: Theme
-          user_type: User type
-          user_type_placeholder: "Select a type"
-          username: Username
-        new_title: New user
-        password_hint: "Leave blank to keep the current password."
-        subtitle: "Fill in the user information."
-      index:
-        columns:
-          actions: Actions
-          created_at: Created
-          email: Email
-          roles: Roles
-          status: Status
-          user_type: "Type"
-          username: Username
-        empty:
-          subtitle: "There are no users registered yet."
-          title: No users
-        filters:
-          all_roles: All roles
-          all_statuses: All statuses
-          all_types: All types
-          apply: "Filter"
-          reset: "Clear"
-          search_placeholder: Search by email or username...
-        new: New user
-        no_data: "—"
-        no_roles: No roles
-        page_title: "Users"
-        pagination:
-          navigation: "Users navigation"
-          next: Next
-          per_page_label: Show
-          prev: Previous
-        subtitle: "Manage the users of the system."
-        title: Users
-      show:
-        access_title: "Access and security"
-        email: "Email address"
-        identity_title: "Account information"
-        language: Language
-        last_sign_in_at: "Last sign in"
-        never: Never
-        no_roles: No roles assigned
-        roles: Roles
-        sign_in_count: Sign-ins
-        status: Status
-        theme: Theme
-        user_type: User type
-        username: Username
-      statuses:
-        active: Active
-        blocked: Blocked
-        deleted: Deleted
-        suspended: Suspended
       themes:
         theme-candy-pink: Candy pink
         theme-commercial-orange: Commercial orange
@@ -948,11 +867,6 @@ en:
         theme-supermarket-red: Supermarket red
         theme-tech-purple: Tech purple
         theme-wheat-yellow: Wheat yellow
-      updated: "The user details were saved. Review the account and assigned access to confirm the changes."
-      user_types:
-        customer: Customer
-        employee: Employee
-        supplier: Supplier
   app:
     description: 'Delta POS: intelligent point of sale system for sales, inventory
       and business operations.'

@@ -842,87 +842,6 @@ ko:
         branch: 지점 역할
         system: 시스템 역할
     users:
-      actions:
-        delete: "삭제"
-        edit: "편집"
-        view: "보기"
-      cannot_delete_self: "현재 사용 중인 계정은 여기에서 삭제할 수 없습니다. 권한이 있는 다른 계정을 사용하세요."
-      confirm:
-        cancel: 취소
-      confirm_delete: "%{name} 사용자를 삭제하시겠습니까?"
-      created: "사용자가 등록되어 목록에 표시됩니다. 시스템 사용을 시작하기 전에 역할과 권한을 확인하세요."
-      destroyed: 사용자가 성공적으로 삭제되었습니다.
-      form:
-        buttons:
-          back: "돌아가기"
-          create: 사용자 생성
-          update: "변경 사항 저장"
-        edit_title: "사용자 편집"
-        fields:
-          email: "이메일 주소"
-          language: 언어
-          language_placeholder: 언어를 선택하세요
-          password: 비밀번호
-          password_confirmation: 비밀번호 확인
-          status: 상태
-          status_placeholder: 상태를 선택하세요
-          system_roles: "역할"
-          theme: 테마
-          user_type: 사용자 유형
-          user_type_placeholder: "유형을 선택하세요"
-          username: "사용자명"
-        new_title: 새 사용자
-        password_hint: 현재 비밀번호를 유지하려면 비워 두세요.
-        subtitle: "사용자 정보를 입력하세요."
-      index:
-        columns:
-          actions: 작업
-          created_at: 생성일
-          email: 이메일
-          roles: 역할
-          status: 상태
-          user_type: "유형"
-          username: "사용자명"
-        empty:
-          subtitle: "아직 등록된 사용자가 없습니다."
-          title: "사용자 없음"
-        filters:
-          all_roles: 모든 역할
-          all_statuses: 모든 상태
-          all_types: 모든 유형
-          apply: "필터"
-          reset: "지우기"
-          search_placeholder: "이메일 또는 사용자명으로 검색..."
-        new: 새 사용자
-        no_data: "—"
-        no_roles: 역할 없음
-        page_title: "사용자"
-        pagination:
-          navigation: "사용자 탐색"
-          next: 다음
-          per_page_label: 표시
-          prev: 이전
-        subtitle: "시스템 사용자를 관리합니다."
-        title: 사용자
-      show:
-        access_title: "접근 및 보안"
-        email: "이메일 주소"
-        identity_title: "계정 정보"
-        language: 언어
-        last_sign_in_at: 마지막 로그인
-        never: 없음
-        no_roles: 할당된 역할 없음
-        roles: 역할
-        sign_in_count: 로그인 횟수
-        status: 상태
-        theme: 테마
-        user_type: 사용자 유형
-        username: "사용자명"
-      statuses:
-        active: 활성
-        blocked: 차단됨
-        deleted: 삭제됨
-        suspended: 일시 중지
       themes:
         theme-candy-pink: 캔디 핑크
         theme-commercial-orange: 커머셜 오렌지
@@ -944,11 +863,6 @@ ko:
         theme-supermarket-red: 슈퍼마켓 레드
         theme-tech-purple: 테크 퍼플
         theme-wheat-yellow: 위트 옐로
-      updated: "사용자 정보가 저장되었습니다. 계정과 부여된 접근 권한을 확인하세요."
-      user_types:
-        customer: 고객
-        employee: 직원
-        supplier: 공급업체
   app:
     description: '델타 포스: 판매, 재고 및 비즈니스 운영을 위한 지능형 포인트 오브 세일스 시스템입니다.'
     name: 델타
