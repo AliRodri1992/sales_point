@@ -36,3 +36,17 @@ Base auditada: `b85cb3d3f1b8b180771c8eb892d89c3f1cccc355` (feature/fixes). Halla
 | Expedientes secundarios | Parcial | Pendiente | Pendiente | Pendiente |
 
 No se deshabilitan pruebas ni se modifican permisos, contabilidad o FEFO operativo. La UI de filtros avanzados y paginación conserva alcance autorizado y preferencias de usuario.
+
+## Correcciones de CI (base 8aa837a, run 48230504332)
+- [x] Refactor de CatalogDesignHelper; registro de títulos extraído.
+- [x] Refactor de IncidentsController (longitud y complejidad).
+- [x] Separar búsqueda literal de AccountPayablesController.
+- [x] Usar rango de fecha Rails en lotes.
+- [x] Corregir URL de limpiar filtros financieros; validación de preferencias y prueba de regresión.
+- [x] Actualizar dos pruebas de Productos al contador compartido y comprobar cantidades.
+- [x] Actualizar prueba de Plantillas de correo al contador compartido.
+- [ ] Confirmar RSpec completo y cobertura en el nuevo SHA.
+- [ ] Contrastar los siete fallos históricos con el resultado completo del nuevo SHA.
+- [ ] Confirmar todos los flujos de CI aprobados en el SHA de aceptación.
+
+Los siete primeros puntos marcan implementación, no verificación. RuboCop del SHA base: 5 infracciones. Brakeman: 1 advertencia. Suites focalizadas: Productos 243/2 fallos, Plantillas 315/1 fallo. Categorías: únicamente fallo de RuboCop; modelos y navegador aprobados.

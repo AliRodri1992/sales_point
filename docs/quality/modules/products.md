@@ -481,3 +481,9 @@ El escaneo resuelve primero códigos locales, incluidos códigos secundarios vin
 | Interfaz e idiomas | JavaScript compilado con esbuild, plantillas ERB compiladas y auditoría I18n aprobada en es/en/ko. El formulario conserva la captura y anuncia los resultados en una región de estado. |
 | Análisis | RuboCop focalizado sin infracciones, Brakeman sin advertencias y registro de propiedad de rutas validado. |
 | Integración | Las pruebas de solicitudes, concurrencia y navegador se ejecutan en CI de Productos. |
+
+### Seguimiento CI — 2026-12-08
+
+Base: `8aa837a35c69be8dcdc1d24058ed00b2f86d7798`, ejecución 48230504332. Corrección IMPLEMENTADA, pendiente de validar en el nuevo SHA. No se desactivan analizadores ni pruebas.
+
+Se actualizan las dos regresiones del contador compartido para comprobar filas reales por página y el total de la organización, incluido el segundo bloque paginado. Products CI reportó 243 ejemplos y dos fallos por el texto anterior.

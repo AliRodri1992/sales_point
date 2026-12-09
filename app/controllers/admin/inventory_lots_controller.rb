@@ -54,7 +54,7 @@ module Admin
     def filter_lot_status(scope)
       status = params[:status]
       return scope unless InventoryLot.statuses.key?(status)
-      return scope.where(status: 'expired').or(scope.where('expires_on < ?', Date.current)) if status == 'expired'
+      return scope.where(status: 'expired').or(scope.where(expires_on: ...Date.current)) if status == 'expired'
 
       scope.where(status:).where('expires_on IS NULL OR expires_on >= ?', Date.current)
     end

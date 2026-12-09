@@ -64,3 +64,9 @@ Base `f1142e2ec4efa0653d06a3b38f0d5a86d35dfd1f`, rama `feature/fixes`. Se reutil
 ### Estándar transversal de carga y asistencia — 2026-12-07
 
 **IMPLEMENTADO EN CÓDIGO, NO CERRADO.** Aplicar el [estándar de calidad](../module-quality-standard.md) y la [guía de carga](../../skeleton-loading.md). El directorio utiliza una región de carga localizada para las consultas de lectura; conservar estados vacíos, historial, permisos y acciones de página completa. Cargador global para operaciones administrativas aplicables; ayuda contextual es/en/ko. Regresiones añadidas. Base de implementación y correcciones: `e88f45861d87b666262ffe988124fa423e7b3af0`. La ejecución previa de CI mostró infracciones RuboCop, advertencias Brakeman y regresiones de navegador; se publicaron correcciones, pendientes de confirmación en el nuevo SHA. No se certifica cobertura exhaustiva, ni auditoría visual móvil/escritorio, ni cierre de hallazgos.
+
+### Seguimiento CI — 2026-12-08
+
+Base: `8aa837a35c69be8dcdc1d24058ed00b2f86d7798`, ejecución 48230504332. Corrección IMPLEMENTADA, pendiente de validar en el nuevo SHA. No se desactivan analizadores ni pruebas.
+
+Separación de la búsqueda literal de `scoped_payables`; se conserva el alcance autorizado y las reglas de saldos. En facturas/pagos/notas de crédito se genera la ruta de limpieza mediante helpers Rails con preferencias validadas de orden, dirección y tamaño de página. Brakeman reportó un LinkToHref de confianza alta en el SHA base. Regresión de URL válida e inválida añadida.

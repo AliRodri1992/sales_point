@@ -159,19 +159,25 @@ RSpec.describe 'Admin::Products', type: :request do
       create_list(:product, 15, organization:)
     end
 
-    it 'returns a paginated list with at least 10 items per page' do
-      get admin_products_path
+    it 'returns ten products per page with the shared results counter' do
+      get admin_products_path(per_page: 10)
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include(I18n.t('admin.products.index.total_count',
-                                              count: Product.not_deleted.count))
+      directory = Nokogiri::HTML(response.body).at_css('.products-directory')
+      expect(directory.css('tbody tr').size).to eq(10)
+      total = organization.products.not_deleted.count
+      expect(directory.text).to include(I18n.t('admin.catalog_directory.showing_total', shown: 10, total:))
     end
 
     it 'shows the total count of products (not just page count)' do
-      get admin_products_path
+      get admin_products_path(per_page: 5, page: 2)
 
-      total = Product.not_deleted.count
-      expect(response.body).to include(I18n.t('admin.products.index.total_count', count: total))
+      expect(response).to have_http_status(:ok)
+      directory = Nokogiri::HTML(response.body).at_css('.products-directory')
+      total = organization.products.not_deleted.count
+      expect(directory.css('tbody tr').size).to eq(5)
+      expect(directory.at_css('.promotion-directory-count').text.strip).to eq(total.to_s)
+      expect(directory.text).to include(I18n.t('admin.catalog_directory.showing_total', shown: 5, total:))
     end
 
     it 'respects the per_page query param' do

@@ -8,7 +8,9 @@
     <% end %>
   </div>
 <%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'supplier_payments_list', variant: :table, catalog: true, directory_path: admin_supplier_payments_path, frame_class: 'block min-w-0 space-y-5' } do %>
-  <%= render 'admin/financials/filters', path: admin_supplier_payments_path, statuses: SupplierPayment.statuses.keys if catalog_filters_visible? %>
+  <%= render 'admin/financials/filters', path: admin_supplier_payments_path,
+             clear_path: admin_supplier_payments_path(@financial_directory_preferences),
+             statuses: SupplierPayment.statuses.keys if catalog_filters_visible? %>
   <section class="catalog-list-directory rounded-xl border border-slate-200 bg-white shadow-sm" aria-labelledby="supplier_payments-directory-title">
     <% sort_options = @financial_sort_columns.map { |column| [t(column == 'created_at' ? 'admin.directory_homologation.created' : "admin.accounts_payable.#{column}"), column] } %>
     <%= render 'admin/shared/directory_titlebar', title: t('admin.directory_homologation.payments'),
@@ -32,7 +34,7 @@
   <% else %>
     <%= render 'admin/shared/catalog_directory_empty', icon: :account_payables,
                 empty_title: t('admin.directory_homologation.empty_finance'), state: catalog_directory_state(total_count: @total_records),
-                clear_path: admin_supplier_payments_path(request.query_parameters.slice('sort', 'direction', 'per_page')),
+                clear_path: admin_supplier_payments_path(@financial_directory_preferences),
                 clear_data: { turbo_frame: 'supplier_payments_list' } %>
   <% end %>
    <%= render 'admin/financials/pagination' if catalog_results_visible?(@total_records) %>

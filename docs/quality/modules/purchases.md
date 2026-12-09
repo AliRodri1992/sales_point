@@ -95,3 +95,9 @@ La base de código inspeccionada se identifica en el contrato. Las adecuaciones 
 ## Turbo Frames, skeletons y Deltín — 2026-12-07
 
 **IMPLEMENTADO EN CÓDIGO, PENDIENTE DE VERIFICACIÓN.** Los cinco directorios actualizan filtros, KPI, ordenamiento, paginación y tamaño de página en un único Turbo Frame por módulo. Se mantiene el historial, los resultados existentes durante la carga y la recuperación por error. Los selectores de origen de cotizaciones, órdenes, recepciones y devoluciones utilizan frames con skeleton de formulario solo durante solicitudes GET reales. Las altas, ediciones y transiciones mantienen navegación completa y cargador Deltín por alcance; no se añade skeleton a guardados. Los helpers contextuales siguen utilizando el SVG oficial. Regresiones de estructura, navegación, aislamiento de cargadores y browser añadidas; ejecución de CI y auditoría real móvil/escritorio pendientes. Sin cambios de esquema ni reglas transaccionales.
+
+### Seguimiento CI — 2026-12-08
+
+Base: `8aa837a35c69be8dcdc1d24058ed00b2f86d7798`, ejecución 48230504332. Corrección IMPLEMENTADA, pendiente de validar en el nuevo SHA. No se desactivan analizadores ni pruebas.
+
+Se utiliza el rango de fecha exclusivo `expires_on: ...Date.current` que solicitó Rails/WhereRange en trazabilidad de lotes; conserva el criterio de caducidad y FEFO.

@@ -36,6 +36,17 @@ RSpec.describe 'Supplier financial listing filters', type: :request do
     expect(page.at_css('summary.delta-advanced-filter-trigger')).to be_present
     expect(page.at_css('.promotion-directory-title .promotion-help')).to be_present
 
+    get admin_supplier_invoices_path, params: {
+      q: 'SEARCH-483', sort: 'folio', direction: 'asc', per_page: 5, page: 2
+    }
+    clear_link = page.at_css('a.promotion-filter-clear')
+    expect(clear_link['href']).to eq(admin_supplier_invoices_path(sort: 'folio', direction: 'asc', per_page: 5))
+
+    get admin_supplier_invoices_path, params: {
+      q: 'SEARCH-483', sort: 'javascript:alert(1)', direction: 'invalid', per_page: 'invalid'
+    }
+    expect(page.at_css('a.promotion-filter-clear')['href']).to eq(admin_supplier_invoices_path)
+
     get admin_supplier_invoices_path, params: { q: 'SEARCH-483', status: 'posted' }
     expect(page.css('[data-financial-table="invoices"] tbody tr')).to be_empty
     expect(page.at_css('[data-financial-pagination]')).to be_nil

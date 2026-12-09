@@ -46,6 +46,10 @@ module Admin
       @payable_suppliers = current_organization.suppliers.not_deleted.where(id: scope.select(:supplier_id))
                                                .order(:name).pluck(:name, :id)
       scope = scope.where(supplier_id: @supplier.id) if @supplier
+      search_payables(scope)
+    end
+
+    def search_payables(scope)
       query = params[:q].to_s.strip.first(100)
       return scope if query.blank?
 
@@ -61,5 +65,7 @@ module Admin
                  .includes(supplier_credit_allocations: :supplier_credit_note).find(params[:id])
       authorize @payable
     end
+
+    private :search_payables
   end
 end

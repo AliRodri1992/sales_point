@@ -1239,7 +1239,7 @@ RSpec.describe 'Admin email templates', type: :request do
     expect(doc.css('tbody tr').size).to eq(5)
     expect(doc.at_css('select#email_templates_per_page')['data-table-page-size-key-value']).to eq('email_templates')
     expect(doc.css('nav[aria-label] [aria-current="page"]').map(&:text)).to include('2')
-    expect(doc.text).to include(I18n.t('admin.email_templates.showing', shown: 5, total: 12))
+    expect(doc.text).to include(I18n.t('admin.catalog_directory.showing_total', shown: 5, total: 12))
     expect(doc.text).to include(I18n.t('admin.catalog_directory.page', page: 2, total: 3))
     expect(doc.at_css('turbo-frame#email_templates_list')).to be_present
   end

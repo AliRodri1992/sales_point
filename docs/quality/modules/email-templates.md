@@ -276,3 +276,9 @@
 ### Homologación del encabezado y botón de filtros — 2026-12-07
 
 Base `1cde1cf3cfcc44b67103532d2ba144606d78f55a`, rama `feature/fixes`. Se reutilizan la clave `admin.catalog_directory.search_filters_title` (es/en/ko), el parcial compartido `admin/shared/advanced_filter_trigger` y las reglas visuales de Productos. Se mantienen condiciones de apertura, contadores, identificadores ARIA, título de Deltín, campos, consultas GET/Turbo, permisos y lógica existente. Sucursales conserva el identificador del contador incluso oculto y evita sobrescrituras CSS del botón; Impuestos admite título explícito en la ayuda sin afectar las otras secciones. Se amplían regresiones existentes del módulo. Inspección estructural realizada; RSpec, RuboCop, CI y aceptación visual pendientes. Estado: IMPLEMENTADO, NO CERRADO.
+
+### Seguimiento CI — 2026-12-08
+
+Base: `8aa837a35c69be8dcdc1d24058ed00b2f86d7798`, ejecución 48230504332. Corrección IMPLEMENTADA, pendiente de validar en el nuevo SHA. No se desactivan analizadores ni pruebas.
+
+Se mantiene la verificación de cinco filas, página dos de tres y total doce, usando `admin.catalog_directory.showing_total`. Email Templates CI reportó 315 ejemplos y un fallo por el texto anterior.

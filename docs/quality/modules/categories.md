@@ -720,3 +720,9 @@ Base `8fe15b3ba0952640d8902670a2a6b9040c9daa21`, rama `feature/fixes`. Se compar
 ### Encabezado de filtros de búsqueda — 2026-12-07
 
 Base `bd43f1e2f41a084a72870934792fb5b19ddb6597`, rama `feature/fixes`. Se homologa únicamente el título de la sección de filtros y el título de su ayuda contextual mediante `admin.catalog_directory.search_filters_title`, con traducciones es/en/ko. Se conserva el nombre de los campos, las etiquetas accesibles vinculadas al encabezado, los filtros y la disposición existente. Se mantienen las claves anteriores para los demás consumidores. Regresión de navegador en `spec/features/catalog_presentation_browser_spec.rb`; inspección estática realizada, ejecución de pruebas y CI pendientes. Estado: IMPLEMENTADO, NO CERRADO.
+
+### Seguimiento CI — 2026-12-08
+
+Base: `8aa837a35c69be8dcdc1d24058ed00b2f86d7798`, ejecución 48230504332. Corrección IMPLEMENTADA, pendiente de validar en el nuevo SHA. No se desactivan analizadores ni pruebas.
+
+Separación del registro de títulos en `CatalogPageTitleHelper`, incluido por `CatalogDesignHelper`; conserva todas las claves y elimina el exceso de longitud que reportó Categories CI. Las pruebas de modelos y navegador del SHA base aprobaron.

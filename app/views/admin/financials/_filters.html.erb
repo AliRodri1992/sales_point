@@ -6,7 +6,7 @@
     <h2 id="financial-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
     <%= render 'admin/shared/deltin_section_help', section: 'financial_filters', title: t('admin.catalog_directory.search_filters_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'financial-filters' %>
   </div>
-  <% request.query_parameters.slice('sort', 'direction', 'per_page').each do |key, value| %>
+  <% @financial_directory_preferences.each do |key, value| %>
     <%= hidden_field_tag key, value, id: nil %>
   <% end %>
   <div class="promotion-filter-grid">
@@ -45,7 +45,7 @@
   </div>
   <% if @filter_query.present? || @filter_status != 'all' || advanced_count.positive? %>
     <div class="promotion-filter-chips">
-      <%= link_to t('admin.catalog_directory.clear_filters'), "#{path}?#{request.query_parameters.slice('sort', 'direction', 'per_page').to_query}".delete_suffix('?'), class: 'promotion-filter-clear', data: { turbo_frame: frame_id } %>
+      <%= link_to t('admin.catalog_directory.clear_filters'), clear_path, class: 'promotion-filter-clear', data: { turbo_frame: frame_id } %>
     </div>
   <% end %>
 <% end %>
