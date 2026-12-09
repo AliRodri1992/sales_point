@@ -4,15 +4,29 @@ require 'rails_helper'
 
 RSpec.describe 'Catalog headings and browser titles', type: :request do
   let(:organization) { create(:organization) }
-  let(:administrator) { create(:user, :english, system_roles: [create(:system_role, :system, code: 'administrator')]) }
+  let(:language) { create(:language, :english) }
+  let(:administrator) { create(:user, language:) }
+  let(:category) { create(:category, organization:) }
+  let(:product) { create(:product, organization:) }
+  let(:unit_of_measure) { create(:unit_of_measure, organization:) }
   let(:records) do
-    { categories: create(:category, organization:), languages: administrator.language,
-      products: create(:product, organization:), units_of_measure: create(:unit_of_measure, organization:) }
+    { categories: category, languages: language, products: product, units_of_measure: unit_of_measure }
   end
 
   before do
-    create(:organization_membership, organization:, user: administrator)
+    create(:organization_membership, organization:, user: administrator, account_status: :active)
+    role = create(:system_role, :system, code: 'administrator')
+    create(:user_role, user: administrator, organization:, system_role: role)
     sign_in administrator
+  end
+
+  def catalog_path(record, action)
+    case action
+    when :index then polymorphic_path([:admin, record.class])
+    when :new then new_polymorphic_path([:admin, record.class])
+    when :edit then edit_polymorphic_path([:admin, record])
+    when :show then polymorphic_path([:admin, record])
+    end
   end
 
   {
@@ -20,26 +34,35 @@ RSpec.describe 'Catalog headings and browser titles', type: :request do
     'en' => ['Catalogs', 'Categories', 'Languages', 'Products', 'Units of measure'],
     'ko' => ['카탈로그', '카테고리', '언어', '상품', '측정 단위']
   }.each do |locale, labels|
-    it "keeps the #{locale} module title on index, new, edit and show with a common heading" do
-      language = Language.find_by(code: locale) || create(:language, code: locale, name: locale, flag_iso: locale)
-      administrator.update!(language:)
+    context "with the #{locale} locale" do
+      let(:language) do
+        Language.selectable.find_by(code: locale) ||
+          create(:language, code: locale, name: locale, flag_iso: locale, status: :active)
+      end
 
-      records.values.each_with_index do |record, index|
-        paths = [polymorphic_path([:admin, record.class]), new_polymorphic_path([:admin, record.class]),
-                 edit_polymorphic_path([:admin, record]), polymorphic_path([:admin, record])]
-        paths.each_with_index do |path, action|
-          get path
-          expect(response).to have_http_status(:ok)
-          document = Nokogiri::HTML(response.body)
-          expect(document.at_css('head title').text).to eq("Delta POS | #{labels[index + 1]}")
-          next unless action.zero?
+      %i[category language product unit_of_measure].each_with_index do |record_name, index|
+        %i[index new edit show].each do |action|
+          it "keeps the #{locale} #{record_name} module title on #{action}" do
+            path = catalog_path(public_send(record_name), action)
+            get path
 
-          expect(document.at_css('.catalog-module-heading .catalog-eyebrow').text.strip).to eq(labels.first)
-          expect(document.at_css('.catalog-module-title').text.strip).to eq(labels[index + 1])
-          breadcrumb = document.css('nav[aria-label]').find do |nav|
-            nav['aria-label'] == I18n.t('admin.breadcrumbs.label', locale:, raise: true)
+            expect(response).to have_http_status(:ok),
+                                "GET #{path} (#{locale}): expected 200, got #{response.status}; " \
+                                "Location: #{response.location.inspect}"
+            document = Nokogiri::HTML(response.body)
+            expect(document.at_css('html')['lang']).to eq(locale)
+            expect(document.at_css('head title').text).to eq("Delta POS | #{labels[index + 1]}")
+
+            if action == :index
+              expect(document.at_css('.catalog-module-heading .catalog-eyebrow').text.strip).to eq(labels.first)
+              expect(document.at_css('.catalog-module-title').text.strip).to eq(labels[index + 1])
+              breadcrumb = document.css('nav[aria-label]').find do |nav|
+                nav['aria-label'] == I18n.t('admin.breadcrumbs.label', locale:, raise: true)
+              end
+              expect(breadcrumb).to be_present
+              expect(breadcrumb.text).to include(labels[index + 1])
+            end
           end
-          expect(breadcrumb.text).to include(labels[index + 1])
         end
       end
     end

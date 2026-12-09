@@ -50,3 +50,11 @@ No se deshabilitan pruebas ni se modifican permisos, contabilidad o FEFO operati
 - [ ] Confirmar todos los flujos de CI aprobados en el SHA de aceptación.
 
 Los siete primeros puntos marcan implementación, no verificación. RuboCop del SHA base: 5 infracciones. Brakeman: 1 advertencia. Suites focalizadas: Productos 243/2 fallos, Plantillas 315/1 fallo. Categorías: únicamente fallo de RuboCop; modelos y navegador aprobados.
+
+### Seguimiento de Categorías CI — run 48232553481
+
+- [x] Corregir preparación y granularidad de `catalog_presentation_spec.rb` sin relajar HTTP 200 ni títulos en es/en/ko.
+- [ ] Confirmar ejecución de las 48 combinaciones y el CI de Categorías en el nuevo SHA; causa raíz de HTTP 302 pendiente de confirmación.
+- [x] RuboCop general (1292 archivos, 0 infracciones) y Brakeman (0 advertencias) en fad4d9b.
+- [x] Productos (243 y 19 ejemplos, 0 fallos) y Plantillas (315 ejemplos, 0 fallos) en fad4d9b.
+- [ ] RSpec general y SimpleCov del SHA de aceptación, incluyendo los siete fallos históricos.

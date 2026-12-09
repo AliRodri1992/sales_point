@@ -726,3 +726,9 @@ Base `bd43f1e2f41a084a72870934792fb5b19ddb6597`, rama `feature/fixes`. Se homolo
 Base: `8aa837a35c69be8dcdc1d24058ed00b2f86d7798`, ejecución 48230504332. Corrección IMPLEMENTADA, pendiente de validar en el nuevo SHA. No se desactivan analizadores ni pruebas.
 
 Separación del registro de títulos en `CatalogPageTitleHelper`, incluido por `CatalogDesignHelper`; conserva todas las claves y elimina el exceso de longitud que reportó Categories CI. Las pruebas de modelos y navegador del SHA base aprobaron.
+
+### Seguimiento de la regresión de títulos (2026-12-08)
+
+Ejecución 48232553481, SHA `fad4d9b9a3a684b89d7d8aadd8ee8f32fb0d5d61`: 204 ejemplos, 1 fallo en `catalog_presentation_spec.rb[1:2]` (HTTP 302 en vez de 200). El mismo contrato falló previamente en español (run 47894667916). No se identificó ruta/destino en los logs; la causa raíz de la redirección no está demostrada. RuboCop aprobado.
+
+IMPLEMENTADO, pendiente de verificación: preparar idioma activo, membresía activa y asignación administrativa explícitamente organizacional antes de autenticar; aislar las 48 combinaciones idioma/catálogo/acción en ejemplos independientes con diagnóstico de ruta y Location. Se conserva la obligación de HTTP 200, títulos, encabezados y breadcrumbs; se añade comprobación del idioma HTML. No se cambian permisos, código de autenticación ni controles del CI. Se conserva la prueba de navegación Turbo entre módulos. Si se reproduce, investigar el destino de la redirección; no seguirla ni volver a autenticar para ocultar el fallo.
