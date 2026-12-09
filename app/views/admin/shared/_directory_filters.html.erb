@@ -1,0 +1,56 @@
+<% filter_keys = advanced_fields.map { |field| field.fetch(:key).to_s } %>
+<% advanced_count = filter_keys.count { |key| params[key].present? } %>
+<%= form_with url: url, method: :get, class: 'catalog-card promotion-directory-filters', role: 'search',
+              data: { turbo_frame: frame_id }, aria: { labelledby: "#{dom_prefix}-filters-title" } do %>
+  <div class="promotion-filter-heading">
+    <h2 id="<%= dom_prefix %>-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+    <%= render 'admin/shared/deltin_section_help', section: help_section, title: t('admin.catalog_directory.search_filters_title'),
+               translation_scope: 'admin.contextual_loading_help', dom_prefix: "#{dom_prefix}-filters" %>
+  </div>
+  <% request.query_parameters.slice('sort', 'direction', 'per_page', *local_assigns.fetch(:preserve, [])).each do |key, value| %>
+    <%= hidden_field_tag key, value, id: nil %>
+  <% end %>
+  <div class="promotion-filter-grid">
+    <div class="catalog-field promotion-filter-search">
+      <%= label_tag "#{dom_prefix}-search", t('admin.catalog_design.search') %>
+      <div class="promotion-search-wrap">
+        <%= promotion_icon('search', class: 'size-4') %>
+        <%= search_field_tag :search, params[:search], id: "#{dom_prefix}-search", placeholder: placeholder, maxlength: 100 %>
+      </div>
+    </div>
+    <div class="catalog-field promotion-filter-status">
+      <%= label_tag "#{dom_prefix}-status", t('admin.accounts_payable.status') %>
+      <div data-controller="delta-select">
+        <%= select_tag :status, options_for_select([[t('admin.directory_homologation.all'), '']] + statuses, params[:status]), id: "#{dom_prefix}-status" %>
+      </div>
+    </div>
+    <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: advanced_count.positive? do %>
+      <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="<%= dom_prefix %>-advanced-fields">
+        <%= render 'admin/shared/advanced_filter_trigger', count: advanced_count, legacy_count_class: 'promotion-advanced-count' %>
+      </summary>
+    <% end %>
+    <%= catalog_filter_button name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
+      <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
+    <% end %>
+    <div class="promotion-advanced-fields" id="<%= dom_prefix %>-advanced-fields">
+      <% advanced_fields.each do |field| %>
+        <% key = field.fetch(:key) %>
+        <div class="catalog-field">
+          <%= label_tag "#{dom_prefix}-#{key}", field.fetch(:label) %>
+          <% if field[:date] %>
+            <%= date_field_tag key, params[key], id: "#{dom_prefix}-#{key}" %>
+          <% else %>
+            <div data-controller="delta-select" data-searchable="true">
+              <%= select_tag key, options_for_select([[t('admin.directory_homologation.all'), '']] + field.fetch(:options), params[key]), id: "#{dom_prefix}-#{key}" %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <% if advanced_count.positive? || params[:search].present? || params[:status].present? %>
+    <div class="promotion-filter-chips">
+      <%= link_to t('admin.catalog_directory.clear_filters'), clear_path, class: 'promotion-filter-clear', data: { turbo_frame: frame_id } %>
+    </div>
+  <% end %>
+<% end %>

@@ -1,5 +1,5 @@
 <%= render 'admin/financials/navigation' %>
-<section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+<section class="promotion-directory-workspace rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
   <div class="mb-5 flex flex-wrap justify-between gap-3">
     <div class="flex min-w-0 items-start justify-between gap-2"><h1 class="font-jakarta text-2xl font-bold"><%= t('admin.accounts_payable.payments') %></h1>
 <%= render 'admin/shared/deltin_section_help', section: 'payment_directory', title: t('admin.accounts_payable.payments'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'supplier-payments-index' %></div>
@@ -9,7 +9,14 @@
   </div>
 <%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'supplier_payments_list', variant: :table, catalog: true, directory_path: admin_supplier_payments_path, frame_class: 'block min-w-0 space-y-5' } do %>
   <%= render 'admin/financials/filters', path: admin_supplier_payments_path, statuses: SupplierPayment.statuses.keys if catalog_filters_visible? %>
-  <div class="overflow-x-auto rounded-xl border border-slate-200"><% if @payments.any? %>
+  <section class="catalog-list-directory rounded-xl border border-slate-200 bg-white shadow-sm" aria-labelledby="supplier_payments-directory-title">
+    <% sort_options = @financial_sort_columns.map { |column| [t(column == 'created_at' ? 'admin.directory_homologation.created' : "admin.accounts_payable.#{column}"), column] } %>
+    <%= render 'admin/shared/directory_titlebar', title: t('admin.directory_homologation.payments'),
+               total: @total_records, shown: @payments.size, dom_prefix: 'supplier_payments', help_section: 'payment_directory',
+               sort_options: { url: admin_supplier_payments_path, options: sort_options, default_sort: 'created_at',
+                               dom_prefix: 'supplier_payments', frame_id: 'supplier_payments_list', filter_keys: %w[q status supplier_id currency_id] } %>
+    <% if catalog_results_visible?(@total_records) %>
+      <div class="overflow-x-auto">
   <table data-financial-table="payments" class="w-full min-w-[760px] text-left text-sm">
     <thead class="bg-slate-50"><tr><% %w[reference supplier paid_on amount status].each do |key| %><th class="p-3"><%= t("admin.accounts_payable.#{key}") %></th><% end %><th scope="col" class="delta-table-actions-heading p-3 "><%= t('admin.catalog_design.actions') %></th></tr></thead>
     <tbody><% @payments.each do |payment| %>
@@ -21,13 +28,16 @@
         </tr>
     <% end %></tbody>
   </table>
+      </div>
   <% else %>
-    <%= render 'admin/shared/table_empty_state', icon: :account_payables, message: t('admin.accounts_payable.empty'),
-               state: catalog_directory_state(total_count: @total_records), clear_path: admin_supplier_payments_path %>
+    <%= render 'admin/shared/catalog_directory_empty', icon: :account_payables,
+                empty_title: t('admin.directory_homologation.empty_finance'), state: catalog_directory_state(total_count: @total_records),
+                clear_path: admin_supplier_payments_path(request.query_parameters.slice('sort', 'direction', 'per_page')),
+                clear_data: { turbo_frame: 'supplier_payments_list' } %>
   <% end %>
-</div>
-  
-  <%= render 'admin/financials/pagination' if @payments.any? %><% end %>
+   <%= render 'admin/financials/pagination' if catalog_results_visible?(@total_records) %>
+  </section>
+<% end %>
 
 </section>
 

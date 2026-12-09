@@ -16,6 +16,7 @@ module SidebarHelper
     inventory_overview: 'cube',
     clients: 'users',
     demo_requests: 'calendar-days',
+    incidents: 'document-text',
     employees: 'identification',
     catalogs: 'rectangle-stack',
     commercial: 'briefcase',

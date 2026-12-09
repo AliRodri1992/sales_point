@@ -1,0 +1,36 @@
+# Homologación transversal — Delta POS
+
+Base auditada: `b85cb3d3f1b8b180771c8eb892d89c3f1cccc355` (feature/fixes). Hallazgos HOM-001 a HOM-011, auditoría del 8 de diciembre de 2026.
+
+**Marcado:** [x] = implementación en código para el alcance descrito; no equivale a cierre. Aceptación = pruebas focalizadas + CI + navegador responsive en el mismo SHA.
+
+## Implementación
+- [x] HOM-001: ampliar títulos de pestañas en clientes, proveedores y subdirectorios, inventario, trazabilidad, demo, finanzas e incidencias.
+- [x] HOM-002: filtros avanzados por proveedor/moneda, encabezado/contador/Deltín, ordenación por columnas autorizadas y paginación compartida para facturas, pagos y notas de crédito.
+- [x] HOM-003: conteos autorizado/filtrado y recuperación en cuentas por pagar; búsqueda literal y orden por fecha.
+- [x] HOM-004: directorio de demo con ayuda, contador, limpieza, filtros de resultados y seguimiento, selectores y ordenación; preservar prioridad predeterminada.
+- [x] HOM-005: posición de Deltín en Usuarios y Traducciones y nuevos encabezados de directorio.
+- [x] HOM-006: directorio de incidencias con tabla adaptable, filtros, paginación, ordenación, recuperación, acciones y alcance propio/equipo.
+- [x] HOM-007: lotes con búsqueda literal/serie, filtros de estado y fecha, paginación y orden FEFO predeterminado. Solo consulta.
+- [ ] HOM-008: retirar todas las variantes de estado vacío de todos los módulos existentes (nuevos directorios usan el componente estándar).
+- [ ] HOM-009: completar homologación de encabezados de todas las pantallas.
+- [ ] HOM-010: migrar todos los contadores a la traducción compartida (implementada y utilizada en nuevos directorios).
+- [ ] HOM-011: completar expedientes secundarios de proveedores, contactos, usuarios eliminados e historial.
+- [ ] Revisar exhaustivamente formularios, detalles, validaciones, confirmaciones, KPI, accesibilidad y cargas.
+- [ ] Cierre de siete fallos previos de RSpec: se corrige el fixture de rol protegido en la regresión de desbloqueo usando un rol delegado. Los demás requieren reproducción.
+- [ ] CI del SHA nuevo, pruebas locales, auditoría visual móvil/tablet/escritorio.
+
+## Aceptación por módulo
+| Módulo | Título | Directorio/filtros/orden/paginación/vacío | Formularios y UX | CI y navegador |
+|---|---|---|---|---|
+| Clientes, proveedores, inventario | Implementado | Patrón previo, revisión integral pendiente | Pendiente | Pendiente |
+| Demo | Implementado | Implementado | Pendiente | Pendiente |
+| Cuentas por pagar | Implementado | Implementado | Pendiente | Pendiente |
+| Facturas, pagos, notas de crédito | Implementado | Implementado; responsive visual pendiente | Pendiente | Pendiente |
+| Incidencias | Implementado | Implementado | Pendiente | Pendiente |
+| Lotes | Implementado | Implementado | No hay alta desde este directorio | Pendiente |
+| Usuarios, idiomas/traducciones | Patrón previo | Ajuste de posición de ayuda | Pendiente | Pendiente |
+| Compras, catálogos, comercial, configuración | Patrón previo | Revalidación integral pendiente | Pendiente | Pendiente |
+| Expedientes secundarios | Parcial | Pendiente | Pendiente | Pendiente |
+
+No se deshabilitan pruebas ni se modifican permisos, contabilidad o FEFO operativo. La UI de filtros avanzados y paginación conserva alcance autorizado y preferencias de usuario.

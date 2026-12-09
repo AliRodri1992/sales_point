@@ -1,0 +1,12 @@
+<header class="promotion-directory-titlebar">
+  <div class="min-w-0">
+    <div class="promotion-directory-title">
+      <h2 id="<%= dom_prefix %>-directory-title"><%= title %></h2>
+      <span class="promotion-directory-count"><%= number_with_delimiter(total) %></span>
+      <%= render 'admin/shared/deltin_section_help', section: help_section, title: title,
+                 translation_scope: 'admin.contextual_loading_help', dom_prefix: dom_prefix %>
+    </div>
+    <p aria-live="polite"><%= t('admin.catalog_directory.showing_total', shown: shown, total: total) %></p>
+  </div>
+  <%= render 'admin/shared/directory_sort', **sort_options if catalog_results_visible?(total) && local_assigns[:sort_options].present? %>
+</header>

@@ -1,37 +1,54 @@
-<div class="space-y-5">
-  <%= link_to t('admin.purchases.back'), admin_branch_inventories_path(@branch),
-              class: 'text-sm font-semibold text-emerald-700 hover:underline' %>
-  <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-    <div class="flex min-w-0 items-start justify-between gap-2"><h1 class="font-jakarta text-2xl font-bold"><%= t('admin.purchases.lot_traceability') %></h1>
-<%= render 'admin/shared/deltin_section_help', section: 'inventory_lots', title: t('admin.purchases.lot_traceability'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'inventory-lots' %></div>
-    <p class="mt-2 text-sm text-slate-600"><%= @inventory.product.name %> · <%= @branch.name %></p>
-    <p class="mt-1 text-xs text-slate-500"><%= t('admin.purchases.fefo_description') %></p>
-  </section>
-  <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-    <% if @lots.any? %>
-  <table class="min-w-full divide-y divide-slate-100 text-left text-sm">
-      <thead><tr>
-        <% %w[lot_code expires_on status quantity serial_numbers].each do |key| %>
-          <th class="p-4 font-semibold"><%= t("admin.purchases.#{key}") %></th>
-        <% end %>
-      </tr></thead><tbody>
-        <% @lots.each do |lot| %>
-          <tr class="border-t border-slate-100">
-            <td class="p-4 font-semibold"><%= lot.code %></td>
-            <td class="p-4"><%= lot.expires_on || '—' %></td>
-            <td class="p-4">
-              <%= lot.expires_on && lot.expires_on < Date.current ? t('admin.purchases.statuses.expired') :
-                  t("admin.purchases.lot_statuses.#{lot.status}") %>
-            </td>
-            <td class="p-4"><%= lot.quantity %></td>
-            <td class="p-4 text-slate-500"><%= lot.inventory_serials.map(&:serial_number).join(', ') %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-  <% else %>
-    <%= render 'admin/shared/table_empty_state', icon: :inventory_overview, message: t('admin.purchases.empty') %>
+<% title = t('admin.purchases.lot_traceability') %>
+<% listing_path = admin_branch_inventory_inventory_lots_path(@branch, @inventory) %>
+<% clear_path = admin_branch_inventory_inventory_lots_path(@branch, @inventory, request.query_parameters.slice('sort', 'direction', 'per_page')) %>
+<div class="catalog-workspace promotion-directory-workspace space-y-5">
+  <%= link_to t('admin.purchases.back'), admin_branch_inventories_path(@branch), class: 'catalog-button' %>
+  <header class="catalog-header promotion-directory-heading">
+    <div class="flex items-start gap-3"><span class="catalog-icon"><%= sidebar_empty_state_icon(:inventory_overview, class_name: 'size-6') %></span>
+      <div><h1><%= title %></h1><p><%= @inventory.product.name %> · <%= @branch.name %></p><p><%= t('admin.purchases.fefo_description') %></p></div>
+    </div>
+  </header>
+  <%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'inventory_lots_list', variant: :table, catalog: true, directory_path: listing_path, frame_class: 'block min-w-0 space-y-5' } do %>
+    <%= render 'admin/shared/directory_filters', url: listing_path, dom_prefix: 'inventory-lots', frame_id: 'inventory_lots_list',
+               placeholder: t('admin.directory_homologation.search_lots'), help_section: 'inventory_lots',
+               statuses: InventoryLot.statuses.keys.map { |key| [t(key == 'expired' ? 'admin.purchases.statuses.expired' : "admin.purchases.lot_statuses.#{key}"), key] },
+               advanced_fields: [{ key: :expires_on, label: t('admin.directory_homologation.expiration'), date: true }],
+               clear_path: clear_path if catalog_filters_visible? %>
+    <section class="catalog-list-directory promotion-directory" aria-labelledby="inventory-lots-directory-title">
+      <% sort_options = [[t('admin.directory_homologation.expiration'), 'expires_on'], [t('admin.directory_homologation.lot'), 'code'], [t('admin.directory_homologation.quantity'), 'quantity'], [t('admin.directory_homologation.created'), 'created_at']] %>
+      <%= render 'admin/shared/directory_titlebar', title: t('admin.directory_homologation.lots'), total: @total_count,
+                 shown: @lots.size, dom_prefix: 'inventory-lots', help_section: 'inventory_lots',
+                 sort_options: { url: listing_path, options: sort_options, default_sort: 'expires_on', default_direction: 'asc',
+                                 dom_prefix: 'inventory_lots', frame_id: 'inventory_lots_list', filter_keys: %w[search status expires_on] } %>
+      <% if catalog_results_visible? %>
+        <div class="overflow-x-auto">
+          <table class="catalog-list-table promotion-directory-table w-full">
+            <caption class="sr-only"><%= title %></caption>
+            <thead><tr>
+              <% %w[lot_code expires_on status quantity serial_numbers].each do |key| %>
+                <th scope="col"><%= t("admin.purchases.#{key}") %></th>
+              <% end %>
+            </tr></thead>
+            <tbody>
+              <% @lots.each do |lot| %>
+                <tr class="promotion-directory-row">
+                  <td class="promotion-directory-identity font-semibold"><%= lot.code %></td>
+                  <% { expires_on: (lot.expires_on ? l(lot.expires_on) : '—'),
+                       status: (lot.expires_on && lot.expires_on < Date.current ? t('admin.purchases.statuses.expired') : t("admin.purchases.lot_statuses.#{lot.status}")),
+                       quantity: lot.quantity, serial_numbers: lot.inventory_serials.map(&:serial_number).join(', ') }.each do |key, value| %>
+                    <td class="break-words"><span class="promotion-directory-mobile-label"><%= t("admin.purchases.#{key}") %></span><%= value %></td>
+                  <% end %>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <%= render 'admin/shared/catalog_pagination', key: 'inventory_lots', total_pages: @total_pages, current_page: @current_page, frame: 'inventory_lots_list' %>
+      <% else %>
+        <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :inventory_overview,
+                   empty_title: t('admin.directory_homologation.empty_lots'), clear_path: clear_path,
+                   clear_data: { turbo_frame: 'inventory_lots_list' } %>
+      <% end %>
+    </section>
   <% end %>
-    
-  </div>
 </div>

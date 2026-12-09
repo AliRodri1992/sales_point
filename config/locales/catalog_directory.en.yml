@@ -1,8 +1,9 @@
 en:
   admin:
     catalog_directory:
+      showing_total: "Showing %{shown} of %{total} results"
       page: "Page %{page} of %{total}"
-      per_page_label: Show
+      per_page_label: "Rows per page"
       pagination: Catalog pagination
       showing: "Showing %{count}"
       sort_by: Sort by
@@ -15,3 +16,30 @@ en:
       no_matches_hint: "Change the criteria or clear filters to view other records."
       clear_filters: "Clear filters"
       filtering: "Filtering…"
+    directory_homologation:
+      demo: "Registered requests"
+      payables: "Registered payables"
+      invoices: "Registered invoices"
+      payments: "Registered payments"
+      credits: "Registered credit notes"
+      incidents: "Reported incidents"
+      lots: "Registered lots"
+      priority: "Overdue follow-ups first"
+      created: "Registration date"
+      name: "Name"
+      company: "Company"
+      all: "All"
+      folio: "Reference"
+      reporter: "Reported by"
+      type: "Type"
+      screen: "Screen"
+      module: "Module"
+      impact: "Blocks operation"
+      unknown: "Not specified"
+      lot: "Lot"
+      expiration: "Expiration"
+      search_lots: "Search lot or serial number…"
+      search_incidents: "Search reference or description…"
+      empty_lots: "No registered lots yet"
+      empty_finance: "No records yet"
+      quantity: "Quantity"

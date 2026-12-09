@@ -25,16 +25,23 @@ RSpec.describe 'Supplier financial listing filters', type: :request do
       discount: 0, tax_amount: 0, exchange_rate: 1
     )
 
-    get admin_supplier_invoices_path, params: { q: 'SEARCH-483', status: 'draft' }
+    get admin_supplier_invoices_path, params: {
+      q: 'SEARCH-483', status: 'draft', supplier_id: supplier.id, currency_id: supplier.currency.id
+    }
     expect(response).to have_http_status(:ok)
     expect(page.css('[data-financial-table="invoices"] tbody tr').size).to eq(1)
     expect(page.text).to include('FOLIO-SEARCH-483')
     expect(page.at_css('[data-financial-pagination]')).to be_present
+    expect(page.at_css('#supplier_invoices_sort')).to be_present
+    expect(page.at_css('summary.delta-advanced-filter-trigger')).to be_present
+    expect(page.at_css('.promotion-directory-title .promotion-help')).to be_present
 
     get admin_supplier_invoices_path, params: { q: 'SEARCH-483', status: 'posted' }
     expect(page.css('[data-financial-table="invoices"] tbody tr')).to be_empty
     expect(page.at_css('[data-financial-pagination]')).to be_nil
     expect(page.at_css('select[name="status"] option[selected]')['value']).to eq('posted')
+    expect(page.at_css('[data-directory-state="no_matches"]')).to be_present
+    expect(page.at_css('#supplier_invoices_sort')).to be_nil
   end
 
   it 'searches payments by reference and supplier without disclosing a bank account' do
@@ -67,5 +74,15 @@ RSpec.describe 'Supplier financial listing filters', type: :request do
     get admin_supplier_credit_notes_path, params: { q: 'CREDIT-UX-321', status: 'posted' }
     expect(page.css('[data-financial-table="credits"] tbody tr')).to be_empty
     expect(page.at_css('[data-financial-pagination]')).to be_nil
+  end
+  it 'uses the shared empty directory without ordering or pagination when no records exist' do
+    %w[supplier_invoices supplier_payments supplier_credit_notes account_payables].each do |key|
+      get public_send("admin_#{key}_path")
+      expect(response).to have_http_status(:ok)
+      expect(page.at_css('[data-directory-state="initial_empty"]')).to be_present
+      expect(page.at_css('.promotion-directory-filters')).to be_nil
+      expect(page.at_css("##{key}_sort")).to be_nil
+      expect(page.at_css("##{key}_per_page")).to be_nil
+    end
   end
 end

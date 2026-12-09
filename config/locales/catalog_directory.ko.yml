@@ -1,8 +1,9 @@
 ko:
   admin:
     catalog_directory:
+      showing_total: "전체 %{total}건 중 %{shown}건 표시"
       page: "%{total}페이지 중 %{page}페이지"
-      per_page_label: 표시
+      per_page_label: "페이지당 행 수"
       pagination: 카탈로그 페이지 탐색
       showing: "%{count}개 표시"
       sort_by: 정렬 기준
@@ -15,3 +16,30 @@ ko:
       no_matches_hint: "검색 조건을 변경하거나 필터를 초기화하여 다른 항목을 확인하세요."
       clear_filters: "필터 초기화"
       filtering: "필터 적용 중…"
+    directory_homologation:
+      demo: "등록된 데모 신청"
+      payables: "등록된 미지급금"
+      invoices: "등록된 송장"
+      payments: "등록된 지급"
+      credits: "등록된 대변 전표"
+      incidents: "등록된 문제 보고"
+      lots: "등록된 로트"
+      priority: "기한이 지난 후속 조치 우선"
+      created: "등록일"
+      name: "이름"
+      company: "회사"
+      all: "전체"
+      folio: "참조 번호"
+      reporter: "보고자"
+      type: "유형"
+      screen: "화면"
+      module: "모듈"
+      impact: "업무 중단"
+      unknown: "미지정"
+      lot: "로트"
+      expiration: "유효 기한"
+      search_lots: "로트 또는 일련번호 검색…"
+      search_incidents: "참조 번호 또는 설명 검색…"
+      empty_lots: "등록된 로트가 없습니다"
+      empty_finance: "등록된 기록이 없습니다"
+      quantity: "수량"

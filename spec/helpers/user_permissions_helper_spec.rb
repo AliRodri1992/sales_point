@@ -24,8 +24,12 @@ RSpec.describe UserPermissionsHelper, type: :helper do
   it 'requires unblock permission to return a blocked account to its previous state' do
     create(:organization_membership, user:, organization:, account_status: :blocked)
     UserStatusEvent.create!(user:, actor:, organization:, from_status: 'active', to_status: 'blocked', reason: 'Review')
-    role = create(:system_role, :system, code: 'administrator')
+    role = create(:system_role, :system, code: 'delegated_status_manager')
     create(:user_role, user: actor, organization:, system_role: role)
+    %w[users.access users.block].each do |code|
+      permission = Permission.find_by(code:) || create(:permission, code:, status: :active)
+      create(:system_role_permission, system_role: role, permission:)
+    end
     expect(helper.allowed_user_transitions(user, organization:)).to be_empty
     permission = Permission.find_by(code: 'users.unblock') ||
                  create(:permission, code: 'users.unblock', status: :active)

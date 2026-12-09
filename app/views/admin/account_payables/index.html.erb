@@ -1,5 +1,5 @@
 <%= render 'admin/financials/navigation' %>
-<section class="space-y-6">
+<section class="space-y-6 promotion-directory-workspace">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
       <div class="flex min-w-0 items-start justify-between gap-2"><h1 class="font-jakarta text-2xl font-bold text-slate-900"><%= t('admin.accounts_payable.title') %></h1>
@@ -32,24 +32,33 @@
       </div>
     <% end %>
   </div>
-  <% if @total_payables.positive? || @supplier.present? %>
+  <% if catalog_filters_visible? %>
     <%= form_with url: admin_account_payables_path, method: :get, role: 'search', data: { turbo_frame: 'account_payables_list' },
                   class: 'catalog-card promotion-directory-filters', aria: { labelledby: 'payables-filters-title' } do %>
       <div class="promotion-filter-heading">
         <h2 id="payables-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
         <%= render 'admin/shared/deltin_section_help', section: 'payables_directory', title: t('admin.catalog_directory.search_filters_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'payables' %>
       </div>
-      <%= hidden_field_tag :per_page, params[:per_page], id: nil if params[:per_page].present? %>
-      <div class="flex flex-wrap items-center gap-3">
+      <% request.query_parameters.slice('sort', 'direction', 'per_page').each do |key, value| %>
+        <%= hidden_field_tag key, value, id: nil %>
+      <% end %>
+      <div class="promotion-filter-grid">
+        <div class="catalog-field promotion-filter-search">
+          <%= label_tag :payables_search, t('admin.catalog_design.search') %>
+          <div class="promotion-search-wrap">
+            <%= promotion_icon('search', class: 'size-4') %>
+            <%= search_field_tag :q, params[:q], id: 'payables_search', maxlength: 100, placeholder: t('admin.accounts_payable.filter_placeholder') %>
+          </div>
+        </div>
         <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: @supplier.present? do %>
           <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="payables-advanced-fields">
             <%= render 'admin/shared/advanced_filter_trigger', count: (@supplier.present? ? 1 : 0), legacy_count_class: 'promotion-advanced-count' %>
           </summary>
         <% end %>
-        <%= catalog_filter_button type: :submit, name: nil, class: 'catalog-button catalog-button-primary' do %>
+        <%= catalog_filter_button type: :submit, name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
           <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
         <% end %>
-        <div id="payables-advanced-fields" class="promotion-advanced-fields w-full">
+        <div id="payables-advanced-fields" class="promotion-advanced-fields">
           <div class="catalog-field">
             <%= label_tag :payables_supplier_id, t('admin.accounts_payable.supplier') %>
             <% supplier_options = (@payable_suppliers + (@supplier ? [[@supplier.name, @supplier.id]] : [])).uniq %>
@@ -60,16 +69,21 @@
           </div>
         </div>
       </div>
-      <% if @supplier %>
+      <% if @supplier || params[:q].present? %>
         <div class="promotion-filter-chips">
-          <%= link_to t('admin.catalog_directory.clear_filters'), admin_account_payables_path(request.query_parameters.slice('per_page')),
+          <%= link_to t('admin.catalog_directory.clear_filters'), admin_account_payables_path(request.query_parameters.slice('sort', 'direction', 'per_page')),
                       class: 'promotion-filter-clear' %>
         </div>
       <% end %>
     <% end %>
   <% end %>
-  <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-    <% if @payables.any? %>
+  <section class="catalog-list-directory rounded-xl border border-slate-200 bg-white shadow-sm" aria-labelledby="payables-directory-title">
+    <%= render 'admin/shared/directory_titlebar', title: t('admin.directory_homologation.payables'), total: @total_count,
+               shown: @payables.size, dom_prefix: 'payables', help_section: 'payables_directory',
+               sort_options: { url: admin_account_payables_path, options: [[t('admin.accounts_payable.due_on'), 'due_on'], [t('admin.directory_homologation.created'), 'created_at']],
+                               default_sort: 'due_on', default_direction: 'asc', dom_prefix: 'account_payables', frame_id: 'account_payables_list', filter_keys: %w[q supplier_id] } %>
+    <% if catalog_results_visible? %>
+      <div class="overflow-x-auto">
   <table class="min-w-full text-left text-sm">
       <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
         <tr>
@@ -99,16 +113,19 @@
         <% end %>
       </tbody>
     </table>
+      </div>
   <% else %>
-    <%= render 'admin/shared/table_empty_state', icon: :account_payables, message: t('admin.accounts_payable.empty') %>
+    <%= render 'admin/shared/catalog_directory_empty', state: catalog_directory_state, icon: :account_payables,
+               empty_title: t('admin.directory_homologation.empty_finance'), empty_hint: t('admin.accounts_payable.empty'),
+               clear_path: admin_account_payables_path(request.query_parameters.slice('sort', 'direction', 'per_page')),
+               clear_data: { turbo_frame: 'account_payables_list' } %>
   <% end %>
-    
-  </div>
-  <% if @payables.any? %>
+  <% if catalog_results_visible? %>
     <div data-account-payables-pagination>
       <%= render 'admin/shared/catalog_pagination', key: 'account_payables', total_pages: @pages, current_page: @page, total_count: @total_payables, per_page_label: t('admin.general_settings.unit'), frame: 'account_payables_list' %>
     </div>
   <% end %>
+  </section>
 <% end %>
 
 </section>

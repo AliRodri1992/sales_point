@@ -9,7 +9,7 @@ class TablePagePreference < ApplicationRecord
     account_payables supplier_invoices supplier_payments supplier_credit_notes
     purchase_orders purchase_requests purchase_quotations goods_receipts purchase_returns
     price_lists promotions taxes product_price_history
-    inventories branch_inventories
+    inventories branch_inventories inventory_lots incidents
   ].freeze
 
   scope :active_records, -> { where(deleted_at: nil) }

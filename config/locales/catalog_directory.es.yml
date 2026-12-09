@@ -1,8 +1,9 @@
 es:
   admin:
     catalog_directory:
+      showing_total: "Mostrando %{shown} de %{total} resultados"
       page: "Página %{page} de %{total}"
-      per_page_label: Mostrar
+      per_page_label: "Filas por página"
       pagination: Paginación del catálogo
       showing: "Mostrando %{count}"
       sort_by: Ordenar por
@@ -15,3 +16,30 @@ es:
       no_matches_hint: "Modifica los criterios o limpia los filtros para consultar otros registros."
       clear_filters: "Limpiar filtros"
       filtering: "Filtrando…"
+    directory_homologation:
+      demo: "Solicitudes registradas"
+      payables: "Cuentas registradas"
+      invoices: "Facturas registradas"
+      payments: "Pagos registrados"
+      credits: "Notas de crédito registradas"
+      incidents: "Incidencias registradas"
+      lots: "Lotes registrados"
+      priority: "Seguimientos vencidos primero"
+      created: "Fecha de registro"
+      name: "Nombre"
+      company: "Empresa"
+      all: "Todos"
+      folio: "Folio"
+      reporter: "Reportado por"
+      type: "Tipo"
+      screen: "Pantalla"
+      module: "Módulo"
+      impact: "Impide continuar"
+      unknown: "Sin especificar"
+      lot: "Lote"
+      expiration: "Caducidad"
+      search_lots: "Buscar lote o serie…"
+      search_incidents: "Buscar folio o descripción…"
+      empty_lots: "Aún no hay lotes registrados"
+      empty_finance: "Aún no hay registros"
+      quantity: "Cantidad"

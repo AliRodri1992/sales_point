@@ -13,6 +13,22 @@ module CatalogDesignHelper
   # Catalogs, Commercial, Configuration and Purchasing share this convention
   # without duplicating prefixes from individual view titles.
   SECTION_TITLE_KEYS = {
+    'admin/clients' => 'admin.clients.index.title',
+    'admin/suppliers' => 'admin.suppliers.index.title',
+    'admin/supplier_contacts' => 'admin.suppliers.index.title',
+    'admin/supplier_addresses' => 'admin.suppliers.index.title',
+    'admin/supplier_bank_accounts' => 'admin.suppliers.index.title',
+    'admin/supplier_products' => 'admin.suppliers.index.title',
+    'admin/supplier_schedules' => 'admin.suppliers.index.title',
+    'admin/inventory_overview' => 'admin.inventory.overview_title',
+    'admin/inventories' => 'admin.inventory.overview_title',
+    'admin/inventory_lots' => 'admin.purchases.lot_traceability',
+    'admin/demo_requests' => 'admin.demo_requests.index.title',
+    'admin/account_payables' => 'admin.accounts_payable.breadcrumbs.payables',
+    'admin/supplier_invoices' => 'admin.accounts_payable.breadcrumbs.invoices',
+    'admin/supplier_payments' => 'admin.accounts_payable.breadcrumbs.payments',
+    'admin/supplier_credit_notes' => 'admin.accounts_payable.breadcrumbs.credits',
+    'admin/incidents' => 'incidents.group',
     'admin/purchase_requests' => 'admin.purchases.requests',
     'admin/purchase_quotations' => 'admin.purchases.quotations',
     'admin/purchase_orders' => 'admin.purchases.orders',

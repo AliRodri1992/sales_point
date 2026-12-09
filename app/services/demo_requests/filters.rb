@@ -3,6 +3,7 @@
 module DemoRequests
   class Filters
     PER_PAGE_OPTIONS = TablePagePreference::OPTIONS
+    SORT_COLUMNS = %w[name company status scheduled_at created_at].freeze
 
     def initialize(params, current_user, per_page: TablePagePreference::DEFAULT)
       @params = params
@@ -118,9 +119,13 @@ module DemoRequests
     end
 
     def apply_ordering(scope)
-      order_sql = 'CASE WHEN next_follow_up_at IS NOT NULL ' \
-                  'AND next_follow_up_at <= NOW() THEN 0 ELSE 1 END, created_at DESC'
-      scope.order(Arel.sql(order_sql))
+      priority_sql = 'CASE WHEN next_follow_up_at IS NOT NULL ' \
+                     'AND next_follow_up_at <= NOW() THEN 0 ELSE 1 END'
+      column = @params[:sort].presence_in(SORT_COLUMNS)
+      direction = @params[:direction] == 'asc' ? :asc : :desc
+      return scope.order(column => direction, id: :desc) if column
+
+      scope.order(Arel.sql(priority_sql), created_at: direction, id: :desc)
     end
 
     def per_page_param

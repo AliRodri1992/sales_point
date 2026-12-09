@@ -48,7 +48,7 @@ RSpec.describe 'Catalog headings and browser titles', type: :request do
   it 'preserves titles of pages outside these four catalogs' do
     get admin_clients_path
     expect(response).to have_http_status(:ok)
-    expect(Nokogiri::HTML(response.body).at_css('head title').text).to eq('Customers')
+    expect(Nokogiri::HTML(response.body).at_css('head title').text).to eq('Delta POS | Customers')
   end
 
   it 'shares the category directory structure while retaining each module’s data and actions' do

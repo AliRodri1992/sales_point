@@ -1,0 +1,19 @@
+<% query = request.query_parameters.slice(*filter_keys, 'per_page') %>
+<% direction = params[:direction].presence_in(%w[asc desc]) || local_assigns.fetch(:default_direction, 'desc') %>
+<% selected = params[:sort].presence_in(options.map(&:last)) || default_sort %>
+<%= form_with url: url, method: :get, class: 'promotion-directory-sort',
+              data: { controller: 'promotion-directory', turbo_frame: frame_id } do %>
+  <% query.each do |key, value| %><%= hidden_field_tag key, value, id: nil %><% end %>
+  <%= hidden_field_tag :direction, direction, id: nil %>
+  <%= label_tag "#{dom_prefix}_sort", t('admin.catalog_directory.sort_by') %>
+  <div data-controller="delta-select">
+    <%= select_tag :sort, options_for_select(options, selected), id: "#{dom_prefix}_sort",
+                   data: { action: 'change->promotion-directory#sort' } %>
+  </div>
+  <%= link_to "#{url}?#{query.merge('sort' => selected, 'direction' => direction == 'asc' ? 'desc' : 'asc').to_query}",
+              class: 'promotion-sort-direction', data: { turbo_frame: frame_id },
+              aria: { label: t("admin.catalog_directory.#{direction == 'asc' ? 'desc' : 'asc'}") } do %>
+    <%= promotion_icon('sort', class: 'size-4') %>
+  <% end %>
+  <noscript><%= button_tag t('admin.catalog_design.filter'), name: nil, class: 'catalog-button' %></noscript>
+<% end %>

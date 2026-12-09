@@ -7,16 +7,24 @@ module FinancialPagination
 
   def paginate_filtered_financial(scope, includes:, reference_column:)
     @unfiltered_count = scope.count
+    @financial_sort_columns = %w[created_at] + [reference_column.to_s]
+    @financial_sort_columns += scope.klass.column_names & %w[issued_on due_on paid_on]
     filtered = filter_financial_listing(scope, statuses: scope.klass.statuses.keys, reference_column:)
     paginate_financial(filtered, includes:)
   end
 
   def paginate_financial(scope, includes:)
     @total_records = scope.count
+    @total_count = @total_records
     @per_page = table_page_size_for(controller_name)
     @total_pages = [(@total_records.to_f / @per_page).ceil, 1].max
     @page = params[:page].to_i.clamp(1, @total_pages)
-    scope.includes(*includes).order(created_at: :desc, id: :desc)
-         .limit(@per_page).offset((@page - 1) * @per_page)
+    ordered_financial(scope.includes(*includes)).limit(@per_page).offset((@page - 1) * @per_page)
+  end
+
+  def ordered_financial(scope)
+    column = params[:sort].presence_in(@financial_sort_columns || []) || 'created_at'
+    direction = params[:direction] == 'asc' ? :asc : :desc
+    scope.order(column => direction, id: :desc)
   end
 end

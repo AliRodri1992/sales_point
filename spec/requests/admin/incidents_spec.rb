@@ -70,6 +70,28 @@ RSpec.describe 'Incident reporting', type: :request do
     expect(response.body).to include(report.folio)
   end
 
+  it 'filters and paginates personal incidents without losing the empty-state contract' do
+    get admin_incidents_path
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('[data-directory-state="initial_empty"]')).to be_present
+    expect(document.at_css('#incidents_per_page')).to be_nil
+
+    incident = Incident.create!(organization:, reporter: user, description: 'Literal % report')
+    Incident.create!(organization:, reporter: user, description: 'Other report')
+    get admin_incidents_path, params: { search: '%', sort: 'folio', per_page: 5 }
+
+    document = Nokogiri::HTML(response.body)
+    expect(document.css('tbody tr').size).to eq(1)
+    expect(document.css('tbody').text).to include(incident.folio)
+    expect(document.at_css('#incidents_per_page')).to be_present
+
+    get admin_incidents_path, params: { search: 'no-matching-report' }
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('[data-directory-state="no_matches"]')).to be_present
+    expect(document.at_css('.promotion-directory-filters')).to be_present
+    expect(document.at_css('#incidents_sort')).to be_nil
+  end
+
   it 'hides reports from other organizations' do
     incident = Incident.create!(organization: create(:organization), reporter: create(:user),
                                 description: 'Other store')

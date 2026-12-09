@@ -10,7 +10,7 @@
 
 <%= render layout: 'admin/shared/async_loading_frame', locals: { frame_id: 'demo_requests_list', variant: :table, catalog: true, directory_path: admin_demo_requests_path, frame_class: 'block min-w-0 space-y-6' } do %>
 <% if catalog_filters_visible?(@metrics.fetch(:total)) %>
-  <% advanced_count = %w[overdue upcoming].include?(params[:follow_up]) ? 1 : 0 %>
+  <% advanced_count = [%w[overdue upcoming].include?(params[:follow_up]), DemoRequest::CONTACT_OUTCOMES.include?(params[:contact_outcome]), DemoRequest::DEMO_OUTCOMES.include?(params[:demo_outcome])].count(true) %>
   <div class="promotion-directory-workspace mb-6">
     <%= form_with url: admin_demo_requests_path, method: :get, class: 'catalog-card promotion-directory-filters',
                   role: 'search', data: { turbo_frame: 'demo_requests_list' }, aria: { labelledby: 'demo-filters-title' } do %>
@@ -18,6 +18,9 @@
         <h2 id="demo-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
         <%= render 'admin/shared/deltin_section_help', section: 'demo_filters', title: t('admin.catalog_directory.search_filters_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'demo-requests' %>
       </div>
+      <% request.query_parameters.slice('sort', 'direction', 'per_page').each do |key, value| %>
+        <%= hidden_field_tag key, value, id: nil %>
+      <% end %>
       <div class="promotion-filter-grid">
         <div class="catalog-field promotion-filter-search">
           <%= label_tag :search, t('admin.catalog_design.search') %>
@@ -28,10 +31,12 @@
         </div>
         <div class="catalog-field promotion-filter-status">
           <%= label_tag :status, t('admin.demo_requests.index.columns.status') %>
-          <%= select_tag :status, options_for_select(
-                [[t('admin.demo_requests.filters.all'), '']] +
-                DemoRequest.statuses.keys.map { |status| [t("admin.demo_requests.statuses.#{status}"), status] },
-                params[:status]) %>
+          <div data-controller="delta-select">
+            <%= select_tag :status, options_for_select(
+                  [[t('admin.demo_requests.filters.all'), '']] +
+                  DemoRequest.statuses.keys.map { |status| [t("admin.demo_requests.statuses.#{status}"), status] },
+                  params[:status]) %>
+          </div>
         </div>
         <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: advanced_count.positive? do %>
           <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="demo-advanced-fields">
@@ -44,13 +49,30 @@
         <div id="demo-advanced-fields" class="promotion-advanced-fields">
           <div class="catalog-field">
             <%= label_tag :follow_up, t('admin.demo_requests.show.workflow_title') %>
-            <%= select_tag :follow_up, options_for_select(
-                  [[t('admin.demo_requests.filters.follow_up_all'), ''],
-                   [t('admin.demo_requests.filters.follow_up_overdue'), 'overdue'],
-                   [t('admin.demo_requests.filters.follow_up_upcoming'), 'upcoming']], params[:follow_up]) %>
+            <div data-controller="delta-select">
+              <%= select_tag :follow_up, options_for_select(
+                    [[t('admin.demo_requests.filters.follow_up_all'), ''],
+                     [t('admin.demo_requests.filters.follow_up_overdue'), 'overdue'],
+                     [t('admin.demo_requests.filters.follow_up_upcoming'), 'upcoming']], params[:follow_up]) %>
+            </div>
           </div>
+          <% { contact_outcome: DemoRequest::CONTACT_OUTCOMES, demo_outcome: DemoRequest::DEMO_OUTCOMES }.each do |key, values| %>
+            <div class="catalog-field">
+              <%= label_tag key, t("admin.demo_requests.show.fields.#{key}") %>
+              <div data-controller="delta-select">
+                <%= select_tag key, options_for_select([[t('admin.directory_homologation.all'), '']] +
+                      values.map { |value| [t("admin.demo_requests.#{key}s.#{value}"), value] }, params[key]) %>
+              </div>
+            </div>
+          <% end %>
         </div>
       </div>
+      <% if params[:search].present? || params[:status].present? || advanced_count.positive? %>
+        <div class="promotion-filter-chips">
+          <%= link_to t('admin.catalog_directory.clear_filters'), admin_demo_requests_path(request.query_parameters.slice('sort', 'direction', 'per_page')),
+                      class: 'promotion-filter-clear', data: { turbo_frame: 'demo_requests_list' } %>
+        </div>
+      <% end %>
     <% end %>
   </div>
 <% end %>
@@ -87,8 +109,16 @@
   </div>
 <% end %>
 
-<div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-  <% if @demo_requests.any? %>
+<div class="promotion-directory-workspace">
+<section class="catalog-list-directory overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" aria-labelledby="demo-requests-directory-title">
+  <% demo_sort_options = [[t('admin.directory_homologation.priority'), 'priority']] +
+       DemoRequests::Filters::SORT_COLUMNS.map { |key| [t(key == 'name' ? 'admin.directory_homologation.name' : "admin.demo_requests.index.columns.#{key}"), key] } %>
+  <%= render 'admin/shared/directory_titlebar', title: t('admin.directory_homologation.demo'),
+             total: @total_count, shown: @demo_requests.size, dom_prefix: 'demo-requests', help_section: 'demo_filters',
+             sort_options: { url: admin_demo_requests_path, options: demo_sort_options, default_sort: 'priority',
+                             dom_prefix: 'demo_requests', frame_id: 'demo_requests_list',
+                             filter_keys: %w[search status follow_up contact_outcome demo_outcome] } %>
+  <% if catalog_results_visible? %>
     <div class="hidden overflow-x-auto md:block">
       <table class="min-w-full divide-y divide-slate-200">
         <thead class="bg-slate-50">
@@ -177,7 +207,9 @@
     <%= render 'admin/shared/catalog_directory_empty',
                state: catalog_directory_state(unfiltered_count: @metrics.fetch(:total)), icon: :demo_requests,
                empty_title: t('admin.demo_requests.index.empty_title'), empty_hint: t('admin.demo_requests.index.empty_subtitle'),
-               clear_path: admin_demo_requests_path %>
+               clear_path: admin_demo_requests_path(request.query_parameters.slice('sort', 'direction', 'per_page')),
+               clear_data: { turbo_frame: 'demo_requests_list' } %>
   <% end %>
+</section>
 </div>
 <% end %>

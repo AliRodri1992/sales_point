@@ -1,32 +1,51 @@
-<%= form_with url: path, method: :get, data: { turbo_frame: "#{controller_name}_list" },
-              class: 'mb-5 flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4' do %>
-  <div class="flex w-full items-center justify-between gap-2"><h2 class="text-sm font-semibold"><%= t('admin.catalog_directory.search_filters_title') %></h2>
-    <%= render 'admin/shared/deltin_section_help', section: 'financial_filters', title: t('admin.catalog_directory.search_filters_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'financial-filters' %></div>
-  <div class="relative min-w-[12rem] flex-1">
-    <label for="financial-listing-search" class="sr-only"><%= t('admin.accounts_payable.filter_search') %></label>
-    <%= delta_icon('magnifying-glass', class: 'pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400') %>
-    <%= search_field_tag :q, @filter_query, id: 'financial-listing-search',
-                         placeholder: t('admin.accounts_payable.filter_placeholder'), maxlength: 100,
-                         class: 'min-h-11 w-full rounded-xl border border-slate-200 bg-white py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100' %>
+<% advanced_count = %w[supplier_id currency_id].count { |key| params[key].to_s.match?(/\A[1-9]\d*\z/) } %>
+<% frame_id = "#{controller_name}_list" %>
+<%= form_with url: path, method: :get, role: 'search', data: { turbo_frame: frame_id },
+              class: 'catalog-card promotion-directory-filters', aria: { labelledby: 'financial-filters-title' } do %>
+  <div class="promotion-filter-heading">
+    <h2 id="financial-filters-title"><%= t('admin.catalog_directory.search_filters_title') %></h2>
+    <%= render 'admin/shared/deltin_section_help', section: 'financial_filters', title: t('admin.catalog_directory.search_filters_title'), translation_scope: 'admin.contextual_loading_help', dom_prefix: 'financial-filters' %>
   </div>
-  <div class="min-w-[10rem] flex-1 sm:max-w-52">
-    <label for="financial-listing-status" class="sr-only"><%= t('admin.accounts_payable.status') %></label>
-    <div class="relative" data-controller="delta-select">
-<%= select_tag :status,
-                   options_for_select([[t('admin.accounts_payable.filter_all_statuses'), 'all']] +
-                                      statuses.map { |status| [t("admin.accounts_payable.states.#{status}"), status] },
-                                      @filter_status),
-                   id: 'financial-listing-status',
-                   class: 'min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100' %>
-</div>
-  </div>
-  <%= catalog_filter_button type: :submit,
-                 class: 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800' do %>
-    <%= delta_icon('magnifying-glass', class: 'size-4') %>
-    <%= t('admin.catalog_design.filter') %>
+  <% request.query_parameters.slice('sort', 'direction', 'per_page').each do |key, value| %>
+    <%= hidden_field_tag key, value, id: nil %>
   <% end %>
-  <% if @filter_query.present? || @filter_status != 'all' %>
-    <%= link_to t('admin.accounts_payable.filter_clear'), path,
-                class: 'inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-100' %>
+  <div class="promotion-filter-grid">
+    <div class="catalog-field promotion-filter-search">
+      <%= label_tag :financial_listing_search, t('admin.catalog_design.search') %>
+      <div class="promotion-search-wrap">
+        <%= promotion_icon('search', class: 'size-4') %>
+        <%= search_field_tag :q, @filter_query, id: 'financial_listing_search', maxlength: 100, placeholder: t('admin.accounts_payable.filter_placeholder') %>
+      </div>
+    </div>
+    <div class="catalog-field promotion-filter-status">
+      <%= label_tag :financial_listing_status, t('admin.accounts_payable.status') %>
+      <div data-controller="delta-select">
+        <%= select_tag :status, options_for_select([[t('admin.accounts_payable.filter_all_statuses'), 'all']] +
+                    statuses.map { |status| [t("admin.accounts_payable.states.#{status}"), status] }, @filter_status), id: 'financial_listing_status' %>
+      </div>
+    </div>
+    <%= tag.details class: 'promotion-directory-advanced delta-advanced-filter', open: advanced_count.positive? do %>
+      <summary class="promotion-advanced-summary catalog-button delta-advanced-filter-trigger" aria-controls="financial-advanced-fields">
+        <%= render 'admin/shared/advanced_filter_trigger', count: advanced_count, legacy_count_class: 'promotion-advanced-count' %>
+      </summary>
+    <% end %>
+    <%= catalog_filter_button type: :submit, name: nil, class: 'catalog-button catalog-button-primary promotion-filter-submit' do %>
+      <%= promotion_icon('search', class: 'size-4') %><%= t('admin.catalog_design.filter') %>
+    <% end %>
+    <div id="financial-advanced-fields" class="promotion-advanced-fields">
+      <% { supplier_id: @financial_suppliers, currency_id: @financial_currencies }.each do |key, choices| %>
+        <div class="catalog-field">
+          <%= label_tag "financial-#{key}", t("admin.accounts_payable.#{key.to_s.delete_suffix('_id')}") %>
+          <div data-controller="delta-select" data-searchable="true" data-currency-symbols="<%= key == :currency_id %>">
+            <%= select_tag key, options_for_select([[t('admin.directory_homologation.all'), '']] + choices, params[key]), id: "financial-#{key}" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <% if @filter_query.present? || @filter_status != 'all' || advanced_count.positive? %>
+    <div class="promotion-filter-chips">
+      <%= link_to t('admin.catalog_directory.clear_filters'), "#{path}?#{request.query_parameters.slice('sort', 'direction', 'per_page').to_query}".delete_suffix('?'), class: 'promotion-filter-clear', data: { turbo_frame: frame_id } %>
+    </div>
   <% end %>
 <% end %>

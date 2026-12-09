@@ -1,0 +1,34 @@
+<div class="overflow-x-auto">
+  <table class="catalog-list-table promotion-directory-table w-full">
+    <caption class="sr-only"><%= t('admin.directory_homologation.incidents') %></caption>
+    <thead><tr>
+      <% %w[folio created module screen type].each do |key| %>
+        <th scope="col"><%= t("admin.directory_homologation.#{key}") %></th>
+      <% end %>
+      <th scope="col"><%= t('incidents.fields.status') %></th>
+      <% %w[impact reporter].each do |key| %>
+        <th scope="col"><%= t("admin.directory_homologation.#{key}") %></th>
+      <% end %>
+      <th scope="col" class="delta-table-actions-heading"><%= t('admin.catalog_design.actions') %></th>
+    </tr></thead>
+    <tbody>
+      <% incidents.each do |incident| %>
+        <tr class="promotion-directory-row" data-skeleton-record>
+          <td class="promotion-directory-identity"><%= link_to incident.folio, admin_incident_path(incident), class: 'font-semibold text-emerald-700 hover:underline', data: { turbo_frame: '_top' } %><p class="text-xs text-slate-500 break-words"><%= incident.description.truncate(70) %></p></td>
+          <% {
+               'admin.directory_homologation.created' => l(incident.created_at, format: :short),
+               'admin.directory_homologation.module' => incident.affected_module.present? ? incident_module_label(incident.affected_module) : '—',
+               'admin.directory_homologation.screen' => incident.affected_screen.present? ? t("incidents.screens.#{incident.affected_screen}") : '—',
+               'admin.directory_homologation.type' => incident.category.present? ? t("incidents.choices.#{incident.category}", default: incident.category.humanize) : '—',
+               'incidents.fields.status' => t("incidents.choices.#{incident.status}"),
+               'admin.directory_homologation.impact' => t(incident.blocks_operation.nil? ? 'admin.directory_homologation.unknown' : (incident.blocks_operation ? 'incidents.blocked' : 'incidents.continued')),
+               'admin.directory_homologation.reporter' => incident.reporter.display_name
+             }.each do |label, value| %>
+            <td class="break-words"><span class="promotion-directory-mobile-label"><%= t(label) %></span><%= value %></td>
+          <% end %>
+          <td class="promotion-directory-actions"><%= render 'admin/shared/row_view_action', url: admin_incident_path(incident), name: incident.folio %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,5 +1,7 @@
 module Admin
   class IncidentsController < ApplicationController
+    include TableListingPagination
+
     REPORT_FIELDS = %i[description expected_result category frequency blocks_operation affected_module affected_screen
                        operation_reference occurred_at].freeze
 
@@ -9,7 +11,6 @@ module Admin
     before_action :load_incident, only: %i[show update attachment]
 
     def index
-      @page = [params[:page].to_i, 1].max
       @can_manage = policy(tenant.new).manage?
       @team = @can_manage && params[:view] == 'team'
       load_page
@@ -63,10 +64,37 @@ module Admin
 
     def load_page
       scope = @team ? tenant : tenant.where(reporter: current_user)
-      @incidents = scope.order(created_at: :desc, id: :desc)
-                        .offset((@page - 1) * 25).limit(26).to_a
-      @more = @incidents.size > 25
-      @incidents.pop if @more
+      @unfiltered_count = scope.count
+      @incident_categories = scope.where.not(category: [nil, '']).distinct.pluck(:category).sort
+      @incidents = paginate_table_listing(ordered_incidents(filter_incidents(scope)).includes(:reporter),
+                                          table_key: 'incidents')
+    end
+
+    def ordered_incidents(scope)
+      column = params[:sort].presence_in(%w[folio created_at status priority]) || 'created_at'
+      direction = params[:direction] == 'asc' ? :asc : :desc
+      scope.order(column => direction, id: :desc)
+    end
+
+    def filter_incidents(scope)
+      scope = search_incidents(scope)
+      scope = scope.where(status: params[:status]) if %w[reported reviewing resolved].include?(params[:status])
+      scope = scope.where(category: params[:category]) if @incident_categories.include?(params[:category])
+      scope = scope.where(affected_module: params[:affected_module]) if Incident::SCREENS.key?(params[:affected_module])
+      case params[:impact]
+      when 'yes' then scope.where(blocks_operation: true)
+      when 'no' then scope.where(blocks_operation: false)
+      when 'unknown' then scope.where(blocks_operation: nil)
+      else scope
+      end
+    end
+
+    def search_incidents(scope)
+      term = params[:search].to_s.strip.first(100)
+      return scope if term.blank?
+
+      pattern = "%#{Incident.sanitize_sql_like(term)}%"
+      scope.where('folio ILIKE :q OR description ILIKE :q', q: pattern)
     end
 
     def persist_registration

@@ -41,6 +41,23 @@ RSpec.describe 'Admin demo requests', type: :request do
         .to eq('upcoming')
     end
 
+    it 'retains the shared directory and recovery controls across filtering' do
+      demo_request
+      get admin_demo_requests_path, params: { sort: 'name', direction: 'asc', per_page: 5 }
+
+      document = Nokogiri::HTML(response.body)
+      expect(document.at_css('#demo_requests_sort')).to be_present
+      expect(document.at_css('.promotion-directory-title .promotion-help')).to be_present
+      expect(document.at_css('#demo_requests_per_page')).to be_present
+
+      get admin_demo_requests_path, params: { search: 'nonexistent-demo-reference' }
+      document = Nokogiri::HTML(response.body)
+      expect(document.at_css('[data-directory-state="no_matches"]')).to be_present
+      expect(document.at_css('.promotion-directory-filters')).to be_present
+      expect(document.at_css('#demo_requests_sort')).to be_nil
+      expect(document.at_css('#demo_requests_per_page')).to be_nil
+    end
+
     it 'filters by status' do
       demo_request.update!(
         status: :contacted,

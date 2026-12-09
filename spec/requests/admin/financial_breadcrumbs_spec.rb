@@ -38,6 +38,8 @@ RSpec.describe 'Financial breadcrumbs', type: :request do
         expect(breadcrumb_current_label).to eq(
           I18n.t("admin.accounts_payable.breadcrumbs.#{key}", locale:)
         )
+        title = I18n.t("admin.accounts_payable.breadcrumbs.#{key}", locale:)
+        expect(Nokogiri::HTML(response.body).at_css('head title').text).to eq("Delta POS | #{title}")
       end
     end
   end

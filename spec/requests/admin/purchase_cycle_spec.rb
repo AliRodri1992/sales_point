@@ -159,6 +159,15 @@ RSpec.describe 'Purchasing document and receiving lifecycle', type: :request do
     inventory = receipt.goods_receipt_items.first.inventory_lots.first.inventory
     get admin_branch_inventory_inventory_lots_path(branch, inventory)
     expect(response).to have_http_status(:ok)
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('#inventory_lots_sort')).to be_present
+    expect(document.at_css('#inventory_lots_per_page')).to be_present
+
+    get admin_branch_inventory_inventory_lots_path(branch, inventory), params: { search: 'missing-lot' }
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('[data-directory-state="no_matches"]')).to be_present
+    expect(document.at_css('.promotion-directory-filters')).to be_present
+    expect(document.at_css('#inventory_lots_sort')).to be_nil
 
     foreign_branch = create(:branch, organization: create(:organization))
     get admin_branch_inventory_inventory_lots_path(foreign_branch, inventory)

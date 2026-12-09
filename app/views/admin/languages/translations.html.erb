@@ -40,10 +40,12 @@
   <section class="languages-results catalog-list-directory translations-directory">
     <header class="languages-results__header catalog-list-directory-heading">
       <div class="translations-section-copy">
-        <div class="languages-results-heading-title"><h2><%= t('admin.translation_manager.directory') %></h2><span class="languages-results-count"><%= number_with_delimiter(@total_count) %></span></div>
+        <div class="languages-results-heading-title"><h2><%= t('admin.translation_manager.directory') %></h2><span class="languages-results-count"><%= number_with_delimiter(@total_count) %></span>
+          <%= render 'section_help', section: 'translation_directory', title: t('admin.translation_manager.directory') %>
+        </div>
         <p aria-live="polite"><%= t('admin.translation_manager.results', count: @total_count) %></p>
       </div>
-      <div class="translations-directory-tools"><%= render 'translation_sort' if catalog_results_visible? %><%= render 'section_help', section: 'translation_directory', title: t('admin.translation_manager.directory') %></div>
+      <div class="translations-directory-tools"><%= render 'translation_sort' if catalog_results_visible? %></div>
     </header>
     <% if catalog_results_visible? %>
       <div class="translations-table-scroll">
