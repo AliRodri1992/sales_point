@@ -40,6 +40,7 @@ class ClientFilter
         OR clients.rfc ILIKE :q OR EXISTS (
           SELECT 1 FROM phones
           WHERE phones.phoneable_type = 'Client' AND phones.phoneable_id = clients.id
+            AND phones.organization_id = clients.organization_id
             AND phones.deleted_at IS NULL AND phones.number ILIKE :q
         )
       )

@@ -3,6 +3,7 @@ en:
     breadcrumbs:
       clients: "Clients"
     clients:
+      back_to_dashboard: "Back to dashboard"
       created: "The customer was registered and is now available in the customer catalog."
       updated: "The customer details were saved. Open the customer record to review the changes."
       destroyed: "Customer deactivated. Its historical information remains available."
@@ -14,6 +15,7 @@ en:
         active: "Active"
         inactive: "Inactive"
       directory_ui:
+        historical_suffix: " (historical)"
         sort_label: "Sort by"
         reverse_sort: "Reverse order"
         active_filters: "Active filters"
@@ -82,6 +84,8 @@ en:
           status: "Status"
           actions: "Actions"
       form:
+        remove_phone: "Remove phone when saving"
+        required_hint: "Required fields."
         code: "Code"
         code_placeholder: "e.g. CLI-0001"
         name: "Name"
@@ -158,3 +162,14 @@ en:
         search_regime: "Search tax regimes..."
         commercial_heading: "Commercial terms"
         commercial_description: "Set the credit limit and internal notes."
+  activerecord:
+    errors:
+      models:
+        client:
+          attributes:
+            credit_limit:
+              invalid_precision: "must have no more than two decimal places."
+            notes:
+              ownership_conflict: "cannot be saved until historical ownership is reviewed. Contact an administrator."
+            base:
+              phone_ownership_conflict: "A new phone cannot be registered until historical ownership is reviewed. Contact an administrator."

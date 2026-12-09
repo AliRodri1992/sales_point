@@ -14,10 +14,10 @@
         </p>
       </div>
     </div>
-    <%= link_to admin_clients_path, data: { turbo_frame: '_top' },
+    <%= link_to catalog_back_path(Client), data: { turbo_frame: '_top' },
                 class: 'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-emerald-600' do %>
       <%= delta_icon('arrow-left', class: 'size-4') %>
-      <%= t('admin.clients.show.back') %>
+      <%= t(policy(Client).index? ? 'admin.clients.show.back' : 'admin.clients.back_to_dashboard') %>
     <% end %>
   </header>
   <%= render 'form', client: @client %>

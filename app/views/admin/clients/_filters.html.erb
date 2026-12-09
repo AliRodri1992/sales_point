@@ -52,7 +52,7 @@
         <%= label_tag 'clients-fiscal-regime', t('admin.clients.form.fiscal_regime') %>
         <div data-controller="delta-select" data-searchable="true" data-search-placeholder="<%= t('admin.clients.workspace.search_regime') %>">
           <%= select_tag :sat_fiscal_regime_id, options_for_select([[t('admin.clients.workspace.all'), '']] +
-                @fiscal_regimes.map { |regime| ["#{regime.code} — #{regime.description}", regime.id] },
+                @fiscal_regimes.map { |regime| ["#{regime.code} — #{regime.description}#{t('admin.clients.directory_ui.historical_suffix') unless regime.active? && regime.valid_for_date?}", regime.id] },
                 params[:sat_fiscal_regime_id]), id: 'clients-fiscal-regime' %>
         </div>
       </div>

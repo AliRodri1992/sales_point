@@ -114,3 +114,22 @@ Base `f1142e2ec4efa0653d06a3b38f0d5a86d35dfd1f`, rama `feature/fixes`. Se reutil
 ### Evidencia de CI y decisión
 
 CI general de la base, run 48235544510: I18n/YAML, seguridad, RuboCop y migraciones/semillas concluyeron correctamente al consultar; RSpec seguía en progreso. El workflow Clients CI se activa al publicar este expediente. No se atribuye a la nueva revisión un resultado anterior ni se declara cobertura porcentual. Priorizar conciliación CLIENTS-001 y corregir CLIENTS-008, 014, 013, 015, 016, 005, 017; reejecutar `spec/models/client_spec.rb`, `spec/requests/admin/clients_spec.rb`, `spec/requests/admin/clients_tenant_spec.rb`, `spec/features/clients_browser_spec.rb`, controles globales y aceptación visual. **Auditoría estática realizada; módulo NO CERRADO.**
+
+## Adecuaciones de la reauditoría — 2026-12-08
+
+Base: `b0321dd62f63ed9b219911dbb69f634dca678505`. Se conservan los folios de la auditoría anterior.
+
+| Hallazgo | Adecuación | Estado |
+|---|---|---|
+| CLIENTS-005 | Leyenda inferior traducida; distribución de identidad, fiscal y comercial adaptada sin retirar campos. | IMPLEMENTADO |
+| CLIENTS-008 | Resolución de restricción PostgreSQL para código/RFC, con los índices actuales por organización. No se disfraza una restricción ajena como duplicado de código. | IMPLEMENTADO |
+| CLIENTS-013 | Opción explícita de retirar el teléfono al guardar mediante el contrato existente de atributos anidados y baja del teléfono. El cliente permanece registrado. | IMPLEMENTADO |
+| CLIENTS-014 | Máximo 9999999999.99 y validación del valor antes del cast para rechazar fracciones de centavo; máximo/step en formulario. | IMPLEMENTADO |
+| CLIENTS-015 | Volver respeta la política index y utiliza el dashboard si el usuario no tiene acceso al listado; etiqueta acorde al destino. | IMPLEMENTADO |
+| CLIENTS-016 | Filtro incluye regímenes vigentes y referencias históricas de clientes de la organización; se identifican históricos. Alta/edición mantiene validación de nuevas referencias. | IMPLEMENTADO |
+| CLIENTS-017 | Campo telefónico conserva país, estado aria-invalid y enlace al error bajo el campo. | IMPLEMENTADO |
+| CLIENTS-001/006 | Lecturas y búsqueda excluyen hijos con organización incompatible, no se reasignan datos; se bloquea reemplazar una nota histórica contradictoria o insertar un nuevo teléfono sobre un conflicto histórico. El comando de auditoría añade conteos agregados de inconsistencias. | IMPLEMENTADO EN CÓDIGO; CONCILIACIÓN Y VERIFICACIÓN PENDIENTES |
+
+El crédito se presenta mediante el contrato monetario compartido de Productos: moneda base de la organización, con el fallback MXN ya utilizado por el sistema si no hay configuración; no se cambia el almacenamiento ni se convierte el importe. Se conserva precisión de dos decimales para la columna existente. El formulario utiliza una etiqueta con código de moneda. No se modifica el contrato de permisos ni se asignan propietarios históricos automáticamente.
+
+Regresiones añadidas a los cuatro archivos RSpec propios: frontera monetaria, exceso y precisión, respuesta 422, restricción RFC, régimen histórico, leyenda, navegación con permisos limitados, error telefónico accesible, retiro del teléfono, aislamiento de hijos históricos y anchos 320/390/768/1440. El campo compartido de móvil conserva su comportamiento en consumidores que no optan por la retirada, con mejora aditiva de accesibilidad. Inspección de código y comprobación de longitud de líneas nuevas Ruby realizadas; no se ejecutó RSpec, RuboCop, Rails ni navegador en esta sesión. Pendiente verificar el SHA publicado en CI, ejecutar `bin/rails clients:ownership_audit` sobre una base histórica representativa y resolver conflictos con el responsable de datos; pruebas de concurrencia/notificación, retorno con filtros, zoom 200 %, contraste y lector de pantalla siguen siendo escenarios de aceptación por ejecutar. No cerrar sin evidencia. **IMPLEMENTADO, NO CERRADO.**

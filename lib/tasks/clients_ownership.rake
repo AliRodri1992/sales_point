@@ -21,10 +21,21 @@ namespace :clients do
       FROM clients c LEFT JOIN evidence_summary es ON es.client_id = c.id
     SQL
 
+    child_conflicts = ActiveRecord::Base.connection.select_one(<<~SQL.squish)
+      SELECT
+        (SELECT COUNT(*) FROM phones p JOIN clients c ON c.id = p.phoneable_id
+          WHERE p.phoneable_type = 'Client' AND p.deleted_at IS NULL AND c.organization_id IS NOT NULL
+            AND p.organization_id IS DISTINCT FROM c.organization_id) AS inconsistent_phones,
+        (SELECT COUNT(*) FROM notes n JOIN clients c ON c.id = n.notable_id
+          WHERE n.notable_type = 'Client' AND n.deleted_at IS NULL AND c.organization_id IS NOT NULL
+            AND n.organization_id IS DISTINCT FROM c.organization_id) AS inconsistent_notes
+    SQL
+
     puts 'Clientes: auditoría de propiedad por organización'
     %w[assigned unassigned conflicting no_evidence].each do |key|
       puts "#{key}: #{counts.fetch(key)}"
     end
+    child_conflicts.each { |key, count| puts "#{key}: #{count}" }
     puts 'Los registros sin propietario no son visibles en /admin/clients.'
     puts 'No se ha modificado ningún registro.'
   end

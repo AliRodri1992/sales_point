@@ -1,16 +1,28 @@
 <% mobile = record.phones.find { |phone| phone.kind == 'mobile' && phone.primary? && phone.deleted_at.nil? } %>
 <% mobile ||= record.phones.build(kind: 'mobile', primary: true) %>
+<% removable = local_assigns.fetch(:removable, false) %>
 <%= form.fields_for :phones, [mobile] do |phone_form| %>
   <div>
     <%= phone_form.hidden_field :id if phone_form.object.persisted? %>
     <%= phone_form.hidden_field :kind, value: 'mobile' %>
     <%= phone_form.hidden_field :primary, value: '1' %>
+    <%= phone_form.hidden_field :country_code if removable %>
     <%= phone_form.label :number, t('admin.phones.primary_mobile'), class: 'mb-2 block text-sm font-semibold text-slate-700' %>
+    <% error_id = removable ? "#{phone_form.field_id(:number)}_error" : 'phone_number_error' %>
     <div data-controller="international-phone" class="w-full [&_.iti]:w-full [&_.iti__tel-input]:w-full">
-      <%= phone_form.telephone_field :number, data: { international_phone_target: 'input' },
+      <%= phone_form.telephone_field :number, data: { international_phone_target: 'input', country_code: phone_form.object.country_code },
+                                     aria: { invalid: phone_form.object.errors[:number].any?,
+                                             describedby: (error_id if phone_form.object.errors[:number].any?) },
                                      class: 'input-field min-h-11 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm',
                                      placeholder: '55 1234 5678' %>
     </div>
-    <%= error_message_for(phone_form.object, :number) %>
+    <%= error_message_for(phone_form.object, :number, error_id: error_id) %>
+    <% if removable && phone_form.object.persisted? %>
+      <div class="mt-2 flex items-center gap-2">
+        <%= phone_form.check_box :_destroy, checked: phone_form.object.marked_for_destruction?,
+                                 class: 'size-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600' %>
+        <%= phone_form.label :_destroy, t('admin.clients.form.remove_phone'), class: 'text-sm text-slate-700' %>
+      </div>
+    <% end %>
   </div>
 <% end %>

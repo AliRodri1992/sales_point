@@ -40,6 +40,17 @@ RSpec.describe Client, type: :model do
       expect(client).not_to be_valid
     end
 
+    it 'accepts the maximum credit limit and rejects overflow and fractional cents' do
+      client.credit_limit = '9999999999.99'
+      expect(client).to be_valid
+
+      %w[10000000000 1.001 invalid].each do |amount|
+        client.credit_limit = amount
+        expect(client).not_to be_valid
+        expect(client.errors[:credit_limit]).to be_present
+      end
+    end
+
     it 'validates code uniqueness among non-deleted clients' do
       # Create an active client
       create(:client, organization: client.organization, code: 'CLI-TEST-001')

@@ -173,6 +173,20 @@ RSpec.describe 'Admin clients', type: :request do
       expect(doc.at_css('#client_name')['required']).to be_nil
     end
 
+    it 'filters historical fiscal regimes without offering them for new assignments' do
+      regime = create(:sat_fiscal_regime, valid_from: 30.days.ago, valid_to: Date.tomorrow)
+      create(:client, organization:, name: 'Historical regime customer', sat_fiscal_regime: regime)
+      regime.update!(valid_to: Date.yesterday)
+
+      get admin_clients_path, params: { sat_fiscal_regime_id: regime.id }
+      document = Nokogiri::HTML(response.body)
+      expect(document.at_css('#clients-fiscal-regime option[selected]')['value']).to eq(regime.id.to_s)
+      expect(response.body).to include('Historical regime customer')
+      get new_admin_client_path
+      options = Nokogiri::HTML(response.body).css('#client_sat_fiscal_regime_id option')
+      expect(options.map { |option| option['value'] }).not_to include(regime.id.to_s)
+    end
+
     it 'keeps search and status filters grouped in SQL' do
       create(:client, organization:, name: 'Matched Active', status: :active)
       create(:client, organization:, name: 'Matched Inactive', status: :inactive)
@@ -373,6 +387,17 @@ RSpec.describe 'Admin clients', type: :request do
       expect(response.body).to include(I18n.t('admin.clients.errors.duplicate'))
     end
 
+    it 'assigns an RFC index collision to the RFC input' do
+      error = ActiveRecord::RecordNotUnique.new('duplicate key violates unique constraint "idx_clients_org_rfc_active"')
+      allow_any_instance_of(Client).to receive(:save).and_raise(error)
+      post admin_clients_path, params: { client: attributes_for(:client) }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      document = Nokogiri::HTML(response.body)
+      expect(document.at_css('#client_rfc_error')).to be_present
+      expect(document.at_css('#client_code_error')).to be_nil
+    end
+
     it 'renders the edit form when the update hits a unique index' do
       client = create(:client, organization:)
       allow_any_instance_of(Client).to receive(:save).and_raise(ActiveRecord::RecordNotUnique)
@@ -395,6 +420,61 @@ RSpec.describe 'Admin clients', type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('Cash customer')
     expect(response.body).not_to include('Credit customer', 'Registered customer')
+  end
+
+  it 'renders credit overflow as a field error rather than a persistence failure' do
+    post admin_clients_path, params: { client: { code: 'OVERFLOW', name: 'Overflow', credit_limit: '10000000000' } }
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(Nokogiri::HTML(response.body).at_css('#client_credit_limit_error')).to be_present
+    expect(organization.clients.exists?(code: 'OVERFLOW')).to be(false)
+  end
+
+  it 'includes the required field legend and base currency on the customer form' do
+    currency = Currency.find_by(code: 'USD') || create(:currency, code: 'USD')
+    create(:organization_setting, organization:, base_currency: currency)
+    get new_admin_client_path
+
+    expect(response.body).to include(I18n.t('admin.clients.form.required_hint'), '(USD)')
+    expect(Nokogiri::HTML(response.body).at_css('#client_credit_limit')['max']).to eq('9999999999.99')
+  end
+
+  it 'returns to the dashboard when create and update are permitted without listing' do
+    permission = Permission.find_by!(code: 'customers.index')
+    SystemRolePermission.where(system_role_id: user.user_roles.select(:system_role_id), permission:).destroy_all
+    client = create(:client, organization:)
+
+    [new_admin_client_path, edit_admin_client_path(client)].each do |path|
+      get path
+      expect(response).to have_http_status(:ok)
+      expect(Nokogiri::HTML(response.body).at_css("main a[href='#{admin_dashboard_path}']")).to be_present
+      expect(Nokogiri::HTML(response.body).at_css("main a[href='#{admin_clients_path}']")).to be_nil
+    end
+  end
+
+  it 'exposes the phone validation message through accessible attributes' do
+    post admin_clients_path, params: {
+      client: { code: 'PHONE-INVALID', name: 'Invalid phone',
+                phones_attributes: [{ number: '123', country_code: 'MX', kind: 'mobile', primary: true }] }
+    }
+
+    expect(response).to have_http_status(:unprocessable_content)
+    document = Nokogiri::HTML(response.body)
+    field = document.at_css('input[name$="[number]"]')
+    expect(field['aria-invalid']).to eq('true')
+    expect(document.at_css("##{field['aria-describedby']}")).to be_present
+  end
+
+  it 'allows an explicitly selected phone to be removed when editing' do
+    client = create(:client, organization:)
+    phone = client.phones.create!(organization:, number: '5512345678', country_code: 'MX',
+                                  kind: 'mobile', primary: true)
+
+    patch admin_client_path(client), params: { client: { phones_attributes: [{ id: phone.id, _destroy: '1' }] } }
+
+    expect(response).to redirect_to(admin_clients_path)
+    expect(client.reload.phones).to be_empty
+    expect(client.deleted_at).to be_nil
   end
 
   it 'saves a nested phone with the same tenant as the client' do

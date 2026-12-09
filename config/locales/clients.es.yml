@@ -3,6 +3,7 @@ es:
     breadcrumbs:
       clients: "Clientes"
     clients:
+      back_to_dashboard: "Volver al panel"
       created: "El cliente se registró correctamente y ya aparece en el catálogo de clientes."
       updated: "Los datos del cliente se guardaron. Abre su ficha para revisar la información actualizada."
       destroyed: "Cliente dado de baja. Su información se conserva en el historial."
@@ -14,6 +15,7 @@ es:
         active: "Activo"
         inactive: "Inactivo"
       directory_ui:
+        historical_suffix: " (histórico)"
         sort_label: "Ordenar por"
         reverse_sort: "Invertir orden"
         active_filters: "Filtros activos"
@@ -82,6 +84,8 @@ es:
           status: "Estado"
           actions: "Acciones"
       form:
+        remove_phone: "Quitar teléfono al guardar"
+        required_hint: "Campos obligatorios."
         code: "Código"
         code_placeholder: "ej. CLI-0001"
         name: "Nombre"
@@ -158,3 +162,14 @@ es:
         search_regime: "Buscar régimen fiscal..."
         commercial_heading: "Condiciones comerciales"
         commercial_description: "Configura su crédito y las notas internas."
+  activerecord:
+    errors:
+      models:
+        client:
+          attributes:
+            credit_limit:
+              invalid_precision: "debe tener como máximo dos decimales."
+            notes:
+              ownership_conflict: "no se pueden guardar hasta que se revise su propiedad histórica. Solicita apoyo a un administrador."
+            base:
+              phone_ownership_conflict: "No se puede registrar otro teléfono hasta revisar la propiedad del contacto histórico. Solicita apoyo a un administrador."

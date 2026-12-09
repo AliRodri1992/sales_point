@@ -90,6 +90,28 @@ RSpec.describe 'Admin clients tenant isolation', type: :request do
     expect(client.note_entries.general.first.organization).to eq(organization)
   end
 
+  it 'does not expose or rewrite inconsistent historical phones and notes' do
+    client = create(:client, organization:, notes: 'Protected historical note')
+    phone = client.phones.create!(organization:, number: '5512345678', country_code: 'MX',
+                                  kind: 'mobile', primary: true)
+    note = client.note_entries.general.first!
+    Phone.connection.execute("UPDATE phones SET organization_id = #{other_organization.id} WHERE id = #{phone.id}")
+    Note.connection.execute("UPDATE notes SET organization_id = #{other_organization.id} WHERE id = #{note.id}")
+
+    get admin_client_path(client)
+    expect(response).to have_http_status(:ok)
+    expect(response.body).not_to include(phone.number, note.body)
+    get admin_clients_path, params: { search: phone.number }
+    expect(response).to have_http_status(:ok)
+    expect(response.body).not_to include(client.name)
+
+    patch admin_client_path(client), params: { client: { name: 'Edited safely', notes: '' } }
+    expect(response).to redirect_to(admin_clients_path)
+    expect(note.reload.organization_id).to eq(other_organization.id)
+    expect(note.body).to eq('Protected historical note')
+    expect(phone.reload.organization_id).to eq(other_organization.id)
+  end
+
   it 'does not allow client phones to belong to a foreign organization' do
     client = create(:client, organization:)
     phone = client.phones.build(number: '5512345678', country_code: 'MX', kind: 'mobile',

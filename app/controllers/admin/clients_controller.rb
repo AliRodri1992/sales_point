@@ -16,7 +16,7 @@ module Admin
 
     def index
       load_clients
-      load_fiscal_regimes
+      load_filter_fiscal_regimes
     end
 
     def show; end
@@ -96,6 +96,12 @@ module Admin
       head :not_found unless @client
     end
 
+    def load_filter_fiscal_regimes
+      historical_ids = scoped_clients.where.not(sat_fiscal_regime_id: nil).select(:sat_fiscal_regime_id)
+      @fiscal_regimes = SatFiscalRegime.with_deleted.where(id: SatFiscalRegime.current.select(:id))
+                                     .or(SatFiscalRegime.with_deleted.where(id: historical_ids)).order(:code, :id).to_a
+    end
+
     def load_fiscal_regimes
       @fiscal_regimes = SatFiscalRegime.current.order(:code).to_a
       selected = @client&.sat_fiscal_regime
@@ -118,11 +124,23 @@ module Admin
       end
     end
 
-    def render_duplicate_error(template = :new, error = nil)
-      attribute = error&.message.to_s.include?('index_clients_on_rfc') ? :rfc : :code
-      @client.errors.add(attribute, t('admin.clients.errors.duplicate'))
+    def render_duplicate_error(template, error)
+      @client.errors.add(duplicate_attribute(error), t('admin.clients.errors.duplicate'))
       load_fiscal_regimes
       render template, status: :unprocessable_content
+    end
+
+    def duplicate_attribute(error)
+      result = error.cause.result if error.cause.respond_to?(:result)
+      constraint = result&.error_field(PG::Result::PG_DIAG_CONSTRAINT_NAME)
+      case constraint || error.message
+      when /idx_clients_org_rfc_active|idx_clients_unassigned_rfc|index_clients_on_rfc/ then :rfc
+      when /idx_clients_org_code_active|idx_clients_unassigned_code|index_clients_on_code/ then :code
+      else
+        raise error if error.cause
+
+        :code
+      end
     end
 
     def notify_client(user, client, action)

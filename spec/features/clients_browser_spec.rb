@@ -43,6 +43,18 @@ RSpec.describe 'Clients directory UX', type: :feature, js: true do
     expect(Client.find_by!(code: 'WEB-NEW').notes).to eq('Browser note')
   end
 
+  scenario 'keeps the new, edit and detail screens within mobile and desktop widths' do
+    client = create(:client, organization:, name: 'Responsive customer')
+    [320, 390, 768, 1440].each do |width|
+      page.driver.browser.manage.window.resize_to(width, 900)
+      [new_admin_client_path, edit_admin_client_path(client), admin_client_path(client)].each do |path|
+        visit path
+        expect(page).to have_css('main h1')
+        expect(page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')).to be(true)
+      end
+    end
+  end
+
   scenario 'keeps filters accessible and the directory in a scroll container on mobile' do
     page.driver.browser.manage.window.resize_to(390, 844)
     create(:client, organization:, name: 'Mobile client')
