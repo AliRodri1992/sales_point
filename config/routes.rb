@@ -71,6 +71,7 @@ Rails.application.routes.draw do
       end
     end
     resources :units_of_measure
+    resource :product_scan, only: :show
     resources :product_images, only: :create
     concern :commercial_workflow do
       collection { get :products_lookup }

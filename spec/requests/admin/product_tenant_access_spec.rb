@@ -56,6 +56,36 @@ RSpec.describe 'Organization-owned product isolation', type: :request do
     expect(response.parsed_body['error']).to be_present
   end
 
+  it 'identifies the variant and presentation of an inactive local product before external lookup' do
+    product = create(:product, organization:, status: :inactive)
+    variant = product.product_variants.create!(name: 'Lime')
+    presentation = product.product_presentations.create!(name: 'Box of 12', units: 12)
+    product.product_barcodes.create!(value: 'BOX-01', product_variant: variant, product_presentation: presentation)
+    expect(Products::OpenFoodFacts).not_to receive(:call)
+
+    get admin_product_scan_path, params: { code: 'box-01', source: 'open_food_facts' }
+
+    expect(response.parsed_body).to include('state' => 'existing', 'url' => admin_product_path(product))
+    label = response.parsed_body.fetch('label')
+    expect(label).to include('Lime', 'Box of 12', I18n.t('admin.products.statuses.inactive'))
+  end
+
+  it 'treats a barcode used only in another organization as unknown' do
+    create(:product, organization: create(:organization), barcode: '0012345678905')
+    expect(Products::OpenFoodFacts).not_to receive(:call)
+    get admin_product_scan_path, params: { code: '0012345678905' }
+    expect(response.parsed_body).to eq('state' => 'unknown', 'external' => true)
+  end
+
+  it 'requires create permission for assisted registration' do
+    restricted_user = create(:user)
+    create(:organization_membership, organization:, user: restricted_user)
+    sign_in restricted_user
+    expect(Products::OpenFoodFacts).not_to receive(:call)
+    get admin_product_scan_path, params: { code: '0012345678905', source: 'open_food_facts' }
+    expect(response).to have_http_status(:forbidden)
+  end
+
   it 'assigns the active organization to newly created products' do
     attributes = attributes_for(:product)
     post admin_products_path, params: { product: attributes }

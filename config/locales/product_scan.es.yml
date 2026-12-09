@@ -1,0 +1,27 @@
+---
+es:
+  product_scan:
+    scan: Escanear código
+    external: Consultar Open Food Facts
+    view: Ver producto
+    search: Buscar en mi catálogo
+    choose: Elige los campos que deseas completar o reemplazar
+    apply: Aplicar selección
+    brand: Marca
+    package_content: Contenido del envase
+    open_food_facts_image: Fotografía principal
+    name: Nombre
+    source: Fuente
+    messages:
+      empty: Escribe o escanea el código de barras.
+      loading: Consultando el código…
+      unknown: El código es nuevo en tu catálogo. Puedes continuar con el alta manual.
+      existing: Este código ya está registrado.
+      missing: Open Food Facts no tiene datos disponibles. Puedes continuar con el
+        alta manual.
+      unsupported: Este código admite captura manual.
+      suggestions: Revisa las sugerencias antes de aplicarlas.
+      unavailable: La consulta no está disponible. Puedes reintentar o continuar con
+        el alta manual.
+      select: Selecciona al menos un campo.
+      applied: Selección aplicada. Revisa el producto antes de guardarlo.

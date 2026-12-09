@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -1155,6 +1155,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_010000) do
     t.string "slug"
     t.string "tracking_mode", default: "none", null: false
     t.bigint "preferred_supplier_id"
+    t.string "brand", limit: 150
+    t.string "package_content", limit: 100
+    t.string "open_food_facts_code", limit: 14
+    t.string "open_food_facts_image"
     t.index "organization_id, lower((code)::text)", name: "idx_products_org_code_ci", unique: true, where: "(deleted_at IS NULL)"
     t.index "organization_id, lower((sku)::text)", name: "idx_products_org_sku_ci", unique: true, where: "((deleted_at IS NULL) AND (sku IS NOT NULL))"
     t.index ["barcode"], name: "index_products_on_barcode", where: "(deleted_at IS NULL)"

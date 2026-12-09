@@ -9,6 +9,9 @@ on:
       - '.github/workflows/products-ci.yml'
       - 'app/controllers/admin/products_controller.rb'
       - 'app/controllers/admin/product_images_controller.rb'
+      - 'app/controllers/admin/product_scans_controller.rb'
+      - 'config/locales/product_scan.*.yml'
+      - 'test/open_food_facts_test.rb'
       - 'app/controllers/concerns/admin/product_*'
       - 'app/controllers/concerns/admin/products_*'
       - 'app/models/product*.rb'
@@ -143,6 +146,8 @@ jobs:
         run: bin/rails db:drop db:create db:migrate
       - name: Extract original E v5 visual reference
         run: unzip -q spec/fixtures/product_editor_e_v5.zip -d tmp/product-editor-reference
+      - name: Verify Open Food Facts response handling
+        run: bundle exec ruby test/open_food_facts_test.rb
       - name: Verify real Products browser flows
         env:
           PRODUCT_VISUAL_EVIDENCE: '1'

@@ -26,7 +26,7 @@ Consulta primero el [estándar de calidad modular](../module-quality-standard.md
 
 | Módulo | Ruta principal | Expediente |
 |---|---|---|
-| Productos | `/admin/products` | [Productos](products.md) |
+| Productos | `/admin/products`, `/admin/product_scan` | [Productos](products.md) |
 | Categorías | `/admin/categories` | [Categorías](categories.md) |
 | Unidades de medida | `/admin/units_of_measure` | [Unidades de medida](units-of-measure.md) |
 | Impuestos | `/admin/taxes` | [Impuestos](taxes.md) |

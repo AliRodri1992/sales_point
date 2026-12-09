@@ -467,3 +467,17 @@ Base `8fe15b3ba0952640d8902670a2a6b9040c9daa21`, rama `feature/fixes`. Se compar
 ### Encabezado de filtros de búsqueda — 2026-12-07
 
 Base `bd43f1e2f41a084a72870934792fb5b19ddb6597`, rama `feature/fixes`. Se homologa únicamente el título de la sección de filtros y el título de su ayuda contextual mediante `admin.catalog_directory.search_filters_title`, con traducciones es/en/ko. Se conserva el nombre de los campos, las etiquetas accesibles vinculadas al encabezado, los filtros y la disposición existente. Se mantienen las claves anteriores para los demás consumidores. Regresión de navegador en `spec/features/catalog_presentation_browser_spec.rb`; inspección estática realizada, ejecución de pruebas y CI pendientes. Estado: IMPLEMENTADO, NO CERRADO.
+
+## Alta inteligente por código
+
+Propietario: Productos. Entrada desde el catálogo y desde el campo de código de barras de Nuevo producto. La ruta de lectura `GET /admin/product_scan` exige permiso de alta y una organización accesible. El enlace a la ficha requiere permiso de detalle.
+
+El escaneo resuelve primero códigos locales, incluidos códigos secundarios vinculados a variantes o presentaciones. La consulta externa es explícita y utiliza Open Food Facts v3. El usuario selecciona los campos que desea reemplazar. La fotografía externa se conserva por referencia y el detalle acredita la fuente. El contenido físico del envase se almacena separado de las unidades comerciales. Se mantiene la transacción de alta y el índice único por organización de los códigos de barras.
+
+| Verificación | Evidencia en el árbol de trabajo |
+|---|---|
+| Contrato HTTP | `bundle exec ruby test/open_food_facts_test.rb`: 5 pruebas, 11 aserciones, cero fallos. Respuestas parciales, código interno, fotografía de origen inválido, 404, 429, 503 y tamaño máximo. |
+| Caída de red | El cliente Rails devolvió `unavailable` ante la imposibilidad de resolver el host externo. Consulta real desde Rails verificada con el código 3017620422003 (Nutella). |
+| Interfaz e idiomas | JavaScript compilado con esbuild, plantillas ERB compiladas y auditoría I18n aprobada en es/en/ko. El formulario conserva la captura y anuncia los resultados en una región de estado. |
+| Análisis | RuboCop focalizado sin infracciones, Brakeman sin advertencias y registro de propiedad de rutas validado. |
+| Integración | Las pruebas de solicitudes, concurrencia y navegador se ejecutan en CI de Productos. |

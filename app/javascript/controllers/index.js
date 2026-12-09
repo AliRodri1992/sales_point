@@ -266,3 +266,6 @@ application.register("incident-form", IncidentFormController)
 
 import CatalogFrameController from "./catalog_frame_controller"
 application.register("catalog-frame", CatalogFrameController)
+
+import ProductScanController from "./product_scan_controller"
+application.register("product-scan", ProductScanController)

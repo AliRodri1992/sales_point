@@ -18,6 +18,34 @@ RSpec.describe 'Products module browser flows', type: :feature, js: true do
 
   after { Warden.test_reset! }
 
+  scenario 'scans with Enter and applies only selected external fields before saving' do
+    code = '0012345678905'
+    allow(Products::OpenFoodFacts).to receive(:call).with(code, locale: :en).and_return(
+      state: 'suggestions', fields: { name: 'External name', brand: 'Grower', package_content: '600 ml' }
+    )
+    visit admin_products_path
+    click_link 'Scan barcode'
+    fill_in 'product_name', with: 'My product'
+    fill_in 'product_code', with: 'MY-FOOD'
+    fill_in 'product_price', with: '18'
+    fill_in 'product_barcode', with: code
+    find('#product_barcode').send_keys(:enter)
+    click_button 'Look up on Open Food Facts'
+    within('[data-product-scan-target="preview"]') do
+      find('[data-suggestion="brand"] input').set(true)
+      find('[data-suggestion="package_content"] input').set(true)
+      click_button 'Apply selection'
+    end
+    expect(page).to have_field('product_name', with: 'My product')
+    expect(page).to have_field('product_brand', with: 'Grower')
+    find('button[type=submit][data-product-upload-target]').click
+    expect(page).to have_current_path(admin_products_path)
+    product = organization.products.find_by!(barcode: code)
+    expect(product).to have_attributes(name: 'My product', brand: 'Grower', package_content: '600 ml',
+                                       open_food_facts_code: code)
+    expect(product.product_presentations).to be_empty
+  end
+
   scenario 'selects an unsaved variant and presentation for a new barcode in the same form' do
     visit new_admin_product_path
     fill_in 'product_name', with: 'Single form catalog'

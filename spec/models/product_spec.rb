@@ -137,6 +137,31 @@ RSpec.describe Product, type: :model do
     end
   end
 
+  it 'allows only one product to claim a concurrently scanned barcode in an organization', :concurrent_db do
+    organization = create(:organization)
+    code = '0012345678905'
+    products = Array.new(2) { build(:product, organization:, barcode: code) }
+    start = Queue.new
+    ready = Queue.new
+    workers = products.map do |product|
+      Thread.new do
+        ActiveRecord::Base.connection_pool.with_connection do
+          ready << true
+          start.pop
+          product.save!
+          :saved
+        rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
+          :conflict
+        end
+      end
+    end
+    workers.size.times { ready.pop }
+    workers.size.times { start << true }
+
+    expect(workers.map(&:value)).to contain_exactly(:saved, :conflict)
+    expect(organization.products.where(barcode: code).sole.product_barcodes.where(value: code).sole).to be_primary
+  end
+
   describe 'defaults' do
     it 'defaults new records to active status' do
       product = Product.new(code: 'TEST', name: 'Test', price: 10)

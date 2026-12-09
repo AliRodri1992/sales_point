@@ -1,0 +1,25 @@
+---
+en:
+  product_scan:
+    scan: Scan barcode
+    external: Look up on Open Food Facts
+    view: View product
+    search: Search my catalog
+    choose: Choose the fields to fill or replace
+    apply: Apply selection
+    brand: Brand
+    package_content: Package contents
+    open_food_facts_image: Main photo
+    name: Name
+    source: Source
+    messages:
+      empty: Enter or scan a barcode.
+      loading: Looking up barcode…
+      unknown: This barcode is new to your catalog. You can continue manually.
+      existing: This barcode is already registered.
+      missing: Open Food Facts has no data available. You can continue manually.
+      unsupported: Continue manually for this barcode.
+      suggestions: Review the suggestions before applying them.
+      unavailable: Lookup unavailable. Retry or continue manually.
+      select: Select at least one field.
+      applied: Selection applied. Review the product before saving.

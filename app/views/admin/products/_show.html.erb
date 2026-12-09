@@ -26,7 +26,7 @@
 <section class="catalog-card products-v9-photo-card">
 <%= catalog_heading(t('admin.catalog_design.product_image'), t('admin.catalog_design.image_hint'), icon: 'photo') %>
 <%= render 'section_help', section: 'details-photo', title: t('admin.catalog_design.product_image'), hint: t('admin.catalog_design.image_hint') %>
-<div class="catalog-card-body"><div class="catalog-media products-v9-photo"><% if product.image.attached? %><%= image_tag product.image, alt: product.name %><% else %><%= delta_icon('photo', class: 'size-12 text-slate-300') %><% end %></div></div></section>
+<div class="catalog-card-body"><div class="catalog-media products-v9-photo"><% if product.catalog_image %><%= image_tag product.catalog_image, alt: product.name %><% else %><%= delta_icon('photo', class: 'size-12 text-slate-300') %><% end %></div></div></section>
 
 <% price_lists_visible = policy(PriceList).index? %>
 <% promotions_visible = policy(Promotion).index? %>
@@ -102,6 +102,10 @@
 <section class="catalog-card"><%= catalog_heading(t('admin.catalog_design.identity'), t('admin.catalog_design.product_identity_hint'), icon: 'cube') %>
 <%= render 'section_help', section: 'details-identity', title: t('admin.catalog_design.identity'), hint: t('admin.catalog_design.product_identity_hint') %><dl class="catalog-card-body catalog-definition">
 <% { code: product.code, sku: product.sku, barcode: product.barcode, description: product.description, category: product.category&.name, sat_unit_key: product.sat_unit_key&.description, tax: product.tax&.name, cost: product.cost ? product_money(product.cost) : '—' }.each do |key, value| %><div><dt><%= t("admin.products.form.#{key}") %></dt><dd><%= value.presence || '—' %></dd></div><% end %>
+<% %i[brand package_content].each do |key| %>
+  <% if product[key].present? %><div><dt><%= t("product_scan.#{key}") %></dt><dd><%= product[key] %></dd></div><% end %>
+<% end %>
+<% if product.open_food_facts_code.present? %><div><dt><%= t('product_scan.source') %></dt><dd><%= render 'food_facts_credit', code: product.open_food_facts_code %></dd></div><% end %>
 </dl></section>
 
 <section class="catalog-card"><%= catalog_heading(t('admin.catalog_design.price_history'), t('admin.catalog_design.price_approval_hint'), icon: 'clock') %>

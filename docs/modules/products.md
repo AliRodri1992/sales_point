@@ -16,6 +16,14 @@ El catálogo se administra en `/admin/products`, con acciones de listado, búsqu
 
 **Existencias, mínimo y máximo** no están en `Product`: pertenecen a `Inventory` por sucursal. `InventoryLot`, `InventorySerial` e `InventoryMovement` son propiedad del módulo Inventario. El listado de Productos presenta el total de existencias y solo consulta su contrato de lectura.
 
+## Alta por escaneo
+
+En **Productos → Escanear código**, escanea con un lector USB o escribe el código y pulsa Enter. También puedes hacerlo desde el campo **Código de barras** de Nuevo producto. Delta consulta primero el catálogo de la organización. Una coincidencia indica el producto, su estado y la variante o presentación asociada. **Ver producto** abre la ficha cuando tienes permiso.
+
+Para un código alimentario numérico desconocido, **Consultar Open Food Facts** muestra los datos disponibles. Marca cada campo que deseas completar o reemplazar y pulsa **Aplicar selección**. Puedes editar el nombre, la marca y el contenido antes de guardar. La fotografía externa seleccionada se muestra desde Open Food Facts y la ficha conserva el enlace de atribución. Las imágenes propias siguen utilizando Active Storage.
+
+El contenido del envase (por ejemplo, 600 ml) se guarda como texto. Las equivalencias de venta (por ejemplo, 12 botellas por caja), precio, costo e impuestos se capturan en sus campos habituales. Si falta información o el servicio está temporalmente fuera de línea, continúa con el mismo formulario. **Buscar en mi catálogo** abre el directorio en otra pestaña para que puedas revisar un posible producto existente sin perder la captura.
+
 ## Listado y filtros
 
 Se busca por nombre, código, SKU, código principal, códigos secundarios y variantes. Los filtros incluyen estado, categoría, destacado, tipo de seguimiento, precio mínimo/máximo y existencias: con existencias, agotados y bajo mínimo en alguna sucursal.

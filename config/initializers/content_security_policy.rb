@@ -11,7 +11,8 @@ Rails.application.config.content_security_policy do |policy|
   policy.img_src(
     :self,
     :data,
-    :blob
+    :blob,
+    'https://images.openfoodfacts.org'
   )
 
   # Inline Uppy thumbnails and its local thumbnail worker use blob URLs.

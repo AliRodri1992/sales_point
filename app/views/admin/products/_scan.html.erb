@@ -1,0 +1,28 @@
+<div class="catalog-full grid gap-3" data-product-scan-target="panel"
+     data-url="<%= admin_product_scan_path %>" data-messages="<%= t('product_scan.messages').to_json %>">
+  <%= form.hidden_field :open_food_facts_code %>
+  <%= form.hidden_field :open_food_facts_image %>
+  <div class="catalog-actions">
+    <button type="button" class="catalog-button" data-action="product-scan#lookup">
+      <%= delta_icon('qr-code', class: 'size-4', aria: { hidden: true }) %><%= t('product_scan.scan') %>
+    </button>
+    <button hidden type="button" class="catalog-button" data-product-scan-target="external" data-action="product-scan#external"><%= t('product_scan.external') %></button>
+  </div>
+  <p role="status" aria-live="polite" class="catalog-hint" data-product-scan-target="status"></p>
+  <a hidden class="catalog-button justify-self-start" data-product-scan-target="match" target="_blank" rel="noopener"><%= t('product_scan.view') %></a>
+  <% if policy(Product).index? %>
+    <%= link_to t('product_scan.search'), admin_products_path(anchor: 'products_search'), hidden: true, target: '_blank', rel: 'noopener', class: 'catalog-button justify-self-start', data: { product_scan_target: 'search' } %>
+  <% end %>
+  <fieldset hidden class="catalog-card catalog-card-body" data-product-scan-target="preview">
+    <legend><%= t('product_scan.choose') %></legend>
+    <% %w[name brand package_content open_food_facts_image].each do |key| %>
+      <label hidden class="catalog-field mb-2" data-suggestion="<%= key %>">
+        <span><input type="checkbox"> <%= t("product_scan.#{key}") %></span>
+        <span data-value></span>
+      </label>
+    <% end %>
+    <p class="catalog-hint"><a data-product-scan-target="sourceLink" target="_blank" rel="noopener">Open Food Facts</a> ·
+      <%= link_to 'ODbL · © Open Food Facts contributors · CC BY-SA', 'https://world.openfoodfacts.org/terms-of-use', target: '_blank', rel: 'noopener' %></p>
+    <button type="button" class="catalog-button" data-action="product-scan#apply"><%= t('product_scan.apply') %></button>
+  </fieldset>
+</div>

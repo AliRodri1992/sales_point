@@ -1,7 +1,7 @@
 <div class="catalog-list-identity products-list-identity">
   <span class="catalog-list-avatar catalog-list-product-image" aria-hidden="true">
-    <% if product.image.attached? %>
-      <%= image_tag product.image, alt: '', loading: 'lazy' %>
+    <% if product.catalog_image %>
+      <%= image_tag product.catalog_image, alt: '', loading: 'lazy' %>
     <% else %>
       <%= delta_icon('cube', class: 'size-5') %>
     <% end %>

@@ -1,4 +1,4 @@
-<%= form_with model: [:admin, product], multipart: true, html: { novalidate: true }, data: { turbo: false, controller: 'product-upload nested-catalog', action: 'submit->product-upload#guardSubmit input->nested-catalog#refreshLinks', product_upload_url_value: admin_product_images_path(product_id: product.persisted? ? product.id : nil), product_upload_locale_value: I18n.locale, product_upload_busy_value: t('admin.catalog_design.image_uploading'), product_upload_error_value: t('admin.catalog_design.image_upload_error'), product_upload_ready_value: t('admin.catalog_design.image_ready') }, class: 'catalog-layout products-e-editor' do |form| %>
+<%= form_with model: [:admin, product], multipart: true, html: { novalidate: true }, data: { turbo: false, controller: ['product-upload nested-catalog', ('product-scan' if product.new_record?)].compact.join(' '), action: 'product-scan:use-photo->product-upload#useSuggestedPhoto submit->product-upload#guardSubmit input->nested-catalog#refreshLinks', product_upload_url_value: admin_product_images_path(product_id: product.persisted? ? product.id : nil), product_upload_locale_value: I18n.locale, product_upload_busy_value: t('admin.catalog_design.image_uploading'), product_upload_error_value: t('admin.catalog_design.image_upload_error'), product_upload_ready_value: t('admin.catalog_design.image_ready') }, class: 'catalog-layout products-e-editor' do |form| %>
   <%= catalog_errors(product) %>
 
   <%# Panoramic photo is always the first section. Rails' existing Active Storage/Uppy lifecycle is preserved. %>
@@ -11,6 +11,8 @@
         <div class="products-e-photo-stage" data-product-upload-target="photoStage">
           <% if product.image.attached? && product.image.blob.persisted? %>
             <%= image_tag product.image, alt: product.name.presence || t('admin.products.gallery_e.upload_title') %>
+          <% elsif product.catalog_image && !product.image.attached? %>
+            <%= image_tag product.catalog_image, alt: product.name, referrerpolicy: 'no-referrer' %>
           <% else %>
             <%= image_tag 'product-gallery-placeholder.svg', class: 'products-e-photo-placeholder',
                           alt: '', aria: { hidden: true } %>
@@ -25,6 +27,7 @@
           <p class="products-e-upload-hint"><%= t('admin.products.gallery_e.upload_instruction') %></p>
         </div>
       </div>
+      <% if product.open_food_facts_code.present? %><%= render 'food_facts_credit', code: product.open_food_facts_code %><% end %>
       <input type="file" id="product-photo-picker" class="sr-only" accept="image/jpeg,image/png,image/webp"
              data-product-upload-target="picker" data-action="change->product-upload#fileChosen">
       <%= hidden_field_tag 'product[image_signed_id]', product_image_form_token(product),
@@ -63,9 +66,13 @@
                         autocomplete: 'off', placeholder: 'SKU-DELTA-0001') %>
       <div class="catalog-full">
         <%= catalog_field(form, :barcode, label: t('admin.products.gallery_e.primary_barcode'),
-                          maxlength: 100, autocomplete: 'off', placeholder: '7500000000001') %>
+                          maxlength: 100, autocomplete: 'off', placeholder: '7500000000001', autofocus: params[:scan] == '1',
+                          data: product.new_record? ? { action: 'keydown.enter->product-scan#enter input->product-scan#reset' } : {}) %>
         <p class="catalog-hint"><%= t('admin.products.gallery_e.primary_barcode_hint') %></p>
       </div>
+      <% if product.new_record? %><%= render 'scan', form: form %><% end %>
+      <%= catalog_field(form, :brand, label: t('product_scan.brand'), maxlength: 150) %>
+      <%= catalog_field(form, :package_content, label: t('product_scan.package_content'), maxlength: 100) %>
       <div class="catalog-full">
         <%= catalog_field(form, :description, type: :text_area,
                           label: t('admin.products.form.description'), maxlength: 500, rows: 3, placeholder: t('admin.products.gallery_e.description_placeholder')) %>

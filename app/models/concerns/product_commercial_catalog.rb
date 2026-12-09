@@ -19,7 +19,19 @@ module ProductCommercialCatalog
     after_save :synchronize_primary_barcode, if: :saved_change_to_barcode?
     validate :preserve_product_history, if: -> { will_save_change_to_deleted_at? && deleted_at.present? }
     after_save :retire_commercial_options, if: -> { saved_change_to_deleted_at? && deleted_at.present? }
+    validates :brand, length: { maximum: 150 }
+    validates :package_content, length: { maximum: 100 }
+    validates :open_food_facts_code, format: { with: Products::OpenFoodFacts::CODE }, allow_blank: true
+    validates :open_food_facts_image, length: { maximum: 255 },
+                                      format: { with: Products::OpenFoodFacts::IMAGE }, allow_blank: true
+    validates :open_food_facts_code, presence: true, if: -> { open_food_facts_image.present? }
     attr_accessor :price_change_reason
+  end
+
+  def catalog_image
+    return image if image.attached?
+
+    open_food_facts_image if Products::OpenFoodFacts.valid_image?(open_food_facts_image)
   end
 
   def gross_margin

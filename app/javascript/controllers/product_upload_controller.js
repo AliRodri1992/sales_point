@@ -51,6 +51,27 @@ export default class extends Controller {
   }
 
 
+  useSuggestedPhoto(event) {
+    this.uppy?.cancelAll()
+    this.originalImage = ""
+    this.signedIdTarget.value = ""
+    this.inputTarget.value = ""
+    this.revokePreview()
+    const image = new Image()
+    image.alt = ""
+    image.referrerPolicy = "no-referrer"
+    image.src = event.detail.url
+    this.photoStageTarget.replaceChildren(image)
+    this.removeTarget.disabled = false
+    this.setBusy(false)
+    this.statusTarget.textContent = ""
+  }
+
+  clearSuggestedPhoto() {
+    const field = this.element.elements.namedItem("product[open_food_facts_image]")
+    if (field) field.value = ""
+  }
+
   disconnect() {
     this.uppy?.destroy()
     this.revokePreview()
@@ -114,6 +135,7 @@ export default class extends Controller {
       }
     }
 
+    this.clearSuggestedPhoto()
     this.revokePreview()
     if (this.hasPhotoStageTarget) {
       this.previewUrl = URL.createObjectURL(file)
@@ -132,6 +154,7 @@ export default class extends Controller {
     if (this.hasInputTarget) this.inputTarget.value = ""
     if (this.hasPickerTarget) this.pickerTarget.value = ""
     this.signedIdTarget.value = this.originalImage
+    this.clearSuggestedPhoto()
     this.revokePreview()
     if (this.hasPhotoStageTarget) this.photoStageTarget.innerHTML = this.originalPhotoMarkup
     if (this.hasRemoveTarget) this.removeTarget.disabled = true
