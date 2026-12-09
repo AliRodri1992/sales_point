@@ -43,7 +43,7 @@
           <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
           <%= render 'system_roles/directory_help', section: 'roles', title: t("#{d}.roles.title") %>
         </div>
-        <p class="mt-1 text-xs text-slate-500" aria-live="polite"><%= t("#{d}.roles.shown", shown: @system_roles.size, total: @total_count) %></p>
+        <p class="mt-1 text-xs text-slate-500" aria-live="polite"><%= t('admin.catalog_directory.showing_total', shown: @system_roles.size, total: @total_count) %></p>
       </div>
       <%= render 'system_roles/directory_sort' if catalog_results_visible? %>
     </div>

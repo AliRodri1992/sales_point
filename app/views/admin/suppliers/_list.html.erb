@@ -20,7 +20,7 @@ end %>
         <%= render 'admin/shared/deltin_section_help', section: 'directory', title: t('admin.suppliers.index.card_title'),
                    translation_scope: 'admin.supplier_directory.help', dom_prefix: 'supplier' %>
       </div>
-      <p aria-live="polite"><%= t('admin.supplier_directory.showing', shown: suppliers.size, total: total_count) %></p>
+      <p aria-live="polite"><%= t('admin.catalog_directory.showing_total', shown: suppliers.size, total: total_count) %></p>
     </div>
     <%= render 'directory_sort', can_view_fiscal: can_view_fiscal, can_view_general: can_view_general if catalog_results_visible?(total_count) %>
   </header>

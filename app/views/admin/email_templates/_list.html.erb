@@ -6,7 +6,7 @@
         <span class="promotion-directory-count" aria-label="<%= t('admin.email_templates.result_count', count: @total) %>"><%= number_with_delimiter(@total) %></span>
         <%= render 'admin/email_templates/section_help', section: 'directory_list', title: t('admin.email_templates.list_title') %>
       </div>
-      <p><%= t('admin.email_templates.showing', shown: @templates.size, total: @total) %></p>
+      <p><%= t('admin.catalog_directory.showing_total', shown: @templates.size, total: @total) %></p>
     </div>
     <%= render 'directory_sort' if catalog_results_visible?(@total) %>
   </header>

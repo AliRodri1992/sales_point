@@ -9,14 +9,12 @@
     <div>
       <div class="promotion-directory-title">
         <h2 id="products-directory-title"><%= t('admin.products.index.card_title') %></h2>
+        <span class="promotion-directory-count"><%= number_with_delimiter(total_count) %></span>
         <%= render 'admin/shared/deltin_section_help', section: 'directory', title: t('admin.products.index.card_title'),
                    translation_scope: 'admin.products.directory_help', dom_prefix: 'products' %>
       </div>
-      <p aria-live="polite"><%= t('admin.products.index.total_count', count: total_count) %></p>
+      <p aria-live="polite"><%= t('admin.catalog_directory.showing_total', shown: product_rows.size, total: total_count) %></p>
     </div>
-    <% if catalog_results_visible?(total_count) %>
-      <span class="catalog-list-page-count"><%= t('admin.catalog_directory.showing', count: product_rows.size) %></span>
-    <% end %>
     <%= render 'directory_sort' if catalog_results_visible?(total_count) %>
   </header>
 

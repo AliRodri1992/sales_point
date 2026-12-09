@@ -12,9 +12,11 @@ Base auditada: `b85cb3d3f1b8b180771c8eb892d89c3f1cccc355` (feature/fixes). Halla
 - [x] HOM-005: posición de Deltín en Usuarios y Traducciones y nuevos encabezados de directorio.
 - [x] HOM-006: directorio de incidencias con tabla adaptable, filtros, paginación, ordenación, recuperación, acciones y alcance propio/equipo.
 - [x] HOM-007: lotes con búsqueda literal/serie, filtros de estado y fecha, paginación y orden FEFO predeterminado. Solo consulta.
-- [ ] HOM-008: retirar todas las variantes de estado vacío de todos los módulos existentes (nuevos directorios usan el componente estándar).
+- [x] HOM-008 (directorios que usan el parcial compartido): estilo base de Solicitudes de demo (64 px, tipografía y espaciado); conservar selectores históricos sin estilos duplicados.
+- [ ] HOM-008 (pantallas secundarias con HTML propio): revisar y migrar donde corresponda.
 - [ ] HOM-009: completar homologación de encabezados de todas las pantallas.
-- [ ] HOM-010: migrar todos los contadores a la traducción compartida (implementada y utilizada en nuevos directorios).
+- [x] HOM-010 (directorios principales y traducciones/historial): una traducción compartida de mostrados/total en es/en/ko.
+- [ ] HOM-010 (expedientes secundarios): revisar contadores y paginación de cada colección.
 - [ ] HOM-011: completar expedientes secundarios de proveedores, contactos, usuarios eliminados e historial.
 - [ ] Revisar exhaustivamente formularios, detalles, validaciones, confirmaciones, KPI, accesibilidad y cargas.
 - [ ] Cierre de siete fallos previos de RSpec: se corrige el fixture de rol protegido en la regresión de desbloqueo usando un rol delegado. Los demás requieren reproducción.

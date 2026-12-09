@@ -42,10 +42,6 @@
 .role-directory-tab span { font-size: .6875rem; border-radius: 999px; background: #f1f5f9; padding: .125rem .375rem; font-variant-numeric: tabular-nums; }
 .role-directory-tab--active span { color: #065f46; background: #d1fae5; }
 .role-directory-results > .grid { padding: 0 1.25rem 1.25rem; }
-.role-directory-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .5rem; padding: 3rem 1rem; border-top: 1px solid #f1f5f9; }
-.role-directory-empty-icon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: .75rem; color: #047857; background: #ecfdf5; }
-.role-directory-empty p { max-width: 45ch; }
-.role-directory-empty .catalog-button { margin-top: .25rem; }
 .role-directory-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; border-top: 1px solid #e2e8f0; padding: .875rem 1.25rem; }
 .role-directory-pagination .catalog-list-pagination-size { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; color: #64748b; font-size: .75rem; }
 .role-directory-pagination .catalog-list-pagination-size .relative { min-width: 66px; }

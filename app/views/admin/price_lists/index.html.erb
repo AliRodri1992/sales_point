@@ -49,7 +49,7 @@
           <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
           <%= render 'admin/shared/deltin_section_help', section: 'directory', title: t('admin.price_lists_ui.directory'), translation_scope: 'admin.price_lists_ui.help', dom_prefix: 'price-lists' %>
         </div>
-        <p aria-live="polite"><%= t('admin.price_lists_ui.showing', shown: @records.size, total: @total_count) %></p>
+        <p aria-live="polite"><%= t('admin.catalog_directory.showing_total', shown: @records.size, total: @total_count) %></p>
       </div>
       <%= render 'directory_sort', columns: columns if catalog_results_visible? %>
     </header>

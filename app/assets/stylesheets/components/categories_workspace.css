@@ -73,11 +73,6 @@
 .categories-reference-link {display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--brand-on-white,#047857);font-size:.875rem;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .categories-modal :is(.categories-primary-button, .catalog-list-primary-button):disabled {opacity:.5;cursor:not-allowed}
 :is(.categories-mobile-list, .catalog-list-mobile-list) {display:none}
-:is(.categories-empty-state, .catalog-list-empty-state) {display:grid;justify-items:center;gap:.8rem;text-align:center;padding:3.75rem 1.25rem}
-:is(.categories-empty-icon, .catalog-list-empty-icon) {display:grid;place-items:center;width:64px;height:64px;border-radius:1rem;background:var(--brand-light,#ecfdf5);color:var(--brand-on-white,#047857)}
-:is(.categories-empty-state, .catalog-list-empty-state) h3 {font:700 1rem var(--font-jakarta)}
-:is(.categories-empty-state, .catalog-list-empty-state) p {max-width:48ch;font-size:.8125rem;color:#64748b;line-height:1.65}
-:is(.categories-empty-state, .catalog-list-empty-state) :is(:is(.categories-primary-button, .catalog-list-primary-button),:is(.categories-secondary-button, .catalog-list-secondary-button)) {margin-top:.375rem}
 .categories-modal {width:100%;max-width:680px;max-height:min(90dvh,800px);overflow-y:auto;border:1px solid #e2e8f0;border-radius:1.25rem;background:#fff;box-shadow:0 24px 60px -18px rgb(15 23 42 / .24)}
 .categories-modal-header {display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:1.25rem 1.5rem;border-bottom:1px solid #f1f5f9}
 .categories-modal-header h2 {font:700 1.125rem var(--font-jakarta);color:#0f172a}

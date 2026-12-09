@@ -60,7 +60,7 @@
         <span class="promotion-directory-count" aria-label="<%= t('admin.categories.index.total_count', count: total_count) %>"><%= number_with_delimiter(total_count) %></span>
         <%= render 'admin/shared/deltin_section_help', section: 'directory', title: t('admin.categories.index.card_title'), translation_scope: 'admin.categories.contextual_help', dom_prefix: 'categories' %>
       </div>
-      <p><%= t('admin.categories.index.showing', count: categories.size) %> · <%= t('admin.categories.index.total_count', count: total_count) %></p>
+      <p aria-live="polite"><%= t('admin.catalog_directory.showing_total', shown: categories.size, total: total_count) %></p>
     </div>
     <% if categories.any? %>
       <%= form_with url: admin_categories_path, method: :get, class: 'promotion-directory-sort', data: { controller: 'promotion-directory', turbo_frame: 'categories_list' } do %>

@@ -22,7 +22,7 @@
                'admin.directory_homologation.type' => incident.category.present? ? t("incidents.choices.#{incident.category}", default: incident.category.humanize) : '—',
                'incidents.fields.status' => t("incidents.choices.#{incident.status}"),
                'admin.directory_homologation.impact' => t(incident.blocks_operation.nil? ? 'admin.directory_homologation.unknown' : (incident.blocks_operation ? 'incidents.blocked' : 'incidents.continued')),
-               'admin.directory_homologation.reporter' => incident.reporter.display_name
+               'admin.directory_homologation.reporter' => incident.reporter&.display_name || '—'
              }.each do |label, value| %>
             <td class="break-words"><span class="promotion-directory-mobile-label"><%= t(label) %></span><%= value %></td>
           <% end %>

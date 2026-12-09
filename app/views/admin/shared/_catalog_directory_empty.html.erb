@@ -1,7 +1,7 @@
 <% if state.empty? %>
-  <div class="<%= local_assigns.fetch(:container_class, 'catalog-list-empty-state') %>"
+  <div class="<%= class_names('catalog-list-empty-state', local_assigns[:container_class]) %>"
        role="status" data-directory-state="<%= state.state %>">
-    <span class="<%= local_assigns.fetch(:icon_class, 'catalog-list-empty-icon') %>" aria-hidden="true">
+    <span class="<%= class_names('catalog-list-empty-icon', local_assigns[:icon_class]) %>" aria-hidden="true">
       <%= sidebar_empty_state_icon(icon) %>
     </span>
     <h3 class="font-jakarta text-base font-bold text-slate-900">

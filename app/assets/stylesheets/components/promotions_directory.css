@@ -80,10 +80,6 @@
 .promotion-directory-table .promotion-directory-status .catalog-status { white-space: nowrap; }
 .promotion-directory-table .promotion-status--exhausted { background: #fff7ed; color: #9a3412; }
 .promotion-directory-mobile-label { display: none; }
-.promotion-directory-empty { display: grid; justify-items: center; text-align: center; gap: .5rem; padding: 3rem 1rem; border-top: 1px solid #f1f5f9; }
-.promotion-directory-empty-icon { display: grid; place-items: center; color: var(--brand-on-white); background: #ecfdf5; width: 50px; height: 50px; border-radius: .75rem; margin-bottom: .25rem; }
-.promotion-directory-empty h3 { font-size: .875rem; font-weight: 700; color: #0f172a; }
-.promotion-directory-empty p { font-size: .875rem; color: #64748b; max-width: 45ch; margin-bottom: .75rem; }
 .promotion-directory-workspace .catalog-list-pagination { padding: .875rem 1.25rem; }
 .promotion-directory-workspace .catalog-list-pagination-size .relative { min-width: 66px; }
 .promotion-directory-workspace .catalog-list-pagination-size [data-controller="delta-select"] > button[aria-haspopup="listbox"] { min-height: 36px; padding: .375rem .5rem; font-size: .75rem; }

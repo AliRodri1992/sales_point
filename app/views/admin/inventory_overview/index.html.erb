@@ -48,7 +48,7 @@
           <%= render 'admin/shared/deltin_section_help', section: 'directory', title: t('admin.inventory.directory_help.title'),
                      translation_scope: 'admin.inventory.directory_help', dom_prefix: 'inventory' %>
         </div>
-        <p aria-live="polite"><%= t('admin.inventory.directory_help.showing', shown: @inventories.size, total: @total_count) %></p>
+        <p aria-live="polite"><%= t('admin.catalog_directory.showing_total', shown: @inventories.size, total: @total_count) %></p>
       </div>
       <%= render 'admin/inventory_overview/directory_sort', filters: @filters, listing_path: admin_inventory_overview_path, show_branch: true if catalog_results_visible? %>
     </header>

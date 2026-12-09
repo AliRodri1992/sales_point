@@ -62,7 +62,7 @@
         <span class="languages-results-count" aria-label="<%= t('admin.languages.index.total_count', count: total_count) %>"><%= number_with_delimiter(total_count) %></span>
         <%= render 'section_help', section: 'directory', title: t('admin.languages.index.card_title') %>
       </div>
-      <p aria-live="polite"><%= t('admin.languages.ui.showing', shown: languages.size, total: total_count) %></p>
+      <p aria-live="polite"><%= t('admin.catalog_directory.showing_total', shown: languages.size, total: total_count) %></p>
     </div>
     <%= render 'directory_sort' if languages.any? %>
   </header>

@@ -21,7 +21,7 @@
           <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
           <%= render 'help', section: 'directory' %>
         </div>
-        <p><%= tax_text('showing', shown: @records.size, total: @total_count) %></p>
+        <p aria-live="polite"><%= t('admin.catalog_directory.showing_total', shown: @records.size, total: @total_count) %></p>
       </div>
       <%= render 'sort' if catalog_results_visible? %>
     </header>

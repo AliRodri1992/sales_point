@@ -38,7 +38,7 @@
           <span class="promotion-directory-count"><%= number_with_delimiter(@total_count) %></span>
           <%= render 'section_help', section: 'directory', title: t('admin.purchases.order_ui.directory') %>
         </div>
-        <p aria-live="polite" data-purchase-results><%= t('admin.purchases.document_filters.showing', shown: @orders.size, total: @total_count) %></p>
+        <p aria-live="polite" data-purchase-results><%= t('admin.catalog_directory.showing_total', shown: @orders.size, total: @total_count) %></p>
       </div>
       <%= render 'directory_sort', frame_id: frame_id if catalog_results_visible? %>
     </header>

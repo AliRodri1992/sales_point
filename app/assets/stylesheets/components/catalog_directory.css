@@ -40,3 +40,10 @@
   .catalog-list-filter-actions { justify-content: flex-start; }
   .catalog-list-inline-chips { padding: 1rem; }
 }
+
+/* Canonical catalog empty state; matches the demo requests directory. */
+:is(.categories-empty-state, .catalog-list-empty-state) {display:grid;justify-items:center;gap:.8rem;text-align:center;padding:3.75rem 1.25rem}
+:is(.categories-empty-icon, .catalog-list-empty-icon) {display:grid;place-items:center;width:64px;height:64px;border-radius:1rem;background:var(--brand-light,#ecfdf5);color:var(--brand-on-white,#047857)}
+:is(.categories-empty-state, .catalog-list-empty-state) h3 {font:700 1rem var(--font-jakarta)}
+:is(.categories-empty-state, .catalog-list-empty-state) p {max-width:48ch;font-size:.8125rem;color:#64748b;line-height:1.65}
+:is(.categories-empty-state, .catalog-list-empty-state) :is(:is(.categories-primary-button, .catalog-list-primary-button),:is(.categories-secondary-button, .catalog-list-secondary-button)) {margin-top:.375rem}

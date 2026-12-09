@@ -20,7 +20,7 @@
           <span class="promotion-directory-count" aria-label="<%= campaign_text('results', count: @total_count) %>"><%= number_with_delimiter(@total_count) %></span>
           <%= render 'section_help', section: 'directory', title: campaign_text('directory_title') %>
         </div>
-        <p><%= @total_count.zero? ? campaign_text('directory.no_results') : campaign_text('directory.showing', shown: @records.size, total: @total_count) %></p>
+        <p aria-live="polite"><%= t('admin.catalog_directory.showing_total', shown: @records.size, total: @total_count) %></p>
       </div>
       <%= render 'directory_sort' if catalog_results_visible? %>
     </header>

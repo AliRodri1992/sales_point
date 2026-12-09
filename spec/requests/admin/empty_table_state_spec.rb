@@ -33,6 +33,8 @@ RSpec.describe 'Empty catalog directories', type: :request do
       empty = document.at_css(empty_selector)
       expect(empty).to be_present, "Missing empty state at #{url}"
       expect(empty['data-directory-state']).to be_in(%w[initial_empty no_matches])
+      expect(empty['class'].split).to include('catalog-list-empty-state')
+      expect(empty.at_css('.catalog-list-empty-icon svg')).to be_present
       icon_id = icon.to_s.dasherize
       empty_svg = empty.at_css("svg[data-sidebar-icon='#{icon_id}']")
       sidebar_svg = document.at_css("#adminSidebar svg[data-sidebar-icon='#{icon_id}']")

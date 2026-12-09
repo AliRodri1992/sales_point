@@ -31,7 +31,7 @@
           <%= render 'admin/shared/deltin_section_help', section: 'directory', title: directory_title,
                      translation_scope: 'admin.purchases.document_filters.help', dom_prefix: dom_prefix %>
         </div>
-        <p aria-live="polite" data-purchase-results><%= t('admin.purchases.document_filters.showing', shown: records.size, total: @total_count) %></p>
+        <p aria-live="polite" data-purchase-results><%= t('admin.catalog_directory.showing_total', shown: records.size, total: @total_count) %></p>
       </div>
       <%= render 'admin/shared/purchase_document_sort', directory: directory, url: url, dom_prefix: dom_prefix, frame_id: frame_id if catalog_results_visible? %>
     </header>
