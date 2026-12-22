@@ -679,8 +679,8 @@ DEPENDENCIES
   kredis
   letter_opener_web
   lograge
-  mission_control-jobs
   mini_magick (~> 5.3)
+  mission_control-jobs
   money
   name_of_person
   net-ssh (~> 7.3, >= 7.3.6)
